@@ -4,6 +4,14 @@
 
 ---
 
+## 2026-11-28 — vk_diag.sh: Vulkan на A100 работает, дело было в дубле ICD
+- Хост, не контейнер. Драйвер 550.163.01 из пакетов Ubuntu, `display_mode: Enabled`. Системного `libvulkan.so.1` и `vulkaninfo` нет — используется loader из пакета isaacsim (`omni.gpu_foundation/bin/deps`).
+- Два ICD: `/usr/share/vulkan/icd.d/nvidia_icd.json` (из пакета) и `~/.local/share/vulkan/icd.d/nvidia_icd.json` (создан 2026-10-19 кем-то вручную). Оба указывают на `libGLX_nvidia.so.0` → одна A100 видна дважды.
+- vk_probe с одним ICD: graphics-очередь есть, **`VK_KHR_ray_tracing_pipeline` / `acceleration_structure` есть**, `vkCreateDevice` → 0. То есть драйвер отдаёт RT-пайплайн и на A100 (официально NVIDIA RTX на ней не поддерживает, но попробовать можно).
+- check_rtx_camera с `VK_ICD_FILENAMES=/usr/share/...`: GPU Foundation поднялся (`Active: Yes`), но снова segfault, позже. Перед падением в логе: нет `libGLU.so.1` (не грузится `rtx.neuraylib` — MDL-материалы RTX), нет python-модуля `requests` (`isaacsim.asset.browser`). Трейсбек в сводку не попал.
+Сделано: `scripts/univtac_env.sh` (один ICD, LD_LIBRARY_PATH на `external/syslibs`, EULA); rtx_smoke.sh теперь ставит `requests`, докачивает libGLU через `apt-get download` + `dpkg -x` без sudo и печатает трейсбек упавшего потока.
+Следующий шаг: повторить `rtx_smoke.sh`. Если segfault останется — смотреть трейсбек; вариант — `RTXCHECK_EXPERIENCE=<лёгкий .kit>` (список печатается в логе). Альтернатива ICD-обходу: удалить свой `~/.local/share/vulkan/icd.d/nvidia_icd.json` (если он ни для чего не нужен).
+
 ## 2026-11-28 — rtx_smoke.sh на A100: segfault до вердикта
 uv-venv собрался: torch 2.5.1+cu124, isaacsim 4.5.0, CUDA видит A100. Kit упал **до** рендера:
 - `[gpu.foundation.plugin] Multiple Installable Client Drivers (ICDs) are found for the same GPU` — один GPU виден дважды (одинаковые UUID и Bus-ID): `nvidia_icd.json` лежит и в `/etc/vulkan/icd.d`, и в `/usr/share/vulkan/icd.d`;

@@ -4,8 +4,8 @@ UniVTAC needs RTX-rendered cameras (head/wrist RGB) and TacEx tactile images.
 NVIDIA does not support RTX rendering on GPUs without RT cores (A100, H100), so
 on such a machine this script is expected to fail or produce an empty image.
 
-Run inside the UniVTAC conda env after isaacsim==4.5.0 is installed:
-    OMNI_KIT_ACCEPT_EULA=YES python scripts/check_rtx_camera.py [out_dir]
+Run via scripts/rtx_smoke.sh, or by hand:
+    source scripts/univtac_env.sh && python scripts/check_rtx_camera.py [out_dir]
 Prints lines starting with "[RTXCHECK]" and a final verdict; saves rgb.png.
 """
 import os
@@ -21,9 +21,19 @@ def log(msg):
 
 
 t0 = time.time()
+import isaacsim  # noqa: E402
 from isaacsim import SimulationApp  # noqa: E402
 
-app = SimulationApp({"headless": True, "width": 320, "height": 240})
+_apps = os.path.join(os.path.dirname(isaacsim.__file__), "apps")
+if os.path.isdir(_apps):
+    log(f"experiences in {_apps}: {sorted(f for f in os.listdir(_apps) if f.endswith('.kit'))}")
+log(f"VK_ICD_FILENAMES={os.environ.get('VK_ICD_FILENAMES')}")
+# RTXCHECK_EXPERIENCE=<path or name>.kit — try another (e.g. lighter, no-UI) Kit experience
+_exp = os.environ.get("RTXCHECK_EXPERIENCE", "")
+if _exp and not os.path.isabs(_exp):
+    _exp = os.path.join(_apps, _exp)
+log(f"experience: {_exp or '<default>'}")
+app = SimulationApp({"headless": True, "width": 320, "height": 240}, experience=_exp)
 log(f"SimulationApp started in {time.time() - t0:.0f}s")
 
 verdict = "FAIL"

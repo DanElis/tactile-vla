@@ -23,7 +23,9 @@ bash scripts/rtx_smoke.sh 2>&1 | tee runs/rtx_smoke.log
 git add runs && git commit -m "run: rtx smoke" && git push
 ```
 
-Смотреть строку `[RTXCHECK] VERDICT`. `FAIL` — симулятор на этой GPU не поедет, дальше шаг 1 не делать.
+Смотреть строку `[RTXCHECK] VERDICT`. `FAIL` — симулятор на этой GPU не поедет, дальше шаг 1 не делать. Полный лог Kit — `runs/rtx_check.log`.
+
+Любой запуск Isaac Sim/UniVTAC на этой машине делать после `source scripts/univtac_env.sh`: там обход дубля Vulkan ICD (без него Kit падает с `Failed to create any GPU devices`) и путь к докачанной libGLU.
 
 Если упало раньше вердикта (`Failed to create any GPU devices`, segfault) — диагностика Vulkan, тоже без sudo:
 
