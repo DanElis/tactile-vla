@@ -4,6 +4,10 @@
 
 ---
 
+## 2026-11-28 — preflight (a6504ae): всё зелёное
+Системный CUDA **12.4** в `/usr/local/cuda-12.4` (шаг cuda возьмёт его симлинком, runfile не нужен). Все адреса — 200 за <1.2 с, включая runfile CUDA, `paligemma_tokenizer.model` и текстуру с S3. Ложных FAILED нет.
+Следующий шаг: полная установка `install_univtac_uv.sh` и параллельно `install_n0vtla_uv.sh`.
+
 ## 2026-11-28 — install_univtac_uv.sh preflight
 - gcc/g++ 11.4, make, git, curl, zip/unzip, pkg-config, git-lfs — всё есть; cmake/ninja нет (их ставит шаг base). **nvcc в системе уже есть** — версия не напечаталась (баг preflight). Диск: 60 ГБ свободно — впритык, runfile CUDA лучше не качать, если есть системный 12.4.
 - Сеть идёт через HTTP-прокси (переменные http(s)_proxy заданы): github, PyPI, pypi.nvidia, pytorch, data.pyg.org, huggingface — 200 за <1 с. S3 с ассетами Isaac через curl тоже 200 за 1 с. Значит, 20-минутные таймауты текстур в rtx_smoke — это загрузчик текстур Kit (`gpu.foundation`), который, видимо, не использует http_proxy, а не отсутствие сети. Для UniVTAC это, скорее всего, не важно: сцена грузится из локального `SCENE_ASSETS_ROOT` (`envs/_base_task.py`), Nucleus в коде не упоминается. Если всплывёт — зеркалировать нужные файлы локально.
