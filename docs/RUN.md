@@ -25,6 +25,14 @@ git add runs && git commit -m "run: rtx smoke" && git push
 
 Смотреть строку `[RTXCHECK] VERDICT`. `FAIL` — симулятор на этой GPU не поедет, дальше шаг 1 не делать.
 
+Если упало раньше вердикта (`Failed to create any GPU devices`, segfault) — диагностика Vulkan, тоже без sudo:
+
+```bash
+bash scripts/vk_diag.sh 2>&1 | tee runs/vk_diag.log
+```
+
+Смотреть строки `[VKPROBE]`: есть ли graphics-очередь, расширения ray tracing и `RESULT: DEVICE_OK`. Скрипт отдельно пробует каждый `nvidia_icd.json` (обход ошибки «Multiple ICDs»), и если какой-то из них сработал, повторяет тест камеры с ним.
+
 ## 1. Симулятор UniVTAC (conda env `UniVTAC`, Python 3.10)
 
 ```bash
