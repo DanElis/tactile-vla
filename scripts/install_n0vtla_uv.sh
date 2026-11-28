@@ -19,7 +19,7 @@ STEPS=("$@"); [ ${#STEPS[@]} -eq 0 ] && STEPS=("${ALL_STEPS[@]}")
 CUR_STEP=""
 log() { echo "[N0VTLA] $*"; }
 die() { echo "[N0VTLA] ERROR: $*" >&2; exit 1; }
-trap 'echo "[N0VTLA] FAILED in step: ${CUR_STEP:-?} (line $LINENO). Пришлите хвост лога."' ERR
+trap '[ "$BASHPID" = "$$" ] && echo "[N0VTLA] FAILED in step: ${CUR_STEP:-?} (line $LINENO). Пришлите хвост лога."' ERR
 
 [ -d "$N/.git" ] || die "нет $N — сначала bash scripts/setup_server.sh"
 export PATH="$HOME/.local/bin:$PATH"

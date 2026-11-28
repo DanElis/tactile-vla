@@ -4,6 +4,14 @@
 
 ---
 
+## 2026-11-28 — install_univtac_uv.sh preflight
+- gcc/g++ 11.4, make, git, curl, zip/unzip, pkg-config, git-lfs — всё есть; cmake/ninja нет (их ставит шаг base). **nvcc в системе уже есть** — версия не напечаталась (баг preflight). Диск: 60 ГБ свободно — впритык, runfile CUDA лучше не качать, если есть системный 12.4.
+- Сеть идёт через HTTP-прокси (переменные http(s)_proxy заданы): github, PyPI, pypi.nvidia, pytorch, data.pyg.org, huggingface — 200 за <1 с. S3 с ассетами Isaac через curl тоже 200 за 1 с. Значит, 20-минутные таймауты текстур в rtx_smoke — это загрузчик текстур Kit (`gpu.foundation`), который, видимо, не использует http_proxy, а не отсутствие сети. Для UniVTAC это, скорее всего, не важно: сцена грузится из локального `SCENE_ASSETS_ROOT` (`envs/_base_task.py`), Nucleus в коде не упоминается. Если всплывёт — зеркалировать нужные файлы локально.
+- 404 на `developer.download.nvidia.com/compute/cuda/` и 403 на `storage.googleapis.com/big_vision/` — это проверка «каталогов» (листинг запрещён), а не сами файлы; preflight переделан на проверку конкретных файлов (runfile CUDA 12.4.1, `paligemma_tokenizer.model`).
+- Ложные `FAILED in step: preflight` — ERR-trap срабатывал внутри `$(zip --version | head -1)` при pipefail; исправлено (trap пишет только из основного шелла), печать proxy больше не выводит адрес.
+Сделано: шаг cuda берёт системный CUDA 12.4 симлинком (`external/cuda-12.4 -> /usr/local/cuda-12.4`) или любой корень через `USE_SYSTEM_CUDA=...`; preflight печатает список toolkit-ов на машине.
+Следующий шаг: повторить preflight (увидеть версию nvcc и результаты по файлам), затем полная установка.
+
 ## 2026-11-28 — rtx_smoke.sh: **VERDICT OK, A100 рендерит камеры**
 С `univtac_env.sh` (один ICD) + libGLU + requests: SimulationApp стартовал за 100 с (первый запуск, компиляция шейдеров), RTX `RaytracedLighting`, кадр 320×240 с 3-го шага, std=108.7. Значит, симулятор можно запускать на этой A100, RTX-машина не нужна.
 **Новая проблема — сеть до S3 с ассетами Isaac.** Три текстуры ground plane (`omniverse-content-production.s3-us-west-2.amazonaws.com/.../Grid/Materials/Textures/*.png`) не прочитались, и на каждую ушло ~20 мин таймаута: весь тест шёл ~1 ч 10 мин вместо пары минут. apt здесь идёт через внутреннее зеркало (`rgm-s-nx01.hq.root.ad`), так что, видимо, прямого выхода в интернет нет. Если UniVTAC тянет что-то из Nucleus/S3, каждый эпизод будет ждать эти таймауты. Проверить: строки `net` в `install_univtac_uv.sh preflight`; если S3 недоступен — искать прокси или локальную копию ассетов (`/persistent/isaac/asset_root/default`) и проверять, какие ассеты UniVTAC берёт не из своего `assets/`.

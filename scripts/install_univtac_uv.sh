@@ -8,7 +8,8 @@
 # Шаги:
 #   preflight — компиляторы, утилиты, диск, доступ к сети (ничего не ставит)
 #   tools     — недостающие git-lfs / pkg-config / zip / unzip через apt-get download -> external/syslibs
-#   cuda      — CUDA toolkit 12.4.1 (runfile, только toolkit) -> external/cuda-12.4; в conda это давал env.yaml
+#   cuda      — CUDA toolkit 12.4 -> external/cuda-12.4: симлинк на системный 12.4 (или USE_SYSTEM_CUDA=<корень>),
+#               иначе runfile 12.4.1 (только toolkit); в conda это давал env.yaml
 #   base      — setuptools<82, wheel, pip, cmake 3.26, ninja и т.п. в venv; constraints: torch 2.5.1, numpy как есть
 #   isaaclab  — Isaac Lab v2.1.1 editable. НЕ через isaaclab.sh -i: он переставляет torch на 2.7.0+cu128
 #   curobo    — cuRobo 0a50de1 (v0.7.7), сборка CUDA-расширений под эту GPU
@@ -30,7 +31,7 @@ STEPS=("$@"); [ ${#STEPS[@]} -eq 0 ] && STEPS=("${ALL_STEPS[@]}")
 log() { echo "[N0VTLA] $*"; }
 die() { echo "[N0VTLA] ERROR: $*" >&2; exit 1; }
 CUR_STEP=""
-trap 'echo "[N0VTLA] FAILED in step: ${CUR_STEP:-?} (line $LINENO). Пришлите хвост лога."' ERR
+trap '[ "$BASHPID" = "$$" ] && echo "[N0VTLA] FAILED in step: ${CUR_STEP:-?} (line $LINENO). Пришлите хвост лога."' ERR
 
 [ -x "$VENV/bin/python" ] || die "нет $VENV — сначала bash scripts/rtx_smoke.sh"
 [ -d "$U/.git" ] || die "нет $U — сначала bash scripts/setup_server.sh"
@@ -44,27 +45,45 @@ gpu_cc() {  # compute capability первой GPU, напр. 8.0
   python -c "import torch; print('%d.%d' % torch.cuda.get_device_capability(0))" 2>/dev/null || echo 8.0
 }
 
+cuda_release() {  # cuda_release /path/to/cuda -> "12.4" (или пусто)
+  "$1/bin/nvcc" --version 2>/dev/null | grep -o 'release [0-9.]*' | awk '{print $2}' || true
+}
+
+system_cudas() {  # все полноценные CUDA toolkit-ы на машине: "<версия> <корень>"
+  local r seen=" "
+  for r in /usr/local/cuda /usr/local/cuda-* /opt/cuda*            "$(dirname "$(dirname "$(readlink -f "$(command -v nvcc 2>/dev/null || echo /nonexistent)")")")"; do
+    [ -x "$r/bin/nvcc" ] && [ -f "$r/include/cuda_runtime.h" ] || continue
+    r="$(readlink -f "$r")"
+    case "$seen" in *" $r "*) continue;; esac
+    seen+="$r "
+    echo "$(cuda_release "$r") $r"
+  done
+}
+
 step_preflight() {
   log "GPU: $(nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv,noheader | head -1); cc=$(gpu_cc)"
   . /etc/os-release && log "OS: $PRETTY_NAME"
-  local t
+  local t v
   for t in gcc g++ make git curl tar zip unzip pkg-config git-lfs nvcc cmake ninja apt-get dpkg; do
     if command -v "$t" >/dev/null; then
-      log "  $t: $("$t" --version 2>&1 | head -1)"
+      case "$t" in
+        zip|unzip) v="есть";;
+        nvcc) v="$(nvcc --version 2>&1 | grep -o 'release [0-9.]*' || true) ($(command -v nvcc))";;
+        *) v="$("$t" --version 2>&1 | head -1 || true)";;
+      esac
+      log "  $t: $v"
     else
       log "  $t: НЕТ"
     fi
   done
-  command -v gcc >/dev/null && command -v g++ >/dev/null && command -v make >/dev/null \
-    || log "  !!! нет gcc/g++/make — без них cuRobo и libuipc не собрать; без sudo это не поставить, нужен админ (build-essential)"
+  command -v gcc >/dev/null && command -v g++ >/dev/null && command -v make >/dev/null     || log "  !!! нет gcc/g++/make — без них cuRobo и libuipc не собрать; без sudo это не поставить, нужен админ (build-essential)"
+  log "CUDA toolkit-ы на машине (версия корень):"
+  system_cudas | sed 's/^/[N0VTLA]     /'
   log "диск: $(df -h "$REPO/external" | awk 'NR==2{print $4" свободно"}') (нужно ~40 ГБ: CUDA ~8, vcpkg+сборка ~10, кэши)"
-  log "proxy: http_proxy=${http_proxy:+set}${http_proxy:-unset} https_proxy=${https_proxy:+set}${https_proxy:-unset}"
+  log "proxy: http_proxy=${http_proxy:+set} https_proxy=${https_proxy:+set} no_proxy=${no_proxy:+set}"
   local url
-  for url in https://github.com https://pypi.org/simple/ https://pypi.nvidia.com https://download.pytorch.org/whl/cu124/ \
-             https://data.pyg.org/whl/torch-2.5.1+cu124.html https://developer.download.nvidia.com/compute/cuda/ \
-             https://huggingface.co https://storage.googleapis.com/big_vision/ \
-             https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/4.5/Isaac/Environments/Grid/default_environment.usd; do
-    log "  net $(curl -s -o /dev/null -I -L --max-time 20 -w '%{http_code} %{time_total}s' "$url" || echo 'FAIL/timeout') $url"
+  for url in https://github.com https://pypi.org/simple/ https://pypi.nvidia.com https://download.pytorch.org/whl/cu124/              https://data.pyg.org/whl/torch-2.5.1+cu124.html              https://developer.download.nvidia.com/compute/cuda/12.4.1/local_installers/cuda_12.4.1_550.54.15_linux.run              https://huggingface.co https://storage.googleapis.com/big_vision/paligemma_tokenizer.model              https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/4.5/Isaac/Environments/Grid/Materials/Textures/Wireframe_blue.png; do
+    log "  net $(curl -s -o /dev/null -I -L --max-time 20 -w '%{http_code} %{time_total}s' "$url" || echo ' FAIL/timeout') $url"
   done
 }
 
@@ -88,14 +107,29 @@ step_tools() {
 
 step_cuda() {
   local dir="$REPO/external/cuda-12.4"
-  if [ -x "$dir/bin/nvcc" ]; then log "CUDA уже есть: $("$dir/bin/nvcc" --version | tail -1)"; return; fi
+  if [ -x "$dir/bin/nvcc" ]; then log "CUDA уже есть: $dir -> $(readlink -f "$dir"), release $(cuda_release "$dir")"; return; fi
+  # системный toolkit подходит, если это 12.4 (как у torch cu124 и в env.yaml libuipc) — или если явно задан USE_SYSTEM_CUDA=<корень>
+  local sys=""
+  if [ -n "${USE_SYSTEM_CUDA:-}" ]; then
+    sys="$USE_SYSTEM_CUDA"
+  else
+    sys="$(system_cudas | awk '$1=="12.4"{print $2; exit}')"
+  fi
+  if [ -n "$sys" ]; then
+    [ -x "$sys/bin/nvcc" ] || die "в $sys нет bin/nvcc"
+    ln -sfn "$sys" "$dir"
+    log "беру системный CUDA $(cuda_release "$sys"): $dir -> $sys"
+    source "$REPO/scripts/univtac_env.sh"
+    return
+  fi
+  log "системного CUDA 12.4 нет (есть: $(system_cudas | awk '{print $1}' | tr '
+' ' ')); другой 12.x можно взять: USE_SYSTEM_CUDA=<корень>"
   local run="cuda_12.4.1_550.54.15_linux.run"
   local f="$REPO/external/downloads/$run"
   log "качаю $run (~4.3 ГБ, докачка при обрыве)"
   curl -fL -C - -o "$f" "https://developer.download.nvidia.com/compute/cuda/12.4.1/local_installers/$run"
   log "ставлю только toolkit в $dir (драйвер не трогаем)"
-  sh "$f" --silent --toolkit --toolkitpath="$dir" --no-man-page --override --tmpdir="$REPO/external/tmp" \
-    || { tail -40 /tmp/cuda-installer.log 2>/dev/null; die "runfile CUDA не встал (лог выше)"; }
+  sh "$f" --silent --toolkit --toolkitpath="$dir" --no-man-page --override --tmpdir="$REPO/external/tmp"     || { tail -40 /tmp/cuda-installer.log 2>/dev/null; die "runfile CUDA не встал (лог выше)"; }
   "$dir/bin/nvcc" --version | tail -2
   source "$REPO/scripts/univtac_env.sh"
   log "CUDA ок; runfile можно удалить: rm $f"
