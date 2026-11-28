@@ -4,10 +4,10 @@
 
 ## 0. Требования к машине
 
-- Ubuntu 22.04, свежий драйвер NVIDIA, conda.
-- GPU **с RT-ядрами** (RTX 4090 / A6000 / L4 / L40S). Isaac Sim рендерит камеры через RTX, на A100/H100 камеры, по нашим данным, не работают.
-- Память: Isaac Sim + модель на одной карте — ориентир от 24 ГБ, комфортно 48 ГБ. Можно развести на две карты.
-- Диск: ~100 ГБ (Isaac Sim, кэши, чекпойнт 8.25 ГБ).
+- Ubuntu 22.04, драйвер NVIDIA ≥ 550, **uv** (conda не нужна, sudo не нужен — кроме gcc/g++/make, если их нет).
+- GPU: официально RTX (4090 / A6000 / L4 / L40S). Наша A100-80GB с драйвером 550 тоже рендерит камеры (шаг 0.5 → `VERDICT: OK`), но только с обходом дубля Vulkan ICD — см. `scripts/univtac_env.sh`.
+- Память: Isaac Sim + модель на одной карте — ориентир от 24 ГБ; на 80 ГБ хватает.
+- Диск: ~100 ГБ (Isaac Sim ~15, CUDA toolkit ~8, vcpkg и сборки ~10, модель ~15 + чекпойнт 8).
 
 ```bash
 git clone <url этого репозитория> tactile-vla && cd tactile-vla
@@ -35,43 +35,41 @@ bash scripts/vk_diag.sh 2>&1 | tee runs/vk_diag.log
 
 Смотреть строки `[VKPROBE]`: есть ли graphics-очередь, расширения ray tracing и `RESULT: DEVICE_OK`. Скрипт отдельно пробует каждый `nvidia_icd.json` (обход ошибки «Multiple ICDs»), и если какой-то из них сработал, повторяет тест камеры с ним.
 
-## 1. Симулятор UniVTAC (conda env `UniVTAC`, Python 3.10)
+## 1. Симулятор UniVTAC (uv-venv `external/venvs/univtac`, Python 3.10)
+
+uv-вариант `UniVTAC/scripts/install.sh`: без conda и sudo, по шагам, повтор безопасен. Долго (libuipc собирается 30–60 мин) — запускать в tmux:
 
 ```bash
-cd external/UniVTAC
-conda create -n UniVTAC python=3.10 -y && conda activate UniVTAC
-bash scripts/install.sh          # Isaac Sim 4.5, Isaac Lab 2.1.1, TacEx, cuRobo; спросит sudo для apt
-pip install pyzmq msgpack opencv-python
+bash scripts/install_univtac_uv.sh preflight 2>&1 | tee runs/install_preflight.log   # сначала только проверка, ~10 с
+bash scripts/install_univtac_uv.sh 2>&1 | tee runs/install_univtac.log
+```
+
+Шаги: `preflight tools cuda base isaaclab curobo tacex uipc extras verify`; упавший шаг можно перезапустить отдельно (`bash scripts/install_univtac_uv.sh uipc`). Отличия от оригинала: CUDA 12.4 ставится runfile-ом в `external/cuda-12.4` (вместо conda `cuda-toolkit`), vcpkg — в `external/vcpkg` (вместо `~/Toolchain` и правки `~/.bashrc`), Isaac Lab ставится напрямую (`isaaclab.sh -i` переставил бы torch на 2.7.0), torch и numpy закреплены constraints-файлом.
+
+Проверка TacEx в симуляторе:
+
+```bash
+source scripts/univtac_env.sh && cd external/UniVTAC
 python third_party/TacEx/scripts/demos/tactile_sim_approaches/check_taxim_sim.py --headless
 ```
 
-## 2. Модель N0-VTLA (conda env `vtla`, Python 3.11)
+## 2. Модель N0-VTLA (uv-venv `external/venvs/vtla`, Python 3.11)
+
+Не зависит от шага 1 — можно запускать параллельно во втором окне tmux:
 
 ```bash
-cd external/N0-VTLA
-conda create -n vtla python=3.11 -y && conda activate vtla
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-python -m pip install -e . --no-deps
-cp -r n0vtla/models_pytorch/transformers_replace/* \
-  "$CONDA_PREFIX/lib/python3.11/site-packages/transformers/"
-
-export N0VTLA_DATA_HOME="$PWD/models"
-export HF_HOME="$N0VTLA_DATA_HOME/huggingface"
-HF_HUB_OFFLINE=0 TRANSFORMERS_OFFLINE=0 python -c \
-  "from transformers import AutoModel; AutoModel.from_pretrained('facebook/dinov2-base')"
-
-hf download NeoteAI/n0_VTLA_insert_hole --local-dir checkpoints/n0_VTLA_insert_hole
-python scripts/gate_c_check.py   # регрессионный тест сборки модели
+bash scripts/install_n0vtla_uv.sh 2>&1 | tee runs/install_n0vtla.log
 ```
+
+Шаги: `venv deps patch dinov2 ckpt check` (patch — копия `transformers_replace` поверх transformers в venv; check — `gate_c_check.py`).
 
 ## 3. Прогон — два окна tmux
 
 Окно 1, сервер политики (лог пишется в `runs/server.log`):
 
 ```bash
-conda activate vtla && cd external/N0-VTLA
-export HF_HOME="$PWD/models/huggingface"
+source external/venvs/vtla/bin/activate && cd external/N0-VTLA
+export N0VTLA_DATA_HOME="$PWD/models" HF_HOME="$PWD/models/huggingface"
 VTLA_ASSET_ID=n0_insert_hole_norm python scripts/serve_zmq.py \
   --config sim_single_arm_tactile \
   --ckpt checkpoints/n0_VTLA_insert_hole \
@@ -83,7 +81,7 @@ VTLA_ASSET_ID=n0_insert_hole_norm python scripts/serve_zmq.py \
 Окно 2, симулятор (сначала 5 эпизодов):
 
 ```bash
-conda activate UniVTAC && cd external/UniVTAC
+source scripts/univtac_env.sh && cd external/UniVTAC
 CUDA_VISIBLE_DEVICES=0 python scripts/eval_policy.py insert_hole demo N0VTLA/deploy --total_num 5 \
   2>&1 | tee ../../runs/sim.log
 ```
@@ -106,5 +104,6 @@ git add runs && git commit -m "run: insert_hole_5ep" && git push
 | `did not answer in 60000 ms` | Сервер не поднят / другой порт; первый запрос может быть долгим — увеличить `request_timeout_ms` |
 | Рука доезжает, но захват не сжимается | Должен исполняться весь чанк (50 шагов): `exec_steps: null` |
 | Успех сильно ниже статьи | Попробовать `tactile_type: rgb` в `adapters/N0VTLA/deploy.yml` |
-| OOM на GPU | Развести: сервер на `CUDA_VISIBLE_DEVICES=1`, симулятор на `0` |
-| Isaac Sim падает на старте | Драйвер/GPU без RT-ядер; сначала добиться работы `check_taxim_sim.py` |
+| OOM на GPU | Развести по картам (`CUDA_VISIBLE_DEVICES`) или сервер модели на другую машину (`server_addr` в deploy.yml) |
+| Isaac Sim падает на старте | Не подключён `scripts/univtac_env.sh` (дубль Vulkan ICD); иначе `scripts/vk_diag.sh` |
+| Старт сцены идёт десятки минут, `Failed to read texture file https://omniverse-content-production...` | S3 с ассетами Isaac недоступен/медленный — каждая текстура ждёт таймаут; см. JOURNAL 2026-11-28 |

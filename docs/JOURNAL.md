@@ -4,6 +4,13 @@
 
 ---
 
+## 2026-11-28 — rtx_smoke.sh: **VERDICT OK, A100 рендерит камеры**
+С `univtac_env.sh` (один ICD) + libGLU + requests: SimulationApp стартовал за 100 с (первый запуск, компиляция шейдеров), RTX `RaytracedLighting`, кадр 320×240 с 3-го шага, std=108.7. Значит, симулятор можно запускать на этой A100, RTX-машина не нужна.
+**Новая проблема — сеть до S3 с ассетами Isaac.** Три текстуры ground plane (`omniverse-content-production.s3-us-west-2.amazonaws.com/.../Grid/Materials/Textures/*.png`) не прочитались, и на каждую ушло ~20 мин таймаута: весь тест шёл ~1 ч 10 мин вместо пары минут. apt здесь идёт через внутреннее зеркало (`rgm-s-nx01.hq.root.ad`), так что, видимо, прямого выхода в интернет нет. Если UniVTAC тянет что-то из Nucleus/S3, каждый эпизод будет ждать эти таймауты. Проверить: строки `net` в `install_univtac_uv.sh preflight`; если S3 недоступен — искать прокси или локальную копию ассетов (`/persistent/isaac/asset_root/default`) и проверять, какие ассеты UniVTAC берёт не из своего `assets/`.
+Сделано: `scripts/install_univtac_uv.sh` (uv-вариант install.sh по шагам: CUDA 12.4 runfile в `external/cuda-12.4`, vcpkg в `external/vcpkg`, Isaac Lab без `isaaclab.sh -i`, который переставляет torch на 2.7.0+cu128; constraints torch 2.5.1 / numpy) и `scripts/install_n0vtla_uv.sh` (venv py3.11, requirements, патч transformers, dinov2, чекпойнт, gate_c_check). RUN.md переписан на uv.
+Риски установки: нет ли на машине gcc/g++/make (без sudo не поставить); доступ к github / developer.download.nvidia.com / data.pyg.org / huggingface.co / storage.googleapis.com (токенизатор PaliGemma, gs://big_vision) — всё это видно в preflight.
+Следующий шаг: `install_univtac_uv.sh preflight`, затем полная установка и параллельно `install_n0vtla_uv.sh`.
+
 ## 2026-11-28 — vk_diag.sh: Vulkan на A100 работает, дело было в дубле ICD
 - Хост, не контейнер. Драйвер 550.163.01 из пакетов Ubuntu, `display_mode: Enabled`. Системного `libvulkan.so.1` и `vulkaninfo` нет — используется loader из пакета isaacsim (`omni.gpu_foundation/bin/deps`).
 - Два ICD: `/usr/share/vulkan/icd.d/nvidia_icd.json` (из пакета) и `~/.local/share/vulkan/icd.d/nvidia_icd.json` (создан 2026-10-19 кем-то вручную). Оба указывают на `libGLX_nvidia.so.0` → одна A100 видна дважды.

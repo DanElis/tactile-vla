@@ -1,0 +1,207 @@
+#!/usr/bin/env bash
+# uv-вариант external/UniVTAC/scripts/install.sh: без conda и без sudo.
+#   tmux new -s install
+#   bash scripts/install_univtac_uv.sh 2>&1 | tee runs/install_univtac.log
+# Можно запускать отдельные шаги (повторный запуск безопасен, готовое пропускается):
+#   bash scripts/install_univtac_uv.sh preflight
+#   bash scripts/install_univtac_uv.sh curobo tacex
+# Шаги:
+#   preflight — компиляторы, утилиты, диск, доступ к сети (ничего не ставит)
+#   tools     — недостающие git-lfs / pkg-config / zip / unzip через apt-get download -> external/syslibs
+#   cuda      — CUDA toolkit 12.4.1 (runfile, только toolkit) -> external/cuda-12.4; в conda это давал env.yaml
+#   base      — setuptools<82, wheel, pip, cmake 3.26, ninja и т.п. в venv; constraints: torch 2.5.1, numpy как есть
+#   isaaclab  — Isaac Lab v2.1.1 editable. НЕ через isaaclab.sh -i: он переставляет torch на 2.7.0+cu128
+#   curobo    — cuRobo 0a50de1 (v0.7.7), сборка CUDA-расширений под эту GPU
+#   tacex     — TacEx (tacex, tacex_assets, tacex_tasks) + torch_scatter 2.1.2
+#   uipc      — vcpkg -> external/vcpkg, сборка libuipc + tacex_uipc (самое долгое, ~30–60 мин)
+#   extras    — transforms3d trimesh tetgen + то, что нужно адаптеру (pyzmq msgpack opencv)
+#   verify    — версии и импорты
+# venv тот же, что у rtx_smoke.sh: external/venvs/univtac (isaacsim и torch там уже стоят).
+set -Eeuo pipefail
+REPO="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$REPO"
+mkdir -p runs external/downloads external/tmp
+U="$REPO/external/UniVTAC"
+VENV="$REPO/external/venvs/univtac"
+CONSTRAINTS="$REPO/external/venvs/univtac-constraints.txt"
+ALL_STEPS=(preflight tools cuda base isaaclab curobo tacex uipc extras verify)
+STEPS=("$@"); [ ${#STEPS[@]} -eq 0 ] && STEPS=("${ALL_STEPS[@]}")
+
+log() { echo "[N0VTLA] $*"; }
+die() { echo "[N0VTLA] ERROR: $*" >&2; exit 1; }
+CUR_STEP=""
+trap 'echo "[N0VTLA] FAILED in step: ${CUR_STEP:-?} (line $LINENO). Пришлите хвост лога."' ERR
+
+[ -x "$VENV/bin/python" ] || die "нет $VENV — сначала bash scripts/rtx_smoke.sh"
+[ -d "$U/.git" ] || die "нет $U — сначала bash scripts/setup_server.sh"
+export PATH="$HOME/.local/bin:$PATH"
+command -v uv >/dev/null || die "нет uv — его ставит scripts/rtx_smoke.sh"
+# shellcheck disable=SC1091
+source "$REPO/scripts/univtac_env.sh"
+UVPIP=(uv pip install --python "$VENV/bin/python")
+
+gpu_cc() {  # compute capability первой GPU, напр. 8.0
+  python -c "import torch; print('%d.%d' % torch.cuda.get_device_capability(0))" 2>/dev/null || echo 8.0
+}
+
+step_preflight() {
+  log "GPU: $(nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv,noheader | head -1); cc=$(gpu_cc)"
+  . /etc/os-release && log "OS: $PRETTY_NAME"
+  local t
+  for t in gcc g++ make git curl tar zip unzip pkg-config git-lfs nvcc cmake ninja apt-get dpkg; do
+    if command -v "$t" >/dev/null; then
+      log "  $t: $("$t" --version 2>&1 | head -1)"
+    else
+      log "  $t: НЕТ"
+    fi
+  done
+  command -v gcc >/dev/null && command -v g++ >/dev/null && command -v make >/dev/null \
+    || log "  !!! нет gcc/g++/make — без них cuRobo и libuipc не собрать; без sudo это не поставить, нужен админ (build-essential)"
+  log "диск: $(df -h "$REPO/external" | awk 'NR==2{print $4" свободно"}') (нужно ~40 ГБ: CUDA ~8, vcpkg+сборка ~10, кэши)"
+  log "proxy: http_proxy=${http_proxy:+set}${http_proxy:-unset} https_proxy=${https_proxy:+set}${https_proxy:-unset}"
+  local url
+  for url in https://github.com https://pypi.org/simple/ https://pypi.nvidia.com https://download.pytorch.org/whl/cu124/ \
+             https://data.pyg.org/whl/torch-2.5.1+cu124.html https://developer.download.nvidia.com/compute/cuda/ \
+             https://huggingface.co https://storage.googleapis.com/big_vision/ \
+             https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/4.5/Isaac/Environments/Grid/default_environment.usd; do
+    log "  net $(curl -s -o /dev/null -I -L --max-time 20 -w '%{http_code} %{time_total}s' "$url" || echo 'FAIL/timeout') $url"
+  done
+}
+
+apt_fetch() {  # apt_fetch pkg... — скачать .deb и распаковать в external/syslibs (без sudo)
+  local d="$REPO/external/syslibs/debs"
+  mkdir -p "$d"
+  (cd "$d" && apt-get download "$@")
+  local f
+  for f in "$d"/*.deb; do dpkg -x "$f" "$REPO/external/syslibs"; done
+}
+
+step_tools() {
+  local need=() t
+  for t in git-lfs pkg-config zip unzip; do command -v "$t" >/dev/null || need+=("$t"); done
+  if [ ${#need[@]} -eq 0 ]; then log "все утилиты есть"; return; fi
+  log "докачиваю без sudo: ${need[*]}"
+  apt_fetch "${need[@]}"
+  source "$REPO/scripts/univtac_env.sh"
+  for t in "${need[@]}"; do command -v "$t" >/dev/null && log "  $t: ok" || log "  $t: всё ещё нет"; done
+}
+
+step_cuda() {
+  local dir="$REPO/external/cuda-12.4"
+  if [ -x "$dir/bin/nvcc" ]; then log "CUDA уже есть: $("$dir/bin/nvcc" --version | tail -1)"; return; fi
+  local run="cuda_12.4.1_550.54.15_linux.run"
+  local f="$REPO/external/downloads/$run"
+  log "качаю $run (~4.3 ГБ, докачка при обрыве)"
+  curl -fL -C - -o "$f" "https://developer.download.nvidia.com/compute/cuda/12.4.1/local_installers/$run"
+  log "ставлю только toolkit в $dir (драйвер не трогаем)"
+  sh "$f" --silent --toolkit --toolkitpath="$dir" --no-man-page --override --tmpdir="$REPO/external/tmp" \
+    || { tail -40 /tmp/cuda-installer.log 2>/dev/null; die "runfile CUDA не встал (лог выше)"; }
+  "$dir/bin/nvcc" --version | tail -2
+  source "$REPO/scripts/univtac_env.sh"
+  log "CUDA ок; runfile можно удалить: rm $f"
+}
+
+step_base() {
+  # фиксируем то, что уже стоит и проверено rtx_smoke: torch 2.5.1+cu124 и numpy от isaacsim
+  local np; np="$(python -c 'import numpy; print(numpy.__version__)')"
+  printf 'torch==2.5.1\ntorchvision==0.20.1\nnumpy==%s\n' "$np" > "$CONSTRAINTS"
+  log "constraints: $(tr '\n' ' ' < "$CONSTRAINTS")"
+  "${UVPIP[@]}" -c "$CONSTRAINTS" 'setuptools<82' wheel pip toml pybind11 mypy setuptools_scm \
+    'cmake==3.26.4' ninja
+  log "cmake: $(cmake --version | head -1)"
+}
+
+step_isaaclab() {
+  if uv pip show --python "$VENV/bin/python" isaaclab >/dev/null 2>&1; then log "isaaclab уже стоит"; return; fi
+  local d="$U/third_party/IsaacLab"
+  [ -d "$d/.git" ] || git clone https://github.com/isaac-sim/IsaacLab "$d"
+  git -C "$d" checkout -q v2.1.1
+  "${UVPIP[@]}" -c "$CONSTRAINTS" flatdict==4.0.1 --no-build-isolation
+  # то же, что isaaclab.sh -i (все source/*), но без переустановки torch и без rl-фреймворков
+  local args=() p
+  for p in "$d"/source/*/; do [ -f "$p/setup.py" ] && args+=(-e "$p"); done
+  log "isaaclab пакеты: ${args[*]}"
+  "${UVPIP[@]}" -c "$CONSTRAINTS" --no-build-isolation "${args[@]}"
+}
+
+step_curobo() {
+  if uv pip show --python "$VENV/bin/python" nvidia_curobo >/dev/null 2>&1; then log "curobo уже стоит"; return; fi
+  [ -n "${CUDA_HOME:-}" ] || die "нет CUDA_HOME — сначала шаг cuda"
+  local d="$U/third_party/curobo"
+  [ -d "$d/.git" ] || git clone https://github.com/NVlabs/curobo.git "$d"
+  git -C "$d" checkout -q 0a50de1ba72db304195d59d9d0b1ed269696047f
+  if command -v git-lfs >/dev/null; then
+    (cd "$d" && git lfs install --local && git lfs pull) || log "WARN: git lfs pull не прошёл"
+  else
+    log "WARN: нет git-lfs — ассеты cuRobo в LFS не скачаются (шаг tools)"
+  fi
+  export TORCH_CUDA_ARCH_LIST="${TORCH_CUDA_ARCH_LIST:-$(gpu_cc)}"
+  log "TORCH_CUDA_ARCH_LIST=$TORCH_CUDA_ARCH_LIST CUDA_HOME=$CUDA_HOME"
+  "${UVPIP[@]}" -c "$CONSTRAINTS" warp-lang==1.0.0 --no-build-isolation
+  local t0=$SECONDS
+  (cd "$d" && "${UVPIP[@]}" -c "$CONSTRAINTS" --no-build-isolation -v -e .)
+  log "curobo собран за $((SECONDS - t0)) с"
+}
+
+step_tacex() {
+  local d="$U/third_party/TacEx"
+  if ! uv pip show --python "$VENV/bin/python" tacex >/dev/null 2>&1; then
+    "${UVPIP[@]}" -c "$CONSTRAINTS" --no-build-isolation \
+      -e "$d/source/tacex" -e "$d/source/tacex_assets" -e "$d/source/tacex_tasks"
+  else
+    log "tacex уже стоит"
+  fi
+  uv pip uninstall --python "$VENV/bin/python" torch_scatter 2>/dev/null || true
+  "${UVPIP[@]}" -c "$CONSTRAINTS" torch_scatter==2.1.2 -f https://data.pyg.org/whl/torch-2.5.1+cu124.html
+}
+
+step_uipc() {
+  if uv pip show --python "$VENV/bin/python" tacex_uipc >/dev/null 2>&1; then log "tacex_uipc уже стоит"; return; fi
+  [ -n "${CUDA_HOME:-}" ] || die "нет CUDA_HOME — сначала шаг cuda"
+  local v="$REPO/external/vcpkg"
+  if [ ! -x "$v/vcpkg" ]; then
+    [ -d "$v/.git" ] || git clone https://github.com/microsoft/vcpkg.git "$v"
+    "$v/bootstrap-vcpkg.sh" -disableMetrics
+  fi
+  source "$REPO/scripts/univtac_env.sh"
+  [ -n "${CMAKE_TOOLCHAIN_FILE:-}" ] || die "vcpkg не поднялся"
+  export CMAKE_CUDA_ARCHITECTURES="${CMAKE_CUDA_ARCHITECTURES:-$(gpu_cc | tr -d .)}"
+  log "CMAKE_CUDA_ARCHITECTURES=$CMAKE_CUDA_ARCHITECTURES CMAKE_TOOLCHAIN_FILE=$CMAKE_TOOLCHAIN_FILE"
+  local d="$U/third_party/TacEx/source/tacex_uipc"
+  rm -rf "$d/build"
+  local t0=$SECONDS
+  (cd "$d" && "${UVPIP[@]}" -c "$CONSTRAINTS" --no-build-isolation -v -e .)
+  log "tacex_uipc собран за $((SECONDS - t0)) с"
+}
+
+step_extras() {
+  "${UVPIP[@]}" -c "$CONSTRAINTS" transforms3d trimesh tetgen pyzmq msgpack opencv-python
+}
+
+step_verify() {
+  log "версии:"
+  uv pip list --python "$VENV/bin/python" 2>/dev/null \
+    | grep -iE '^(torch|torchvision|numpy|isaacsim|isaaclab|nvidia-curobo|warp-lang|tacex|torch-scatter|opencv-python|pyzmq|msgpack|trimesh) ' \
+    | sed 's/^/[N0VTLA]   /'
+  local m
+  for m in torch curobo uipc torch_scatter cv2 zmq msgpack trimesh transforms3d; do
+    if out="$(python -c "import $m" 2>&1)"; then log "  import $m: ok"; else log "  import $m: FAIL — $(echo "$out" | tail -1)"; fi
+  done
+  python - <<'PY' 2>&1 | sed 's/^/[N0VTLA]   /' || true
+import torch
+from curobo.types.base import TensorDeviceType
+from curobo.geom.types import Cuboid
+print("curobo tensor device:", TensorDeviceType().device, "| cuda", torch.cuda.is_available())
+PY
+  log "дальше: проверка TacEx в симуляторе (docs/RUN.md, шаг 1)"
+}
+
+for s in "${STEPS[@]}"; do
+  declare -F "step_$s" >/dev/null || die "неизвестный шаг: $s (есть: ${ALL_STEPS[*]})"
+  CUR_STEP="$s"
+  t0=$SECONDS
+  log "===== шаг $s"
+  "step_$s"
+  log "===== шаг $s: готово за $((SECONDS - t0)) с"
+done
+log "install_univtac_uv: всё ($*)"
