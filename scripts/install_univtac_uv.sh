@@ -188,7 +188,7 @@ step_tacex() {
   local f="$REPO/external/downloads/$whl"
   if [ ! -s "$f" ]; then
     log "качаю $whl"
-    curl -fL --retry 5 --retry-delay 5 -C - -o "$f.part"       "https://data.pyg.org/whl/torch-2.5.1%2Bcu124/torch_scatter-2.1.2%2Bpt25cu124-cp310-cp310-linux_x86_64.whl"
+    curl -fL --retry 5 --retry-delay 5 -C - -o "$f.part"       "https://data.pyg.org/whl/torch-2.5.0%2Bcu124/torch_scatter-2.1.2%2Bpt25cu124-cp310-cp310-linux_x86_64.whl"
     mv "$f.part" "$f"
   fi
   log "$whl: $(du -h "$f" | cut -f1)"
