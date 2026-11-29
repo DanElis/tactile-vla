@@ -181,31 +181,49 @@ step_curobo() {
 
 step_tacex() {
   local d="$U/third_party/TacEx"
-  # tacex/setup.py требует torch_scatter прямой ссылкой на колесо под torch 2.8+cu128 (не наш torch 2.5.1),
-  # а оригинальный install.sh потом его сносит и ставит pt25cu124. Делаем сразу правильно: качаем нужное
-  # колесо curl-ом (через прокси он надёжнее uv: тот упал по таймауту) и подменяем зависимость через --override.
+  # tacex/setup.py требует torch_scatter прямой ссылкой на колесо под torch 2.8+cu128 (не наш torch 2.5.1);
+  # оригинальный install.sh потом его сносит и ставит pt25cu124. Мы подменяем зависимость через --override:
+  #   1) готовое колесо pt25cu124 с data.pyg.org — если качается (через здешний прокси этот хост почти мёртв:
+  #      16 КБ за 5 мин, обрыв SSL), поэтому быстрый отказ при скорости < 20 КБ/с дольше 60 с;
+  #   2) иначе — сборка torch-scatter 2.1.2 из sdist с PyPI (PyPI через прокси быстрый) под эту GPU, ~5–15 мин.
+  # Можно положить колесо вручную: external/downloads/<имя ниже> — тогда скачивание пропускается.
   local whl="torch_scatter-2.1.2+pt25cu124-cp310-cp310-linux_x86_64.whl"
   local f="$REPO/external/downloads/$whl"
-  if [ ! -s "$f" ]; then
-    log "качаю $whl"
-    curl -fL --retry 5 --retry-delay 5 -C - -o "$f.part"       "https://data.pyg.org/whl/torch-2.5.0%2Bcu124/torch_scatter-2.1.2%2Bpt25cu124-cp310-cp310-linux_x86_64.whl"
-    mv "$f.part" "$f"
-  fi
-  log "$whl: $(du -h "$f" | cut -f1)"
   local ovr="$REPO/external/venvs/univtac-overrides.txt"
-  echo "torch-scatter @ file://$f" > "$ovr"
+  if [ ! -s "$f" ]; then
+    log "пробую скачать $whl с data.pyg.org"
+    rm -f "$f.part"
+    if curl -fL --retry 2 --speed-limit 20000 --speed-time 60 -o "$f.part"         "https://data.pyg.org/whl/torch-2.5.0%2Bcu124/torch_scatter-2.1.2%2Bpt25cu124-cp310-cp310-linux_x86_64.whl"; then
+      mv "$f.part" "$f"
+    else
+      rm -f "$f.part"
+      log "data.pyg.org не отдаёт колесо — соберу torch-scatter из исходников (PyPI)"
+    fi
+  fi
+  if [ -s "$f" ]; then
+    log "torch_scatter: колесо $(du -h "$f" | cut -f1)"
+    echo "torch-scatter @ file://$f" > "$ovr"
+  else
+    echo "torch-scatter==2.1.2" > "$ovr"
+    export FORCE_CUDA=1 TORCH_CUDA_ARCH_LIST="${TORCH_CUDA_ARCH_LIST:-$(gpu_cc)}" MAX_JOBS="${MAX_JOBS:-$(nproc)}"
+    log "сборка из sdist: TORCH_CUDA_ARCH_LIST=$TORCH_CUDA_ARCH_LIST MAX_JOBS=$MAX_JOBS CUDA_HOME=$CUDA_HOME"
+  fi
+  local sv; sv="$(uv pip show --python "$VENV/bin/python" torch_scatter 2>/dev/null | awk '/^Version/{print $2}')"
+  # колесо даёт версию 2.1.2+pt25cu124, сборка из исходников — 2.1.2; pt28-колесо (если вдруг стоит) сносим
+  case "$sv" in
+    2.1.2|2.1.2+pt25cu124) log "torch_scatter $sv уже стоит";;
+    *)
+      [ -n "$sv" ] && uv pip uninstall --python "$VENV/bin/python" torch_scatter
+      local t0=$SECONDS
+      "${UVPIP[@]}" -c "$CONSTRAINTS" --override "$ovr" --no-build-isolation -v "$(cat "$ovr")" 2>&1         | grep -vE '^\s*$' | tail -40
+      log "torch_scatter поставлен за $((SECONDS - t0)) с";;
+  esac
   if uv pip show --python "$VENV/bin/python" tacex >/dev/null 2>&1; then
     log "tacex уже стоит"
   else
     "${UVPIP[@]}" -c "$CONSTRAINTS" --override "$ovr" --no-build-isolation       -e "$d/source/tacex" -e "$d/source/tacex_assets" -e "$d/source/tacex_tasks"
   fi
-  local sv; sv="$(uv pip show --python "$VENV/bin/python" torch_scatter 2>/dev/null | awk '/^Version/{print $2}')"
-  if [ "$sv" != "2.1.2+pt25cu124" ]; then
-    log "torch_scatter=$sv -> ставлю $whl"
-    uv pip uninstall --python "$VENV/bin/python" torch_scatter 2>/dev/null || true
-    "${UVPIP[@]}" -c "$CONSTRAINTS" "$f"
-  fi
-  python -c "import torch, torch_scatter; print('[N0VTLA] torch_scatter', torch_scatter.__version__, 'ok')"
+  python -c "import torch, torch_scatter; x=torch.arange(6.,device='cuda'); i=torch.tensor([0,0,1,1,2,2],device='cuda'); print('[N0VTLA] torch_scatter', torch_scatter.__version__, 'cuda scatter_sum:', torch_scatter.scatter_sum(x,i).tolist())"
 }
 
 step_uipc() {

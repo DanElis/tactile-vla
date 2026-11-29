@@ -4,6 +4,10 @@
 
 ---
 
+## 2026-11-29 — torch_scatter: data.pyg.org через прокси не качается
+Сначала 404 (колесо лежит в каталоге `torch-2.5.0+cu124`, не `2.5.1`), после исправления — 16 КБ из 10.2 МБ за 5 мин и обрыв SSL. Индекс pyg (html) открывается, а сами файлы через прокси почти не идут.
+Исправлено: колесо пробуется с быстрым отказом (< 20 КБ/с дольше 60 с), иначе torch-scatter 2.1.2 собирается из sdist с PyPI (`FORCE_CUDA=1`, `TORCH_CUDA_ARCH_LIST=8.0`); проверка — `scatter_sum` на CUDA. Колесо можно положить вручную в `external/downloads/`.
+
 ## 2026-11-29 — install_univtac_uv.sh: до tacex дошло, упало на torch_scatter
 Шаги tools…curobo прошли; cuRobo собран за 277 с (TORCH_CUDA_ARCH_LIST=8.0, системный CUDA 12.4).
 Падение в tacex: `tacex/setup.py` требует `torch_scatter @ https://data.pyg.org/whl/torch-2.8.0+cu128/...pt28cu128...whl` — колесо под чужой torch (оригинальный install.sh потом его сносит и ставит pt25cu124). uv не докачал его через прокси: таймаут после 3 попыток.
