@@ -208,7 +208,7 @@ step_tacex() {
     export FORCE_CUDA=1 TORCH_CUDA_ARCH_LIST="${TORCH_CUDA_ARCH_LIST:-$(gpu_cc)}" MAX_JOBS="${MAX_JOBS:-$(nproc)}"
     log "сборка из sdist: TORCH_CUDA_ARCH_LIST=$TORCH_CUDA_ARCH_LIST MAX_JOBS=$MAX_JOBS CUDA_HOME=$CUDA_HOME"
   fi
-  local sv; sv="$(uv pip show --python "$VENV/bin/python" torch_scatter 2>/dev/null | awk '/^Version/{print $2}')"
+  local sv; sv="$(uv pip show --python "$VENV/bin/python" torch_scatter 2>/dev/null | awk '/^Version/{print $2}' || true)"
   # колесо даёт версию 2.1.2+pt25cu124, сборка из исходников — 2.1.2; pt28-колесо (если вдруг стоит) сносим
   case "$sv" in
     2.1.2|2.1.2+pt25cu124) log "torch_scatter $sv уже стоит";;
