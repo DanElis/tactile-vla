@@ -39,6 +39,8 @@ export PATH="$HOME/.local/bin:$PATH"
 command -v uv >/dev/null || die "нет uv — его ставит scripts/rtx_smoke.sh"
 # shellcheck disable=SC1091
 source "$REPO/scripts/univtac_env.sh"
+# через корпоративный прокси крупные колёса качаются медленно: дефолтных 30 с uv мало
+export UV_HTTP_TIMEOUT="${UV_HTTP_TIMEOUT:-300}"
 UVPIP=(uv pip install --python "$VENV/bin/python")
 
 gpu_cc() {  # compute capability первой GPU, напр. 8.0
@@ -179,14 +181,31 @@ step_curobo() {
 
 step_tacex() {
   local d="$U/third_party/TacEx"
-  if ! uv pip show --python "$VENV/bin/python" tacex >/dev/null 2>&1; then
-    "${UVPIP[@]}" -c "$CONSTRAINTS" --no-build-isolation \
-      -e "$d/source/tacex" -e "$d/source/tacex_assets" -e "$d/source/tacex_tasks"
-  else
-    log "tacex уже стоит"
+  # tacex/setup.py требует torch_scatter прямой ссылкой на колесо под torch 2.8+cu128 (не наш torch 2.5.1),
+  # а оригинальный install.sh потом его сносит и ставит pt25cu124. Делаем сразу правильно: качаем нужное
+  # колесо curl-ом (через прокси он надёжнее uv: тот упал по таймауту) и подменяем зависимость через --override.
+  local whl="torch_scatter-2.1.2+pt25cu124-cp310-cp310-linux_x86_64.whl"
+  local f="$REPO/external/downloads/$whl"
+  if [ ! -s "$f" ]; then
+    log "качаю $whl"
+    curl -fL --retry 5 --retry-delay 5 -C - -o "$f.part"       "https://data.pyg.org/whl/torch-2.5.1%2Bcu124/torch_scatter-2.1.2%2Bpt25cu124-cp310-cp310-linux_x86_64.whl"
+    mv "$f.part" "$f"
   fi
-  uv pip uninstall --python "$VENV/bin/python" torch_scatter 2>/dev/null || true
-  "${UVPIP[@]}" -c "$CONSTRAINTS" torch_scatter==2.1.2 -f https://data.pyg.org/whl/torch-2.5.1+cu124.html
+  log "$whl: $(du -h "$f" | cut -f1)"
+  local ovr="$REPO/external/venvs/univtac-overrides.txt"
+  echo "torch-scatter @ file://$f" > "$ovr"
+  if uv pip show --python "$VENV/bin/python" tacex >/dev/null 2>&1; then
+    log "tacex уже стоит"
+  else
+    "${UVPIP[@]}" -c "$CONSTRAINTS" --override "$ovr" --no-build-isolation       -e "$d/source/tacex" -e "$d/source/tacex_assets" -e "$d/source/tacex_tasks"
+  fi
+  local sv; sv="$(uv pip show --python "$VENV/bin/python" torch_scatter 2>/dev/null | awk '/^Version/{print $2}')"
+  if [ "$sv" != "2.1.2+pt25cu124" ]; then
+    log "torch_scatter=$sv -> ставлю $whl"
+    uv pip uninstall --python "$VENV/bin/python" torch_scatter 2>/dev/null || true
+    "${UVPIP[@]}" -c "$CONSTRAINTS" "$f"
+  fi
+  python -c "import torch, torch_scatter; print('[N0VTLA] torch_scatter', torch_scatter.__version__, 'ok')"
 }
 
 step_uipc() {

@@ -4,6 +4,12 @@
 
 ---
 
+## 2026-11-29 — install_univtac_uv.sh: до tacex дошло, упало на torch_scatter
+Шаги tools…curobo прошли; cuRobo собран за 277 с (TORCH_CUDA_ARCH_LIST=8.0, системный CUDA 12.4).
+Падение в tacex: `tacex/setup.py` требует `torch_scatter @ https://data.pyg.org/whl/torch-2.8.0+cu128/...pt28cu128...whl` — колесо под чужой torch (оригинальный install.sh потом его сносит и ставит pt25cu124). uv не докачал его через прокси: таймаут после 3 попыток.
+Исправлено: колесо `torch_scatter-2.1.2+pt25cu124` качается curl-ом (с ретраями и докачкой) в `external/downloads`, зависимость tacex подменяется через `uv --override` на этот файл — pt28-колесо больше не нужно. `UV_HTTP_TIMEOUT=300` в обоих установщиках.
+Следующий шаг: `install_univtac_uv.sh tacex uipc extras verify`.
+
 ## 2026-11-28 — preflight (a6504ae): всё зелёное
 Системный CUDA **12.4** в `/usr/local/cuda-12.4` (шаг cuda возьмёт его симлинком, runfile не нужен). Все адреса — 200 за <1.2 с, включая runfile CUDA, `paligemma_tokenizer.model` и текстуру с S3. Ложных FAILED нет.
 Следующий шаг: полная установка `install_univtac_uv.sh` и параллельно `install_n0vtla_uv.sh`.

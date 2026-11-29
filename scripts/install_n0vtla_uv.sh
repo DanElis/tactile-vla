@@ -24,6 +24,7 @@ trap '[ "$BASHPID" = "$$" ] && echo "[N0VTLA] FAILED in step: ${CUR_STEP:-?} (li
 [ -d "$N/.git" ] || die "нет $N — сначала bash scripts/setup_server.sh"
 export PATH="$HOME/.local/bin:$PATH"
 command -v uv >/dev/null || die "нет uv — его ставит scripts/rtx_smoke.sh"
+export UV_HTTP_TIMEOUT="${UV_HTTP_TIMEOUT:-300}"  # медленный прокси
 cd "$N"
 export N0VTLA_DATA_HOME="$N/models"
 export HF_HOME="$N0VTLA_DATA_HOME/huggingface"
