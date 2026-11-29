@@ -40,7 +40,8 @@ command -v uv >/dev/null || die "нет uv — его ставит scripts/rtx_s
 # shellcheck disable=SC1091
 source "$REPO/scripts/univtac_env.sh"
 # через корпоративный прокси крупные колёса качаются медленно: дефолтных 30 с uv мало
-export UV_HTTP_TIMEOUT="${UV_HTTP_TIMEOUT:-300}"
+# корпоративный прокси: медленные крупные файлы и редкие обрывы соединения -> больше таймауты и повторы
+export UV_HTTP_TIMEOUT="${UV_HTTP_TIMEOUT:-300}" UV_HTTP_CONNECT_TIMEOUT="${UV_HTTP_CONNECT_TIMEOUT:-60}" UV_HTTP_RETRIES="${UV_HTTP_RETRIES:-10}"
 UVPIP=(uv pip install --python "$VENV/bin/python")
 
 gpu_cc() {  # compute capability первой GPU, напр. 8.0
@@ -242,6 +243,8 @@ step_uipc() {
   local d="$U/third_party/TacEx/source/tacex_uipc"
   rm -rf "$d/build"
   local t0=$SECONDS
+  # зависимость tacex_uipc ставим заранее: тогда долгая сборка не упадёт на сетевом сбое при разрешении зависимостей
+  "${UVPIP[@]}" -c "$CONSTRAINTS" 'wildmeshing>=0.4.1'
   local blog="$REPO/runs/uipc_build.log"
   log "сборка libuipc, полный лог: runs/uipc_build.log"
   if ! (cd "$d" && "${UVPIP[@]}" -c "$CONSTRAINTS" --no-build-isolation -v -e .) > "$blog" 2>&1; then
