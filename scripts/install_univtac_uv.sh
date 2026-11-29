@@ -236,6 +236,7 @@ step_uipc() {
   fi
   source "$REPO/scripts/univtac_env.sh"
   [ -n "${CMAKE_TOOLCHAIN_FILE:-}" ] || die "vcpkg не поднялся"
+  vcpkg_hash_overlays
   export CMAKE_CUDA_ARCHITECTURES="${CMAKE_CUDA_ARCHITECTURES:-$(gpu_cc | tr -d .)}"
   log "CMAKE_CUDA_ARCHITECTURES=$CMAKE_CUDA_ARCHITECTURES CMAKE_TOOLCHAIN_FILE=$CMAKE_TOOLCHAIN_FILE"
   local d="$U/third_party/TacEx/source/tacex_uipc"
@@ -248,6 +249,37 @@ step_uipc() {
     die "сборка tacex_uipc упала (диагностика выше)"
   fi
   log "tacex_uipc собран за $((SECONDS - t0)) с"
+}
+
+# Порты vcpkg, у которых GitHub-архив тега изменился и хэш в порте больше не совпадает
+# ("download ... had an unexpected hash"). Формат: <порт> <версия> <ожидаемый sha512> <фактический sha512>.
+# Фактический хэш проверен дважды: на сервере (через прокси) и с другой машины напрямую — совпал, т.е. это не прокси.
+VCPKG_HASH_FIXES=(
+  "tinygltf 2.9.3 4f4d479a8ad8dd858340b0bfa5af4fdc9073279e59c4240918d5dfce94d2b50b87bc0acad0a2e7659d090dd4aa3b34b456550749fe57bb4f7b58ac2f2b6927aa 6dbcff3ea602d0aa45ddd87a87d32ab5ab5453901891dbccfbc660746fe11c5bd814d6f74707244351dd6326e17f6d9ad7c384417db126122cc4a2cba20b205c"
+)
+
+vcpkg_hash_overlays() {  # копия порта нужной версии из истории vcpkg с исправленным SHA512 -> VCPKG_OVERLAY_PORTS
+  local v="$REPO/external/vcpkg" ov="$REPO/external/vcpkg-overlay" e port ver old new tree
+  mkdir -p "$ov"
+  for e in "${VCPKG_HASH_FIXES[@]}"; do
+    read -r port ver old new <<< "$e"
+    tree="$(python - "$v/versions/${port:0:1}-/$port.json" "$ver" <<'PY2'
+import json, sys
+for x in json.load(open(sys.argv[1]))["versions"]:
+    if sys.argv[2] in (x.get("version"), x.get("version-string"), x.get("version-semver"), x.get("version-date")):
+        print(x["git-tree"]); break
+PY2
+)"
+    [ -n "$tree" ] || die "не нашёл $port $ver в истории vcpkg"
+    rm -rf "${ov:?}/$port"; mkdir -p "$ov/$port"
+    git -C "$v" archive "$tree" | tar -x -C "$ov/$port"
+    grep -q "$old" "$ov/$port/portfile.cmake" || die "в порте $port $ver нет ожидаемого SHA512 — проверьте VCPKG_HASH_FIXES"
+    sed -i "s/$old/$new/" "$ov/$port/portfile.cmake"
+    rm -f "$v/downloads/"*"$port"*.part
+    log "overlay-порт $port $ver: SHA512 исправлен (git-tree $tree)"
+  done
+  export VCPKG_OVERLAY_PORTS="$ov"
+  log "VCPKG_OVERLAY_PORTS=$VCPKG_OVERLAY_PORTS"
 }
 
 uipc_diag() {  # uipc_diag <tacex_uipc dir> <build log> — выжимка причин падения CMake/vcpkg

@@ -4,6 +4,10 @@
 
 ---
 
+## 2026-11-29 — uipc: vcpkg собрал 34/39 портов, упал на хэше tinygltf
+tacex встал (torch_scatter собран из sdist). В uipc vcpkg собрал catch2, boost, spdlog, tbb и др., затем `tinygltf 2.9.3`: `download from https://github.com/syoyo/tinygltf/archive/v2.9.3.tar.gz had an unexpected hash`. Тот же архив, скачанный с другой машины без прокси, даёт тот же «фактический» SHA512 (6dbcff3e…) → архив тега на GitHub изменился, прокси ни при чём. Ошибки `CMAKE_MAKE_PROGRAM is not set` / `CMAKE_C_COMPILER not set` ниже — следствие оборванного configure.
+Исправлено: `VCPKG_HASH_FIXES` в install_univtac_uv.sh — копия порта tinygltf 2.9.3 из истории vcpkg (git-tree 79294fe) с новым SHA512 в `external/vcpkg-overlay`, `VCPKG_OVERLAY_PORTS`. tinygltf — header-only, риск минимальный. Полный лог сборки теперь в `runs/uipc_build.log`, при падении печатается выжимка.
+
 ## 2026-11-29 — torch_scatter: data.pyg.org через прокси не качается
 Сначала 404 (колесо лежит в каталоге `torch-2.5.0+cu124`, не `2.5.1`), после исправления — 16 КБ из 10.2 МБ за 5 мин и обрыв SSL. Индекс pyg (html) открывается, а сами файлы через прокси почти не идут.
 Исправлено: колесо пробуется с быстрым отказом (< 20 КБ/с дольше 60 с), иначе torch-scatter 2.1.2 собирается из sdist с PyPI (`FORCE_CUDA=1`, `TORCH_CUDA_ARCH_LIST=8.0`); проверка — `scatter_sum` на CUDA. Колесо можно положить вручную в `external/downloads/`.
