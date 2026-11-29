@@ -4,6 +4,13 @@
 
 ---
 
+## 2026-11-29 — **UniVTAC установлен через uv** (install_univtac_uv.sh)
+После overlay-порта tinygltf и повторов uv: libuipc + tacex_uipc собраны за 1182 с. verify: isaacsim 4.5.0.0, isaaclab 0.41.3, nvidia-curobo 0.7.7, tacex 0.1.0, torch 2.5.1+cu124, torchvision 0.20.1+cu124, torch-scatter 2.1.2 (из sdist), numpy 1.26.4, warp-lang 1.0.0, opencv 4.11; импорты torch/curobo/uipc/torch_scatter/cv2/zmq/msgpack ок, curobo видит cuda:0.
+Был один сетевой сбой: connect timeout к pypi.org (10 с × 3) — подняли UV_HTTP_CONNECT_TIMEOUT=60, UV_HTTP_RETRIES=10.
+Замечание: `wildmeshing` встал 2.0.0 (tacex_uipc требует только >=0.4.1) — если в UniVTAC всплывёт ошибка в wildmeshing, закрепить 0.4.x.
+Ассеты UniVTAC лежат в самом репозитории (`assets/`), докачивать не нужно. `eval_policy.py` и `collect_data.py` принудительно ставят `livestream=2` (WebRTC) и `enable_cameras`.
+Следующий шаг: `scripts/smoke_univtac.sh` — эксперт собирает 1 эпизод insert_hole, печатает структуру HDF5; параллельно — статус `install_n0vtla_uv.sh`.
+
 ## 2026-11-29 — uipc: vcpkg собрал 34/39 портов, упал на хэше tinygltf
 tacex встал (torch_scatter собран из sdist). В uipc vcpkg собрал catch2, boost, spdlog, tbb и др., затем `tinygltf 2.9.3`: `download from https://github.com/syoyo/tinygltf/archive/v2.9.3.tar.gz had an unexpected hash`. Тот же архив, скачанный с другой машины без прокси, даёт тот же «фактический» SHA512 (6dbcff3e…) → архив тега на GitHub изменился, прокси ни при чём. Ошибки `CMAKE_MAKE_PROGRAM is not set` / `CMAKE_C_COMPILER not set` ниже — следствие оборванного configure.
 Исправлено: `VCPKG_HASH_FIXES` в install_univtac_uv.sh — копия порта tinygltf 2.9.3 из истории vcpkg (git-tree 79294fe) с новым SHA512 в `external/vcpkg-overlay`, `VCPKG_OVERLAY_PORTS`. tinygltf — header-only, риск минимальный. Полный лог сборки теперь в `runs/uipc_build.log`, при падении печатается выжимка.

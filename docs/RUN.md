@@ -46,11 +46,10 @@ bash scripts/install_univtac_uv.sh 2>&1 | tee runs/install_univtac.log
 
 Шаги: `preflight tools cuda base isaaclab curobo tacex uipc extras verify`; упавший шаг можно перезапустить отдельно (`bash scripts/install_univtac_uv.sh uipc`). Отличия от оригинала: CUDA 12.4 ставится runfile-ом в `external/cuda-12.4` (вместо conda `cuda-toolkit`), vcpkg — в `external/vcpkg` (вместо `~/Toolchain` и правки `~/.bashrc`), Isaac Lab ставится напрямую (`isaaclab.sh -i` переставил бы torch на 2.7.0), torch и numpy закреплены constraints-файлом.
 
-Проверка TacEx в симуляторе:
+Проверка в симуляторе — эксперт собирает 1 эпизод `insert_hole` (Isaac Lab + камеры + TacEx/uipc + cuRobo) и печатает структуру HDF5 (сверка ключей наблюдения для адаптера):
 
 ```bash
-source scripts/univtac_env.sh && cd external/UniVTAC
-python third_party/TacEx/scripts/demos/tactile_sim_approaches/check_taxim_sim.py --headless
+bash scripts/smoke_univtac.sh 2>&1 | tee runs/smoke_univtac.log
 ```
 
 ## 2. Модель N0-VTLA (uv-venv `external/venvs/vtla`, Python 3.11)
