@@ -241,8 +241,30 @@ step_uipc() {
   local d="$U/third_party/TacEx/source/tacex_uipc"
   rm -rf "$d/build"
   local t0=$SECONDS
-  (cd "$d" && "${UVPIP[@]}" -c "$CONSTRAINTS" --no-build-isolation -v -e .)
+  local blog="$REPO/runs/uipc_build.log"
+  log "сборка libuipc, полный лог: runs/uipc_build.log"
+  if ! (cd "$d" && "${UVPIP[@]}" -c "$CONSTRAINTS" --no-build-isolation -v -e .) > "$blog" 2>&1; then
+    uipc_diag "$d" "$blog"
+    die "сборка tacex_uipc упала (диагностика выше)"
+  fi
   log "tacex_uipc собран за $((SECONDS - t0)) с"
+}
+
+uipc_diag() {  # uipc_diag <tacex_uipc dir> <build log> — выжимка причин падения CMake/vcpkg
+  local d="$1" blog="$2" f
+  log "--- окружение сборки: cmake $(cmake --version | head -1 | awk '{print $3}'), CUDACXX=${CUDACXX:-}, CC=$(command -v gcc)"
+  log "--- CMake Error / vcpkg error в runs/uipc_build.log:"
+  grep -nE 'CMake Error|CMake Warning \(dev\)|error:|Error:|failed|FAILED|Could NOT|not found|vcpkg' "$blog"     | grep -vE 'warning: The `UV_NATIVE_TLS`' | head -60 | cut -c1-300
+  log "--- первые 25 строк после первой 'CMake Error':"
+  grep -n -m1 -A25 'CMake Error' "$blog" | cut -c1-300 || true
+  for f in "$d/build/vcpkg-manifest-install.log" "$d/build/CMakeFiles/CMakeError.log" "$d/build/CMakeFiles/CMakeConfigureLog.yaml"; do
+    [ -f "$f" ] && { log "--- хвост $f:"; tail -40 "$f" | cut -c1-300; }
+  done
+  for f in $(ls -t "$REPO"/external/vcpkg/buildtrees/*/*-err.log 2>/dev/null | head -3); do
+    log "--- vcpkg $f:"; tail -30 "$f" | cut -c1-300
+  done
+  log "--- хвост runs/uipc_build.log:"
+  tail -60 "$blog" | grep -vE '^\s+File "|^\s+(return|self|super|cmd_obj|dist|files|raise)' | cut -c1-300
 }
 
 step_extras() {
