@@ -4,6 +4,11 @@
 
 ---
 
+## 2026-12-05 — smoke после LFS: висит > 1 ч, главный поток 100% CPU
+LFS: 114 указателей заменены файлами (226 МБ), осталось 0. Затем smoke_univtac: в логе последняя строка Kit на 6.6 с (RTX/iray init), дальше тишина > 80 мин; GPU 0 %, 18.6 ГБ; python: главный поток R 100 % CPU, 258 потоков; `timeout 60m` прислал SIGTERM — Kit его проигнорировал. py-spy не подключается (ptrace запрещён, без sudo никак); с PyPI uv в интерактивной оболочке снова connect timeout (без UV_HTTP_* из скриптов).
+Неясно, зависание это или работа: stdout перенаправлен в файл → print() UniVTAC буферизовался, в логе видны только строки Kit.
+Сделано: `scripts/pystack_run.py` — запуск через faulthandler, стеки всех потоков в файл каждые 120 с (без ptrace) и по `kill -USR1`; smoke теперь с PYTHONUNBUFFERED=1, `timeout -k 120`, печатает последний снимок стеков.
+
 ## 2026-12-05 — модель готова (GATE_C PASS); smoke UniVTAC: ассеты TacEx — указатели LFS
 **install_n0vtla_uv.sh** прошёл целиком с первого раза: torch 2.7.1+cu126 (cuda available, A100), jax 0.5.3 видит GPU, transformers 4.53.2 пропатчен (5 файлов), dinov2-base в кэше, чекпойнт n0_VTLA_insert_hole 7.7 ГБ + `assets/n0_insert_hole_norm/norm_stats.json`. gate_c_check: pi05=True, action_dim 32, horizon 50, gemma_2b + gemma_300m, bf16; (A)–(D) PASS.
 **smoke_univtac.sh**: Kit стартовал (ошибки IWindowing/drop_support/get_keyboard — норма для headless), но `Could not open asset @.../GelSight_Mini/Gripper/uipc_gelpads_high_res_wrist.usd@` → `Could not find prim /World/envs/env_.*/Robot/gelpad_left`, эпизод не начался. Причина: все USD в tacex_assets — 130-байтовые указатели git LFS. В UniVTAC нет `.gitattributes`, поэтому `git lfs pull` их не видит; на GitHub объекты есть (media.githubusercontent.com отдаёт файл, sha256 совпадает). Указателей ~140 в third_party/TacEx (+46 в policy/smolvla, не нужны).

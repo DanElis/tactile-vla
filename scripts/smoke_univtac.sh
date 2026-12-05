@@ -25,7 +25,11 @@ if [ "$nptr" -gt 0 ]; then
 fi
 marker="$(mktemp)"
 t0=$SECONDS
-timeout -k 120 "${TIMEOUT_MIN}m" python scripts/collect_data.py "$TASK" "$CFG" \
+STACKS="$REPO/runs/smoke_pystack_${TASK}.log"
+echo "[N0VTLA] стеки потоков каждые 120 с: runs/$(basename "$STACKS") (сразу: kill -USR1 <pid python>)"
+# PYTHONUNBUFFERED: иначе print() UniVTAC копится в буфере и в логе видны только строки Kit
+PYTHONUNBUFFERED=1 PYSTACK_FILE="$STACKS" PYSTACK_EVERY=120 \
+timeout -k 120 "${TIMEOUT_MIN}m" python "$REPO/scripts/pystack_run.py" scripts/collect_data.py "$TASK" "$CFG" \
   --start_seed 0 --max_seed "$MAX_SEED" --episode_num 1 --gpu 0 > "$LOG" 2>&1
 code=$?
 echo "[N0VTLA] exit code $code за $((SECONDS - t0)) с (124 = timeout)"
@@ -39,6 +43,11 @@ grep -nE 'Traceback|Error|error:|Segmentation|Fatal' "$LOG" \
 if grep -q Traceback "$LOG"; then
   echo "[N0VTLA] --- последний трейсбек:"
   awk '/Traceback/{buf=""} {buf=buf"\n"$0} END{print buf}' "$LOG" | tail -40 | cut -c1-300
+fi
+
+if [ -s "$STACKS" ]; then
+  echo "[N0VTLA] --- последний снимок стеков (главный поток — тот, что 'most recent call first' в начале):"
+  awk '/^Timeout \(/{buf=""} {buf=buf"\n"$0} END{print buf}' "$STACKS" | grep -v '^$' | head -60 | cut -c1-250
 fi
 
 echo "[N0VTLA] --- новые файлы в data/:"
