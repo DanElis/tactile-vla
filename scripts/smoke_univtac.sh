@@ -25,7 +25,7 @@ if [ "$nptr" -gt 0 ]; then
 fi
 marker="$(mktemp)"
 t0=$SECONDS
-timeout "${TIMEOUT_MIN}m" python scripts/collect_data.py "$TASK" "$CFG" \
+timeout -k 120 "${TIMEOUT_MIN}m" python scripts/collect_data.py "$TASK" "$CFG" \
   --start_seed 0 --max_seed "$MAX_SEED" --episode_num 1 --gpu 0 > "$LOG" 2>&1
 code=$?
 echo "[N0VTLA] exit code $code за $((SECONDS - t0)) с (124 = timeout)"
