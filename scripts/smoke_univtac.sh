@@ -5,6 +5,7 @@
 # сохранённого HDF5 — по ней сверяем ключи наблюдения, которые ждёт адаптер adapters/N0VTLA.
 #   bash scripts/smoke_univtac.sh 2>&1 | tee runs/smoke_univtac.log
 # Параметры через env: TASK (insert_hole), CFG (demo), MAX_SEED (4), TIMEOUT_MIN (60).
+# Диагностика зависания (см. scripts/pystack_run.py): N0VTLA_SIM_DEVICE=cpu, N0VTLA_NO_CCD=1, N0VTLA_CARB="/k=v;...".
 set -uo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 TASK="${TASK:-insert_hole}"
@@ -19,6 +20,7 @@ cd "$REPO/external/UniVTAC"
 
 echo "[N0VTLA] UniVTAC $(git rev-parse --short HEAD); task=$TASK cfg=$CFG seeds 0..$MAX_SEED; timeout ${TIMEOUT_MIN} мин"
 echo "[N0VTLA] полный лог: runs/$(basename "$LOG")"
+echo "[N0VTLA] overrides: SIM_DEVICE=${N0VTLA_SIM_DEVICE:-} NO_CCD=${N0VTLA_NO_CCD:-} CARB=${N0VTLA_CARB:-}"
 nptr="$(find third_party/TacEx assets -type f -size -300c -print0 2>/dev/null   | xargs -0 grep -l -m1 '^version https://git-lfs.github.com/spec/v1' 2>/dev/null | wc -l || true)"
 if [ "$nptr" -gt 0 ]; then
   echo "[N0VTLA] !!! в ассетах $nptr указателей git LFS вместо файлов — сначала: bash scripts/install_univtac_uv.sh lfs"
@@ -35,7 +37,7 @@ code=$?
 echo "[N0VTLA] exit code $code за $((SECONDS - t0)) с (124 = timeout)"
 
 echo "[N0VTLA] --- строки задачи (seed / success / plan):"
-grep -E 'Seed [0-9]+|success|Plan (True|False)|Complete collection|Starting from seed' "$LOG" | cut -c1-300 | tail -30
+grep -E '\[N0VTLA\] override|Seed [0-9]+|success|Plan (True|False)|Complete collection|Starting from seed|Time taken for' "$LOG" | cut -c1-300 | tail -30
 echo "[N0VTLA] --- ошибки:"
 grep -nE 'Traceback|Error|error:|Segmentation|Fatal' "$LOG" \
   | grep -vE 'Failed to read texture file|libGLU|isaacsim.asset.browser|omni.kit.registry|UV_NATIVE_TLS' \

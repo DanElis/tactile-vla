@@ -4,6 +4,11 @@
 
 ---
 
+## 2026-12-05 — зависание в SimulationContext.play() при sim.reset()
+С pystack: 8 снимков из 8 — главный поток в `isaacsim.core.api SimulationContext.play()` (simulation_context.py:864) ← `sim.reset()` ← `DirectUipcRLEnv.__init__` (direct_uipc_rl_env.py:133). Верхний кадр — play(), т.е. висим в C++, а не в Python-колбэке. Лог Kit обрывается на 44.5 с: пути мешей gelpad → PhysX «Using CUDA device ordinal 0» → `[MBVH] raytracingMotion/enable: ON` → Replicator attach `distance_to_image_plane` и `rgb` → ещё одно «Using CUDA device ordinal 0». `~/.cache/ov` не растёт (36K): дело не в сети и не в кэше. livestream в этом прогоне выключен (`render_frequency: 1` в demo.yml).
+Подозреваемые: (1) GPU PhysX (UniVTAC: `PhysxCfg(enable_ccd=True)`, device по умолчанию cuda; в коде есть закомментированный `device="cpu"`); (2) первый RTX-кадр с depth-аннотатором / motion BVH на GPU без RT-ядер (rtx_check рендерил только rgb и без GPU-физики); (3) TacEx/uipc.
+Сделано: `scripts/hang_bisect.sh` — минимальные сцены Isaac Lab (куб + пол) в 6 вариантах: cpu/cuda × CCD × камера none/rgb/rgb+depth, у каждого свой timeout. `pystack_run.py` теперь умеет переопределять SimulationCfg настоящей задачи без правки UniVTAC: `N0VTLA_SIM_DEVICE=cpu`, `N0VTLA_NO_CCD=1`, `N0VTLA_CARB="/k=v;..."`.
+
 ## 2026-12-05 — smoke после LFS: висит > 1 ч, главный поток 100% CPU
 LFS: 114 указателей заменены файлами (226 МБ), осталось 0. Затем smoke_univtac: в логе последняя строка Kit на 6.6 с (RTX/iray init), дальше тишина > 80 мин; GPU 0 %, 18.6 ГБ; python: главный поток R 100 % CPU, 258 потоков; `timeout 60m` прислал SIGTERM — Kit его проигнорировал. py-spy не подключается (ptrace запрещён, без sudo никак); с PyPI uv в интерактивной оболочке снова connect timeout (без UV_HTTP_* из скриптов).
 Неясно, зависание это или работа: stdout перенаправлен в файл → print() UniVTAC буферизовался, в логе видны только строки Kit.
