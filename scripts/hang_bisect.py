@@ -14,11 +14,10 @@ import time
 from isaaclab.app import AppLauncher
 
 p = argparse.ArgumentParser()
-p.add_argument("--device", default="cuda:0", help="sim device: cpu or cuda:0")
 p.add_argument("--ccd", action="store_true", help="PhysxCfg(enable_ccd=True) as in UniVTAC")
 p.add_argument("--camera", default="none", choices=["none", "rgb", "rgbd"])
 p.add_argument("--steps", type=int, default=30)
-AppLauncher.add_app_launcher_args(p)
+AppLauncher.add_app_launcher_args(p)  # adds --device (cpu | cuda:0), used for the sim below
 args = p.parse_args()
 args.headless = True
 args.enable_cameras = args.camera != "none"
