@@ -8,6 +8,7 @@
 # Шаги:
 #   preflight — компиляторы, утилиты, диск, доступ к сети (ничего не ставит)
 #   tools     — недостающие git-lfs / pkg-config / zip / unzip через apt-get download -> external/syslibs
+#   lfs       — настоящие файлы вместо указателей git LFS в UniVTAC (ассеты TacEx: USD робота, меши, калибровки)
 #   cuda      — CUDA toolkit 12.4 -> external/cuda-12.4: симлинк на системный 12.4 (или USE_SYSTEM_CUDA=<корень>),
 #               иначе runfile 12.4.1 (только toolkit); в conda это давал env.yaml
 #   base      — setuptools<82, wheel, pip, cmake 3.26, ninja и т.п. в venv; constraints: torch 2.5.1, numpy как есть
@@ -25,7 +26,7 @@ mkdir -p runs external/downloads external/tmp
 U="$REPO/external/UniVTAC"
 VENV="$REPO/external/venvs/univtac"
 CONSTRAINTS="$REPO/external/venvs/univtac-constraints.txt"
-ALL_STEPS=(preflight tools cuda base isaaclab curobo tacex uipc extras verify)
+ALL_STEPS=(preflight tools lfs cuda base isaaclab curobo tacex uipc extras verify)
 STEPS=("$@"); [ ${#STEPS[@]} -eq 0 ] && STEPS=("${ALL_STEPS[@]}")
 
 log() { echo "[N0VTLA] $*"; }
@@ -106,6 +107,11 @@ step_tools() {
   apt_fetch "${need[@]}"
   source "$REPO/scripts/univtac_env.sh"
   for t in "${need[@]}"; do command -v "$t" >/dev/null && log "  $t: ok" || log "  $t: всё ещё нет"; done
+}
+
+step_lfs() {
+  # policy/ (чужие бейзлайны, веса smolvla) не качаем — нужны только ассеты симулятора
+  bash "$REPO/scripts/fetch_lfs_pointers.sh" "$U" third_party/TacEx assets envs task_config
 }
 
 step_cuda() {

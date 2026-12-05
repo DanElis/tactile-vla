@@ -19,6 +19,10 @@ cd "$REPO/external/UniVTAC"
 
 echo "[N0VTLA] UniVTAC $(git rev-parse --short HEAD); task=$TASK cfg=$CFG seeds 0..$MAX_SEED; timeout ${TIMEOUT_MIN} мин"
 echo "[N0VTLA] полный лог: runs/$(basename "$LOG")"
+nptr="$(find third_party/TacEx assets -type f -size -300c -print0 2>/dev/null   | xargs -0 grep -l -m1 '^version https://git-lfs.github.com/spec/v1' 2>/dev/null | wc -l || true)"
+if [ "$nptr" -gt 0 ]; then
+  echo "[N0VTLA] !!! в ассетах $nptr указателей git LFS вместо файлов — сначала: bash scripts/install_univtac_uv.sh lfs"
+fi
 marker="$(mktemp)"
 t0=$SECONDS
 timeout "${TIMEOUT_MIN}m" python scripts/collect_data.py "$TASK" "$CFG" \
@@ -31,7 +35,7 @@ grep -E 'Seed [0-9]+|success|Plan (True|False)|Complete collection|Starting from
 echo "[N0VTLA] --- ошибки:"
 grep -nE 'Traceback|Error|error:|Segmentation|Fatal' "$LOG" \
   | grep -vE 'Failed to read texture file|libGLU|isaacsim.asset.browser|omni.kit.registry|UV_NATIVE_TLS' \
-  | cut -c1-300 | head -30
+  | cut -c1-600 | head -30
 if grep -q Traceback "$LOG"; then
   echo "[N0VTLA] --- последний трейсбек:"
   awk '/Traceback/{buf=""} {buf=buf"\n"$0} END{print buf}' "$LOG" | tail -40 | cut -c1-300

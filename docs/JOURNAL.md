@@ -4,6 +4,11 @@
 
 ---
 
+## 2026-12-05 — модель готова (GATE_C PASS); smoke UniVTAC: ассеты TacEx — указатели LFS
+**install_n0vtla_uv.sh** прошёл целиком с первого раза: torch 2.7.1+cu126 (cuda available, A100), jax 0.5.3 видит GPU, transformers 4.53.2 пропатчен (5 файлов), dinov2-base в кэше, чекпойнт n0_VTLA_insert_hole 7.7 ГБ + `assets/n0_insert_hole_norm/norm_stats.json`. gate_c_check: pi05=True, action_dim 32, horizon 50, gemma_2b + gemma_300m, bf16; (A)–(D) PASS.
+**smoke_univtac.sh**: Kit стартовал (ошибки IWindowing/drop_support/get_keyboard — норма для headless), но `Could not open asset @.../GelSight_Mini/Gripper/uipc_gelpads_high_res_wrist.usd@` → `Could not find prim /World/envs/env_.*/Robot/gelpad_left`, эпизод не начался. Причина: все USD в tacex_assets — 130-байтовые указатели git LFS. В UniVTAC нет `.gitattributes`, поэтому `git lfs pull` их не видит; на GitHub объекты есть (media.githubusercontent.com отдаёт файл, sha256 совпадает). Указателей ~140 в third_party/TacEx (+46 в policy/smolvla, не нужны).
+Сделано: `scripts/fetch_lfs_pointers.sh` (ищет указатели по содержимому, качает curl-ом, проверяет sha256), шаг `lfs` в install_univtac_uv.sh, предупреждение об указателях в smoke_univtac.sh.
+
 ## 2026-11-29 — **UniVTAC установлен через uv** (install_univtac_uv.sh)
 После overlay-порта tinygltf и повторов uv: libuipc + tacex_uipc собраны за 1182 с. verify: isaacsim 4.5.0.0, isaaclab 0.41.3, nvidia-curobo 0.7.7, tacex 0.1.0, torch 2.5.1+cu124, torchvision 0.20.1+cu124, torch-scatter 2.1.2 (из sdist), numpy 1.26.4, warp-lang 1.0.0, opencv 4.11; импорты torch/curobo/uipc/torch_scatter/cv2/zmq/msgpack ок, curobo видит cuda:0.
 Был один сетевой сбой: connect timeout к pypi.org (10 с × 3) — подняли UV_HTTP_CONNECT_TIMEOUT=60, UV_HTTP_RETRIES=10.
