@@ -5,7 +5,7 @@
 # сохранённого HDF5 — по ней сверяем ключи наблюдения, которые ждёт адаптер adapters/N0VTLA.
 #   bash scripts/smoke_univtac.sh 2>&1 | tee runs/smoke_univtac.log
 # Параметры через env: TASK (insert_hole), CFG (demo), MAX_SEED (4), TIMEOUT_MIN (60).
-# Диагностика зависания (см. scripts/pystack_run.py): N0VTLA_SIM_DEVICE=cpu, N0VTLA_NO_CCD=1, N0VTLA_CARB="/k=v;...".
+# Диагностика зависания: GDB=1 (нативный стек через TIMEOUT_MIN); pystack_run.py: N0VTLA_SIM_DEVICE=cpu, N0VTLA_NO_CCD=1, N0VTLA_CARB="/k=v;...".
 set -uo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 TASK="${TASK:-insert_hole}"
@@ -30,10 +30,47 @@ t0=$SECONDS
 STACKS="$REPO/runs/smoke_pystack_${TASK}.log"
 echo "[N0VTLA] стеки потоков каждые 120 с: runs/$(basename "$STACKS") (сразу: kill -USR1 <pid python>)"
 # PYTHONUNBUFFERED: иначе print() UniVTAC копится в буфере и в логе видны только строки Kit
-PYTHONUNBUFFERED=1 PYSTACK_FILE="$STACKS" PYSTACK_EVERY=120 \
-timeout -k 120 "${TIMEOUT_MIN}m" python "$REPO/scripts/pystack_run.py" scripts/collect_data.py "$TASK" "$CFG" \
-  --start_seed 0 --max_seed "$MAX_SEED" --episode_num 1 --gpu 0 > "$LOG" 2>&1
-code=$?
+export PYTHONUNBUFFERED=1 PYSTACK_FILE="$STACKS" PYSTACK_EVERY=120
+CMD=(python "$REPO/scripts/pystack_run.py" scripts/collect_data.py "$TASK" "$CFG"
+  --start_seed 0 --max_seed "$MAX_SEED" --episode_num 1 --gpu 0)
+GDBLOG="$REPO/runs/smoke_gdb_${TASK}.log"
+if [ "${GDB:-0}" = 1 ]; then
+  # Нативный стек: процесс запускается ПОД gdb (подключиться к чужому нельзя — ptrace запрещён,
+  # а ребёнка своего gdb трассировать может). Через TIMEOUT_MIN шлём python SIGINT -> gdb
+  # останавливает его и печатает C++-стек главного потока и список потоков.
+  command -v gdb >/dev/null || { echo "[N0VTLA] gdb не найден"; exit 1; }
+  echo "[N0VTLA] режим GDB: стек будет снят через ${TIMEOUT_MIN} мин, лог gdb: runs/$(basename "$GDBLOG")"
+  DEBUGINFOD_URLS= gdb -q -batch -iex "set debuginfod enabled off" \
+    -ex "set pagination off" -ex "set print thread-events off" \
+    -ex "handle SIGUSR1 SIGUSR2 SIGPIPE SIGALRM SIGCHLD SIGSEGV SIG32 SIG33 SIG34 SIG35 SIG36 nostop noprint pass" \
+    -ex "handle SIGINT stop print nopass" \
+    -ex run \
+    -ex "echo \n[N0VTLA-GDB] === main thread ===\n" -ex "thread 1" -ex "bt 60" \
+    -ex "echo \n[N0VTLA-GDB] === threads ===\n" -ex "info threads" \
+    -ex "echo \n[N0VTLA-GDB] === busy-looking threads (top frames) ===\n" -ex "thread apply all bt 6" \
+    -ex kill \
+    --args "${CMD[@]}" > "$LOG" 2> "$GDBLOG" &
+  gpid=$!
+  end=$((SECONDS + TIMEOUT_MIN * 60))
+  while kill -0 "$gpid" 2>/dev/null && [ $SECONDS -lt $end ]; do sleep 5; done
+  if kill -0 "$gpid" 2>/dev/null; then
+    ppid_py="$(pgrep -P "$gpid" | head -1)"
+    echo "[N0VTLA] SIGINT -> python pid $ppid_py"
+    kill -INT "$ppid_py" 2>/dev/null
+    for _ in $(seq 1 60); do kill -0 "$gpid" 2>/dev/null || break; sleep 5; done
+    kill -9 "$gpid" "$ppid_py" 2>/dev/null
+  fi
+  wait "$gpid"; code=$?
+  # gdb пишет стек в stdout -> он оказался в $LOG
+  echo "[N0VTLA] --- нативный стек главного потока (gdb):"
+  sed -n '/\[N0VTLA-GDB\] === main thread/,/\[N0VTLA-GDB\] === threads/p' "$LOG" | head -70 | cut -c1-220
+  echo "[N0VTLA] --- потоки, у которых в стеке physx/rtx/uipc/cuda (первые 40 строк):"
+  sed -n '/\[N0VTLA-GDB\] === busy-looking/,$p' "$LOG" | grep -iE '^Thread|physx|rtx|uipc|cuda|cook|hydra|replicator|warp' | head -40 | cut -c1-220
+  grep -vE 'New Thread|Thread .* exited|^\[Detaching' "$GDBLOG" | tail -5 | sed 's/^/[N0VTLA] gdb: /'
+else
+  timeout -k 120 "${TIMEOUT_MIN}m" "${CMD[@]}" > "$LOG" 2>&1
+  code=$?
+fi
 echo "[N0VTLA] exit code $code за $((SECONDS - t0)) с (124 = timeout)"
 
 echo "[N0VTLA] --- строки задачи (seed / success / plan):"

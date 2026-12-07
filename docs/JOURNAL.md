@@ -4,6 +4,11 @@
 
 ---
 
+## 2026-12-07 — переопределение на CPU не применилось; что видно в логе Kit
+smoke с `N0VTLA_SIM_DEVICE=cpu`: «SimulationContext через хук не создавался» — meta_path-хук под Kit не срабатывает, физика по-прежнему на GPU. Значит, прошлый «CPU»-прогон на самом деле тоже был на GPU.
+Порядок в логе Kit внутри play() (колбэки инициализации ассетов Isaac Lab на PLAY): контекст тензоров PhysX (device 0) → Articulation Robot (15 тел, 9 сочленений) → ground_plate → uipc-тела slot, prism_base, prism, gelpad_left → render product `Replicator` (rgb + distance_to_image_plane) → gelpad_right → `Replicator_01` (rgb + depth) → `[omni.physx.plugin] Using CUDA device ordinal 0.` → тишина. Две камеры с глубиной появляются сразу после гелевых подушек — это, видимо, камеры сенсоров GelSight Mini; головной и запястной камер в логе ещё нет.
+Сделано: хук переопределений переписан на `sys.addaudithook` (патчит класс при первом же событии после загрузки модуля, не зависит от загрузчиков Kit); smoke: `GDB=1` — процесс запускается под gdb (ребёнка трассировать можно), через TIMEOUT_MIN — SIGINT и нативный стек главного потока.
+
 ## 2026-12-07 — бисекция: минимальные сцены не виснут; задача с физикой на CPU — висит
 hang_bisect (e792fd0): все 6 вариантов VERDICT OK — cpu/cuda, CCD, камера rgb и rgb+depth; `sim.reset()` 0–4 с. Каждый процесс после VERDICT висел до таймаута 5 мин — зависает `app.close()` (на результат не влияет, но иметь в виду: collect/eval могут не выходить сами).
 Значит, A100 + GPU PhysX + CCD + RTX-камера с глубиной сами по себе работают. Виновато то, чего нет в минимальной сцене: робот с гелевыми подушками, сенсоры GelSight Mini (TacEx), объекты uipc.

@@ -66,33 +66,23 @@ def _patch_sim_context(mod):
 
 
 if _dev or _noccd or _carb:
-    import importlib.abc
+    # A meta_path finder is bypassed once Kit installs its own import machinery, so use an audit
+    # hook instead: on every later import event, patch the class as soon as its module is loaded
+    # (well before the env constructs SimulationContext).
+    _TARGET = "isaaclab.sim.simulation_context"
+    _state = {"done": False}
 
-    class _Hook(importlib.abc.MetaPathFinder):
-        target = "isaaclab.sim.simulation_context"
+    def _audit(event, args):
+        if _state["done"]:  # any event (import, open, exec, ...) is a chance to patch
+            return
+        mod = sys.modules.get(_TARGET)
+        if mod is None or not hasattr(mod, "SimulationContext"):
+            return
+        _state["done"] = True
+        _patch_sim_context(mod)
+        out.write(f"[N0VTLA] SimulationContext patched (at audit event {event})\n")
 
-        def find_spec(self, name, path, target=None):
-            if name != self.target:
-                return None
-            for f in sys.meta_path:
-                if f is self or not hasattr(f, "find_spec"):
-                    continue
-                spec = f.find_spec(name, path, target)
-                if spec is not None:
-                    break
-            else:
-                return None
-            exec_orig = spec.loader.exec_module
-
-            def exec_module(module):
-                exec_orig(module)
-                _patch_sim_context(module)
-                sys.meta_path.remove(self)
-
-            spec.loader.exec_module = exec_module
-            return spec
-
-    sys.meta_path.insert(0, _Hook())
+    sys.addaudithook(_audit)
     out.write(f"[N0VTLA] sim overrides armed: device={_dev or '-'} no_ccd={_noccd} carb={_carb}\n")
 
 script = os.path.abspath(sys.argv[1])
