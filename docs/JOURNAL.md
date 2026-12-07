@@ -4,6 +4,12 @@
 
 ---
 
+## 2026-12-07 — бисекция: минимальные сцены не виснут; задача с физикой на CPU — висит
+hang_bisect (e792fd0): все 6 вариантов VERDICT OK — cpu/cuda, CCD, камера rgb и rgb+depth; `sim.reset()` 0–4 с. Каждый процесс после VERDICT висел до таймаута 5 мин — зависает `app.close()` (на результат не влияет, но иметь в виду: collect/eval могут не выходить сами).
+Значит, A100 + GPU PhysX + CCD + RTX-камера с глубиной сами по себе работают. Виновато то, чего нет в минимальной сцене: робот с гелевыми подушками, сенсоры GelSight Mini (TacEx), объекты uipc.
+smoke с `N0VTLA_SIM_DEVICE=cpu`, 20 мин: снова главный поток в play() ← reset() ← direct_uipc_rl_env.py:133; scene creation 1.3 с. Строки `[N0VTLA] override` в выжимке нет — не ясно, применилось ли переопределение (у TacEx `if SimulationContext.instance() is None:` перед созданием).
+Сделано: smoke печатает, сработал ли хук, и хвост лога Kit при ненулевом коде. Следующий прогон — CPU + подробный лог Kit (`N0VTLA_CARB="/log/level=verbose;/log/fileLogLevel=verbose"`), чтобы увидеть, на каком C++-шаге play() стоит.
+
 ## 2026-12-05 — зависание в SimulationContext.play() при sim.reset()
 С pystack: 8 снимков из 8 — главный поток в `isaacsim.core.api SimulationContext.play()` (simulation_context.py:864) ← `sim.reset()` ← `DirectUipcRLEnv.__init__` (direct_uipc_rl_env.py:133). Верхний кадр — play(), т.е. висим в C++, а не в Python-колбэке. Лог Kit обрывается на 44.5 с: пути мешей gelpad → PhysX «Using CUDA device ordinal 0» → `[MBVH] raytracingMotion/enable: ON` → Replicator attach `distance_to_image_plane` и `rgb` → ещё одно «Using CUDA device ordinal 0». `~/.cache/ov` не растёт (36K): дело не в сети и не в кэше. livestream в этом прогоне выключен (`render_frequency: 1` в demo.yml).
 Подозреваемые: (1) GPU PhysX (UniVTAC: `PhysxCfg(enable_ccd=True)`, device по умолчанию cuda; в коде есть закомментированный `device="cpu"`); (2) первый RTX-кадр с depth-аннотатором / motion BVH на GPU без RT-ядер (rtx_check рендерил только rgb и без GPU-физики); (3) TacEx/uipc.

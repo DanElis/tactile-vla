@@ -47,6 +47,20 @@ if grep -q Traceback "$LOG"; then
   awk '/Traceback/{buf=""} {buf=buf"\n"$0} END{print buf}' "$LOG" | tail -40 | cut -c1-300
 fi
 
+if [ -n "${N0VTLA_SIM_DEVICE:-}${N0VTLA_NO_CCD:-}${N0VTLA_CARB:-}" ]; then
+  echo "[N0VTLA] --- переопределения:"
+  grep -h '^\[N0VTLA\]' "$STACKS" 2>/dev/null | head -3
+  grep -q '\[N0VTLA\] override' "$LOG" && grep '\[N0VTLA\] override' "$LOG" | head -5 \
+    || echo "[N0VTLA] !!! переопределения заказаны, но SimulationContext через хук не создавался"
+fi
+# лог Kit (C++-сторона: PhysX, RTX, Replicator) — где именно встал play()
+KITLOG="$(ls -t "$VIRTUAL_ENV"/lib/python3.10/site-packages/omni/logs/Kit/*/*/kit_*.log 2>/dev/null | head -1)"
+if [ -n "$KITLOG" ] && [ "$code" -ne 0 ]; then
+  echo "[N0VTLA] --- хвост лога Kit ($KITLOG, $(wc -l < "$KITLOG") строк):"
+  grep -vE 'drop_support|IWindowing|get_keyboard|Hotkeys cannot|get_window_minimize|Failed to read texture' "$KITLOG" \
+    | tail -"${KITLOG_TAIL:-40}" | cut -c1-250
+fi
+
 if [ -s "$STACKS" ]; then
   echo "[N0VTLA] --- последний снимок стеков (главный поток — тот, что 'most recent call first' в начале):"
   awk '/^Timeout \(/{buf=""} {buf=buf"\n"$0} END{print buf}' "$STACKS" | grep -v '^$' | head -60 | cut -c1-250
