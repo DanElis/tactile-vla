@@ -33,6 +33,8 @@
 ## Открытые вопросы / риски
 - **Тип тактильного кадра** в обучении не задокументирован. По умолчанию `rgb_marker` (как у бейзлайнов UniVTAC). Если успех сильно ниже статьи — `rgb`.
 - **GPU**: официально нужны RT-ядра (RTX 4090 / A6000 / L4 / L40S). На нашей A100 (драйвер 550) Vulkan отдаёт ray tracing-расширения и создаёт устройство — пробуем; обязательно `source scripts/univtac_env.sh` (дубль Vulkan ICD в ~/.local/share). Ход проверки — в `docs/JOURNAL.md`. Модель + симулятор ~24 ГБ+, при OOM развести на две карты.
+- **Headless обязателен**: без него Kit грузит GUI-experience и на Play виснет в `omni.usdphysicsui` (100% CPU в `SimulationContext.play()`). `scripts/univtac_env.sh` ставит `HEADLESS=1` (Isaac Lab читает его из окружения). `collect_data.py` сам headless не включает (только при `render_frequency: 0`).
+- Диагностика зависаний без ptrace: `scripts/pystack_run.py` (стеки Python), `PYSPY=1 bash scripts/smoke_univtac.sh` (нативный профиль с именами библиотек), `scripts/hang_bisect.sh`.
 - `scripts/eval_policy.py` принудительно ставит `livestream=2`, `enable_cameras=True` — окна нет, видео в `eval_result/N0VTLA/insert_hole/deploy/<time>/video/<seed>.mp4`, итоги в `log.log`.
 - `eval_policy.sh` не пробрасывает `--total_num` (по умолчанию 100) — вызывать `python scripts/eval_policy.py ... --total_num 5` напрямую.
 - Окружение NeoSim не опубликовано → чекпойнт `n0_VTLA_dual_bowl_place_stack` запускать не на чем.

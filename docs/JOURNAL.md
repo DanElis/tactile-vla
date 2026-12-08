@@ -4,6 +4,11 @@
 
 ---
 
+## 2026-12-08 — **причина зависания: GUI-режим Kit без дисплея (omni.usdphysicsui)**
+py-spy + /proc/pid/maps (8817e2e): 1667 из 1670 сэмплов — MainThread, стек: play() → `_app` (kit app update) → `omni.kit.loop-isaac` → `carb.events` → `omni.timeline` (событие Play) → `omni.usd` → `omni.stageupdate` → **`libomni.usdphysicsui.plugin.so`** (листовой кадр в libc). Т.е. на Play бесконечно крутится C++-плагин UI физики. Его Python-часть (`omni.physx.ui`) при старте падает (`Failed to startup python extension`), окна нет (`Failed to acquire IWindowing`, в профиле `_wait_for_viewport`).
+Почему: `collect_data.py` включает livestream (а с ним headless) только при `render_frequency: 0`; в demo.yml — 1, и `headless` не задан → AppLauncher грузит полный GUI-experience. В hang_bisect стоял `headless=True` — поэтому минимальные сцены не висли. `eval_policy.py` ставит livestream=2 → headless, его это не касается.
+Исправлено: `export HEADLESS=1` в `scripts/univtac_env.sh` (AppLauncher Isaac Lab 2.1.1 читает переменную `HEADLESS`, если `--headless` не передан). smoke печатает строку `Loading experience file`.
+
 ## 2026-12-08 — py-spy: главный поток крутится в нативном коде, адреса без символов
 ptrace_scope=1, py-spy 0.4.4 запустил процесс дочерним и записал 1654 сэмпла за 6 мин: 1608 — MainThread (остальные потоки почти не работают). Два самых частых стека главного потока (756 и 730 сэмплов) — одна и та же цепочка из ~14 нативных кадров, листовой кадр, судя по адресу, в libc (тот же диапазон, что pthread_cond_timedwait у других потоков) → похоже на цикл ожидания с опросом (yield/sleep), а не на долгий расчёт. Кадр 0x7f9087c1e4ea/…e895 встречается в цепочке дважды — вложенный вызов через один и тот же диспетчер (вероятно, событие/колбэк Kit). Имена библиотек py-spy не показал: плагины Kit грузятся через dlopen.
 Сделано: smoke в режиме PYSPY каждые 5 с сохраняет `/proc/<pid>/maps` дочернего процесса (`runs/smoke_maps_<task>.txt`), `pyspy_summary.py` по ним переводит адреса в `lib.so!символ+смещение` (nm / nm -D из binutils).

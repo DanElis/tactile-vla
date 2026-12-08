@@ -39,7 +39,12 @@ if [ -f "$_N0_REPO/external/vcpkg/scripts/buildsystems/vcpkg.cmake" ]; then
   export CMAKE_TOOLCHAIN_FILE="$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake"
 fi
 export OMNI_KIT_ACCEPT_EULA=YES
-echo "[N0VTLA] env: venv=${VIRTUAL_ENV:-<none>} VK_ICD_FILENAMES=${VK_ICD_FILENAMES:-<unset>}" \
+# Дисплея нет. collect_data.py не включает headless сам (только при render_frequency: 0), и Kit
+# поднимает полный GUI-вариант: без окна плагин omni.usdphysicsui на Play уходит в бесконечный цикл
+# (главный поток 100% CPU в SimulationContext.play(), см. JOURNAL 2026-12-08). Isaac Lab AppLauncher
+# читает HEADLESS из окружения -> experience isaaclab.python.headless(.rendering).kit.
+export HEADLESS="${HEADLESS:-1}"
+echo "[N0VTLA] env: HEADLESS=$HEADLESS venv=${VIRTUAL_ENV:-<none>} VK_ICD_FILENAMES=${VK_ICD_FILENAMES:-<unset>}" \
      "syslibs=$([ -d "$_N0_SYS" ] && echo yes || echo no) CUDA_HOME=${CUDA_HOME:-<unset>}" \
      "vcpkg=$([ -n "${VCPKG_ROOT:-}" ] && echo yes || echo no)"
 unset _f _N0_VENV _N0_SYS _N0_CUDA
