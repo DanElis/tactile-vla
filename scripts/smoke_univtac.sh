@@ -34,7 +34,32 @@ export PYTHONUNBUFFERED=1 PYSTACK_FILE="$STACKS" PYSTACK_EVERY=120
 CMD=(python "$REPO/scripts/pystack_run.py" scripts/collect_data.py "$TASK" "$CFG"
   --start_seed 0 --max_seed "$MAX_SEED" --episode_num 1 --gpu 0)
 GDBLOG="$REPO/runs/smoke_gdb_${TASK}.log"
-if [ "${GDB:-0}" = 1 ]; then
+echo "[N0VTLA] ptrace_scope=$(cat /proc/sys/kernel/yama/ptrace_scope 2>/dev/null || echo '?')"
+PYSPY_OUT="$REPO/runs/smoke_pyspy_${TASK}.txt"
+if [ "${PYSPY:-0}" = 1 ]; then
+  # Нативный профиль: py-spy сам запускает python дочерним процессом (к чужому подключиться нельзя).
+  # Пишет стеки с C++-кадрами (--native) всех потоков в течение TIMEOUT_MIN минут.
+  if ! command -v py-spy >/dev/null; then
+    export UV_HTTP_TIMEOUT=300 UV_HTTP_CONNECT_TIMEOUT=60 UV_HTTP_RETRIES=10
+    "$HOME/.local/bin/uv" pip install --python "$(command -v python)" py-spy || { echo "[N0VTLA] py-spy не встал"; exit 1; }
+  fi
+  echo "[N0VTLA] режим PYSPY: $(py-spy --version), запись ${TIMEOUT_MIN} мин -> runs/$(basename "$PYSPY_OUT")"
+  py-spy record --native --threads --rate 5 --format raw --duration $((TIMEOUT_MIN * 60)) \
+    -o "$PYSPY_OUT" -- "${CMD[@]}" > "$LOG" 2>&1 &
+  spid=$!
+  end=$((SECONDS + TIMEOUT_MIN * 60 + 120))
+  while kill -0 "$spid" 2>/dev/null && [ $SECONDS -lt $end ]; do sleep 5; done
+  # py-spy закончил запись; дочерний python (Kit) сам не выйдет — добиваем всё дерево
+  for p in $(pgrep -P "$spid") $(pgrep -f "pystack_run.py scripts/collect_data.py" || true); do kill -9 "$p" 2>/dev/null; done
+  kill -INT "$spid" 2>/dev/null; sleep 5; kill -9 "$spid" 2>/dev/null
+  wait "$spid" 2>/dev/null; code=$?
+  grep -iE 'py-spy|permission|ptrace|Error:' "$LOG" | grep -v '^\s*File' | head -5 | sed 's/^/[N0VTLA] py-spy: /'
+  if [ -s "$PYSPY_OUT" ]; then
+    python "$REPO/scripts/pyspy_summary.py" "$PYSPY_OUT" 3 | cut -c1-1600
+  else
+    echo "[N0VTLA] профиль пуст: $PYSPY_OUT"
+  fi
+elif [ "${GDB:-0}" = 1 ]; then
   # Нативный стек: процесс запускается ПОД gdb (подключиться к чужому нельзя — ptrace запрещён,
   # а ребёнка своего gdb трассировать может). Через TIMEOUT_MIN шлём python SIGINT -> gdb
   # останавливает его и печатает C++-стек главного потока и список потоков.

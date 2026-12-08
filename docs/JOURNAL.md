@@ -4,6 +4,10 @@
 
 ---
 
+## 2026-12-08 — физика на CPU (переопределение сработало) — висит там же
+4414a6f: `SimulationContext patched`, `override SimulationCfg: device=cpu enable_ccd=True`. Порядок в логе Kit тот же, последняя строка — опять `[omni.physx.plugin] Using CUDA device ordinal 0.` (PhysX поднимает CUDA даже при CPU-симуляции), дальше главный поток крутится в play() 10 мин. Вывод: GPU-конвейер PhysX не причина.
+gdb на сервере нет. Сделано: smoke `PYSPY=1` — py-spy сам запускает процесс дочерним и пишет профиль с C++-кадрами (`--native --threads`), `scripts/pyspy_summary.py` печатает самые частые стеки самых занятых потоков; печатается `ptrace_scope` (при 2–3 py-spy и дочерний процесс трассировать не сможет).
+
 ## 2026-12-07 — переопределение на CPU не применилось; что видно в логе Kit
 smoke с `N0VTLA_SIM_DEVICE=cpu`: «SimulationContext через хук не создавался» — meta_path-хук под Kit не срабатывает, физика по-прежнему на GPU. Значит, прошлый «CPU»-прогон на самом деле тоже был на GPU.
 Порядок в логе Kit внутри play() (колбэки инициализации ассетов Isaac Lab на PLAY): контекст тензоров PhysX (device 0) → Articulation Robot (15 тел, 9 сочленений) → ground_plate → uipc-тела slot, prism_base, prism, gelpad_left → render product `Replicator` (rgb + distance_to_image_plane) → gelpad_right → `Replicator_01` (rgb + depth) → `[omni.physx.plugin] Using CUDA device ordinal 0.` → тишина. Две камеры с глубиной появляются сразу после гелевых подушек — это, видимо, камеры сенсоров GelSight Mini; головной и запястной камер в логе ещё нет.
