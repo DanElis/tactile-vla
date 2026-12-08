@@ -97,6 +97,16 @@ def _patch_base_task(mod):
         try:
             msg = (f"[N0VTLA] trace {tag} move ok={r} plan_success={self.plan_success} "
                    f"step={getattr(self, 'step_count', '?')} gripper={_fmt(self._robot_manager.get_gripper_center_pose())}")
+            # does uipc advance (prism/gelpads live there) and do the fingers actually close?
+            try:
+                msg += f" uipc_frame={self.uipc_sim.world.frame()} uipc_steps={_trace.get('uipc_steps')}"
+            except Exception as e:
+                msg += f" uipc_frame=? ({e!r})"
+            try:
+                rb = self._robot_manager.robot
+                msg += f" fingers={[round(float(x), 4) for x in rb.data.joint_pos[0, -2:].tolist()]}"
+            except Exception as e:
+                msg += f" fingers=? ({e!r})"
             for name, v in vars(self).items():
                 if not name.startswith("_") and hasattr(v, "get_pose") and callable(v.get_pose):
                     try:
@@ -142,6 +152,19 @@ def _patch_planner(mod):
     cp.plan_path = plan_path
 
 
+def _patch_uipc(mod):
+    # UipcSim.step is registered as an Isaac physics callback in setup_sim(); count how often it fires
+    us = mod.UipcSim
+    orig = us.step
+    _trace["uipc_steps"] = 0
+
+    def step(self, *a, **k):
+        _trace["uipc_steps"] += 1
+        return orig(self, *a, **k)
+
+    us.step = step
+
+
 # module name -> (attribute that must exist, patch function); patched once, at the first audit event
 # after the module is loaded (a meta_path finder is bypassed once Kit installs its import machinery).
 _patches = {}
@@ -150,6 +173,7 @@ if _dev or _noccd or _carb:
 if _trace_dir:
     _patches["envs._base_task"] = ("BaseTask", _patch_base_task)
     _patches["envs.robot.curobo_planner"] = ("CuroboPlanner", _patch_planner)
+    _patches["tacex_uipc.sim.uipc_sim"] = ("UipcSim", _patch_uipc)
 
 if _patches:
     def _audit(event, args):

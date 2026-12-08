@@ -17,6 +17,10 @@ mkdir -p "$REPO/runs"
 LOG="$REPO/runs/smoke_collect_${TASK}.log"
 # shellcheck disable=SC1091
 source "$REPO/scripts/univtac_env.sh"
+# относительный путь трассировки — от корня репозитория (процесс работает из external/UniVTAC)
+if [ -n "${N0VTLA_TRACE:-}" ] && [ "${N0VTLA_TRACE#/}" = "$N0VTLA_TRACE" ]; then
+  export N0VTLA_TRACE="$REPO/$N0VTLA_TRACE"
+fi
 cd "$REPO/external/UniVTAC"
 
 echo "[N0VTLA] UniVTAC $(git rev-parse --short HEAD); task=$TASK cfg=$CFG seeds 0..$MAX_SEED; timeout ${TIMEOUT_MIN} мин"
