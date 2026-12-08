@@ -48,14 +48,21 @@ if [ "${PYSPY:-0}" = 1 ]; then
     -o "$PYSPY_OUT" -- "${CMD[@]}" > "$LOG" 2>&1 &
   spid=$!
   end=$((SECONDS + TIMEOUT_MIN * 60 + 120))
-  while kill -0 "$spid" 2>/dev/null && [ $SECONDS -lt $end ]; do sleep 5; done
+  MAPS="$REPO/runs/smoke_maps_${TASK}.txt"
+  # карта библиотек живого процесса: по ней pyspy_summary превращает голые адреса 0x7f... в lib!символ
+  while kill -0 "$spid" 2>/dev/null && [ $SECONDS -lt $end ]; do
+    cpid="$(pgrep -P "$spid" | head -1)"
+    [ -n "$cpid" ] && cat "/proc/$cpid/maps" > "$MAPS.tmp" 2>/dev/null && mv "$MAPS.tmp" "$MAPS"
+    sleep 5
+  done
   # py-spy закончил запись; дочерний python (Kit) сам не выйдет — добиваем всё дерево
   for p in $(pgrep -P "$spid") $(pgrep -f "pystack_run.py scripts/collect_data.py" || true); do kill -9 "$p" 2>/dev/null; done
   kill -INT "$spid" 2>/dev/null; sleep 5; kill -9 "$spid" 2>/dev/null
   wait "$spid" 2>/dev/null; code=$?
   grep -iE 'py-spy|permission|ptrace|Error:' "$LOG" | grep -v '^\s*File' | head -5 | sed 's/^/[N0VTLA] py-spy: /'
   if [ -s "$PYSPY_OUT" ]; then
-    python "$REPO/scripts/pyspy_summary.py" "$PYSPY_OUT" 3 | cut -c1-1600
+    echo "[N0VTLA] maps: $(wc -l < "$MAPS" 2>/dev/null || echo 0) строк; nm: $(command -v nm || echo нет)"
+    python "$REPO/scripts/pyspy_summary.py" "$PYSPY_OUT" 2 "$MAPS" | cut -c1-260
   else
     echo "[N0VTLA] профиль пуст: $PYSPY_OUT"
   fi
