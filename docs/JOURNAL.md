@@ -4,6 +4,10 @@
 
 ---
 
+## 2026-12-08 — **HEADLESS=1: зависание ушло**, эксперт 0/5 (Plan False)
+0cfd42b: experience `isaaclab.python.headless.rendering.kit`, scene creation 1.1 с, simulation start 25.6 с, дальше эпизоды идут: seeds 0–4 по ~47–52 с, все `Plan False, Check False`, итог 0/5, в логе прогресса только «Step 6», видео по 4 КБ (почти пустые). Тактиль работает: снимок стека — в `gpu_taxim ... __compute_gel_pad_deformation` из `insert_hole.pre_move → move → take_dense_action → _step → _update_render`. uipc пишет дампы в `data/insert_hole/demo/scene/dump`. Процесс сам вышел с кодом 0 за 323 с.
+`Plan False` в UniVTAC ставят: провал cuRobo (`Arm/Gripper motion planning failed on action N` через logging.error), `keep_contact` (плоская depth тактиля) или `max_save_frames`. Причину ищем в логе — smoke теперь выводит строки `planning failed`.
+
 ## 2026-12-08 — **причина зависания: GUI-режим Kit без дисплея (omni.usdphysicsui)**
 py-spy + /proc/pid/maps (8817e2e): 1667 из 1670 сэмплов — MainThread, стек: play() → `_app` (kit app update) → `omni.kit.loop-isaac` → `carb.events` → `omni.timeline` (событие Play) → `omni.usd` → `omni.stageupdate` → **`libomni.usdphysicsui.plugin.so`** (листовой кадр в libc). Т.е. на Play бесконечно крутится C++-плагин UI физики. Его Python-часть (`omni.physx.ui`) при старте падает (`Failed to startup python extension`), окна нет (`Failed to acquire IWindowing`, в профиле `_wait_for_viewport`).
 Почему: `collect_data.py` включает livestream (а с ним headless) только при `render_frequency: 0`; в demo.yml — 1, и `headless` не задан → AppLauncher грузит полный GUI-experience. В hang_bisect стоял `headless=True` — поэтому минимальные сцены не висли. `eval_policy.py` ставит livestream=2 → headless, его это не касается.

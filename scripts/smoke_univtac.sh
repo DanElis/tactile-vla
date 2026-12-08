@@ -106,7 +106,7 @@ fi
 echo "[N0VTLA] exit code $code за $((SECONDS - t0)) с (124 = timeout)"
 
 echo "[N0VTLA] --- строки задачи (seed / success / plan):"
-grep -E 'experience file|\[N0VTLA\] override|Seed [0-9]+|success|Plan (True|False)|Complete collection|Starting from seed|Time taken for' "$LOG" | cut -c1-300 | tail -30
+grep -E 'experience file|\[N0VTLA\] override|Seed [0-9]+|success|Plan (True|False)|Complete collection|Starting from seed|Time taken for|planning failed|failed with error' "$LOG" | cut -c1-400 | tail -40
 echo "[N0VTLA] --- ошибки:"
 grep -nE 'Traceback|Error|error:|Segmentation|Fatal' "$LOG" \
   | grep -vE 'Failed to read texture file|libGLU|isaacsim.asset.browser|omni.kit.registry|UV_NATIVE_TLS' \
