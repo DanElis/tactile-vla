@@ -4,6 +4,11 @@
 
 ---
 
+## 2026-12-08 — эксперт: cuRobo не планирует финальное опускание в отверстие
+Во всех 5 сидах: `Arm motion planning failed on action 0: move(Pose(p≈(0.78–0.84, ±0.05, 0.59), q≈(0,1,0,0.006)))`, `pre_dis 0.008`, `constraint_pose [1,1,1,1,1,0]` — это 4-й move в `insert_hole.pre_move` (второй place_actor: pre_dis 0.01 − dis 0.002, с ограничением). Захват, подъём и первый подход прошли. Подозрительна сама цель: гнездо стоит на x≈0.6±0.02, отверстие на z≈0.1, а цель захвата — x≈0.8, z≈0.59, т.е. на ~0.2 м дальше и ~0.3 м выше ожидаемого. Цель строится из позы пробирки в руке → вероятно, пробирка в захвате провернулась/выскользнула (контакт гелевых подушек через uipc) или её поза читается неверно.
+Строки прогресса UniVTAC пишутся через `\r` — grep по логу без `tr '\r' '\n'` их склеивает.
+Сделано: `N0VTLA_TRACE=<dir>` в pystack_run.py — после каждого `BaseTask.move` печатает позы захвата и всех актёров и сохраняет PNG головной камеры; каждый вызов cuRobo печатает success/status/цель/ограничения/начальные суставы. smoke режет лог по `\r`.
+
 ## 2026-12-08 — **HEADLESS=1: зависание ушло**, эксперт 0/5 (Plan False)
 0cfd42b: experience `isaaclab.python.headless.rendering.kit`, scene creation 1.1 с, simulation start 25.6 с, дальше эпизоды идут: seeds 0–4 по ~47–52 с, все `Plan False, Check False`, итог 0/5, в логе прогресса только «Step 6», видео по 4 КБ (почти пустые). Тактиль работает: снимок стека — в `gpu_taxim ... __compute_gel_pad_deformation` из `insert_hole.pre_move → move → take_dense_action → _step → _update_render`. uipc пишет дампы в `data/insert_hole/demo/scene/dump`. Процесс сам вышел с кодом 0 за 323 с.
 `Plan False` в UniVTAC ставят: провал cuRobo (`Arm/Gripper motion planning failed on action N` через logging.error), `keep_contact` (плоская depth тактиля) или `max_save_frames`. Причину ищем в логе — smoke теперь выводит строки `planning failed`.

@@ -65,25 +65,106 @@ def _patch_sim_context(mod):
     sc.__init__ = __init__
 
 
+# N0VTLA_TRACE=<dir>: trace the UniVTAC expert (collect_data.py). After every BaseTask.move() print the
+# gripper and actor poses and save a head-camera PNG to <dir>; print every cuRobo plan (success, status,
+# target, constraints, start joints). Pre-move steps are never written to video, so this is the only
+# way to see where a scripted episode goes wrong.
+_trace_dir = os.environ.get("N0VTLA_TRACE", "")
+_trace = {"n": 0, "seed": None}
+
+
+def _fmt(pose):
+    try:
+        v = pose.tolist() if hasattr(pose, "tolist") else list(pose)
+        return "[" + ", ".join(f"{float(x):.3f}" for x in v[:7]) + "]"
+    except Exception:
+        return repr(pose)[:80]
+
+
+def _patch_base_task(mod):
+    bt = mod.BaseTask
+    orig_move, orig_reset = bt.move, bt.reset
+
+    def reset(self, *a, **k):
+        _trace["seed"] = k.get("seed", a[0] if a else None)
+        _trace["n"] = 0
+        return orig_reset(self, *a, **k)
+
+    def move(self, *a, **k):
+        r = orig_move(self, *a, **k)
+        _trace["n"] += 1
+        tag = f"s{_trace['seed']}_m{_trace['n']:02d}"
+        try:
+            msg = (f"[N0VTLA] trace {tag} move ok={r} plan_success={self.plan_success} "
+                   f"step={getattr(self, 'step_count', '?')} gripper={_fmt(self._robot_manager.get_gripper_center_pose())}")
+            for name, v in vars(self).items():
+                if not name.startswith("_") and hasattr(v, "get_pose") and callable(v.get_pose):
+                    try:
+                        msg += f" {name}={_fmt(v.get_pose())}"
+                    except Exception:
+                        pass
+            print(msg, flush=True)
+            obs = self._get_observations()
+            img = obs["observation"]["head"]["rgb"]
+            img = img.cpu().numpy() if hasattr(img, "cpu") else img
+            import cv2
+            import numpy as np
+            img = np.asarray(img)
+            if img.dtype != np.uint8:
+                img = (np.clip(img, 0, 1) * 255).astype(np.uint8) if img.max() <= 1.0 else img.astype(np.uint8)
+            os.makedirs(_trace_dir, exist_ok=True)
+            cv2.imwrite(os.path.join(_trace_dir, tag + ".png"), cv2.cvtColor(img[..., :3], cv2.COLOR_RGB2BGR))
+        except Exception as e:
+            print(f"[N0VTLA] trace {tag} error: {e!r}", flush=True)
+        return r
+
+    bt.move, bt.reset = move, reset
+
+
+def _patch_planner(mod):
+    cp = mod.CuroboPlanner
+    orig = cp.plan_path
+
+    def plan_path(self, *a, **k):
+        res = orig(self, *a, **k)
+        names = ["curr_joint_pos", "curr_joint_vel", "target_ee_pose", "real_robot_pose", "pre_dis",
+                 "constraint_pose", "time_dilation_factor"]
+        args = dict(zip(names, a)) | k
+        try:
+            ok = bool(res.success.item())
+            q0 = [round(float(x), 3) for x in args["curr_joint_pos"].tolist()]
+            print(f"[N0VTLA] plan ok={ok} status={getattr(res, 'status', None)} target={_fmt(args.get('target_ee_pose'))} "
+                  f"pre_dis={args.get('pre_dis')} constraint={args.get('constraint_pose')} q0={q0}", flush=True)
+        except Exception as e:
+            print(f"[N0VTLA] plan trace error: {e!r}", flush=True)
+        return res
+
+    cp.plan_path = plan_path
+
+
+# module name -> (attribute that must exist, patch function); patched once, at the first audit event
+# after the module is loaded (a meta_path finder is bypassed once Kit installs its import machinery).
+_patches = {}
 if _dev or _noccd or _carb:
-    # A meta_path finder is bypassed once Kit installs its own import machinery, so use an audit
-    # hook instead: on every later import event, patch the class as soon as its module is loaded
-    # (well before the env constructs SimulationContext).
-    _TARGET = "isaaclab.sim.simulation_context"
-    _state = {"done": False}
+    _patches["isaaclab.sim.simulation_context"] = ("SimulationContext", _patch_sim_context)
+if _trace_dir:
+    _patches["envs._base_task"] = ("BaseTask", _patch_base_task)
+    _patches["envs.robot.curobo_planner"] = ("CuroboPlanner", _patch_planner)
 
+if _patches:
     def _audit(event, args):
-        if _state["done"]:  # any event (import, open, exec, ...) is a chance to patch
+        if not _patches:
             return
-        mod = sys.modules.get(_TARGET)
-        if mod is None or not hasattr(mod, "SimulationContext"):
-            return
-        _state["done"] = True
-        _patch_sim_context(mod)
-        out.write(f"[N0VTLA] SimulationContext patched (at audit event {event})\n")
+        for name in list(_patches):
+            mod = sys.modules.get(name)
+            attr, fn = _patches[name]
+            if mod is not None and hasattr(mod, attr):
+                del _patches[name]
+                fn(mod)
+                out.write(f"[N0VTLA] patched {name}.{attr} (at audit event {event})\n")
 
+    out.write(f"[N0VTLA] overrides armed: device={_dev or '-'} no_ccd={_noccd} carb={_carb} trace={_trace_dir or '-'}\n")
     sys.addaudithook(_audit)
-    out.write(f"[N0VTLA] sim overrides armed: device={_dev or '-'} no_ccd={_noccd} carb={_carb}\n")
 
 script = os.path.abspath(sys.argv[1])
 sys.argv = sys.argv[1:]
