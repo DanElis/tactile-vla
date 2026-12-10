@@ -113,6 +113,7 @@ def _patch_base_task(mod):
                         msg += f" {name}={_fmt(v.get_pose())}"
                     except Exception:
                         pass
+            msg += f" animate={_anim}"
             print(msg, flush=True)
             obs = self._get_observations()
             img = obs["observation"]["head"]["rgb"]
@@ -179,6 +180,37 @@ def _patch_planner(mod):
     cp.plan_path = plan_path
 
 
+_anim = {}  # actor name -> {"calls": n, "status": last next_status seen, "constrained": is_constrained after call}
+
+
+def _patch_actor(mod):
+    # Actor._set_pose_animate is the uipc animator callback: next_status 'set' pins the body to a pose
+    # (is_constrained=1), 'unset' (remove_animate after reset) frees it. Record what it really does.
+    act = mod.Actor
+    orig = act._set_pose_animate
+
+    def _set_pose_animate(self, info):
+        name = getattr(getattr(self, "cfg", None), "name", "?")
+        st = self.next_status
+        r = orig(self, info)
+        rec = _anim.setdefault(name, {"calls": 0, "status": None, "constrained": None})
+        rec["calls"] += 1
+        if st is not None:
+            rec["status"] = st
+        try:
+            geo = info.geo_slots()[0].geometry()
+            if getattr(self, "actor_type", "") == "affine_body":
+                attr = geo.instances().find(mod.builtin.is_constrained)
+            else:
+                attr = geo.vertices().find(mod.builtin.is_constrained)
+            rec["constrained"] = None if attr is None else [int(x) for x in mod.view(attr).flatten()[:3]]
+        except Exception as e:
+            rec["constrained"] = f"? {e!r}"[:80]
+        return r
+
+    act._set_pose_animate = _set_pose_animate
+
+
 def _patch_uipc(mod):
     # UipcSim.step is registered as an Isaac physics callback in setup_sim(); count how often it fires
     us = mod.UipcSim
@@ -201,6 +233,7 @@ if _trace_dir:
     _patches["envs._base_task"] = ("BaseTask", _patch_base_task)
     _patches["envs.robot.curobo_planner"] = ("CuroboPlanner", _patch_planner)
     _patches["tacex_uipc.sim.uipc_sim"] = ("UipcSim", _patch_uipc)
+    _patches["envs.utils.actor"] = ("Actor", _patch_actor)
 
 if _patches:
     def _audit(event, args):
