@@ -1,0 +1,59 @@
+[N0VTLA] env: HEADLESS=1 venv=/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/nvidia_icd.json syslibs=yes CUDA_HOME=/home/eliseevds/work/cv/tmp/tactile-vla/external/cuda-12.4 vcpkg=yes
+[N0VTLA] UniVTAC 0dafa10; task=insert_hole cfg=demo seeds 0..0; timeout 10 мин
+[N0VTLA] полный лог: runs/smoke_collect_insert_hole.log
+[N0VTLA] overrides: SIM_DEVICE= NO_CCD= CARB= TRACE=/home/eliseevds/work/cv/tmp/tactile-vla/runs/trace
+[N0VTLA] стеки потоков каждые 120 с: runs/smoke_pystack_insert_hole.log (сразу: kill -USR1 <pid python>)
+[N0VTLA] ptrace_scope=1
+[N0VTLA] exit code 0 за 109 с (124 = timeout)
+[N0VTLA] --- строки задачи (seed / success / plan):
+[INFO][AppLauncher]: Loading experience file: /home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/apps/isaaclab.python.headless.rendering.kit
+[INFO]: Time taken for scene creation : 1.111995 seconds
+[INFO]: Time taken for simulation start : 8.926733 seconds
+[2026-12-10 18:15:08] Starting from seed 0.
+[N0VTLA] plan ok=True status=None target=[0.400, 0.000, 0.234, 0.000, 1.000, 0.000, 0.000] pre_dis=0.0 constraint=None q0=[0.0, 0.0, 0.0, -2.46, 0.0, 2.5, 0.741]
+[N0VTLA] trace s0_m01 move ok=True plan_success=True step=128 gripper=[0.400, -0.000, 0.103, 0.000, 1.000, 0.000, -0.000] uipc_frame=128 uipc_steps=128 fingers=[0.0058, 0.0058] slot=[0.591, -0.028, 0.001, 0.000, -0.000, -0.000, -1.000] prism_base=[0.400, -0.000, 0.001, 1.000, -0.000, 0.000, -0.000] prism=[0.400, -0.000, 0.004, 1.000, -0.000, 0.000, -0.000]
+[N0VTLA] trace s0_m01 tactile far_plane=34.0 min_depth=[27.397, 27.5424] left_tactile.depth(240, 320) float32 min=27.3970 max=34.0000 mean=30.9824 uniq=2026 right_tactile.depth(240, 320) float32 min=27.5424 max=34.0000 mean=31.1806 uniq=1692
+[N0VTLA] plan ok=True status=None target=[0.400, -0.000, 0.384, 0.000, 1.000, 0.000, -0.000] pre_dis=None constraint=[1, 1, 1, 1, 1, 0] q0=[0.001, -0.034, -0.001, -2.728, -0.0, 2.694, 0.785]
+[N0VTLA] trace s0_m02 move ok=True plan_success=True step=189 gripper=[0.402, 0.000, 0.256, 0.000, 1.000, 0.000, 0.005] uipc_frame=189 uipc_steps=189 fingers=[0.0058, 0.0058] slot=[0.591, -0.028, 0.001, 0.000, -0.000, -0.000, -1.000] prism_base=[0.400, -0.000, 0.001, 1.000, -0.000, 0.000, -0.000] prism=[0.400, -0.000, 0.004, 1.000, -0.000, 0.000, -0.000]
+[N0VTLA] trace s0_m02 tactile far_plane=34.0 min_depth=[34.0, 34.0] left_tactile.depth(240, 320) float32 min=34.0000 max=34.0000 mean=34.0000 uniq=1 right_tactile.depth(240, 320) float32 min=34.0000 max=34.0000 mean=34.0000 uniq=1
+[N0VTLA] plan ok=True status=None target=[0.592, -0.027, 0.494, 0.000, 1.000, 0.000, 0.005] pre_dis=0.04 constraint=None q0=[-0.01, -0.395, 0.01, -2.604, 0.005, 2.219, 0.781]
+[N0VTLA] trace s0_m03 move ok=True plan_success=True step=286 gripper=[0.593, -0.028, 0.365, 0.000, 1.000, 0.000, 0.006] uipc_frame=286 uipc_steps=286 fingers=[0.0058, 0.0058] slot=[0.591, -0.028, 0.001, 0.000, -0.000, -0.000, -1.000] prism_base=[0.400, -0.000, 0.001, 1.000, -0.000, 0.000, -0.000] prism=[0.400, -0.000, 0.004, 1.000, -0.000, 0.000, -0.000]
+[N0VTLA] trace s0_m03 tactile far_plane=34.0 min_depth=[34.0, 34.0] left_tactile.depth(240, 320) float32 min=34.0000 max=34.0000 mean=34.0000 uniq=1 right_tactile.depth(240, 320) float32 min=34.0000 max=34.0000 mean=34.0000 uniq=1
+[N0VTLA] plan ok=False status=MotionGenStatus.INVALID_PARTIAL_POSE_COST_METRIC target=[0.783, -0.055, 0.595, 0.000, 1.000, 0.000, 0.006] pre_dis=0.008 constraint=[1, 1, 1, 1, 1, 0] q0=[-0.047, 0.095, 0.0, -1.784, -0.0, 1.891, 0.738]
+2026-12-10 18:15:54 [104,507ms] [Error] [Task] Arm motion planning failed on action 0: move(Pose(p=0.783, -0.055, 0.595, q=0.000, 1.000, 0.000, 0.006))    {'pre_dis': 0.008, 'constraint_pose': [1, 1, 1, 1, 1, 0], 'time_dilation_factor': None}
+[N0VTLA] trace s0_m04 move ok=False plan_success=False step=286 gripper=[0.593, -0.028, 0.365, 0.000, 1.000, 0.000, 0.006] uipc_frame=286 uipc_steps=286 fingers=[0.0058, 0.0058] slot=[0.591, -0.028, 0.001, 0.000, -0.000, -0.000, -1.000] prism_base=[0.400, -0.000, 0.001, 1.000, -0.000, 0.000, -0.000] prism=[0.400, -0.000, 0.004, 1.000, -0.000, 0.000, -0.000]
+[N0VTLA] trace s0_m04 tactile far_plane=34.0 min_depth=[34.0, 34.0] left_tactile.depth(240, 320) float32 min=34.0000 max=34.0000 mean=34.0000 uniq=1 right_tactile.depth(240, 320) float32 min=34.0000 max=34.0000 mean=34.0000 uniq=1
+[N0VTLA] trace s0_m05 move ok=False plan_success=False step=286 gripper=[0.593, -0.028, 0.365, 0.000, 1.000, 0.000, 0.006] uipc_frame=286 uipc_steps=286 fingers=[0.0058, 0.0058] slot=[0.591, -0.028, 0.001, 0.000, -0.000, -0.000, -1.000] prism_base=[0.400, -0.000, 0.001, 1.000, -0.000, 0.000, -0.000] prism=[0.400, -0.000, 0.004, 1.000, -0.000, 0.000, -0.000]
+[N0VTLA] trace s0_m05 tactile far_plane=34.0 min_depth=[34.0, 34.0] left_tactile.depth(240, 320) float32 min=34.0000 max=34.0000 mean=34.0000 uniq=1 right_tactile.depth(240, 320) float32 min=34.0000 max=34.0000 mean=34.0000 uniq=1
+[N0VTLA] trace s0_m06 move ok=False plan_success=False step=286 gripper=[0.593, -0.028, 0.365, 0.000, 1.000, 0.000, 0.006] uipc_frame=286 uipc_steps=286 fingers=[0.0058, 0.0058] slot=[0.591, -0.028, 0.001, 0.000, -0.000, -0.000, -1.000] prism_base=[0.400, -0.000, 0.001, 1.000, -0.000, 0.000, -0.000] prism=[0.400, -0.000, 0.004, 1.000, -0.000, 0.000, -0.000]
+[N0VTLA] trace s0_m06 tactile far_plane=34.0 min_depth=[34.0, 34.0] left_tactile.depth(240, 320) float32 min=34.0000 max=34.0000 mean=34.0000 uniq=1 right_tactile.depth(240, 320) float32 min=34.0000 max=34.0000 mean=34.0000 uniq=1
+[N0VTLA] trace s0_m07 move ok=False plan_success=False step=286 gripper=[0.593, -0.028, 0.365, 0.000, 1.000, 0.000, 0.006] uipc_frame=286 uipc_steps=286 fingers=[0.0058, 0.0058] slot=[0.591, -0.028, 0.001, 0.000, -0.000, -0.000, -1.000] prism_base=[0.400, -0.000, 0.001, 1.000, -0.000, 0.000, -0.000] prism=[0.400, -0.000, 0.004, 1.000, -0.000, 0.000, -0.000]
+[N0VTLA] trace s0_m07 tactile far_plane=34.0 min_depth=[34.0, 34.0] left_tactile.depth(240, 320) float32 min=34.0000 max=34.0000 mean=34.0000 uniq=1 right_tactile.depth(240, 320) float32 min=34.0000 max=34.0000 mean=34.0000 uniq=1
+[2026-12-10 18:15:55] [0  ] Seed 0 failed in 47.03 s.
+Plan False, Check False
+[2026-12-10 18:15:55] Complete collection, success rate: 0/1 (0.00%)
+[N0VTLA] --- ошибки:
+167:TaskCfg(viewer=ViewerCfg(eye=(0.6, 0.15, 0.05), lookat=(-3.0, -4.5, -0.6), cam_prim_path='/OmniverseKit_Persp', resolution=(1280, 720), origin_type='world', env_index=0, asset_name=None, body_name=None), sim=SimulationCfg(physics_prim_path='/physicsScene', device='cuda:0', dt=0.008333333333333333, render_interval=1, gravity=(0.0, 0.0, -9.81), enable_scene_query_support=False, use_fabric=True, physx=PhysxCfg(solver_type=1, min_position_iteration_count=1, max_position_iteration_count=255, min_velocity_iteration_count=0, max_velocity_iteration_count=255, enable_ccd=True, enable_stabilization=
+183:2026-12-10 18:15:54 [104,507ms] [Error] [Task] Arm motion planning failed on action 0: move(Pose(p=0.783, -0.055, 0.595, q=0.000, 1.000, 0.000, 0.006))    {'pre_dis': 0.008, 'constraint_pose': [1, 1, 1, 1, 1, 0], 'time_dilation_factor': None}
+[N0VTLA] --- последний снимок стеков (главный поток — тот, что 'most recent call first' в начале):
+[N0VTLA] pystack: pid=2439336 every=120s argv=['scripts/collect_data.py', 'insert_hole', 'demo', '--start_seed', '0', '--max_seed', '0', '--episode_num', '1', '--gpu', '0']
+[N0VTLA] overrides armed: device=- no_ccd=False carb=[] trace=/home/eliseevds/work/cv/tmp/tactile-vla/runs/trace
+[N0VTLA] patched tacex_uipc.sim.uipc_sim.UipcSim (at audit event import)
+[N0VTLA] patched envs.robot.curobo_planner.CuroboPlanner (at audit event sys._getframe)
+[N0VTLA] patched envs._base_task.BaseTask (at audit event builtins.id)
+[N0VTLA] --- новые файлы в data/:
+  4.0K  data/insert_hole/demo/metadata.json
+  4.0K  data/insert_hole/demo/video/0_fail.mp4
+  4.0K  data/insert_hole/demo/suc_map.txt
+  16K  data/insert_hole/demo/2026-12-10_18:15:08.log
+  24K  data/insert_hole/demo/scene/systems.json
+  4.0K  data/insert_hole/demo/scene/dump/common/sim_engine.cpp/state.5.json
+  4.0K  data/insert_hole/demo/scene/dump/cuda/affine_body/affine_body_dynamics.cu/q_prev.5
+  4.0K  data/insert_hole/demo/scene/dump/cuda/affine_body/affine_body_dynamics.cu/q.5
+  4.0K  data/insert_hole/demo/scene/dump/cuda/affine_body/affine_body_dynamics.cu/q_v.5
+  8.0K  data/insert_hole/demo/scene/dump/cuda/finite_element/finite_element_method.cu/q_prev.5
+  8.0K  data/insert_hole/demo/scene/dump/cuda/finite_element/finite_element_method.cu/q.5
+  8.0K  data/insert_hole/demo/scene/dump/cuda/finite_element/finite_element_method.cu/q_v.5
+  112K  data/insert_hole/demo/scene/dump/cuda/global_geometry/global_vertex_manager.cu/prev_positions.5
+  112K  data/insert_hole/demo/scene/dump/cuda/global_geometry/global_vertex_manager.cu/positions.5
+[N0VTLA] видео: data/insert_hole/demo/video/0_fail.mp4
