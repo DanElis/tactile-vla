@@ -124,6 +124,33 @@ def _patch_base_task(mod):
                 img = (np.clip(img, 0, 1) * 255).astype(np.uint8) if img.max() <= 1.0 else img.astype(np.uint8)
             os.makedirs(_trace_dir, exist_ok=True)
             cv2.imwrite(os.path.join(_trace_dir, tag + ".png"), cv2.cvtColor(img[..., :3], cv2.COLOR_RGB2BGR))
+            # tactile: adaptive grasp closes the fingers until the gel depth shows contact, so a wrong
+            # tactile depth means a grasp without force. Print stats, save depth (normalized) and rgb.
+            try:
+                far = getattr(self.cfg.robot, "tactile_far_plane", "?")
+                md = self._tactile_manager.get_min_depth()
+                tline = f"[N0VTLA] trace {tag} tactile far_plane={far} min_depth={[round(float(x), 4) for x in md.flatten().tolist()]}"
+                for side in ("left_tactile", "right_tactile"):
+                    t = obs["tactile"][side]
+                    for kind in ("depth", "rgb", "rgb_marker"):
+                        if kind not in t:
+                            continue
+                        a = t[kind]
+                        a = np.asarray(a.cpu().numpy() if hasattr(a, "cpu") else a)
+                        if kind == "depth":
+                            af = a.astype(np.float32)
+                            tline += (f" {side}.depth{tuple(a.shape)} {a.dtype} min={af.min():.4f} max={af.max():.4f}"
+                                      f" mean={af.mean():.4f} uniq={len(np.unique(af[::4, ::4]))}")
+                            rng = float(af.max() - af.min()) or 1.0
+                            out_img = ((af - af.min()) / rng * 255).astype(np.uint8)
+                            out_img = out_img[..., 0] if out_img.ndim == 3 else out_img
+                        else:
+                            out_img = a if a.dtype == np.uint8 else (np.clip(a, 0, 1) * 255).astype(np.uint8) if a.max() <= 1.0 else a.astype(np.uint8)
+                            out_img = cv2.cvtColor(out_img[..., :3], cv2.COLOR_RGB2BGR)
+                        cv2.imwrite(os.path.join(_trace_dir, f"{tag}_{side.split('_')[0]}_{kind}.png"), out_img)
+                print(tline, flush=True)
+            except Exception as e:
+                print(f"[N0VTLA] trace {tag} tactile error: {e!r}", flush=True)
         except Exception as e:
             print(f"[N0VTLA] trace {tag} error: {e!r}", flush=True)
         return r
