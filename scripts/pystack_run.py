@@ -156,7 +156,27 @@ def _patch_base_task(mod):
             print(f"[N0VTLA] trace {tag} error: {e!r}", flush=True)
         return r
 
-    bt.move, bt.reset = move, reset
+    orig_step = bt._step
+    every = int(os.environ.get("N0VTLA_TRACE_EVERY", "4"))
+
+    def _step(self, *a, **k):
+        r = orig_step(self, *a, **k)
+        # moves 1-2 of the expert = approach+grasp and lift: sample prism / gripper / tactile per step
+        if _trace["n"] < int(os.environ.get("N0VTLA_TRACE_MOVES", "2")) and self.step_count % every == 0:
+            try:
+                pr = getattr(self, "prism", None) or next(
+                    (v for n_, v in vars(self).items() if not n_.startswith("_") and hasattr(v, "get_pose")), None)
+                pz = pr.get_pose() if pr is not None else None
+                g = self._robot_manager.get_gripper_center_pose()
+                md = [round(float(x), 2) for x in self._tactile_manager.get_min_depth().flatten().tolist()]
+                fq = [round(float(x), 4) for x in self._robot_manager.robot.data.joint_pos[0, -2:].tolist()]
+                print(f"[N0VTLA] tstep {self.step_count:4d} move#{_trace['n'] + 1} gripper_z={float(g.tolist()[2]):.4f} "
+                      f"obj={_fmt(pz)} fingers={fq} min_depth={md}", flush=True)
+            except Exception as e:
+                print(f"[N0VTLA] tstep error: {e!r}", flush=True)
+        return r
+
+    bt.move, bt.reset, bt._step = move, reset, _step
 
 
 def _patch_planner(mod):
