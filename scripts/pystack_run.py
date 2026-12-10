@@ -113,8 +113,8 @@ def _patch_base_task(mod):
                         msg += f" {name}={_fmt(v.get_pose())}"
                     except Exception:
                         pass
-            msg += f" animate={_anim}"
             print(msg, flush=True)
+            print(f"[N0VTLA] trace {tag} animate={_anim}", flush=True)
             obs = self._get_observations()
             img = obs["observation"]["head"]["rgb"]
             img = img.cpu().numpy() if hasattr(img, "cpu") else img
