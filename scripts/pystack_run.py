@@ -243,6 +243,42 @@ def _patch_uipc(mod):
 
     us.step = step
 
+    # experiment: N0VTLA_UIPC_FRICTION=<ratio> -> UipcSimCfg.contact.default_friction_ratio (TacEx default 0.5)
+    fr = os.environ.get("N0VTLA_UIPC_FRICTION", "")
+    if fr:
+        orig_init = us.__init__
+
+        def __init__(self, cfg=None, *a, **k):
+            if cfg is not None:
+                cfg.contact.default_friction_ratio = float(fr)
+                print(f"[N0VTLA] override uipc contact: friction_ratio={cfg.contact.default_friction_ratio} "
+                      f"enable_friction={cfg.contact.enable_friction} d_hat={cfg.contact.d_hat} "
+                      f"eps_velocity={cfg.contact.eps_velocity}", flush=True)
+            orig_init(self, cfg, *a, **k)
+
+        us.__init__ = __init__
+
+
+def _patch_actor_module(mod):
+    _patch_actor(mod)
+    # experiment: N0VTLA_LIFT_OBJ="prism:0.03" spawns that actor 3 cm higher. If the tube then just
+    # hangs in the air, uipc does not simulate it dynamically at all; if it drops into the base,
+    # dynamics work and the grasp problem is friction/jamming.
+    spec = os.environ.get("N0VTLA_LIFT_OBJ", "")
+    if not spec:
+        return
+    lifts = {n: float(dz) for n, dz in (x.split(":") for x in spec.split(",") if ":" in x)}
+    am = mod.ActorManager
+    orig = am.add_from_usd_file
+
+    def add_from_usd_file(self, name, asset_path, pose, *a, **k):
+        if name in lifts:
+            pose = pose.add_bias([0, 0, lifts[name]])
+            print(f"[N0VTLA] override spawn {name}: +{lifts[name]} m -> {_fmt(pose)}", flush=True)
+        return orig(self, name, asset_path, pose, *a, **k)
+
+    am.add_from_usd_file = add_from_usd_file
+
 
 # module name -> (attribute that must exist, patch function); patched once, at the first audit event
 # after the module is loaded (a meta_path finder is bypassed once Kit installs its import machinery).
@@ -253,7 +289,7 @@ if _trace_dir:
     _patches["envs._base_task"] = ("BaseTask", _patch_base_task)
     _patches["envs.robot.curobo_planner"] = ("CuroboPlanner", _patch_planner)
     _patches["tacex_uipc.sim.uipc_sim"] = ("UipcSim", _patch_uipc)
-    _patches["envs.utils.actor"] = ("Actor", _patch_actor)
+    _patches["envs.utils.actor"] = ("ActorManager", _patch_actor_module)
 
 if _patches:
     def _audit(event, args):
