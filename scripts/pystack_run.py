@@ -243,20 +243,57 @@ def _patch_uipc(mod):
 
     us.step = step
 
-    # experiment: N0VTLA_UIPC_FRICTION=<ratio> -> UipcSimCfg.contact.default_friction_ratio (TacEx default 0.5)
+    # experiments (TacEx UipcSimCfg overrides):
+    #   N0VTLA_UIPC_FRICTION=<ratio>      contact.default_friction_ratio (default 0.5)
+    #   N0VTLA_UIPC_GRAVITY=<gz>          gravity z (default -9.8)
+    #   N0VTLA_UIPC_NEWTON="velocity_tol=0.001,transrate_tol=0.001,ccd_tol=1.0,max_iter=1024"
+    #   N0VTLA_UIPC_LOG=Warn|Info         libuipc logger level (default Error)
+    #   N0VTLA_UIPC_NOSANITY=1            sanity_check_enable=False
     fr = os.environ.get("N0VTLA_UIPC_FRICTION", "")
-    if fr:
-        orig_init = us.__init__
+    gz = os.environ.get("N0VTLA_UIPC_GRAVITY", "")
+    newton = os.environ.get("N0VTLA_UIPC_NEWTON", "")
+    lvl = os.environ.get("N0VTLA_UIPC_LOG", "")
+    nosan = os.environ.get("N0VTLA_UIPC_NOSANITY", "")
+    orig_init = us.__init__
 
-        def __init__(self, cfg=None, *a, **k):
-            if cfg is not None:
+    def __init__(self, cfg=None, *a, **k):
+        if cfg is not None:
+            if fr:
                 cfg.contact.default_friction_ratio = float(fr)
-                print(f"[N0VTLA] override uipc contact: friction_ratio={cfg.contact.default_friction_ratio} "
-                      f"enable_friction={cfg.contact.enable_friction} d_hat={cfg.contact.d_hat} "
-                      f"eps_velocity={cfg.contact.eps_velocity}", flush=True)
-            orig_init(self, cfg, *a, **k)
+            if gz:
+                cfg.gravity = (0.0, 0.0, float(gz))
+            for kv in filter(None, newton.split(",")):
+                key, val = kv.split("=")
+                setattr(cfg.newton, key.strip(), type(getattr(cfg.newton, key.strip()))(val))
+            if lvl:
+                cfg.logger_level = lvl
+            if nosan:
+                cfg.sanity_check_enable = False
+            n = cfg.newton
+            print(f"[N0VTLA] uipc cfg: dt={cfg.dt:.5f} gravity={cfg.gravity} log={cfg.logger_level} "
+                  f"sanity={cfg.sanity_check_enable}/{cfg.sanity_check_mode} | contact friction_ratio="
+                  f"{cfg.contact.default_friction_ratio} enable_friction={cfg.contact.enable_friction} "
+                  f"d_hat={cfg.contact.d_hat} eps_velocity={cfg.contact.eps_velocity} resistance="
+                  f"{cfg.contact.default_contact_resistance} | newton max_iter={n.max_iter} velocity_tol="
+                  f"{n.velocity_tol} transrate_tol={n.transrate_tol} ccd_tol={n.ccd_tol} "
+                  f"adaptive={n.use_adaptive_tol}", flush=True)
+        orig_init(self, cfg, *a, **k)
 
-        us.__init__ = __init__
+    us.__init__ = __init__
+
+    orig_setup = us.setup_sim
+
+    def setup_sim(self, *a, **k):
+        r = orig_setup(self, *a, **k)
+        try:
+            valid = self.world.is_valid() if hasattr(self.world, "is_valid") else "n/a"
+        except Exception as e:
+            valid = repr(e)
+        print(f"[N0VTLA] uipc setup_sim: world.is_valid={valid} frame={self.world.frame()} "
+              f"objects={[o.cfg.prim_path.split('/')[-1] for o in self.uipc_objects]}", flush=True)
+        return r
+
+    us.setup_sim = setup_sim
 
 
 def _patch_actor_module(mod):
