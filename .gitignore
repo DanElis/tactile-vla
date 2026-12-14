@@ -9,3 +9,6 @@ __pycache__/
 # временные логи до collect_logs.sh
 runs/server.log
 runs/sim.log
+# записи трассировки (N0VTLA_REC): видео и html-просмотрщик коммитим, сырой npz — нет
+!runs/trace/*_rec.mp4
+runs/trace/*.npz

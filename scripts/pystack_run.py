@@ -166,6 +166,194 @@ def _patch_mesh_gen(mod):
                 wrap(owner, attr)
 
 
+# N0VTLA_REC=<every k steps> (needs N0VTLA_TRACE): record the first N0VTLA_REC_MOVES (4) moves of each seed
+#   video: head + wrist camera, both tactile rgb_marker/depth, with step/poses overlay -> <trace>/s<seed>_rec.mp4
+#   3d:    every uipc surface vertex (tube, holder, slot, gel pads ...) -> <trace>/s<seed>_uipc.npz and a
+#          standalone three.js viewer <trace>/s<seed>_uipc.html (scripts/uipc_viewer.py)
+#   N0VTLA_REC_PARTS="video,3d" (default both), N0VTLA_REC_FPS (30)
+_rec_every = int(os.environ.get("N0VTLA_REC", "0") or 0)
+_rec_moves = int(os.environ.get("N0VTLA_REC_MOVES", "4"))
+_rec_parts = set(os.environ.get("N0VTLA_REC_PARTS", "video,3d").split(","))
+_rec = {"seed": None, "frames": [], "pos": [], "meta": [], "tris": None, "labels": None, "names": None,
+        "size": None, "errors": set()}
+
+
+def _u8(a):
+    import numpy as np
+    a = np.asarray(a.cpu().numpy() if hasattr(a, "cpu") else a)
+    if a.ndim == 3 and a.shape[-1] == 1:
+        a = a[..., 0]
+    if a.dtype == np.uint8:
+        return a
+    af = a.astype(np.float32)
+    if a.ndim == 2:  # depth: normalize per frame
+        lo, hi = float(af.min()), float(af.max())
+        return ((af - lo) / ((hi - lo) or 1.0) * 255).astype(np.uint8)
+    return (np.clip(af, 0, 1) * 255).astype(np.uint8) if af.max() <= 1.0 else np.clip(af, 0, 255).astype(np.uint8)
+
+
+def _rec_err(where, e):
+    if where not in _rec["errors"]:
+        _rec["errors"].add(where)
+        print(f"[N0VTLA] rec {where} error (reported once): {e!r}", flush=True)
+
+
+def _rec_meta(task):
+    m = {"step": int(getattr(task, "step_count", -1)), "move": _trace["n"] + 1}
+    try:
+        m["gripper"] = [round(float(x), 5) for x in task._robot_manager.get_gripper_center_pose().tolist()[:7]]
+        m["fingers"] = [round(float(x), 5) for x in task._robot_manager.robot.data.joint_pos[0, -2:].tolist()]
+        m["min_depth"] = [round(float(x), 3) for x in task._tactile_manager.get_min_depth().flatten().tolist()]
+        pr = getattr(task, "prism", None)
+        if pr is not None:
+            m["obj"] = [round(float(x), 5) for x in pr.get_pose().tolist()[:7]]
+    except Exception as e:
+        _rec_err("meta", e)
+    return m
+
+
+def _rec_video_frame(task, meta):
+    import cv2
+    import numpy as np
+    obs = task._get_observations()
+    row1, row2 = [], []
+    for cam in ("head", "wrist"):
+        try:
+            img = _u8(obs["observation"][cam]["rgb"])[..., :3]
+            row1.append(cv2.resize(img, (int(img.shape[1] * 360 / img.shape[0]), 360)))
+        except Exception:
+            pass
+    for kind in ("rgb_marker", "rgb", "depth"):
+        for side in ("left_tactile", "right_tactile"):
+            t = obs.get("tactile", {}).get(side, {})
+            if kind not in t or (kind == "rgb" and "rgb_marker" in t):
+                continue
+            img = _u8(t[kind])
+            img = cv2.cvtColor(img, cv2.COLOR_GRAY2RGB) if img.ndim == 2 else img[..., :3]
+            img = cv2.resize(img, (int(img.shape[1] * 200 / img.shape[0]), 200))
+            cv2.putText(img, f"{side.split('_')[0]} {kind}", (4, 14), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (255, 255, 0), 1)
+            row2.append(img)
+    rows = [np.concatenate(r, axis=1) for r in (row1, row2) if r]
+    w = max(r.shape[1] for r in rows)
+    rows = [np.pad(r, ((0, 0), (0, w - r.shape[1]), (0, 0))) for r in rows]
+    info = np.zeros((44, w, 3), np.uint8)
+    g, o = meta.get("gripper", [0] * 3), meta.get("obj", [0] * 3)
+    cv2.putText(info, f"seed {_rec['seed']} step {meta['step']} move#{meta['move']}  gripper z={g[2]:.4f}  "
+                f"fingers={meta.get('fingers')}  min_depth={meta.get('min_depth')}",
+                (6, 17), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 1)
+    cv2.putText(info, f"obj xyz=({o[0]:.4f}, {o[1]:.4f}, {o[2]:.4f})", (6, 37), cv2.FONT_HERSHEY_SIMPLEX, 0.5,
+                (255, 255, 255), 1)
+    frame = np.concatenate([info] + rows, axis=0)
+    if _rec["size"] is None:
+        _rec["size"] = (frame.shape[1] // 2 * 2, frame.shape[0] // 2 * 2)
+    frame = cv2.resize(frame, _rec["size"])
+    ok, buf = cv2.imencode(".jpg", cv2.cvtColor(frame, cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, 90])
+    _rec["frames"].append(buf)
+
+
+def _rec_geo_frame(task):
+    import numpy as np
+    us = task.uipc_sim
+    surf = us.sio.simplicial_surface(2)
+    pos = np.asarray(surf.positions().view(), dtype=np.float32).reshape(-1, 3)
+    if _rec["tris"] is None:
+        _rec["tris"] = np.asarray(surf.triangles().topo().view()).reshape(-1, 3).astype(np.int32)
+        labels = np.full(len(pos), -1, np.int16)
+        names = []
+        offs = None
+        try:
+            offs = [int(x) for x in np.asarray(us._surf_vertex_offsets).flatten()]
+            for o in us.uipc_objects:
+                oid = int(o.obj_id)
+                names.append(o.cfg.prim_path.split("/")[-1])
+                labels[offs[oid - 1]:offs[oid]] = len(names) - 1
+        except Exception as e:
+            _rec_err("3d labels", e)
+        if (labels < 0).any():
+            names.append("other")
+            labels[labels < 0] = len(names) - 1
+        _rec["labels"], _rec["names"] = labels, names
+        print(f"[N0VTLA] rec 3d: {len(pos)} surface verts, {len(_rec['tris'])} tris, objects "
+              f"{ {n: int((labels == i).sum()) for i, n in enumerate(names)} } offsets={offs}", flush=True)
+    _rec["pos"].append(pos)
+
+
+def _rec_step(task):
+    if not _rec_every or _trace["n"] >= _rec_moves or task.step_count % _rec_every:
+        return
+    meta = _rec_meta(task)
+    _rec["meta"].append(meta)
+    if "video" in _rec_parts:
+        try:
+            _rec_video_frame(task, meta)
+        except Exception as e:
+            _rec_err("video", e)
+    if "3d" in _rec_parts:
+        try:
+            _rec_geo_frame(task)
+        except Exception as e:
+            _rec_err("3d", e)
+
+
+def _rec_save():
+    import json
+    import time
+    if not _rec["meta"]:
+        return
+    t0 = time.time()
+    base = os.path.join(_trace_dir, f"s{_rec['seed']}")
+    os.makedirs(_trace_dir, exist_ok=True)
+    out = []
+    if _rec["frames"]:
+        try:
+            import cv2
+            fps = float(os.environ.get("N0VTLA_REC_FPS", "30"))
+            for codec in ("avc1", "mp4v"):
+                vw = cv2.VideoWriter(base + "_rec.mp4", cv2.VideoWriter_fourcc(*codec), fps, _rec["size"])
+                if vw.isOpened():
+                    break
+            for buf in _rec["frames"]:
+                vw.write(cv2.imdecode(buf, cv2.IMREAD_COLOR))
+            vw.release()
+            out.append(f"{base}_rec.mp4 ({len(_rec['frames'])} frames, {codec}, "
+                       f"{os.path.getsize(base + '_rec.mp4') / 1e6:.1f} MB)")
+        except Exception as e:
+            _rec_err("video save", e)
+    if _rec["pos"]:
+        try:
+            import numpy as np
+            P = np.stack(_rec["pos"])
+            lo = P.reshape(-1, 3).min(0)
+            scale = np.maximum(P.reshape(-1, 3).max(0) - lo, 1e-6) / 65000.0
+            q = (np.round((P - lo) / scale) - 32500).astype(np.int16)
+            np.savez_compressed(base + "_uipc.npz", q=q, lo=lo, scale=scale, tris=_rec["tris"],
+                                labels=_rec["labels"], names=np.array(_rec["names"]),
+                                meta=np.array(json.dumps(_rec["meta"][:len(P)])), seed=str(_rec["seed"]))
+            out.append(f"{base}_uipc.npz ({P.shape[0]} frames x {P.shape[1]} verts, "
+                       f"{os.path.getsize(base + '_uipc.npz') / 1e6:.1f} MB)")
+            import importlib.util
+            spec = importlib.util.spec_from_file_location(
+                "uipc_viewer", os.path.join(os.path.dirname(os.path.abspath(__file__)), "uipc_viewer.py"))
+            viewer = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(viewer)
+            viewer.build(base + "_uipc.npz", base + "_uipc.html")
+            out.append(f"{base}_uipc.html ({os.path.getsize(base + '_uipc.html') / 1e6:.1f} MB)")
+        except Exception as e:
+            _rec_err("3d save", e)
+    print(f"[N0VTLA] rec saved in {time.time() - t0:.1f}s: {'; '.join(out)}", flush=True)
+
+
+def _rec_reset(seed):
+    if _rec_every and _rec["seed"] is not None:
+        _rec_save()
+    _rec.update(seed=seed, frames=[], pos=[], meta=[], size=None)
+
+
+if _rec_every and _trace_dir:
+    import atexit
+    atexit.register(lambda: _rec_save() if _rec["meta"] else None)
+
+
 def _patch_base_task(mod):
     bt = mod.BaseTask
     orig_move, orig_reset = bt.move, bt.reset
@@ -173,11 +361,14 @@ def _patch_base_task(mod):
     def reset(self, *a, **k):
         _trace["seed"] = k.get("seed", a[0] if a else None)
         _trace["n"] = 0
+        _rec_reset(_trace["seed"])
         return orig_reset(self, *a, **k)
 
     def move(self, *a, **k):
         r = orig_move(self, *a, **k)
         _trace["n"] += 1
+        if _rec_every and _trace["n"] <= _rec_moves:
+            _rec_save()  # after every recorded move: a crash/timeout later still leaves usable files
         tag = f"s{_trace['seed']}_m{_trace['n']:02d}"
         try:
             msg = (f"[N0VTLA] trace {tag} move ok={r} plan_success={self.plan_success} "
@@ -246,6 +437,7 @@ def _patch_base_task(mod):
 
     def _step(self, *a, **k):
         r = orig_step(self, *a, **k)
+        _rec_step(self)
         # moves 1-2 of the expert = approach+grasp and lift: sample prism / gripper / tactile per step
         if os.environ.get("N0VTLA_GEOM") and not _trace.get("geom_done"):
             _trace["geom_done"] = True
