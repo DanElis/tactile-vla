@@ -354,6 +354,7 @@ def _patch_uipc(mod):
     lvl = os.environ.get("N0VTLA_UIPC_LOG", "")
     nosan = os.environ.get("N0VTLA_UIPC_NOSANITY", "")
     linsys = os.environ.get("N0VTLA_UIPC_LINSYS", "")  # e.g. "tol_rate=1e-6"
+    contact = os.environ.get("N0VTLA_UIPC_CONTACT", "")  # e.g. "d_hat=0.0002,eps_velocity=0.01"
     orig_init = us.__init__
 
     def __init__(self, cfg=None, *a, **k):
@@ -369,6 +370,10 @@ def _patch_uipc(mod):
                 cfg.logger_level = lvl
             if nosan:
                 cfg.sanity_check_enable = False
+            for kv in filter(None, contact.split(",")):
+                key, val = kv.split("=")
+                cur = getattr(cfg.contact, key.strip())
+                setattr(cfg.contact, key.strip(), (val.strip().lower() in ("1", "true")) if isinstance(cur, bool) else type(cur)(val))
             for kv in filter(None, linsys.split(",")):
                 key, val = kv.split("=")
                 setattr(cfg.linear_system, key.strip(), type(getattr(cfg.linear_system, key.strip()))(val))
