@@ -81,6 +81,91 @@ def _fmt(pose):
         return repr(pose)[:80]
 
 
+def _geom_profile(task):
+    # N0VTLA_GEOM=1: radial profile of the tube and its holder hole from the uipc surface vertices
+    # (Actor.vertices, world frame). Tube r_max per 5 mm z-slice vs hole r_min per slice: if the hole
+    # is narrower than the tube anywhere, the tube is wedged (exp4: falling tube stops at z=0.039).
+    import numpy as np
+    acts = {n: v for n, v in vars(task).items() if not n.startswith("_") and hasattr(v, "vertices")}
+    pr = acts.get("prism")
+    if pr is None:
+        print(f"[N0VTLA] geom: no prism among {list(acts)}", flush=True)
+        return
+    def pts(a):
+        v = a.vertices
+        return np.asarray(v.cpu().numpy() if hasattr(v, "cpu") else v, dtype=np.float64).reshape(-1, 3)
+    P = pts(pr)
+    c = P[:, :2].mean(0)
+    for n, a in acts.items():
+        try:
+            V = pts(a)
+            print(f"[N0VTLA] geom {n}: nverts={len(V)} bbox_min={np.round(V.min(0), 4).tolist()} "
+                  f"bbox_max={np.round(V.max(0), 4).tolist()}", flush=True)
+        except Exception as e:
+            print(f"[N0VTLA] geom {n}: error {e!r}", flush=True)
+    rp = np.linalg.norm(P[:, :2] - c, axis=1)
+    print(f"[N0VTLA] geom axis=({c[0]:.4f},{c[1]:.4f}) tube r_max={rp.max()*1e3:.2f}mm z=[{P[:,2].min():.4f},{P[:,2].max():.4f}]", flush=True)
+    zs = np.arange(np.floor(P[:, 2].min() * 200) / 200, P[:, 2].max() + 0.005, 0.005)
+    tube = []
+    for z in zs:
+        m = (P[:, 2] >= z) & (P[:, 2] < z + 0.005)
+        tube.append(f"{z*1e3:.0f}:{rp[m].max()*1e3:.2f}" if m.any() else f"{z*1e3:.0f}:-")
+    print(f"[N0VTLA] geom tube r_max by z[mm]: {' '.join(tube)}", flush=True)
+    for n, a in acts.items():
+        if n == "prism":
+            continue
+        V = pts(a)
+        r = np.linalg.norm(V[:, :2] - c, axis=1)
+        near = r < 0.03
+        if not near.any():
+            continue
+        zz = np.arange(np.floor(V[near, 2].min() * 200) / 200, V[near, 2].max() + 0.005, 0.005)
+        hole = []
+        for z in zz:
+            m = near & (V[:, 2] >= z) & (V[:, 2] < z + 0.005)
+            hole.append(f"{z*1e3:.0f}:{r[m].min()*1e3:.2f}" if m.any() else f"{z*1e3:.0f}:-")
+        print(f"[N0VTLA] geom {n} r_min(<30mm) by z[mm]: {' '.join(hole)}", flush=True)
+
+
+def _patch_mesh_gen(mod):
+    # log every runtime tetrahedralization (wildmeshing) with input vs output bbox
+    try:
+        from importlib.metadata import version
+        wv = version("wildmeshing")
+    except Exception as e:
+        wv = repr(e)
+    print(f"[N0VTLA] wildmeshing version {wv}", flush=True)
+    import numpy as np
+
+    def _desc(x):
+        try:
+            a = np.asarray(x.cpu().numpy() if hasattr(x, "cpu") else x)
+            if a.ndim == 2 and a.shape[1] == 3 and a.dtype.kind == "f":
+                return f"{a.shape} min={np.round(a.min(0), 4).tolist()} max={np.round(a.max(0), 4).tolist()}"
+            return f"{a.shape} {a.dtype}"
+        except Exception:
+            return type(x).__name__
+
+    def wrap(owner, attr):
+        orig = getattr(owner, attr)
+
+        def f(*a, **k):
+            args = [x for x in a if not isinstance(x, mod.MeshGenerator)] if hasattr(mod, "MeshGenerator") else list(a)
+            ins = " | ".join(str(getattr(x, "GetPath", lambda: None)() or _desc(x)) for x in args)
+            r = orig(*a, **k)
+            outs = " | ".join(_desc(x) for x in (r if isinstance(r, (tuple, list)) else [r]))
+            print(f"[N0VTLA] meshgen {attr}: in {ins} -> out {outs}", flush=True)
+            return r
+        setattr(owner, attr, f)
+
+    for owner in (getattr(mod, "MeshGenerator", None), mod):
+        if owner is None:
+            continue
+        for attr in ("generate_tet_mesh_for_prim", "compute_tet_mesh"):
+            if attr in vars(owner):
+                wrap(owner, attr)
+
+
 def _patch_base_task(mod):
     bt = mod.BaseTask
     orig_move, orig_reset = bt.move, bt.reset
@@ -162,6 +247,12 @@ def _patch_base_task(mod):
     def _step(self, *a, **k):
         r = orig_step(self, *a, **k)
         # moves 1-2 of the expert = approach+grasp and lift: sample prism / gripper / tactile per step
+        if os.environ.get("N0VTLA_GEOM") and not _trace.get("geom_done"):
+            _trace["geom_done"] = True
+            try:
+                _geom_profile(self)
+            except Exception as e:
+                print(f"[N0VTLA] geom error: {e!r}", flush=True)
         if _trace["n"] < int(os.environ.get("N0VTLA_TRACE_MOVES", "2")) and self.step_count % every == 0:
             try:
                 pr = getattr(self, "prism", None) or next(
@@ -380,6 +471,7 @@ if _trace_dir:
     _patches["envs.robot.curobo_planner"] = ("CuroboPlanner", _patch_planner)
     _patches["tacex_uipc.sim.uipc_sim"] = ("UipcSim", _patch_uipc)
     _patches["envs.utils.actor"] = ("ActorManager", _patch_actor_module)
+    _patches["tacex_uipc.utils.mesh_gen"] = ("MeshGenerator", _patch_mesh_gen)
 
 if _patches:
     def _audit(event, args):
