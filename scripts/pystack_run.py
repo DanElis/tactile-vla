@@ -254,6 +254,7 @@ def _patch_uipc(mod):
     newton = os.environ.get("N0VTLA_UIPC_NEWTON", "")
     lvl = os.environ.get("N0VTLA_UIPC_LOG", "")
     nosan = os.environ.get("N0VTLA_UIPC_NOSANITY", "")
+    linsys = os.environ.get("N0VTLA_UIPC_LINSYS", "")  # e.g. "tol_rate=1e-6"
     orig_init = us.__init__
 
     def __init__(self, cfg=None, *a, **k):
@@ -269,6 +270,9 @@ def _patch_uipc(mod):
                 cfg.logger_level = lvl
             if nosan:
                 cfg.sanity_check_enable = False
+            for kv in filter(None, linsys.split(",")):
+                key, val = kv.split("=")
+                setattr(cfg.linear_system, key.strip(), type(getattr(cfg.linear_system, key.strip()))(val))
             n = cfg.newton
             print(f"[N0VTLA] uipc cfg: dt={cfg.dt:.5f} gravity={cfg.gravity} log={cfg.logger_level} "
                   f"sanity={cfg.sanity_check_enable}/{cfg.sanity_check_mode} | contact friction_ratio="
@@ -276,7 +280,8 @@ def _patch_uipc(mod):
                   f"d_hat={cfg.contact.d_hat} eps_velocity={cfg.contact.eps_velocity} resistance="
                   f"{cfg.contact.default_contact_resistance} | newton max_iter={n.max_iter} velocity_tol="
                   f"{n.velocity_tol} transrate_tol={n.transrate_tol} ccd_tol={n.ccd_tol} "
-                  f"adaptive={n.use_adaptive_tol}", flush=True)
+                  f"adaptive={n.use_adaptive_tol} | linsys solver={cfg.linear_system.solver} "
+                  f"tol_rate={cfg.linear_system.tol_rate}", flush=True)
         orig_init(self, cfg, *a, **k)
 
     us.__init__ = __init__
@@ -301,10 +306,13 @@ def _patch_actor_module(mod):
     # experiment: N0VTLA_LIFT_OBJ="prism:0.03" spawns that actor 3 cm higher. If the tube then just
     # hangs in the air, uipc does not simulate it dynamically at all; if it drops into the base,
     # dynamics work and the grasp problem is friction/jamming.
+    # N0VTLA_OBJ_DENSITY="prism:1000" overrides the actor's density (insert_hole uses 10 for the tube)
     spec = os.environ.get("N0VTLA_LIFT_OBJ", "")
-    if not spec:
+    dspec = os.environ.get("N0VTLA_OBJ_DENSITY", "")
+    if not spec and not dspec:
         return
     lifts = {n: float(dz) for n, dz in (x.split(":") for x in spec.split(",") if ":" in x)}
+    dens = {n: float(d) for n, d in (x.split(":") for x in dspec.split(",") if ":" in x)}
     am = mod.ActorManager
     orig = am.add_from_usd_file
 
@@ -312,6 +320,9 @@ def _patch_actor_module(mod):
         if name in lifts:
             pose = pose.add_bias([0, 0, lifts[name]])
             print(f"[N0VTLA] override spawn {name}: +{lifts[name]} m -> {_fmt(pose)}", flush=True)
+        if name in dens:
+            print(f"[N0VTLA] override density {name}: {k.get('density')} -> {dens[name]}", flush=True)
+            k["density"] = dens[name]
         return orig(self, name, asset_path, pose, *a, **k)
 
     am.add_from_usd_file = add_from_usd_file
