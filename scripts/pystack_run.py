@@ -203,6 +203,9 @@ def _patch_planner(mod):
 _anim = {}  # actor name -> {"calls": n, "status": last next_status seen, "constrained": is_constrained after call}
 
 
+_no_soft_constraint = set(filter(None, os.environ.get("N0VTLA_NO_SOFTCONSTRAINT", "").split(",")))
+
+
 def _patch_actor(mod):
     # Actor._set_pose_animate is the uipc animator callback: next_status 'set' pins the body to a pose
     # (is_constrained=1), 'unset' (remove_animate after reset) frees it. Record what it really does.
@@ -212,7 +215,12 @@ def _patch_actor(mod):
     def _set_pose_animate(self, info):
         name = getattr(getattr(self, "cfg", None), "name", "?")
         st = self.next_status
-        r = orig(self, info)
+        if name in _no_soft_constraint:
+            # no SoftTransformConstraint attributes on this body: the original callback would fail on 'unset'
+            self.next_status = None
+            r = None
+        else:
+            r = orig(self, info)
         rec = _anim.setdefault(name, {"calls": 0, "status": None, "constrained": None})
         rec["calls"] += 1
         if st is not None:
@@ -303,6 +311,37 @@ def _patch_uipc(mod):
 
 def _patch_actor_module(mod):
     _patch_actor(mod)
+    # experiment: the soft constraint UniVTAC attaches to every actor (Actor.__init__).
+    #   N0VTLA_NO_SOFTCONSTRAINT="prism"     do not apply it to these actors (set_pose then can't move them)
+    #   N0VTLA_CONSTRAINT_RATIO="prism:0.01" strength ratio instead of ActorCfg default 100
+    nosc = set(filter(None, os.environ.get("N0VTLA_NO_SOFTCONSTRAINT", "").split(",")))
+    ratios = {n: float(r) for n, r in (x.split(":") for x in os.environ.get("N0VTLA_CONSTRAINT_RATIO", "").split(",")
+                                       if ":" in x)}
+    if nosc or ratios:
+        act = mod.Actor
+        orig_ainit = act.__init__
+
+        class _NoConstraint:
+            def apply_to(self, *a, **k):
+                pass
+
+        def __init__(self, task, cfg, *a, **k):
+            name = cfg.name
+            if name in ratios:
+                print(f"[N0VTLA] override constraint_strength_ratio {name}: "
+                      f"{cfg.constraint_strength_ratio} -> {ratios[name]}", flush=True)
+                cfg.constraint_strength_ratio = ratios[name]
+            if name in nosc:
+                saved = (mod.SoftTransformConstraint, mod.SoftPositionConstraint)
+                mod.SoftTransformConstraint = mod.SoftPositionConstraint = _NoConstraint
+                print(f"[N0VTLA] override soft constraint {name}: not applied", flush=True)
+                try:
+                    return orig_ainit(self, task, cfg, *a, **k)
+                finally:
+                    mod.SoftTransformConstraint, mod.SoftPositionConstraint = saved
+            return orig_ainit(self, task, cfg, *a, **k)
+
+        act.__init__ = __init__
     # experiment: N0VTLA_LIFT_OBJ="prism:0.03" spawns that actor 3 cm higher. If the tube then just
     # hangs in the air, uipc does not simulate it dynamically at all; if it drops into the base,
     # dynamics work and the grasp problem is friction/jamming.
