@@ -345,19 +345,22 @@ def _patch_actor_module(mod):
     # experiment: N0VTLA_LIFT_OBJ="prism:0.03" spawns that actor 3 cm higher. If the tube then just
     # hangs in the air, uipc does not simulate it dynamically at all; if it drops into the base,
     # dynamics work and the grasp problem is friction/jamming.
+    # N0VTLA_SHIFT_OBJ="prism:0/0.1/0.03" spawns it shifted by dx/dy/dz (e.g. beside its holder)
     # N0VTLA_OBJ_DENSITY="prism:1000" overrides the actor's density (insert_hole uses 10 for the tube)
     spec = os.environ.get("N0VTLA_LIFT_OBJ", "")
+    sspec = os.environ.get("N0VTLA_SHIFT_OBJ", "")
     dspec = os.environ.get("N0VTLA_OBJ_DENSITY", "")
-    if not spec and not dspec:
+    if not spec and not dspec and not sspec:
         return
-    lifts = {n: float(dz) for n, dz in (x.split(":") for x in spec.split(",") if ":" in x)}
+    lifts = {n: [0.0, 0.0, float(dz)] for n, dz in (x.split(":") for x in spec.split(",") if ":" in x)}
+    lifts |= {n: [float(c) for c in d.split("/")] for n, d in (x.split(":") for x in sspec.split(",") if ":" in x)}
     dens = {n: float(d) for n, d in (x.split(":") for x in dspec.split(",") if ":" in x)}
     am = mod.ActorManager
     orig = am.add_from_usd_file
 
     def add_from_usd_file(self, name, asset_path, pose, *a, **k):
         if name in lifts:
-            pose = pose.add_bias([0, 0, lifts[name]])
+            pose = pose.add_bias(lifts[name])
             print(f"[N0VTLA] override spawn {name}: +{lifts[name]} m -> {_fmt(pose)}", flush=True)
         if name in dens:
             print(f"[N0VTLA] override density {name}: {k.get('density')} -> {dens[name]}", flush=True)
