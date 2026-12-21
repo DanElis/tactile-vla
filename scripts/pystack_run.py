@@ -378,6 +378,9 @@ def _patch_attachments(mod):
     # (_is_initialized=False): the data appears in _initialize_impl, aims are produced by _compute_aim_positions.
     import numpy as np
     cls = mod.UipcIsaacAttachments
+    _raw = {}
+    # N0VTLA_ATTACH_RADIUS=<m>: experiment, replace attachment_points_radius passed to compute_attachment_data
+    _att_radius = float(os.environ.get("N0VTLA_ATTACH_RADIUS", "0") or 0)
 
     def _np(v):
         try:
@@ -427,8 +430,12 @@ def _patch_attachments(mod):
         if isinstance(raw, (staticmethod, classmethod)):
             # e.g. compute_attachment_data is a staticmethod: keep its signature, log without self
             kind, fn = type(raw), raw.__func__
+            _raw[name] = fn
 
             def ws(*a, **k):
+                if name == "compute_attachment_data" and _att_radius and len(a) >= 4:
+                    print(f"[N0VTLA] attach override radius {a[3]} -> {_att_radius}", flush=True)
+                    a = (*a[:3], _att_radius, *a[4:])
                 r = fn(*a, **k)
                 try:
                     fn_after(None, r, a[1:] if kind is classmethod else a, k)
@@ -457,10 +464,65 @@ def _patch_attachments(mod):
                                                       "isaac_rigid_prim_path", "compute_attachment_data")}
         print(f"[N0VTLA] attach init #{len(_att)}: cfg={cf}", flush=True)
 
+    def _usd_bbox(path_re, verts):
+        # world bbox of the finger case prims from USD (all purposes: collision meshes are often guide/invisible)
+        import re
+        import omni.usd
+        from pxr import Usd, UsdGeom
+        stage = omni.usd.get_context().get_stage()
+        rx = re.compile(path_re.replace("env_.*", "env_0"))
+        cache = UsdGeom.BBoxCache(Usd.TimeCode.Default(), [UsdGeom.Tokens.default_, UsdGeom.Tokens.proxy,
+                                                          UsdGeom.Tokens.guide, UsdGeom.Tokens.render])
+        v = _np(verts).reshape(-1, 3)
+        for prim in stage.Traverse():
+            ps = str(prim.GetPath())
+            if not rx.fullmatch(ps):
+                continue
+            rng = cache.ComputeWorldBound(prim).ComputeAlignedRange()
+            lo, hi = np.array(rng.GetMin()), np.array(rng.GetMax())
+            d = np.linalg.norm(np.maximum(0, np.maximum(lo - v, v - hi)), axis=1)
+            xf = UsdGeom.Xformable(prim).ComputeLocalToWorldTransform(Usd.TimeCode.Default()).ExtractTranslation()
+            print(f"[N0VTLA] attach usd {ps}: xform_t={np.round(np.array(xf), 4).tolist()} bbox min={np.round(lo, 4).tolist()} "
+                  f"max={np.round(hi, 4).tolist()} | gel->bbox dist min={d.min():.4f} max={d.max():.4f} inside={int((d == 0).sum())}",
+                  flush=True)
+            kids = [c for c in Usd.PrimRange(prim) if c.GetTypeName() == "Mesh" or c.HasAPI(__import__("pxr").UsdPhysics.CollisionAPI)]
+            for c in kids[:8]:
+                rr = cache.ComputeWorldBound(c).ComputeAlignedRange()
+                print(f"[N0VTLA] attach usd   {c.GetPath()} [{c.GetTypeName()}] min={np.round(np.array(rr.GetMin()), 4).tolist()} "
+                      f"max={np.round(np.array(rr.GetMax()), 4).tolist()}", flush=True)
+        # gel pad prims as authored in USD
+        for prim in stage.Traverse():
+            ps = str(prim.GetPath())
+            if "env_0" in ps and "gel" in ps.lower() and "case" not in ps.lower() and prim.GetTypeName() in ("Mesh", "TetrahedralMesh", "Xform"):
+                rr = cache.ComputeWorldBound(prim).ComputeAlignedRange()
+                if not rr.IsEmpty():
+                    print(f"[N0VTLA] attach usd gel {ps} [{prim.GetTypeName()}] min={np.round(np.array(rr.GetMin()), 4).tolist()} "
+                          f"max={np.round(np.array(rr.GetMax()), 4).tolist()}", flush=True)
+
+    _seen = set()
+
     def after_compute(self, r, a, k):
         print(f"[N0VTLA] attach compute_attachment_data {_tag(self)}: args=[{', '.join(_shape(x) for x in a)}] "
               f"kw={ {kk: _shape(vv) for kk, vv in k.items()} } -> {_shape(r)}"
               + (f" items=[{', '.join(_shape(x) for x in r)}]" if isinstance(r, (list, tuple)) else ""), flush=True)
+        if len(a) < 4 or not isinstance(a[0], str) or a[0] in _seen:
+            return
+        _seen.add(a[0])
+        print(f"[N0VTLA] attach gel verts {a[0].rsplit('/', 1)[-1]}: {_bbox(a[1])}", flush=True)
+        try:
+            _usd_bbox(a[0], a[1])
+        except Exception as e:
+            print(f"[N0VTLA] attach usd log error: {e!r}", flush=True)
+        fn = _raw.get("compute_attachment_data")
+        if fn is not None:  # how far are the pad vertices from the case collision: count found at growing radius
+            out = []
+            for rad in (0.001, 0.002, 0.005, 0.01, 0.02, 0.05):
+                try:
+                    rr = fn(a[0], a[1], a[2], rad, *a[4:], **k)
+                    out.append(f"{rad * 1000:g}mm:{len(rr[0]) if isinstance(rr, (list, tuple)) else _shape(rr)}")
+                except Exception as e:
+                    out.append(f"{rad * 1000:g}mm:err {e!r}"[:120])
+            print(f"[N0VTLA] attach radius sweep {a[0].rsplit('/', 1)[-1]}: " + " ".join(out), flush=True)
 
     def after_aim(self, r, a, k):
         c = getattr(self, "_n0_aim", 0) + 1
