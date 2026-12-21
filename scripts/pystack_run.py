@@ -8,6 +8,7 @@ stack to a file every PYSTACK_EVERY seconds, even while the main thread is busy 
     PYSTACK_FILE=runs/pystack.log PYSTACK_EVERY=120 python scripts/pystack_run.py scripts/collect_data.py <args...>
 """
 import faulthandler
+import inspect
 import os
 import runpy
 import signal
@@ -421,6 +422,22 @@ def _patch_attachments(mod):
     def wrap(name, fn_after):
         if not hasattr(cls, name):
             print(f"[N0VTLA] attach: no {name}", flush=True)
+            return
+        raw = inspect.getattr_static(cls, name)
+        if isinstance(raw, (staticmethod, classmethod)):
+            # e.g. compute_attachment_data is a staticmethod: keep its signature, log without self
+            kind, fn = type(raw), raw.__func__
+
+            def ws(*a, **k):
+                r = fn(*a, **k)
+                try:
+                    fn_after(None, r, a[1:] if kind is classmethod else a, k)
+                except Exception as e:
+                    print(f"[N0VTLA] attach {name} log error: {e!r}", flush=True)
+                return r
+
+            setattr(cls, name, kind(ws))
+            print(f"[N0VTLA] attach: {name} is {kind.__name__}", flush=True)
             return
         orig = getattr(cls, name)
 
