@@ -31,6 +31,7 @@
 Проверен только против mock-сервера в чате; на реальном симуляторе — ещё нет. Ключи наблюдения и `from .._base_policy import BasePolicy` взяты из чтения кода UniVTAC в чате — первым делом сверить по логу структуры наблюдения.
 
 ## Открытые вопросы / риски
+- **Обязательные флаги для UniVTAC с GelSight Mini** (через `scripts/pystack_run.py`, т.е. smoke_univtac.sh): `N0VTLA_SCENE_QUERY=1 N0VTLA_ATTACH_SNAP=1 N0VTLA_UIPC_CONTACT=d_hat=0.0002`. Без них гелевые подушки не прикреплены к пальцам (падают на стол), захват ничего не поднимает, тактиль — артефакт. С ними эксперт insert_hole успешен (2026-12-21, JOURNAL). Для eval политики эти патчи тоже нужны — eval_policy.py запускать через pystack_run.py.
 - **Тип тактильного кадра** в обучении не задокументирован. По умолчанию `rgb_marker` (как у бейзлайнов UniVTAC). Если успех сильно ниже статьи — `rgb`.
 - **GPU**: официально нужны RT-ядра (RTX 4090 / A6000 / L4 / L40S). На нашей A100 (драйвер 550) Vulkan отдаёт ray tracing-расширения и создаёт устройство — пробуем; обязательно `source scripts/univtac_env.sh` (дубль Vulkan ICD в ~/.local/share). Ход проверки — в `docs/JOURNAL.md`. Модель + симулятор ~24 ГБ+, при OOM развести на две карты.
 - **Headless обязателен**: без него Kit грузит GUI-experience и на Play виснет в `omni.usdphysicsui` (100% CPU в `SimulationContext.play()`). `scripts/univtac_env.sh` ставит `HEADLESS=1` (Isaac Lab читает его из окружения). `collect_data.py` сам headless не включает (только при `render_frequency: 0`).
