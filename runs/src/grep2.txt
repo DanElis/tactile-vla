@@ -1,0 +1,14 @@
+./envs/_base_task.py:161:    reset_time_limit: float = 120.0  # in seconds
+./envs/_base_task.py:376:        if total_cost > self.cfg.reset_time_limit:
+./envs/_base_task.py:378:                f'Timeout: reset exceed time limit of {self.cfg.reset_time_limit} s, cost {total_cost} s.'
+./envs/_base_task.py:392:                if reset_test_cost > self.cfg.reset_time_limit:
+./envs/_base_task.py:394:                        f'Timeout: reset exceed time limit of {self.cfg.reset_time_limit} s, cost {reset_test_cost} s.'
+./envs/_base_task.py:408:                if reset_test_cost > self.cfg.reset_time_limit:
+./envs/_base_task.py:410:                        f'Timeout: reset exceed time limit of {self.cfg.reset_time_limit} s, cost {reset_test_cost} s.'
+./envs/_base_task.py:419:            if reset_test_cost > self.cfg.reset_time_limit:
+./envs/_base_task.py:421:                    f'Timeout: reset exceed time limit of {self.cfg.reset_time_limit} s, cost {reset_test_cost} s.'
+--- tet_att_indices в ассетах:
+third_party/TacEx/source/tacex_assets/tacex_assets/data/Sensors/GF225/GF225Gelpad.usda
+third_party/TacEx/source/tacex_assets/tacex_assets/data/Sensors/XenseWS/XenseGelpad.usda
+third_party/TacEx/source/tacex_assets/tacex_assets/data/Robots/Franka/GF225/GF225Gelpad.usda
+third_party/TacEx/source/tacex_assets/tacex_assets/data/Robots/Franka/XenseWS/XenseGelpad.usda
