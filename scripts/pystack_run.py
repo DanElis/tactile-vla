@@ -354,6 +354,72 @@ if _rec_every and _trace_dir:
     atexit.register(lambda: _rec_save() if _rec["meta"] else None)
 
 
+_att = []  # UipcIsaacAttachments instances (gel pad <-> finger)
+
+
+def _shape(v):
+    try:
+        if hasattr(v, "shape"):
+            return f"{type(v).__name__}{tuple(v.shape)}"
+        if isinstance(v, (list, tuple)):
+            return f"{type(v).__name__}[{len(v)}]"
+        if isinstance(v, (int, float, str, bool)) or v is None:
+            return repr(v)[:80]
+    except Exception:
+        pass
+    return type(v).__name__
+
+
+def _patch_attachments(mod):
+    # gel pads are uipc FEM bodies held on the fingers only by these attachments: tet vertices within
+    # attachment_points_radius of the finger collision mesh at construction time are pinned
+    # (SoftPositionConstraint) to aim positions that follow the finger pose. Zero vertices = falling pad.
+    cls = mod.UipcIsaacAttachments
+    orig_init = cls.__init__
+
+    def __init__(self, *a, **k):
+        r = orig_init(self, *a, **k)
+        _att.append(self)
+        try:
+            cfg = getattr(self, "cfg", None)
+            cf = {f: getattr(cfg, f, None) for f in ("attachment_points_radius", "constraint_strength_ratio", "body_name",
+                                                     "isaac_rigid_prim_path", "compute_attachment_data")}
+            idx = getattr(self, "attachment_points_idx", None)
+            n = len(idx) if idx is not None else None
+            print(f"[N0VTLA] attach init #{len(_att)}: cfg={cf} n_points={n}", flush=True)
+            print(f"[N0VTLA] attach init #{len(_att)} attrs: " +
+                  ", ".join(f"{kk}={_shape(vv)}" for kk, vv in vars(self).items() if not kk.startswith("__"))[:1500], flush=True)
+        except Exception as e:
+            print(f"[N0VTLA] attach init log error: {e!r}", flush=True)
+        return r
+
+    cls.__init__ = __init__
+
+    if hasattr(cls, "animate_tet"):
+        orig_anim = cls.animate_tet
+
+        def animate_tet(self, *a, **k):
+            c = getattr(self, "_n0_calls", 0) + 1
+            self._n0_calls = c
+            if c in (1, 2, 10, 100) or c % 500 == 0:
+                try:
+                    import numpy as np
+                    ap = getattr(self, "aim_positions", None)
+                    ap = np.asarray(ap.cpu().numpy() if hasattr(ap, "cpu") else ap) if ap is not None else None
+                    desc = f"aim n={0 if ap is None else len(ap)}"
+                    if ap is not None and len(ap):
+                        ap = ap.reshape(-1, 3)
+                        desc += f" mean={np.round(ap.mean(0), 4).tolist()}"
+                    print(f"[N0VTLA] attach animate call {c} ({id(self) % 10000}): {desc}", flush=True)
+                except Exception as e:
+                    print(f"[N0VTLA] attach animate log error: {e!r}", flush=True)
+            return orig_anim(self, *a, **k)
+
+        cls.animate_tet = animate_tet
+    else:
+        print(f"[N0VTLA] attach: no animate_tet, methods={[m for m in vars(cls) if not m.startswith('__')]}", flush=True)
+
+
 def _patch_base_task(mod):
     bt = mod.BaseTask
     orig_move, orig_reset = bt.move, bt.reset
@@ -669,6 +735,7 @@ if _trace_dir:
     _patches["tacex_uipc.sim.uipc_sim"] = ("UipcSim", _patch_uipc)
     _patches["envs.utils.actor"] = ("ActorManager", _patch_actor_module)
     _patches["tacex_uipc.utils.mesh_gen"] = ("MeshGenerator", _patch_mesh_gen)
+    _patches["tacex_uipc.sim.uipc_attachments"] = ("UipcIsaacAttachments", _patch_attachments)
 
 if _patches:
     def _audit(event, args):
