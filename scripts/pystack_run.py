@@ -387,6 +387,50 @@ def _patch_attachments(mod):
     _raw = {}
     # N0VTLA_ATTACH_RADIUS=<m>: experiment, replace attachment_points_radius passed to compute_attachment_data
     _att_radius = float(os.environ.get("N0VTLA_ATTACH_RADIUS", "0") or 0)
+    # N0VTLA_ATTACH_SNAP=1: the pad is created at the finger pose of the robot's USD (zero) configuration, while the
+    # first aim positions are already at the reset pose (~0.75 m away): the soft constraint then drags 83 vertices
+    # across the scene and uipc takes ~25 s/step. Instead rigidly move the whole pad onto the aims (Kabsch on the
+    # attached vertices) at the first aim computation, and again whenever the aims jump by > N0VTLA_ATTACH_SNAP_DIST (m).
+    _snap = os.environ.get("N0VTLA_ATTACH_SNAP", "") == "1"
+    _snap_dist = float(os.environ.get("N0VTLA_ATTACH_SNAP_DIST", "0.01") or 0.01)
+
+    def _kabsch(src, dst):
+        cs, cd = src.mean(0), dst.mean(0)
+        u, _, vt = np.linalg.svd((src - cs).T @ (dst - cd))
+        d = np.sign(np.linalg.det(vt.T @ u.T))
+        rot = vt.T @ np.diag([1.0, 1.0, d]) @ u.T
+        return rot, cd - cs @ rot.T
+
+    def _snap_pad(self, src_all, src_att, dst_att, why):
+        import torch
+        rot, t = _kabsch(src_att, dst_att)
+        new = src_all @ rot.T + t
+        res = np.abs(src_att @ rot.T + t - dst_att).max()
+        uo = self.uipc_object
+        dev = getattr(uo, "device", None) or "cpu"
+        uo.write_vertex_positions_to_sim(torch.tensor(new, dtype=torch.float64, device=dev))
+        print(f"[N0VTLA] attach snap {_tag(self)} ({why}): moved {len(new)} verts by "
+              f"{np.linalg.norm(t + src_all.mean(0) @ rot.T - src_all.mean(0)):.4f} m, fit residual {res * 1000:.3f} mm, "
+              f"pad now {_bbox(new)}", flush=True)
+
+    def _maybe_snap(self, aim):
+        idx = list(getattr(self, "attachment_points_idx", []) or [])
+        if not idx or aim is None or len(aim) != len(idx):
+            return
+        aim = np.asarray(aim, dtype=float).reshape(-1, 3)
+        prev = getattr(self, "_n0_prev_aim", None)
+        self._n0_prev_aim = aim.copy()
+        if prev is None:
+            src_all = _np(self.uipc_object.init_vertex_pos).reshape(-1, 3)
+            if np.abs(src_all[idx] - aim).max() > _snap_dist:
+                _snap_pad(self, src_all, src_all[idx], aim, "first aim")
+        elif np.abs(aim - prev).max() > _snap_dist:
+            try:
+                src_all = _np(self.uipc_object._data.nodal_pos_w).reshape(-1, 3)
+            except Exception:
+                src_all = None
+            if src_all is not None and len(src_all) == self.uipc_object._vertex_count:
+                _snap_pad(self, src_all, prev, aim, f"aim jump {np.abs(aim - prev).max():.4f} m")
 
     def _np(v):
         try:
@@ -535,6 +579,11 @@ def _patch_attachments(mod):
         self._n0_aim = c
         if c in (1, 2, 10) or c % 100 == 0:
             print(f"[N0VTLA] attach aim {_tag(self)} call {c}: {_bbox(r if r is not None else self.aim_positions)}", flush=True)
+        if _snap:
+            try:
+                _maybe_snap(self, r if r is not None else self.aim_positions)
+            except Exception as e:
+                print(f"[N0VTLA] attach snap error: {e!r}", flush=True)
 
     wrap("__init__", after_init)
     wrap("_initialize_impl", lambda self, r, a, k: _state(self, "after _initialize_impl"))

@@ -4,6 +4,13 @@
 
 ---
 
+## 2026-12-21 — с scene queries крепления есть (83/169 вершин), но reset не укладывается в 120 с
+smoke_sq (db6f0a6, `N0VTLA_SCENE_QUERY=1`): compute_attachment_data → 83 вершины на каждую подушку; aim на пальцах в позе после reset (L x 0.476–0.497, y −0.028, z 0.168–0.194; R y +0.028). Но FPS 0.04 (~25 с/шаг), `Timeout: reset exceed time limit of 120.0 s` на 4-м шаге.
+Причина (по исходникам TacEx/UniVTAC, runs/src/): смещения считаются от позы корпуса в USD — робот в нулевой конфигурации (корпус ~(0.11, −0.02, 0.81)); подушки там же. Reset ставит руку в стартовую позу задачи, и SoftPositionConstraint (strength 1e4) тянет подушки на ~0.75 м — uipc Newton еле сходится.
+Почему в оригинале: у GF225 и XenseWS в USD гелей есть предвычисленные `tet_att_indices` (compute_attachment_data_from_given_ids, без scene queries); у GelSight Mini (`tactile_sensor_type='gsmini'` по умолчанию, наш случай) их нет → путь через sweep, а `enable_scene_query_support=False` → 0 вершин, подушки падают. Т.е. в UniVTAC gsmini-вариант, похоже, сломан так же; на каком сенсоре обучали n0_VTLA_insert_hole — выяснить (данные modelscope / статья).
+`VisualTactileSensor._reset_idx` в tactile.py подушки не переносит (`write_vertex_positions_to_sim(init_vertex_pos)` закомментирован).
+Сделано: `N0VTLA_ATTACH_SNAP=1` — при первом расчёте aim подушка целиком жёстко переносится на aim (Kabsch по привязанным вершинам, `write_vertex_positions_to_sim`), и повторно при скачке aim > `N0VTLA_ATTACH_SNAP_DIST` (0.01 м).
+
 ## 2026-12-21 — геометрия подушек в USD верная; sweep не находит корпус даже на 50 мм → scene queries выключены
 smoke_attach (4228753). В USD подушки целиком внутри bbox своих корпусов (`gelsight_mini_case_*/case/mesh`, `plate/mesh`; gel→bbox dist 0, inside=169/169), корпуса сведены и обращены друг к другу — так и задумано. Прошлое «4–5 см» — устаревшая поза из articulation data до первого шага, не геометрия.
 Перебор радиуса compute_attachment_data: 1/2/5/10/20/50 мм → 0 вершин у обеих подушек. Подушка внутри корпуса, а запрос не находит ничего — запрос к сцене PhysX не работает. В TaskCfg `sim.enable_scene_query_support=False`: при этом PhysX scene queries (sweep_sphere_closest) пустые.
