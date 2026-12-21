@@ -372,52 +372,90 @@ def _shape(v):
 
 def _patch_attachments(mod):
     # gel pads are uipc FEM bodies held on the fingers only by these attachments: tet vertices within
-    # attachment_points_radius of the finger collision mesh at construction time are pinned
-    # (SoftPositionConstraint) to aim positions that follow the finger pose. Zero vertices = falling pad.
+    # attachment_points_radius of the finger collision mesh are pinned (SoftPositionConstraint) to aim
+    # positions that follow the finger pose. Zero vertices = falling pad. In __init__ nothing is computed yet
+    # (_is_initialized=False): the data appears in _initialize_impl, aims are produced by _compute_aim_positions.
+    import numpy as np
     cls = mod.UipcIsaacAttachments
-    orig_init = cls.__init__
 
-    def __init__(self, *a, **k):
-        r = orig_init(self, *a, **k)
-        _att.append(self)
+    def _np(v):
         try:
-            cfg = getattr(self, "cfg", None)
-            cf = {f: getattr(cfg, f, None) for f in ("attachment_points_radius", "constraint_strength_ratio", "body_name",
-                                                     "isaac_rigid_prim_path", "compute_attachment_data")}
+            return np.asarray(v.detach().cpu().numpy() if hasattr(v, "detach") else v, dtype=float)
+        except Exception:
+            return None
+
+    def _bbox(v):
+        v = _np(v)
+        if v is None or v.size == 0 or v.size % 3:
+            return f"{_shape(v)}"
+        v = v.reshape(-1, 3)
+        return f"n={len(v)} min={np.round(v.min(0), 4).tolist()} max={np.round(v.max(0), 4).tolist()}"
+
+    def _tag(self):
+        return getattr(getattr(self, "cfg", None), "body_name", "?")
+
+    def _state(self, where):
+        try:
             idx = getattr(self, "attachment_points_idx", None)
-            n = len(idx) if idx is not None else None
-            print(f"[N0VTLA] attach init #{len(_att)}: cfg={cf} n_points={n}", flush=True)
-            print(f"[N0VTLA] attach init #{len(_att)} attrs: " +
-                  ", ".join(f"{kk}={_shape(vv)}" for kk, vv in vars(self).items() if not kk.startswith("__"))[:1500], flush=True)
+            print(f"[N0VTLA] attach {where} {_tag(self)}: init={getattr(self, '_is_initialized', None)} "
+                  f"n_points={None if idx is None else len(idx)} rigid_body_id={getattr(self, 'rigid_body_id', None)} "
+                  f"offsets={_shape(getattr(self, 'attachment_offsets', None))} "
+                  f"init_pos={_bbox(getattr(self, 'attachment_points_init_positions', None))}", flush=True)
+            uo = getattr(self, "uipc_object", None)
+            if uo is not None:
+                print(f"[N0VTLA] attach {where} {_tag(self)} uipc_object attrs: " + ", ".join(
+                    f"{kk}={_shape(vv)}" for kk, vv in vars(uo).items() if not kk.startswith("__"))[:1500], flush=True)
+                for kk, vv in vars(uo).items():
+                    if hasattr(vv, "shape") and len(getattr(vv, "shape", ())) >= 1 and "pos" in kk.lower():
+                        print(f"[N0VTLA] attach {where} {_tag(self)} uipc_object.{kk} {_bbox(vv)}", flush=True)
+            art = getattr(self, "isaaclab_rigid_object", None)
+            if art is not None and hasattr(art, "find_bodies"):
+                ids, names = art.find_bodies(self.cfg.body_name)
+                pw = _np(art.data.body_pos_w)[0, ids]
+                qw = _np(art.data.body_quat_w)[0, ids]
+                print(f"[N0VTLA] attach {where} {_tag(self)} body {names} pos_w={np.round(pw, 4).tolist()} "
+                      f"quat_w={np.round(qw, 4).tolist()}", flush=True)
         except Exception as e:
-            print(f"[N0VTLA] attach init log error: {e!r}", flush=True)
-        return r
+            print(f"[N0VTLA] attach {where} log error: {e!r}", flush=True)
 
-    cls.__init__ = __init__
+    def wrap(name, fn_after):
+        if not hasattr(cls, name):
+            print(f"[N0VTLA] attach: no {name}", flush=True)
+            return
+        orig = getattr(cls, name)
 
-    if hasattr(cls, "animate_tet"):
-        orig_anim = cls.animate_tet
+        def w(self, *a, **k):
+            r = orig(self, *a, **k)
+            try:
+                fn_after(self, r, a, k)
+            except Exception as e:
+                print(f"[N0VTLA] attach {name} log error: {e!r}", flush=True)
+            return r
 
-        def animate_tet(self, *a, **k):
-            c = getattr(self, "_n0_calls", 0) + 1
-            self._n0_calls = c
-            if c in (1, 2, 10, 100) or c % 500 == 0:
-                try:
-                    import numpy as np
-                    ap = getattr(self, "aim_positions", None)
-                    ap = np.asarray(ap.cpu().numpy() if hasattr(ap, "cpu") else ap) if ap is not None else None
-                    desc = f"aim n={0 if ap is None else len(ap)}"
-                    if ap is not None and len(ap):
-                        ap = ap.reshape(-1, 3)
-                        desc += f" mean={np.round(ap.mean(0), 4).tolist()}"
-                    print(f"[N0VTLA] attach animate call {c} ({id(self) % 10000}): {desc}", flush=True)
-                except Exception as e:
-                    print(f"[N0VTLA] attach animate log error: {e!r}", flush=True)
-            return orig_anim(self, *a, **k)
+        setattr(cls, name, w)
 
-        cls.animate_tet = animate_tet
-    else:
-        print(f"[N0VTLA] attach: no animate_tet, methods={[m for m in vars(cls) if not m.startswith('__')]}", flush=True)
+    def after_init(self, r, a, k):
+        _att.append(self)
+        cf = {f: getattr(self.cfg, f, None) for f in ("attachment_points_radius", "constraint_strength_ratio", "body_name",
+                                                      "isaac_rigid_prim_path", "compute_attachment_data")}
+        print(f"[N0VTLA] attach init #{len(_att)}: cfg={cf}", flush=True)
+
+    def after_compute(self, r, a, k):
+        print(f"[N0VTLA] attach compute_attachment_data {_tag(self)}: args=[{', '.join(_shape(x) for x in a)}] "
+              f"kw={ {kk: _shape(vv) for kk, vv in k.items()} } -> {_shape(r)}"
+              + (f" items=[{', '.join(_shape(x) for x in r)}]" if isinstance(r, (list, tuple)) else ""), flush=True)
+
+    def after_aim(self, r, a, k):
+        c = getattr(self, "_n0_aim", 0) + 1
+        self._n0_aim = c
+        if c in (1, 2, 10) or c % 100 == 0:
+            print(f"[N0VTLA] attach aim {_tag(self)} call {c}: {_bbox(r if r is not None else self.aim_positions)}", flush=True)
+
+    wrap("__init__", after_init)
+    wrap("_initialize_impl", lambda self, r, a, k: _state(self, "after _initialize_impl"))
+    wrap("compute_attachment_data", after_compute)
+    wrap("_create_animation", lambda self, r, a, k: print(f"[N0VTLA] attach _create_animation {_tag(self)} -> {_shape(r)}", flush=True))
+    wrap("_compute_aim_positions", after_aim)
 
 
 def _patch_base_task(mod):
