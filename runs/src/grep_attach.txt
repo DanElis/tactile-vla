@@ -1,0 +1,45 @@
+envs/_base_task.py:57:    UipcIsaacAttachments,
+envs/_base_task.py:58:    UipcIsaacAttachmentsCfg,
+envs/robot/robot_cfg.py:47:            gelpad_attachment_body_name="gelsight_mini_case_left",
+envs/robot/robot_cfg.py:55:            gelpad_attachment_body_name="gelsight_mini_case_right",
+envs/robot/robot_cfg.py:91:            gelpad_attachment_body_name="GF225_left",
+envs/robot/robot_cfg.py:99:            gelpad_attachment_body_name="GF225_right",
+envs/robot/robot_cfg.py:135:            gelpad_attachment_body_name="XenseWS_left",
+envs/robot/robot_cfg.py:143:            gelpad_attachment_body_name="XenseWS_right",
+envs/sensors/tactile.py:20:    UipcIsaacAttachments,
+envs/sensors/tactile.py:21:    UipcIsaacAttachmentsCfg,
+envs/sensors/tactile.py:32:    from tacex_uipc.sim import UipcIsaacAttachmentsCfg, UipcSim
+envs/sensors/tactile.py:40:    gelpad_attachment_cfg: UipcIsaacAttachmentsCfg = None
+envs/sensors/tactile.py:45:    gelpad_attachment_body_name: str,
+envs/sensors/tactile.py:91:        gelpad_attachment_cfg=UipcIsaacAttachmentsCfg(
+envs/sensors/tactile.py:93:            body_name=gelpad_attachment_body_name,
+envs/sensors/tactile.py:102:    gelpad_attachment_body_name: str,
+envs/sensors/tactile.py:103:    gelpad_attachment_prim_path: str = None,
+envs/sensors/tactile.py:153:        gelpad_attachment_cfg=UipcIsaacAttachmentsCfg(
+envs/sensors/tactile.py:155:            body_name=gelpad_attachment_body_name,
+envs/sensors/tactile.py:156:            isaac_rigid_prim_path=gelpad_attachment_prim_path,
+envs/sensors/tactile.py:165:    gelpad_attachment_body_name: str,
+envs/sensors/tactile.py:166:    gelpad_attachment_prim_path: str = None,
+envs/sensors/tactile.py:213:        gelpad_attachment_cfg=UipcIsaacAttachmentsCfg(
+envs/sensors/tactile.py:215:            body_name=gelpad_attachment_body_name,
+envs/sensors/tactile.py:216:            isaac_rigid_prim_path=gelpad_attachment_prim_path,
+envs/sensors/tactile.py:225:    gelpad_attachment_body_name: str,
+envs/sensors/tactile.py:226:    gelpad_attachment_prim_path: str = None,
+envs/sensors/tactile.py:235:            gelpad_attachment_body_name=gelpad_attachment_body_name,
+envs/sensors/tactile.py:243:            gelpad_attachment_body_name=gelpad_attachment_body_name,
+envs/sensors/tactile.py:251:            gelpad_attachment_body_name=gelpad_attachment_body_name,
+envs/sensors/tactile.py:252:            gelpad_attachment_prim_path=gelpad_attachment_prim_path,
+envs/sensors/tactile.py:269:        self.attachment = UipcIsaacAttachments(
+envs/sensors/tactile.py:270:            self.cfg.gelpad_attachment_cfg, self.gelpad, self.robot
+envs/sensors/tactile.py:277:        init_pts = self.gelpad._data.nodal_pos_w[self.attachment.attachment_points_idx].cpu().numpy()
+envs/sensors/tactile.py:280:        attach_pts = self.attachment.attachment_offsets
+envs/sensors/tactile.py:286:        if type(self.attachment.isaaclab_rigid_object) is Articulation:
+envs/sensors/tactile.py:288:            # self.attachment.isaaclab_rigid_object._physics_sim_view.update_articulations_kinematic()
+envs/sensors/tactile.py:290:            poses = self.attachment.isaaclab_rigid_object._root_physx_view.get_link_transforms().clone()
+envs/sensors/tactile.py:292:            pose = poses[:, self.attachment.rigid_body_id, 0:7].clone()
+envs/sensors/tactile.py:293:        elif type(self.attachment.isaaclab_rigid_object) is RigidObject:
+envs/sensors/tactile.py:295:            pose = self.attachment.isaaclab_rigid_object._root_physx_view.root_state_w.view(-1, 1, 13)
+envs/sensors/tactile.py:296:            pose = pose[:, self.attachment.rigid_body_id, 0:7].clone()
+envs/sensors/tactile.py:298:            raise RuntimeError("Need an Articulation or a RigidBody object for the Isaac X UIPC attachment.")
+envs/utils/actor.py:17:    UipcIsaacAttachments,
+envs/utils/actor.py:18:    UipcIsaacAttachmentsCfg,
