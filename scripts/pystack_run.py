@@ -27,8 +27,11 @@ if hasattr(faulthandler, "register"):  # not on Windows
 #   N0VTLA_SIM_DEVICE=cpu        -> SimulationCfg.device
 #   N0VTLA_NO_CCD=1              -> SimulationCfg.physx.enable_ccd = False
 #   N0VTLA_CARB="/a/b=false;/c=1" -> carb settings set right before SimulationContext is created
+#   N0VTLA_SCENE_QUERY=1         -> SimulationCfg.enable_scene_query_support = True (TacEx gel-pad attachments
+#                                   find pad vertices by a PhysX sweep against the finger case: no scene queries = 0 points)
 _dev = os.environ.get("N0VTLA_SIM_DEVICE", "")
 _noccd = os.environ.get("N0VTLA_NO_CCD", "") == "1"
+_sq = os.environ.get("N0VTLA_SCENE_QUERY", "") == "1"
 _carb = [kv for kv in os.environ.get("N0VTLA_CARB", "").split(";") if "=" in kv]
 
 
@@ -53,7 +56,10 @@ def _patch_sim_context(mod):
                 cfg.device = _dev
             if _noccd:
                 cfg.physx.enable_ccd = False
-            print(f"[N0VTLA] override SimulationCfg: device={cfg.device} enable_ccd={cfg.physx.enable_ccd}", flush=True)
+            if _sq:
+                cfg.enable_scene_query_support = True
+            print(f"[N0VTLA] override SimulationCfg: device={cfg.device} enable_ccd={cfg.physx.enable_ccd} "
+                  f"scene_query={getattr(cfg, 'enable_scene_query_support', None)}", flush=True)
         if _carb:
             import carb
             st = carb.settings.get_settings()
@@ -844,7 +850,7 @@ def _patch_actor_module(mod):
 # module name -> (attribute that must exist, patch function); patched once, at the first audit event
 # after the module is loaded (a meta_path finder is bypassed once Kit installs its import machinery).
 _patches = {}
-if _dev or _noccd or _carb:
+if _dev or _noccd or _carb or _sq:
     _patches["isaaclab.sim.simulation_context"] = ("SimulationContext", _patch_sim_context)
 if _trace_dir:
     _patches["envs._base_task"] = ("BaseTask", _patch_base_task)
@@ -866,7 +872,7 @@ if _patches:
                 fn(mod)
                 out.write(f"[N0VTLA] patched {name}.{attr} (at audit event {event})\n")
 
-    out.write(f"[N0VTLA] overrides armed: device={_dev or '-'} no_ccd={_noccd} carb={_carb} trace={_trace_dir or '-'}\n")
+    out.write(f"[N0VTLA] overrides armed: device={_dev or '-'} no_ccd={_noccd} scene_query={_sq} carb={_carb} trace={_trace_dir or '-'}\n")
     sys.addaudithook(_audit)
 
 script = os.path.abspath(sys.argv[1])
