@@ -34,6 +34,24 @@ _noccd = os.environ.get("N0VTLA_NO_CCD", "") == "1"
 _sq = os.environ.get("N0VTLA_SCENE_QUERY", "") == "1"
 _carb = [kv for kv in os.environ.get("N0VTLA_CARB", "").split(";") if "=" in kv]
 
+#   N0VTLA_RENDER=q16            -> camera render quality. Headless Isaac Lab renders at 1 sample per pixel and relies on
+#                                   DLSS ray reconstruction to denoise; A100/H20 do not have it, so the cameras are grainy
+#                                   (UniVTAC issue #16). q<spp> = settings from that issue with <spp> samples per pixel;
+#                                   n<spp> = the same with the DL denoiser off (classic denoisers).
+_render = os.environ.get("N0VTLA_RENDER", "")
+
+
+def _apply_render(cfg):
+    import re
+    m = re.fullmatch(r"([qn])(\d+)", _render)
+    if not m:
+        raise ValueError(f"N0VTLA_RENDER={_render!r}: expected q<samples> or n<samples>, e.g. q16")
+    r = cfg.render
+    r.rendering_mode, r.antialiasing_mode, r.dlss_mode = "quality", "DLAA", 2
+    r.enable_dl_denoiser = m[1] == "q"
+    r.enable_direct_lighting = r.enable_shadows = r.enable_ambient_occlusion = True
+    r.samples_per_pixel = int(m[2])
+
 
 def _carb_value(s):
     if s.lower() in ("true", "false"):
@@ -58,6 +76,8 @@ def _patch_sim_context(mod):
                 cfg.physx.enable_ccd = False
             if _sq:
                 cfg.enable_scene_query_support = True
+            if _render:
+                _apply_render(cfg)
             print(f"[N0VTLA] override SimulationCfg: device={cfg.device} enable_ccd={cfg.physx.enable_ccd} "
                   f"scene_query={getattr(cfg, 'enable_scene_query_support', None)}", flush=True)
         if _carb:
@@ -68,6 +88,12 @@ def _patch_sim_context(mod):
                 st.set(key.strip(), _carb_value(val.strip()))
                 print(f"[N0VTLA] override carb {key.strip()} = {st.get(key.strip())!r}", flush=True)
         orig(self, cfg, *a, **k)
+        if _render:
+            import carb
+            st = carb.settings.get_settings()
+            keys = ("/rtx/rendermode", "/rtx/directLighting/sampledLighting/samplesPerPixel", "/rtx-transient/dldenoiser/enabled",
+                    "/rtx/post/dlss/execMode", "/rtx/post/aa/op", "/rtx/indirectDiffuse/enabled")
+            print(f"[N0VTLA] override render {_render}: " + ", ".join(f"{x}={st.get(x)!r}" for x in keys), flush=True)
 
     sc.__init__ = __init__
 
@@ -956,7 +982,7 @@ if os.environ.get("N0VTLA_NO_LIVESTREAM") == "1":
     _patches["isaaclab.app.app_launcher"] = ("AppLauncher", _patch_app_launcher)
 if float(os.environ.get("N0VTLA_AIM_SHIFT_MM") or 0):
     _patches["envs.insert_hole"] = ("Task", _patch_insert_hole)
-if _dev or _noccd or _carb or _sq:
+if _dev or _noccd or _carb or _sq or _render:
     _patches["isaaclab.sim.simulation_context"] = ("SimulationContext", _patch_sim_context)
 if _trace_dir:
     _patches["envs._base_task"] = ("BaseTask", _patch_base_task)

@@ -9,6 +9,7 @@ REPO="$(cd "$(dirname "$0")/.." && pwd)"
 export N="${N:-20}" TIMEOUT_MIN="${TIMEOUT_MIN:-150}"
 # чужие значения из окружения не должны попасть в «базовый» прогон
 unset N0VTLA_EXEC_STEPS N0VTLA_STEP_LIM N0VTLA_SPEED N0VTLA_CAM_NOISE N0VTLA_AIM_SHIFT_MM N0VTLA_UIPC_FRICTION
+TAG="${N0VTLA_RENDER:+-$N0VTLA_RENDER}"  # другой рендер — отдельная серия и таблица (runs/experiments-<рендер>.md)
 ALL=(base chunk25 chunk10 chunk10long speed05 speed2 fric025 noise25 aim5)
 params() {
   case "$1" in
@@ -28,7 +29,7 @@ params() {
 for e in "$@"; do params "$e" >/dev/null || { echo "[N0VTLA] нет условия '$e'; есть: ${ALL[*]}"; exit 2; }; done
 mkdir -p "$REPO/runs"
 for e in "$@"; do
-  label="exp_${e}_n$N"
+  label="exp_${e}_n$N$TAG"
   if [ "${FORCE:-0}" != 1 ] && grep -qs "Final Result" "$REPO"/runs/*_"$label"/log.log; then
     echo "[N0VTLA] === $e: уже есть, пропускаю (FORCE=1 — пересчитать)"; continue
   fi
@@ -41,4 +42,4 @@ for e in "$@"; do
     echo "[N0VTLA] === $e: код $code, хвост runs/$label.out:"; tail -15 "$REPO/runs/$label.out"
   fi
 done
-python3 "$REPO/scripts/summarize_runs.py" "$REPO/runs" --n "$N"
+python3 "$REPO/scripts/summarize_runs.py" "$REPO/runs" --n "$N$TAG"

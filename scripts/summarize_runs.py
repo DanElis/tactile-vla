@@ -36,7 +36,7 @@ for d in sorted(root.glob(f"*_exp_*_n{a.n}")):  # имя начинается с
     if (d / "log.log").exists():
         r = load(d)
         if r[0]:
-            res[re.search(r"_exp_(.+)_n\d+$", d.name)[1]] = (*r, d.name)
+            res[re.search(r"_exp_(.+)_n[^_]+$", d.name)[1]] = (*r, d.name)
 if not res:
     raise SystemExit(f"[N0VTLA] нет завершённых эпизодов в {root}/*_exp_*_n{a.n}")
 base = res.get("base", ({},))[0]
@@ -59,5 +59,5 @@ for name, (eps, meta, pre, exc, _) in sorted(res.items(), key=lambda x: x[0] != 
 out += ["", "«+a / −b»: на стольких seed условие исправило неудачу base / сломало успех base.",
         "Прогоны: " + ", ".join(r[-1] for r in res.values())]
 text = "\n".join(out) + "\n"
-(root / "experiments.md").write_text(text, encoding="utf-8")
+(root / f"experiments{a.n.lstrip('0123456789')}.md").write_text(text, encoding="utf-8")
 print(text)
