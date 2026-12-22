@@ -32,6 +32,16 @@ arXiv 2612.05631 (декабрь 2026); «ICLR 2027» — по README автор
 
 ## Уже опубликованное на конференции + код + веса (проверено 2026-12-22)
 GuidedVTLA этому условию пока не отвечает: авторы 17 декабря дописали «ICLR 2027» (решения вышли 16 декабря), на OpenReview стоит «Conference Submission» — так же, впрочем, и у других работ, называющих себя принятыми; сборника ещё нет.
-- **FTP-1 — выбор.** CoRL 2026 Poster (OpenReview xc8asDq7QI), arXiv 2606.13102. На базе π0.5 + тактильный эксперт, предобучение ~3000 ч. Код michaelyuancb/ftp1-policy (Apache-2.0, uv), веса HF `MJJJJ1064/ftp1_univtac_finetune`: 6 задач по 8.2 ГБ (нет HDMI и Grasp Classify). Среднее 66.7 на 6 задачах, insert_hole 64 (по таблице GuidedVTLA), π0.5 49.2 / 31. В репозитории своя копия UniVTAC (`UniVTAC/Installation_FTP1.md`) — сверить с нашей 0dafa10. Не запускалась.
+- **FTP-1** (отпала: пользователь исключил CoRL). CoRL 2026 Poster (OpenReview xc8asDq7QI), arXiv 2606.13102. На базе π0.5 + тактильный эксперт, предобучение ~3000 ч. Код michaelyuancb/ftp1-policy (Apache-2.0, uv), веса HF `MJJJJ1064/ftp1_univtac_finetune`: 6 задач по 8.2 ГБ (нет HDMI и Grasp Classify). Среднее 66.7 на 6 задачах, insert_hole 64 (по таблице GuidedVTLA), π0.5 49.2 / 31. В репозитории своя копия UniVTAC (`UniVTAC/Installation_FTP1.md`) — сверить с нашей 0dafa10. Не запускалась.
 - **UniVTAC-ACT** — запасной простой baseline (не VLA): UniVTAC принят на CoRL 2026 Poster (OpenReview CtcahYuPBL). Веса HF `byml/UniVTAC` checkpoints/, ~0.4 ГБ на задачу; по их логам insert_hole 39/100, без тактиля 19/100.
 - ForceVLA (NeurIPS 2025): официальных весов нет, сторонние — только под ForceBench. TA-VLA (CoRL 2025): весов в README нет. RDP (RSS 2025): веса есть, но под реального робота.
+
+## Без CoRL (решение пользователя, 2026-12-22): кандидат — Tabero
+- **Tabero / Tabero-VTLA — рекомендация.** ICML 2026 regular (OpenReview BOWWKD9xEF), arXiv 2605.27886. π0 + LoRA; вход — картинка/поле/сила касания, выход — положение и сила захвата. Код NathanWu7/Tabero (симулятор, Apache-2.0) и NathanWu7/Tabero-VTLA (модель, uv). Веса HF `NathanWu7/pi0_lora_tac*_tabero`, ~9.5–10 ГБ, есть варианты без касания (`notac`) и с разными видами касания. Данные `NathanWu7/tabero` 11.6 ГБ.
+  - Задачи: 9 задач LIBERO-object «взять и положить в корзину», команды firmly/gently. Не вставка и не UniVTAC, числа с insert_hole не сравнивать.
+  - Статья, лучший вариант Field+FS: успех 86% firm / 52% gentle, средняя сила 32.4 / 3.7. Перезапуск авторов на Isaac Sim 5.1: 91 / 36.
+  - Нужны Isaac Sim 5.0 + Isaac Lab 2.2 (у нас 4.5 + 2.1.1) — отдельная установка; на A100 и драйвере 550 не проверено. Инструкция авторов: docs/REPRODUCTION.md в Tabero.
+- Force Policy (RSS 2026): код и веса одной задачи Push and Flip (Google Drive), реальный робот.
+- AT-VLA (CVPR 2026 Oral): код только инференса; в README упомянут «released checkpoint», ссылки на него нет.
+- ForceFlow, ForceLDM (NeurIPS 2026): код и данные есть, своих обученных весов не нашли; `hanxuan2003/ForceBench-ForceFlow` — сторонние, не проверены.
+- DECO (ICML 2026): код есть, упоминаний весов в README не нашли.
