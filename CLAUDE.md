@@ -28,15 +28,17 @@
 - исполняет ВЕСЬ чанк из 50 действий (иначе не закрывается гриппер — см. docstring serve_zmq.py), действия — абсолютные qpos;
 - шлёт `{"cmd":"reset"}` в начале эпизода (сброс тактильного baseline tac_0);
 - при `debug: true` печатает структуру первого наблюдения и по строке на каждый чанк; `dump_first_obs_dir` сохраняет PNG первого кадра.
-Проверен только против mock-сервера в чате; на реальном симуляторе — ещё нет. Ключи наблюдения и `from .._base_policy import BasePolicy` взяты из чтения кода UniVTAC в чате — первым делом сверить по логу структуры наблюдения.
+Сервер отдаёт уже абсолютные qpos (AbsoluteActions в конфиге). Код сверен с исходниками UniVTAC и serve_zmq.py (2026-12-22); на реальном симуляторе — ещё нет. Ключи наблюдения и `from .._base_policy import BasePolicy` взяты из чтения кода UniVTAC в чате — первым делом сверить по логу структуры наблюдения.
 
 ## Открытые вопросы / риски
 - **Обязательные флаги для UniVTAC с GelSight Mini** (через `scripts/pystack_run.py`, т.е. smoke_univtac.sh): `N0VTLA_SCENE_QUERY=1 N0VTLA_ATTACH_SNAP=1 N0VTLA_UIPC_CONTACT=d_hat=0.0002`. Без них гелевые подушки не прикреплены к пальцам (падают на стол), захват ничего не поднимает, тактиль — артефакт. С ними эксперт insert_hole успешен (2026-12-21, JOURNAL). Для eval политики эти патчи тоже нужны — eval_policy.py запускать через pystack_run.py.
-- **Тип тактильного кадра** в обучении не задокументирован. По умолчанию `rgb_marker` (как у бейзлайнов UniVTAC). Если успех сильно ниже статьи — `rgb`.
+- **Тип тактильного кадра** в обучении не задокументирован. Берём `rgb_marker`: его же авторы N0-VTLA указывают для Lift Can (docs/LIFT_CAN_REPRODUCTION.md). Если успех сильно ниже статьи — попробовать `rgb`.
 - **GPU**: официально нужны RT-ядра (RTX 4090 / A6000 / L4 / L40S). На нашей A100 (драйвер 550) Vulkan отдаёт ray tracing-расширения и создаёт устройство — пробуем; обязательно `source scripts/univtac_env.sh` (дубль Vulkan ICD в ~/.local/share). Ход проверки — в `docs/JOURNAL.md`. Модель + симулятор ~24 ГБ+, при OOM развести на две карты.
 - **Headless обязателен**: без него Kit грузит GUI-experience и на Play виснет в `omni.usdphysicsui` (100% CPU в `SimulationContext.play()`). `scripts/univtac_env.sh` ставит `HEADLESS=1` (Isaac Lab читает его из окружения). `collect_data.py` сам headless не включает (только при `render_frequency: 0`).
 - Диагностика зависаний без ptrace: `scripts/pystack_run.py` (стеки Python), `PYSPY=1 bash scripts/smoke_univtac.sh` (нативный профиль с именами библиотек), `scripts/hang_bisect.sh`.
-- `scripts/eval_policy.py` принудительно ставит `livestream=2`, `enable_cameras=True` — окна нет, видео в `eval_result/N0VTLA/insert_hole/deploy/<time>/video/<seed>.mp4`, итоги в `log.log`.
+- `scripts/eval_policy.py` принудительно ставит `livestream=2` → AppLauncher грузит GUI-experience (`isaaclab.python.rendering.kit`) даже при HEADLESS=1, т.е. риск того же зависания на Play. Поэтому `N0VTLA_NO_LIVESTREAM=1` (патч в pystack_run.py; `eval_n0vtla.sh` ставит сам). Видео в `eval_result/N0VTLA/insert_hole/deploy/<time>/video/`, итоги в `log.log`.
+- Эпизод с исключением eval_policy.py не засчитывает и идёт на следующий seed бесконечно — всегда задавать `--max_seed`.
+- **Форк авторов N0-VTLA: github.com/anlorla/UniVTAC, ветка `NeoSim`** — на нём они и меряли. Там тот же диагноз (scene query «слепой» → подушки падают) и свой обход (геометрический выбор вершин в uipc_attachments.py), `d_hat=0.0005`, `insert_hole.py` совпадает с нашим. Сенсор — GelSight Mini (другие UniVTAC пока не поддерживает).
 - `eval_policy.sh` не пробрасывает `--total_num` (по умолчанию 100) — вызывать `python scripts/eval_policy.py ... --total_num 5` напрямую.
 - Окружение NeoSim не опубликовано → чекпойнт `n0_VTLA_dual_bowl_place_stack` запускать не на чем.
 

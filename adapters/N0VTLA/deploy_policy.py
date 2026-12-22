@@ -9,6 +9,7 @@ Requires in the UniVTAC env:  pip install pyzmq msgpack opencv-python
 Every line this adapter prints starts with "[N0VTLA]" so it can be grepped out of
 the Isaac Sim log (scripts/collect_logs.sh does exactly that).
 """
+import os
 import time
 
 import cv2
@@ -72,7 +73,7 @@ def _png(img) -> bytes:
 class Policy(BasePolicy):
     def __init__(self, args):
         super().__init__(args)
-        self.addr = args.get("server_addr", "tcp://127.0.0.1:5557")
+        self.addr = os.environ.get("N0VTLA_SERVER_ADDR") or args.get("server_addr", "tcp://127.0.0.1:5557")
         self.timeout_ms = int(args.get("request_timeout_ms", 60000))
         self.tactile_type = args.get("tactile_type", "rgb_marker")
         self.action_dim = int(args.get("action_dim", 8))
@@ -132,7 +133,6 @@ class Policy(BasePolicy):
             images["observation/wrist_image"] = cams["wrist"]["rgb"]
 
         if self.dump_dir and self.episode == 0 and self.step == 0:
-            import os
             os.makedirs(self.dump_dir, exist_ok=True)
             for k, v in images.items():
                 path = os.path.join(self.dump_dir, k.replace("/", "_") + ".png")
@@ -147,6 +147,10 @@ class Policy(BasePolicy):
         return msg
 
     def eval(self, task, observation):
+        if self.step == 0 and not getattr(task, "plan_success", True):
+            # BaseTask._step() is then a no-op: the episode is lost before the policy acts
+            _log(f"pre_move FAILED (cuRobo planning), ep={self.episode} seed={getattr(task.cfg, 'seed', '?')}: "
+                 "this failure is not the policy's")
         if not self.queue:
             msg = self.encode_obs(observation)
             rep = self._request(msg)

@@ -30,14 +30,17 @@ mkdir -p "$OUT"
 if [ -n "$SRC" ] && [ -d "$SRC" ]; then
   find "$SRC" -maxdepth 1 -type f ! -name '*.mp4' -size -5M -exec cp {} "$OUT/" \;
   [ -d "$SRC/video" ] && ls -la "$SRC/video" > "$OUT/videos.txt"
-  [ -f "$SRC/log.log" ] && grep -a '\[N0VTLA\]' "$SRC/log.log" > "$OUT/adapter.log" || true
 else
   echo "  ! папка прогона не найдена, сохранил только env.txt"
 fi
 FIRST="$UNI/eval_result/N0VTLA/first_obs"
 [ -d "$FIRST" ] && cp -r "$FIRST" "$OUT/first_obs"
 [ -f "$REPO/runs/server.log" ] && mv "$REPO/runs/server.log" "$OUT/server.log"
-[ -f "$REPO/runs/sim.log" ] && mv "$REPO/runs/sim.log" "$OUT/sim.log"
+if [ -f "$REPO/runs/sim.log" ]; then
+  mv "$REPO/runs/sim.log" "$OUT/sim.log"
+  # адаптер печатает в stdout (sim.log), в log.log UniVTAC его строк нет; \r — строка прогресса симулятора
+  tr '\r' '\n' < "$OUT/sim.log" | grep -a '\[N0VTLA\]' > "$OUT/adapter.log" || true
+fi
 
 echo "==> $OUT"
 ls -la "$OUT"

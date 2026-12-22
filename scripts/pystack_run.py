@@ -389,10 +389,10 @@ def _patch_attachments(mod):
     _att_radius = float(os.environ.get("N0VTLA_ATTACH_RADIUS", "0") or 0)
     # N0VTLA_ATTACH_SNAP=1: the pad is created at the finger pose of the robot's USD (zero) configuration, while the
     # first aim positions are already at the reset pose (~0.75 m away): the soft constraint then drags 83 vertices
-    # across the scene and uipc takes ~25 s/step. Instead rigidly move the whole pad onto the aims (Kabsch on the
-    # attached vertices) at the first aim computation, and again whenever the aims jump by > N0VTLA_ATTACH_SNAP_DIST (m).
+    # across the scene and uipc takes ~25 s/step. Instead, whenever the attached vertices are really further than
+    # N0VTLA_ATTACH_SNAP_DIST (m) from their aims, put the undeformed pad rigidly onto the aims (Kabsch).
     _snap = os.environ.get("N0VTLA_ATTACH_SNAP", "") == "1"
-    _snap_dist = float(os.environ.get("N0VTLA_ATTACH_SNAP_DIST", "0.01") or 0.01)
+    _snap_dist = float(os.environ.get("N0VTLA_ATTACH_SNAP_DIST", "0.03") or 0.03)
 
     def _kabsch(src, dst):
         cs, cd = src.mean(0), dst.mean(0)
@@ -401,36 +401,36 @@ def _patch_attachments(mod):
         rot = vt.T @ np.diag([1.0, 1.0, d]) @ u.T
         return rot, cd - cs @ rot.T
 
-    def _snap_pad(self, src_all, src_att, dst_att, why):
-        import torch
-        rot, t = _kabsch(src_att, dst_att)
-        new = src_all @ rot.T + t
-        res = np.abs(src_att @ rot.T + t - dst_att).max()
+    def _pad_now(self):
+        # Current pad vertices straight from uipc. NOT data.nodal_pos_w: that is a lazy buffer (stale right after
+        # reset/replay_frame) and it shares its storage with surf_nodal_pos_w (other vertex set/order).
         uo = self.uipc_object
-        dev = getattr(uo, "device", None) or "cpu"
-        uo.write_vertex_positions_to_sim(torch.tensor(new, dtype=torch.float64, device=dev))
-        print(f"[N0VTLA] attach snap {_tag(self)} ({why}): moved {len(new)} verts by "
-              f"{np.linalg.norm(t + src_all.mean(0) @ rot.T - src_all.mean(0)):.4f} m, fit residual {res * 1000:.3f} mm, "
-              f"pad now {_bbox(new)}", flush=True)
+        slot, _ = uo._uipc_sim.scene.geometries().find(uo.obj_id)
+        return np.array(slot.geometry().positions().view(), dtype=float).reshape(-1, 3)
+
+    def _pad_lag(self, aim):
+        idx = list(self.attachment_points_idx)
+        return float(np.linalg.norm(_pad_now(self)[idx] - np.asarray(aim, dtype=float).reshape(-1, 3), axis=1).max())
 
     def _maybe_snap(self, aim):
         idx = list(getattr(self, "attachment_points_idx", []) or [])
         if not idx or aim is None or len(aim) != len(idx):
             return
         aim = np.asarray(aim, dtype=float).reshape(-1, 3)
-        prev = getattr(self, "_n0_prev_aim", None)
-        self._n0_prev_aim = aim.copy()
-        if prev is None:
-            src_all = _np(self.uipc_object.init_vertex_pos).reshape(-1, 3)
-            if np.abs(src_all[idx] - aim).max() > _snap_dist:
-                _snap_pad(self, src_all, src_all[idx], aim, "first aim")
-        elif np.abs(aim - prev).max() > _snap_dist:
-            try:
-                src_all = _np(self.uipc_object._data.nodal_pos_w).reshape(-1, 3)
-            except Exception:
-                src_all = None
-            if src_all is not None and len(src_all) == self.uipc_object._vertex_count:
-                _snap_pad(self, src_all, prev, aim, f"aim jump {np.abs(aim - prev).max():.4f} m")
+        lag = _pad_lag(self, aim)
+        if lag <= _snap_dist:
+            return
+        # undeformed pad (as created) placed rigidly on the aims
+        import torch
+        rest = _np(self.uipc_object.init_vertex_pos).reshape(-1, 3)
+        rot, t = _kabsch(rest[idx], aim)
+        new = rest @ rot.T + t
+        res = np.abs(new[idx] - aim).max()
+        self.uipc_object.write_vertex_positions_to_sim(torch.tensor(new, dtype=torch.float64))
+        n = self._n0_snaps = getattr(self, "_n0_snaps", 0) + 1
+        if n <= 20 or n % 100 == 0:
+            print(f"[N0VTLA] attach snap {_tag(self)} #{n} (aim call {getattr(self, '_n0_aim', '?')}): pad was {lag:.4f} m "
+                  f"off, fit residual {res * 1000:.3f} mm, pad now {_bbox(new)}", flush=True)
 
     def _np(v):
         try:
@@ -555,7 +555,7 @@ def _patch_attachments(mod):
         print(f"[N0VTLA] attach compute_attachment_data {_tag(self)}: args=[{', '.join(_shape(x) for x in a)}] "
               f"kw={ {kk: _shape(vv) for kk, vv in k.items()} } -> {_shape(r)}"
               + (f" items=[{', '.join(_shape(x) for x in r)}]" if isinstance(r, (list, tuple)) else ""), flush=True)
-        if len(a) < 4 or not isinstance(a[0], str) or a[0] in _seen:
+        if not _trace_dir or len(a) < 4 or not isinstance(a[0], str) or a[0] in _seen:  # geometry dump: trace runs only
             return
         _seen.add(a[0])
         print(f"[N0VTLA] attach gel verts {a[0].rsplit('/', 1)[-1]}: {_bbox(a[1])}", flush=True)
@@ -578,7 +578,9 @@ def _patch_attachments(mod):
         c = getattr(self, "_n0_aim", 0) + 1
         self._n0_aim = c
         if c in (1, 2, 10) or c % 100 == 0:
-            print(f"[N0VTLA] attach aim {_tag(self)} call {c}: {_bbox(r if r is not None else self.aim_positions)}", flush=True)
+            aim = r if r is not None else self.aim_positions
+            lag = f"{_pad_lag(self, aim) * 1000:.2f} mm" if len(aim) else "n/a"
+            print(f"[N0VTLA] attach aim {_tag(self)} call {c}: pad lag {lag} {_bbox(aim)}", flush=True)
         if _snap:
             try:
                 _maybe_snap(self, r if r is not None else self.aim_positions)
@@ -896,9 +898,34 @@ def _patch_actor_module(mod):
     am.add_from_usd_file = add_from_usd_file
 
 
+def _patch_app_launcher(mod):
+    # N0VTLA_NO_LIVESTREAM=1: eval_policy.py hardcodes livestream=2. AppLauncher then loads the GUI experience
+    # (isaaclab.python.rendering.kit: "headless and not livestream" is required for the headless one), which hangs on
+    # Play in omni.usdphysicsui without a display, and pulls omni.kit.livestream.webrtc from the extension registry.
+    al = mod.AppLauncher
+    orig = al.__init__
+
+    def __init__(self, launcher_args=None, **kwargs):
+        if launcher_args is None:
+            launcher_args = {}
+        if isinstance(launcher_args, dict):
+            launcher_args = {**launcher_args, "livestream": 0, "headless": True}
+        else:
+            launcher_args.livestream, launcher_args.headless = 0, True
+        for k in ("livestream", "headless"):
+            kwargs.pop(k, None)
+        orig(self, launcher_args, **kwargs)
+        print(f"[N0VTLA] override AppLauncher: livestream=0 headless=True experience="
+              f"{os.path.basename(str(getattr(self, '_sim_experience_file', '?')))}", flush=True)
+
+    al.__init__ = __init__
+
+
 # module name -> (attribute that must exist, patch function); patched once, at the first audit event
 # after the module is loaded (a meta_path finder is bypassed once Kit installs its import machinery).
 _patches = {}
+if os.environ.get("N0VTLA_NO_LIVESTREAM") == "1":
+    _patches["isaaclab.app.app_launcher"] = ("AppLauncher", _patch_app_launcher)
 if _dev or _noccd or _carb or _sq:
     _patches["isaaclab.sim.simulation_context"] = ("SimulationContext", _patch_sim_context)
 if _trace_dir:

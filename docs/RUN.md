@@ -89,7 +89,9 @@ VTLA_ASSET_ID=n0_insert_hole_norm python scripts/serve_zmq.py \
 
 ```bash
 source scripts/univtac_env.sh && cd external/UniVTAC
-CUDA_VISIBLE_DEVICES=0 python scripts/eval_policy.py insert_hole demo N0VTLA/deploy --total_num 5 \
+export N0VTLA_NO_LIVESTREAM=1 N0VTLA_SCENE_QUERY=1 N0VTLA_ATTACH_SNAP=1 N0VTLA_UIPC_CONTACT=d_hat=0.0002
+CUDA_VISIBLE_DEVICES=0 python ../../scripts/pystack_run.py scripts/eval_policy.py insert_hole demo N0VTLA/deploy \
+  --total_num 5 --start_seed 1000000 --max_seed 1000009 \
   2>&1 | tee ../../runs/sim.log
 ```
 
