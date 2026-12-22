@@ -16,6 +16,7 @@
 - `scripts/collect_logs.sh` — собирает результаты прогона в `runs/`.
 - `scripts/experiments.sh` — серия экспериментов (чанк, скорость, трение, шум, сдвиг), `scripts/summarize_runs.py` — таблица; `scripts/explain_failures.py 20-n16` — причины неудач и видео в `runs/videos-*/`; описание в `docs/EXPERIMENTS.md`.
 - `docs/RUN.md` — пошаговая установка и запуск на сервере. `docs/JOURNAL.md` — журнал прогонов.
+- **ForceBench + ForceVLA (текущая линия с 2026-12-22, на сервере ещё не запускалось)**: `docs/FORCEBENCH.md`. Установка `scripts/install_forcebench_uv.sh` (venv `external/venvs/forcebench` py3.12 Isaac Sim 6.0.1 и `external/venvs/forcevla` py3.11 jax), прогон `scripts/run_forcebench_forcevla.sh`, сводка `scripts/summarize_forcebench.py`; окружение `source scripts/forcebench_env.sh` (не смешивать с univtac_env.sh). Риск — A100 без RT-ядер и драйвер 550; авторы проверяли на H200 с 560.35.
 - Внешние репозитории: UniVTAC (github.com/univtac/UniVTAC) — Isaac Sim 4.5 + Isaac Lab 2.1.1 + локальный TacEx + cuRobo, env `UniVTAC`, py3.10, torch 2.5.1; N0-VTLA (github.com/neoteai/N0-VTLA) — env `vtla`, py3.11, патченный transformers. Локально их исходников нет: если нужно свериться с их кодом — смотреть на GitHub или просить пользователя прислать файл.
 
 ## Цель
