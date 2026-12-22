@@ -43,3 +43,4 @@ for e in "$@"; do
   fi
 done
 python3 "$REPO/scripts/summarize_runs.py" "$REPO/runs" --n "$N$TAG"
+python3 "$REPO/scripts/explain_failures.py" "$N$TAG"

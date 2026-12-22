@@ -14,7 +14,7 @@
 - `adapters/N0VTLA/` — адаптер UniVTAC → сервер N0-VTLA. На сервере симлинкается в `external/UniVTAC/policy/N0VTLA`.
 - `scripts/setup_server.sh` — клонирует UniVTAC и N0-VTLA в `external/` (в .gitignore), делает симлинк, проверяет окружение.
 - `scripts/collect_logs.sh` — собирает результаты прогона в `runs/`.
-- `scripts/experiments.sh` — серия экспериментов (чанк, скорость, трение, шум, сдвиг), `scripts/summarize_runs.py` — таблица; описание в `docs/EXPERIMENTS.md`.
+- `scripts/experiments.sh` — серия экспериментов (чанк, скорость, трение, шум, сдвиг), `scripts/summarize_runs.py` — таблица; `scripts/explain_failures.py 20-n16` — причины неудач и видео в `runs/videos-*/`; описание в `docs/EXPERIMENTS.md`.
 - `docs/RUN.md` — пошаговая установка и запуск на сервере. `docs/JOURNAL.md` — журнал прогонов.
 - Внешние репозитории: UniVTAC (github.com/univtac/UniVTAC) — Isaac Sim 4.5 + Isaac Lab 2.1.1 + локальный TacEx + cuRobo, env `UniVTAC`, py3.10, torch 2.5.1; N0-VTLA (github.com/neoteai/N0-VTLA) — env `vtla`, py3.11, патченный transformers. Локально их исходников нет: если нужно свериться с их кодом — смотреть на GitHub или просить пользователя прислать файл.
 
