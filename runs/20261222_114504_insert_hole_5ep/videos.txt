@@ -1,0 +1,8 @@
+total 19384
+drwxr-xr-x 2 eliseevds domain%users    4096 Dec 22 11:44 .
+drwxr-xr-x 4 eliseevds domain%users    4096 Dec 22 11:40 ..
+-rw-r--r-- 1 eliseevds domain%users 3760602 Dec 22 11:40 1000000_success.mp4
+-rw-r--r-- 1 eliseevds domain%users 4317260 Dec 22 11:41 1000001_failed.mp4
+-rw-r--r-- 1 eliseevds domain%users 3727786 Dec 22 11:42 1000002_success.mp4
+-rw-r--r-- 1 eliseevds domain%users 3893378 Dec 22 11:43 1000003_failed.mp4
+-rw-r--r-- 1 eliseevds domain%users 4125738 Dec 22 11:44 1000004_success.mp4

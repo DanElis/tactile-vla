@@ -1,0 +1,122 @@
+[N0VTLA] env: HEADLESS=1 venv=/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/nvidia_icd.json syslibs=yes CUDA_HOME=/home/eliseevds/work/cv/tmp/tactile-vla/external/cuda-12.4 vcpkg=yes
+[N0VTLA] UniVTAC 0dafa10; task=insert_hole cfg=demo seeds 0..0; timeout 20 мин
+[N0VTLA] полный лог: runs/smoke_collect_insert_hole.log
+[N0VTLA] overrides: SIM_DEVICE= NO_CCD= CARB= TRACE=/home/eliseevds/work/cv/tmp/tactile-vla/runs/trace
+[N0VTLA] стеки потоков каждые 120 с: runs/smoke_pystack_insert_hole.log (сразу: kill -USR1 <pid python>)
+[N0VTLA] ptrace_scope=1
+[N0VTLA] exit code 0 за 203 с (124 = timeout)
+[N0VTLA] --- строки задачи (seed / success / plan):
+[INFO][AppLauncher]: Loading experience file: /home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/apps/isaaclab.python.headless.rendering.kit
+[N0VTLA] wildmeshing version 2.0.0
+[N0VTLA] attach: compute_attachment_data is staticmethod
+[N0VTLA] override SimulationCfg: device=cuda:0 enable_ccd=True scene_query=True
+[N0VTLA] uipc cfg: dt=0.00833 gravity=(0.0, 0.0, -9.8) log=Error sanity=True/quiet | contact friction_ratio=0.5 enable_friction=True d_hat=0.0002 eps_velocity=0.1 resistance=10.0 | newton max_iter=1024 velocity_tol=0.05 transrate_tol=0.1 ccd_tol=1.0 adaptive=False | linsys solver=linear_pcg tol_rate=0.001
+[N0VTLA] attach compute_attachment_data ?: args=['/World/envs/env_.*/Robot/.*gelsight_mini_case_left', ndarray(169, 3), ndarray(424, 4), 0.0005] kw={} -> tuple[5] items=[ndarray(83, 3), list[83], list[1], ndarray(83, 3), ndarray(3,)]
+[N0VTLA] attach gel verts .*gelsight_mini_case_left: n=169 min=[0.0837, -0.0126, 0.795] max=[0.1005, 0.0042, 0.8202]
+[N0VTLA] attach usd /World/envs/env_0/Robot/gelsight_mini_case_left: xform_t=[0.1103, -0.0223, 0.8076] bbox min=[0.083, -0.0325, 0.7916] max=[0.1205, 0.005, 0.8236] | gel->bbox dist min=0.0000 max=0.0000 inside=169
+[N0VTLA] attach usd   /World/envs/env_0/Robot/gelsight_mini_case_left/case/mesh [Mesh] min=[0.083, -0.0325, 0.7916] max=[0.1205, 0.005, 0.8236]
+[N0VTLA] attach usd   /World/envs/env_0/Robot/gelsight_mini_case_left/plate/mesh [Mesh] min=[0.0855, -0.0201, 0.7948] max=[0.1081, 0.0025, 0.8203]
+[N0VTLA] attach usd gel /World/envs/env_0/Robot/gelpad_left [Xform] min=[0.083, -0.0126, 0.795] max=[0.1005, 0.0049, 0.8202]
+[N0VTLA] attach usd gel /World/envs/env_0/Robot/gelpad_left/mesh [Mesh] min=[0.083, -0.0126, 0.795] max=[0.1005, 0.0049, 0.8202]
+[N0VTLA] attach usd gel /World/envs/env_0/Robot/gelpad_right [Xform] min=[0.075, -0.0048, 0.7954] max=[0.0925, 0.0127, 0.8207]
+[N0VTLA] attach usd gel /World/envs/env_0/Robot/gelpad_right/mesh [Mesh] min=[0.075, -0.0048, 0.7954] max=[0.0925, 0.0127, 0.8207]
+[N0VTLA] attach radius sweep .*gelsight_mini_case_left: 1mm:83 2mm:83 5mm:169 10mm:108 20mm:0 50mm:0
+[N0VTLA] attach init #1: cfg={'attachment_points_radius': 0.0005, 'constraint_strength_ratio': 10000.0, 'body_name': 'gelsight_mini_case_left', 'isaac_rigid_prim_path': None, 'compute_attachment_data': True}
+[N0VTLA] attach compute_attachment_data ?: args=['/World/envs/env_.*/Robot/.*gelsight_mini_case_right', ndarray(169, 3), ndarray(424, 4), 0.0005] kw={} -> tuple[5] items=[ndarray(83, 3), list[83], list[1], ndarray(83, 3), ndarray(3,)]
+[N0VTLA] attach gel verts .*gelsight_mini_case_right: n=169 min=[0.075, -0.0041, 0.7954] max=[0.0918, 0.0127, 0.8207]
+[N0VTLA] attach usd /World/envs/env_0/Robot/gelsight_mini_case_right: xform_t=[0.0655, 0.0225, 0.8076] bbox min=[0.0553, -0.0049, 0.7916] max=[0.0929, 0.0327, 0.8236] | gel->bbox dist min=0.0000 max=0.0000 inside=169
+[N0VTLA] attach usd   /World/envs/env_0/Robot/gelsight_mini_case_right/case/mesh [Mesh] min=[0.0553, -0.0049, 0.7916] max=[0.0929, 0.0327, 0.8236]
+[N0VTLA] attach usd   /World/envs/env_0/Robot/gelsight_mini_case_right/plate/mesh [Mesh] min=[0.0678, -0.0024, 0.7948] max=[0.0904, 0.0202, 0.8203]
+[N0VTLA] attach usd gel /World/envs/env_0/Robot/gelpad_left [Xform] min=[0.083, -0.0126, 0.795] max=[0.1005, 0.0049, 0.8202]
+[N0VTLA] attach usd gel /World/envs/env_0/Robot/gelpad_left/mesh [Mesh] min=[0.083, -0.0126, 0.795] max=[0.1005, 0.0049, 0.8202]
+[N0VTLA] attach usd gel /World/envs/env_0/Robot/gelpad_right [Xform] min=[0.075, -0.0048, 0.7954] max=[0.0925, 0.0127, 0.8207]
+[N0VTLA] attach usd gel /World/envs/env_0/Robot/gelpad_right/mesh [Mesh] min=[0.075, -0.0048, 0.7954] max=[0.0925, 0.0127, 0.8207]
+[N0VTLA] attach radius sweep .*gelsight_mini_case_right: 1mm:83 2mm:83 5mm:169 10mm:99 20mm:0 50mm:0
+[N0VTLA] attach init #2: cfg={'attachment_points_radius': 0.0005, 'constraint_strength_ratio': 10000.0, 'body_name': 'gelsight_mini_case_right', 'isaac_rigid_prim_path': None, 'compute_attachment_data': True}
+[INFO]: Time taken for scene creation : 1.405096 seconds
+[N0VTLA] attach _create_animation gelsight_mini_case_left -> None
+[N0VTLA] attach after _initialize_impl gelsight_mini_case_left: init=False n_points=83 rigid_body_id=[13] offsets=ndarray(83, 3) init_pos=ndarray(0,)
+[N0VTLA] attach after _initialize_impl gelsight_mini_case_left uipc_object attrs: cfg=UipcObjectCfg, _is_initialized=True, _initialize_handle=ISubscription, _invalidate_initialize_handle=ISubscription, _prim_deletion_callback_id=37, _debug_vis_handle=None, _uipc_sim=UipcSim, _prim_view=XFormPrim, stage=Stage, uipc_scene_objects=list[1], geo_slot_list=list[1], uipc_meshes=list[1], init_world_transf
+[N0VTLA] attach after _initialize_impl gelsight_mini_case_left uipc_object.init_vertex_pos n=169 min=[0.0837, -0.0126, 0.795] max=[0.1005, 0.0042, 0.8202]
+[N0VTLA] attach after _initialize_impl gelsight_mini_case_left body ['gelsight_mini_case_left'] pos_w=[[0.1214, -0.0428, 0.8181]] quat_w=[[0.3398, -0.6446, 0.3295, 0.6004]]
+[N0VTLA] attach _create_animation gelsight_mini_case_right -> None
+[N0VTLA] attach after _initialize_impl gelsight_mini_case_right: init=False n_points=83 rigid_body_id=[14] offsets=ndarray(83, 3) init_pos=ndarray(0,)
+[N0VTLA] attach after _initialize_impl gelsight_mini_case_right uipc_object attrs: cfg=UipcObjectCfg, _is_initialized=True, _initialize_handle=ISubscription, _invalidate_initialize_handle=ISubscription, _prim_deletion_callback_id=43, _debug_vis_handle=None, _uipc_sim=UipcSim, _prim_view=XFormPrim, stage=Stage, uipc_scene_objects=list[1], geo_slot_list=list[1], uipc_meshes=list[1], init_world_trans
+[N0VTLA] attach after _initialize_impl gelsight_mini_case_right uipc_object.init_vertex_pos n=169 min=[0.075, -0.0041, 0.7954] max=[0.0918, 0.0127, 0.8207]
+[N0VTLA] attach after _initialize_impl gelsight_mini_case_right body ['gelsight_mini_case_right'] pos_w=[[0.0865, 0.01, 0.8151]] quat_w=[[0.3295, 0.6004, -0.3398, 0.6446]]
+[INFO]: Time taken for simulation start : 8.446961 seconds
+[N0VTLA] uipc setup_sim: world.is_valid=True frame=0 objects=['slot', 'prism_base', 'prism', 'gelpad_left', 'gelpad_right']
+[2026-12-21 11:04:45] Starting from seed 0.
+[N0VTLA] attach aim gelsight_mini_case_left call 1: n=83 min=[0.4757, -0.0278, 0.1681] max=[0.4974, -0.0269, 0.1941]
+[N0VTLA] attach aim gelsight_mini_case_right call 1: n=83 min=[0.4732, 0.0273, 0.1684] max=[0.4949, 0.0282, 0.1945]
+[N0VTLA] attach aim gelsight_mini_case_left call 2: n=83 min=[0.4757, -0.0278, 0.1681] max=[0.4974, -0.0269, 0.1941]
+[N0VTLA] attach aim gelsight_mini_case_right call 2: n=83 min=[0.4732, 0.0273, 0.1684] max=[0.4949, 0.0282, 0.1945]
+[N0VTLA] tstep    4 move#1 gripper_z=0.1685 obj=[0.400, 0.000, 0.005, 1.000, 0.000, 0.000, 0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[2026-12-21 11:07:08] [0  ] Seed 0 failed with error: Traceback (most recent call last):
+[2026-12-21 11:07:08] Complete collection, success rate: 0/1 (0.00%)
+[N0VTLA] --- ошибки:
+71:[N0VTLA] uipc cfg: dt=0.00833 gravity=(0.0, 0.0, -9.8) log=Error sanity=True/quiet | contact friction_ratio=0.5 enable_friction=True d_hat=0.0002 eps_velocity=0.1 resistance=10.0 | newton max_iter=1024 velocity_tol=0.05 transrate_tol=0.1 ccd_tol=1.0 adaptive=False | linsys solver=linear_pcg tol_rate=0.001
+202:TaskCfg(viewer=ViewerCfg(eye=(0.6, 0.15, 0.05), lookat=(-3.0, -4.5, -0.6), cam_prim_path='/OmniverseKit_Persp', resolution=(1280, 720), origin_type='world', env_index=0, asset_name=None, body_name=None), sim=SimulationCfg(physics_prim_path='/physicsScene', device='cuda:0', dt=0.008333333333333333, render_interval=1, gravity=(0.0, 0.0, -9.81), enable_scene_query_support=True, use_fabric=True, physx=PhysxCfg(solver_type=1, min_position_iteration_count=1, max_position_iteration_count=255, min_velocity_iteration_count=0, max_velocity_iteration_count=255, enable_ccd=True, enable_stabilization=F
+213:Step     5(   N/A%), save False, FPS   0.04, Running  142.58s, Atom ID:  0, Tag:                     [2026-12-21 11:07:08] [0  ] Seed 0 failed with error: Traceback (most recent call last):
+219:    raise RuntimeError(
+220:RuntimeError: Timeout: reset exceed time limit of 120.0 s, cost 140.96313869487494 s.
+[N0VTLA] --- последний трейсбек:
+
+Step     5(   N/A%), save False, FPS   0.04, Running  142.58s, Atom ID:  0, Tag:                     [2026-12-21 11:07:08] [0  ] Seed 0 failed with error: Traceback (most recent call last):
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/scripts/collect_data.py", line 126, in run
+    task.reset(seed=seed)
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/scripts/pystack_run.py", line 554, in reset
+    return orig_reset(self, *a, **k)
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/./envs/_base_task.py", line 393, in reset
+    raise RuntimeError(
+RuntimeError: Timeout: reset exceed time limit of 120.0 s, cost 140.96313869487494 s.
+
+[2026-12-21 11:07:08] Complete collection, success rate: 0/1 (0.00%)
+[N0VTLA] --- последний снимок стеков (главный поток — тот, что 'most recent call first' в начале):
+Timeout (0:02:00)!
+Thread 0x00007fcac77fe640 (most recent call first):
+  <no Python frame>
+Thread 0x00007fcceefff640 (most recent call first):
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/concurrent/futures/thread.py", line 81 in _worker
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 953 in run
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 973 in _bootstrap
+Thread 0x00007fda3effd640 (most recent call first):
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/concurrent/futures/thread.py", line 81 in _worker
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 953 in run
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 973 in _bootstrap
+Thread 0x00007fda965ff640 (most recent call first):
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/concurrent/futures/thread.py", line 81 in _worker
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 953 in run
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 973 in _bootstrap
+Thread 0x00007fda979ff640 (most recent call first):
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/concurrent/futures/thread.py", line 81 in _worker
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 953 in run
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 973 in _bootstrap
+Thread 0x00007fdeb37fd740 (most recent call first):
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/TacEx/source/tacex_uipc/tacex_uipc/sim/uipc_sim.py", line 275 in step
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/scripts/pystack_run.py", line 722 in step
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/isaacsim/exts/isaacsim.core.api/isaacsim/core/api/physics_context/physics_context.py", line 561 in _step
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/isaacsim/exts/isaacsim.core.api/isaacsim/core/api/simulation_context/simulation_context.py", line 662 in step
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab/isaaclab/sim/simulation_context.py", line 577 in step
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/./envs/_base_task.py", line 551 in _step
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/scripts/pystack_run.py", line 628 in _step
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/./envs/_base_task.py", line 390 in reset
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/scripts/pystack_run.py", line 554 in reset
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/scripts/collect_data.py", line 126 in run
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/scripts/collect_data.py", line 204 in main
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/scripts/collect_data.py", line 213 in <module>
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 86 in _run_code
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 96 in _run_module_code
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 289 in run_path
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/scripts/pystack_run.py", line 881 in <module>
+[N0VTLA] --- новые файлы в data/:
+  4.0K  data/insert_hole/demo/metadata.json
+  4.0K  data/insert_hole/demo/video/0_error.mp4
+  20K  data/insert_hole/demo/2026-12-21_11:04:45.log
+  4.0K  data/insert_hole/demo/suc_map.txt
+  24K  data/insert_hole/demo/scene/systems.json
+[N0VTLA] видео: data/insert_hole/demo/video/0_error.mp4

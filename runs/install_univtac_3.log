@@ -1,0 +1,37 @@
+[N0VTLA] env: venv=/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/nvidia_icd.json syslibs=yes CUDA_HOME=/home/eliseevds/work/cv/tmp/tactile-vla/external/cuda-12.4 vcpkg=yes
+[N0VTLA] ===== шаг uipc
+[N0VTLA] tacex_uipc уже стоит
+[N0VTLA] ===== шаг uipc: готово за 0 с
+[N0VTLA] ===== шаг extras
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+Using Python 3.10.21 environment at: external/venvs/univtac
+Checked 6 packages in 3ms
+[N0VTLA] ===== шаг extras: готово за 0 с
+[N0VTLA] ===== шаг verify
+[N0VTLA] версии:
+[N0VTLA]   isaaclab                   0.41.3         /home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab
+[N0VTLA]   isaacsim                   4.5.0.0
+[N0VTLA]   msgpack                    1.2.4
+[N0VTLA]   numpy                      1.26.4
+[N0VTLA]   nvidia-curobo              0.7.7          /home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/curobo
+[N0VTLA]   opencv-python              4.11.0.86
+[N0VTLA]   pyzmq                      27.3.0
+[N0VTLA]   tacex                      0.1.0          /home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/TacEx/source/tacex
+[N0VTLA]   torch                      2.5.1+cu124
+[N0VTLA]   torch-scatter              2.1.2
+[N0VTLA]   torchvision                0.20.1+cu124
+[N0VTLA]   trimesh                    5.2.2
+[N0VTLA]   warp-lang                  1.0.0
+[N0VTLA]   import torch: ok
+[N0VTLA]   import curobo: ok
+[N0VTLA]   import uipc: ok
+[N0VTLA]   import torch_scatter: ok
+[N0VTLA]   import cv2: ok
+[N0VTLA]   import zmq: ok
+[N0VTLA]   import msgpack: ok
+[N0VTLA]   import trimesh: ok
+[N0VTLA]   import transforms3d: ok
+[N0VTLA]   curobo tensor device: cuda:0 | cuda True
+[N0VTLA] дальше: проверка TacEx в симуляторе (docs/RUN.md, шаг 1)
+[N0VTLA] ===== шаг verify: готово за 6 с
+[N0VTLA] install_univtac_uv: всё (uipc extras verify)

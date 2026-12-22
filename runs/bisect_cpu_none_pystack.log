@@ -1,0 +1,65 @@
+[N0VTLA] pystack: pid=89042 every=60s argv=['scripts/hang_bisect.py', '--device', 'cpu', '--camera', 'none']
+Timeout (0:01:00)!
+Thread 0x00007fe0c5ed2740 (most recent call first):
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/isaacsim/exts/isaacsim.core.simulation_manager/isaacsim/core/simulation_manager/impl/simulation_manager.py", line 194 in get_physics_sim_device
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/isaacsim/exts/isaacsim.core.api/isaacsim/core/api/simulation_context/simulation_context.py", line 313 in device
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab/isaaclab/sim/simulation_context.py", line 628 in render
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab/isaaclab/sim/simulation_context.py", line 770 in _app_control_on_stop_handle_fn
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab/isaaclab/sim/simulation_context.py", line 223 in <lambda>
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/isaacsim/exts/isaacsim.simulation_app/isaacsim/simulation_app/simulation_app.py", line 581 in close
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/scripts/hang_bisect.py", line 74 in <module>
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 86 in _run_code
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 96 in _run_module_code
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 289 in run_path
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/scripts/pystack_run.py", line 101 in <module>
+Timeout (0:01:00)!
+Thread 0x00007fe0c5ed2740 (most recent call first):
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab/isaaclab/sim/simulation_context.py", line 770 in _app_control_on_stop_handle_fn
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab/isaaclab/sim/simulation_context.py", line 223 in <lambda>
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/isaacsim/exts/isaacsim.simulation_app/isaacsim/simulation_app/simulation_app.py", line 581 in close
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/scripts/hang_bisect.py", line 74 in <module>
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 86 in _run_code
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 96 in _run_module_code
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 289 in run_path
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/scripts/pystack_run.py", line 101 in <module>
+Timeout (0:01:00)!
+Thread 0x00007fe0c5ed2740 (most recent call first):
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/isaacsim/exts/isaacsim.core.simulation_manager/isaacsim/core/simulation_manager/impl/simulation_manager.py", line 194 in get_physics_sim_device
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/isaacsim/exts/isaacsim.core.api/isaacsim/core/api/simulation_context/simulation_context.py", line 313 in device
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab/isaaclab/sim/simulation_context.py", line 604 in render
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab/isaaclab/sim/simulation_context.py", line 770 in _app_control_on_stop_handle_fn
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab/isaaclab/sim/simulation_context.py", line 223 in <lambda>
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/isaacsim/exts/isaacsim.simulation_app/isaacsim/simulation_app/simulation_app.py", line 581 in close
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/scripts/hang_bisect.py", line 74 in <module>
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 86 in _run_code
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 96 in _run_module_code
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 289 in run_path
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/scripts/pystack_run.py", line 101 in <module>
+Timeout (0:01:00)!
+Thread 0x00007fe0c5ed2740 (most recent call first):
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/isaacsim/exts/isaacsim.core.simulation_manager/isaacsim/core/simulation_manager/impl/simulation_manager.py", line 194 in get_physics_sim_device
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/isaacsim/exts/isaacsim.core.api/isaacsim/core/api/simulation_context/simulation_context.py", line 313 in device
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab/isaaclab/sim/simulation_context.py", line 628 in render
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab/isaaclab/sim/simulation_context.py", line 770 in _app_control_on_stop_handle_fn
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab/isaaclab/sim/simulation_context.py", line 223 in <lambda>
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/isaacsim/exts/isaacsim.simulation_app/isaacsim/simulation_app/simulation_app.py", line 581 in close
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/scripts/hang_bisect.py", line 74 in <module>
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 86 in _run_code
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 96 in _run_module_code
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 289 in run_path
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/scripts/pystack_run.py", line 101 in <module>
+Timeout (0:01:00)!
+Thread 0x00007fe0c5ed2740 (most recent call first):
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/isaacsim/exts/isaacsim.simulation_app/isaacsim/simulation_app/simulation_app.py", line 616 in close
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab/isaaclab/app/app_launcher.py", line 915 in _abort_signal_handle_callback
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/isaacsim/exts/isaacsim.core.simulation_manager/isaacsim/core/simulation_manager/impl/simulation_manager.py", line 182 in get_physics_sim_device
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/isaacsim/exts/isaacsim.core.api/isaacsim/core/api/simulation_context/simulation_context.py", line 313 in device
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab/isaaclab/sim/simulation_context.py", line 628 in render
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab/isaaclab/sim/simulation_context.py", line 770 in _app_control_on_stop_handle_fn
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab/isaaclab/sim/simulation_context.py", line 223 in <lambda>
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/isaacsim/exts/isaacsim.simulation_app/isaacsim/simulation_app/simulation_app.py", line 581 in close
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/scripts/hang_bisect.py", line 74 in <module>
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 86 in _run_code
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 96 in _run_module_code
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 289 in run_path
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/scripts/pystack_run.py", line 101 in <module>

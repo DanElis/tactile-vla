@@ -1,0 +1,74 @@
+[N0VTLA] токенизатор PaliGemma: https://storage.googleapis.com/big_vision/paligemma_tokenizer.model
+[N0VTLA] ок, md5 совпал: /home/eliseevds/work/cv/tmp/tactile-vla/external/N0-VTLA/models/big_vision/paligemma_tokenizer.model
+[N0VTLA] сервер: ckpt=n0_VTLA_insert_hole asset=n0_insert_hole_norm prompt='insert hole' port=5557 gpu=0, лог runs/server.log
+[N0VTLA] сервер слушает :5557 через 75 с; из лога:
+INFO:root:Norm stats not found in /home/eliseevds/work/cv/tmp/tactile-vla/external/N0-VTLA/assets/sim_single_arm_tactile/n0_insert_hole_norm, skipping.
+INFO:root:Loaded norm stats from /home/eliseevds/work/cv/tmp/tactile-vla/external/N0-VTLA/checkpoints/n0_VTLA_insert_hole/assets/n0_insert_hole_norm
+INFO:root:model loaded: config=sim_single_arm_tactile ckpt=checkpoints/n0_VTLA_insert_hole tactile=True views=['tactile_a', 'tactile_b']
+INFO:root:proprio width: 8 (from data.raw_action_dim)
+INFO:root:N0-VTLA ZMQ server on tcp://*:5557 (horizon=50, tactile=True, views=['tactile_a', 'tactile_b'])
+[N0VTLA] env: HEADLESS=1 venv=/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/nvidia_icd.json syslibs=yes CUDA_HOME=/home/eliseevds/work/cv/tmp/tactile-vla/external/cuda-12.4 vcpkg=yes
+[N0VTLA] eval: task=insert_hole cfg=demo N=5 gpu=0 timeout 90 мин; fixes: SCENE_QUERY=1 SNAP=1 CONTACT=d_hat=0.0002
+[N0VTLA] полный лог: runs/sim.log
+[N0VTLA] eval exit code 0 за 426 с (124 = timeout)
+[N0VTLA] --- исходы эпизодов:
+[N0VTLA] attach snap gelsight_mini_case_left #1 (aim call 1): pad was 0.7419 m off, fit residual 0.000 mm, pad now n=169 min=[0.4756, -0.0278, 0.1681] max=[0.4974, -0.023, 0.1941]
+[N0VTLA] attach snap gelsight_mini_case_right #1 (aim call 1): pad was 0.7460 m off, fit residual 0.000 mm, pad now n=169 min=[0.4732, 0.0234, 0.1684] max=[0.495, 0.0282, 0.1945]
+[N0VTLA] ep=0 step=0 chunk (50, 32) -> exec 50; infer=936ms roundtrip=937ms; state=[-0.003, 0.247, 0.007, -2.01, -0.004, 2.231, 0.767, 0.006]; a[0]=[-0.0020000000949949026, 0.2460000067949295, 0.00800000037997961, -2.010999917984009, -0.0040000001899
+[N0VTLA] ep=0 step=50 chunk (50, 32) -> exec 50; infer=299ms roundtrip=300ms; state=[-0.004, 0.272, 0.008, -2.024, -0.004, 2.268, 0.768, 0.006]; a[0]=[-0.004000000189989805, 0.2709999978542328, 0.008999999612569809, -2.0250000953674316, -0.0030000000
+[N0VTLA] ep=0 step=100 chunk (50, 32) -> exec 50; infer=316ms roundtrip=317ms; state=[-0.003, 0.319, 0.009, -1.981, -0.003, 2.27, 0.77, 0.006]; a[0]=[-0.003000000026077032, 0.3190000057220459, 0.009999999776482582, -1.9809999465942383, -0.00300000002
+[N0VTLA] ep=0 step=150 chunk (50, 32) -> exec 50; infer=300ms roundtrip=301ms; state=[-0.001, 0.404, 0.006, -1.87, -0.001, 2.245, 0.769, 0.006]; a[0]=[-0.0, 0.40400001406669617, 0.006000000052154064, -1.871000051498413, -0.0020000000949949026, 2.2449
+[2026-12-22 11:40:20] [1  ] Seed 1000000 success after 68.22 s.
+Total 1/1(100.00%) success.
+[N0VTLA] episode 0 done: 189 steps, mean inference 463 ms over 4 chunks
+[N0VTLA] ep=1 step=0 chunk (50, 32) -> exec 50; infer=303ms roundtrip=304ms; state=[-0.021, 0.319, 0.002, -1.905, -0.003, 2.219, 0.767, 0.006]; a[0]=[-0.020999999716877937, 0.3199999928474426, 0.0020000000949949026, -1.906000018119812, -0.00400000018
+[N0VTLA] ep=1 step=50 chunk (50, 32) -> exec 50; infer=313ms roundtrip=314ms; state=[-0.021, 0.343, 0.004, -1.913, -0.003, 2.248, 0.767, 0.006]; a[0]=[-0.020999999716877937, 0.34299999475479126, 0.004000000189989805, -1.9140000343322754, -0.003000000
+[N0VTLA] ep=1 step=100 chunk (50, 32) -> exec 50; infer=302ms roundtrip=303ms; state=[-0.022, 0.361, 0.004, -1.927, -0.003, 2.278, 0.767, 0.006]; a[0]=[-0.02199999988079071, 0.3610000014305115, 0.004000000189989805, -1.9279999732971191, -0.0020000000
+[N0VTLA] ep=1 step=150 chunk (50, 32) -> exec 50; infer=300ms roundtrip=302ms; state=[-0.022, 0.409, 0.004, -1.876, -0.001, 2.27, 0.767, 0.006]; a[0]=[-0.02199999988079071, 0.4090000092983246, 0.004000000189989805, -1.8760000467300415, -0.00100000004
+[N0VTLA] ep=1 step=200 chunk (50, 32) -> exec 50; infer=305ms roundtrip=306ms; state=[-0.019, 0.486, 0.002, -1.794, 0.001, 2.265, 0.766, 0.006]; a[0]=[-0.01899999938905239, 0.4860000014305115, 0.003000000026077032, -1.7949999570846558, 0.001000000047
+[2026-12-22 11:41:34] [2  ] Seed 1000001 failed after 72.98 s.
+Total 1/2(50.00%) success.
+[N0VTLA] episode 1 done: 217 steps, mean inference 305 ms over 5 chunks
+[N0VTLA] ep=2 step=0 chunk (50, 32) -> exec 50; infer=297ms roundtrip=298ms; state=[-0.029, 0.304, -0.002, -1.928, 0.001, 2.23, 0.759, 0.006]; a[0]=[-0.028999999165534973, 0.30399999022483826, -0.0020000000949949026, -1.9299999475479126, 0.0010000000
+[N0VTLA] ep=2 step=50 chunk (50, 32) -> exec 50; infer=306ms roundtrip=307ms; state=[-0.03, 0.327, -0.002, -1.941, 0.001, 2.265, 0.76, 0.006]; a[0]=[-0.028999999165534973, 0.3269999921321869, -0.0010000000474974513, -1.9420000314712524, 0.00200000009
+[N0VTLA] ep=2 step=100 chunk (50, 32) -> exec 50; infer=301ms roundtrip=303ms; state=[-0.029, 0.371, -0.001, -1.899, 0.003, 2.266, 0.761, 0.006]; a[0]=[-0.028999999165534973, 0.3709999918937683, 0.0, -1.8990000486373901, 0.003000000026077032, 2.26500
+[N0VTLA] ep=2 step=150 chunk (50, 32) -> exec 50; infer=313ms roundtrip=314ms; state=[-0.025, 0.451, -0.003, -1.791, 0.005, 2.239, 0.762, 0.006]; a[0]=[-0.02500000037252903, 0.45100000500679016, -0.0020000000949949026, -1.7920000553131104, 0.00499999
+[2026-12-22 11:42:41] [3  ] Seed 1000002 success after 67.02 s.
+Total 2/3(66.67%) success.
+[N0VTLA] episode 2 done: 189 steps, mean inference 304 ms over 4 chunks
+[N0VTLA] ep=3 step=0 chunk (50, 32) -> exec 50; infer=306ms roundtrip=307ms; state=[-0.003, 0.283, 0.006, -1.954, -0.005, 2.215, 0.771, 0.006]; a[0]=[-0.004000000189989805, 0.28299999237060547, 0.007000000216066837, -1.9559999704360962, -0.0049999998
+[N0VTLA] ep=3 step=50 chunk (50, 32) -> exec 50; infer=309ms roundtrip=310ms; state=[-0.005, 0.308, 0.007, -1.966, -0.004, 2.249, 0.772, 0.006]; a[0]=[-0.004999999888241291, 0.30799999833106995, 0.007000000216066837, -1.968000054359436, -0.0030000000
+[N0VTLA] ep=3 step=100 chunk (50, 32) -> exec 50; infer=313ms roundtrip=314ms; state=[-0.007, 0.322, 0.009, -1.98, -0.002, 2.273, 0.77, 0.006]; a[0]=[-0.00800000037997961, 0.3230000138282776, 0.008999999612569809, -1.9809999465942383, -0.002000000094
+[N0VTLA] ep=3 step=150 chunk (50, 32) -> exec 50; infer=302ms roundtrip=303ms; state=[-0.007, 0.402, 0.007, -1.884, -0.0, 2.256, 0.773, 0.006]; a[0]=[-0.00800000037997961, 0.40400001406669617, 0.00800000037997961, -1.8830000162124634, -0.0, 2.2550001
+[2026-12-22 11:43:49] [4  ] Seed 1000003 failed after 67.74 s.
+Total 2/4(50.00%) success.
+[N0VTLA] episode 3 done: 196 steps, mean inference 307 ms over 4 chunks
+[N0VTLA] ep=4 step=0 chunk (50, 32) -> exec 50; infer=313ms roundtrip=314ms; state=[-0.011, 0.217, 0.016, -2.063, -0.005, 2.299, 0.758, 0.006]; a[0]=[-0.010999999940395355, 0.21699999272823334, 0.017000000923871994, -2.062999963760376, -0.00499999988
+[N0VTLA] ep=4 step=50 chunk (50, 32) -> exec 50; infer=307ms roundtrip=308ms; state=[-0.012, 0.243, 0.018, -2.068, -0.005, 2.327, 0.759, 0.006]; a[0]=[-0.012000000104308128, 0.24300000071525574, 0.017999999225139618, -2.069000005722046, -0.0049999998
+[N0VTLA] ep=4 step=100 chunk (50, 32) -> exec 50; infer=303ms roundtrip=304ms; state=[-0.013, 0.263, 0.018, -2.075, -0.004, 2.35, 0.758, 0.006]; a[0]=[-0.013000000268220901, 0.2639999985694885, 0.01899999938905239, -2.0759999752044678, -0.00300000002
+[N0VTLA] ep=4 step=150 chunk (50, 32) -> exec 50; infer=305ms roundtrip=307ms; state=[-0.015, 0.233, 0.02, -2.149, -0.004, 2.389, 0.755, 0.006]; a[0]=[-0.014999999664723873, 0.23100000619888306, 0.020999999716877937, -2.1530001163482666, -0.004000000
+[N0VTLA] ep=4 step=200 chunk (50, 32) -> exec 50; infer=301ms roundtrip=302ms; state=[-0.016, 0.277, 0.021, -2.152, -0.005, 2.429, 0.755, 0.006]; a[0]=[-0.01600000075995922, 0.2770000100135803, 0.02199999988079071, -2.1530001163482666, -0.00499999988
+[2026-12-22 11:44:59] [5  ] Seed 1000004 success after 69.21 s.
+Total 3/5(60.00%) success.
+[2026-12-22 11:44:59] Final Result: 3/5(60.00%) success.
+2026-12-22 11:45:00 [424,308ms] [Warning] [carb.windowing-glfw.plugin] GLFW initialization failed.
+[N0VTLA] --- ошибки:
+==> /home/eliseevds/work/cv/tmp/tactile-vla/runs/20261222_114504_insert_hole_5ep
+total 308
+drwxr-xr-x 3 eliseevds domain%users   4096 Dec 22 11:45 .
+drwxr-xr-x 6 eliseevds domain%users   4096 Dec 22 11:45 ..
+-rw-r--r-- 1 eliseevds domain%users  25846 Dec 22 11:45 adapter.log
+-rw-r--r-- 1 eliseevds domain%users    353 Dec 22 11:45 env.txt
+drwxr-xr-x 2 eliseevds domain%users   4096 Dec 22 11:45 first_obs
+-rw-r--r-- 1 eliseevds domain%users   1505 Dec 22 11:45 log.log
+-rw-r--r-- 1 eliseevds domain%users   2237 Dec 22 11:45 metadata.json
+-rw-r--r-- 1 eliseevds domain%users   1350 Dec 22 11:44 server.log
+-rw-r--r-- 1 eliseevds domain%users 248098 Dec 22 11:45 sim.log
+-rw-r--r-- 1 eliseevds domain%users    514 Dec 22 11:45 videos.txt
+Дальше: git add runs && git commit -m "run: insert_hole_5ep" && git push
+[N0VTLA] видео: /home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/eval_result/N0VTLA/insert_hole/deploy/2026-12-22_11:38:46/video
+1000000_success.mp4
+1000001_failed.mp4
+1000002_success.mp4
+1000003_failed.mp4
+1000004_success.mp4

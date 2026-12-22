@@ -1,0 +1,23 @@
+total 72888
+drwxr-xr-x 2 eliseevds domain%users    4096 Dec 22 16:00 .
+drwxr-xr-x 4 eliseevds domain%users    4096 Dec 22 15:41 ..
+-rw-r--r-- 1 eliseevds domain%users 3400237 Dec 22 15:41 1000000_success.mp4
+-rw-r--r-- 1 eliseevds domain%users 3645341 Dec 22 15:42 1000001_failed.mp4
+-rw-r--r-- 1 eliseevds domain%users 3812426 Dec 22 15:43 1000002_success.mp4
+-rw-r--r-- 1 eliseevds domain%users 3870135 Dec 22 15:44 1000003_success.mp4
+-rw-r--r-- 1 eliseevds domain%users 3503483 Dec 22 15:45 1000004_success.mp4
+-rw-r--r-- 1 eliseevds domain%users 3758602 Dec 22 15:46 1000005_success.mp4
+-rw-r--r-- 1 eliseevds domain%users 3901284 Dec 22 15:48 1000006_success.mp4
+-rw-r--r-- 1 eliseevds domain%users 3203342 Dec 22 15:49 1000007_success.mp4
+-rw-r--r-- 1 eliseevds domain%users 3544812 Dec 22 15:50 1000008_success.mp4
+-rw-r--r-- 1 eliseevds domain%users 3959045 Dec 22 15:51 1000009_success.mp4
+-rw-r--r-- 1 eliseevds domain%users 3690283 Dec 22 15:52 1000010_success.mp4
+-rw-r--r-- 1 eliseevds domain%users 3603673 Dec 22 15:53 1000011_success.mp4
+-rw-r--r-- 1 eliseevds domain%users 3919417 Dec 22 15:54 1000012_success.mp4
+-rw-r--r-- 1 eliseevds domain%users 3934744 Dec 22 15:55 1000013_success.mp4
+-rw-r--r-- 1 eliseevds domain%users 4040083 Dec 22 15:56 1000014_success.mp4
+-rw-r--r-- 1 eliseevds domain%users 3728296 Dec 22 15:57 1000015_success.mp4
+-rw-r--r-- 1 eliseevds domain%users 4604412 Dec 22 15:58 1000016_success.mp4
+-rw-r--r-- 1 eliseevds domain%users 3330137 Dec 22 15:59 1000017_success.mp4
+-rw-r--r-- 1 eliseevds domain%users 3587281 Dec 22 16:00 1000018_failed.mp4
+-rw-r--r-- 1 eliseevds domain%users 3547236 Dec 22 16:00 1000019_success.mp4

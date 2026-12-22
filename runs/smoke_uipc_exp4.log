@@ -1,0 +1,69 @@
+=== N0VTLA_UIPC_FRICTION=0 N0VTLA_LIFT_OBJ=prism:0.03
+[N0VTLA] overrides: SIM_DEVICE= NO_CCD= CARB= TRACE=/home/eliseevds/work/cv/tmp/tactile-vla/runs/trace
+[N0VTLA] exit code 0 за 135 с (124 = timeout)
+[N0VTLA] uipc cfg: dt=0.00833 gravity=(0.0, 0.0, -9.8) log=Error sanity=True/quiet | contact friction_ratio=0.0 enable_friction=True d_hat=0.0005 eps_velocity=0.1 resistance=10.0 | newton max_iter=1024 velocity_tol=0.05 
+[N0VTLA] override spawn prism: +[0.0, 0.0, 0.03] m -> [0.400, 0.000, 0.035, 1.000, 0.000, 0.000, 0.000]
+[N0VTLA] tstep    2 move#1 gripper_z=0.1685 obj=[0.400, -0.000, 0.035, 1.000, -0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep    4 move#1 gripper_z=0.1685 obj=[0.400, -0.000, 0.035, 1.000, -0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep    6 move#1 gripper_z=0.1685 obj=[0.400, -0.000, 0.034, 1.000, -0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep    8 move#1 gripper_z=0.1685 obj=[0.400, -0.000, 0.034, 1.000, -0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   10 move#1 gripper_z=0.1685 obj=[0.400, -0.000, 0.034, 1.000, -0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   12 move#1 gripper_z=0.1685 obj=[0.400, -0.000, 0.034, 1.000, -0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   14 move#1 gripper_z=0.1685 obj=[0.400, -0.000, 0.033, 1.000, -0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   16 move#1 gripper_z=0.1685 obj=[0.400, -0.000, 0.033, 1.000, -0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   18 move#1 gripper_z=0.1685 obj=[0.400, -0.000, 0.033, 1.000, -0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   20 move#1 gripper_z=0.1685 obj=[0.400, -0.000, 0.033, 1.000, -0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   24 move#1 gripper_z=0.1685 obj=[0.400, -0.000, 0.033, 1.000, -0.000, 0.000, 0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   28 move#1 gripper_z=0.1685 obj=[0.400, -0.000, 0.032, 1.000, -0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   40 move#1 gripper_z=0.1685 obj=[0.400, -0.000, 0.032, 1.000, -0.000, 0.000, 0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep  128 move#1 gripper_z=0.1303 obj=[0.400, -0.000, 0.029, 1.000, -0.000, 0.000, 0.001] fingers=[0.0058, 0.0058] min_depth=[27.39, 27.58]
+2026-12-14 18:13:25 [130,610ms] [Error] [Task] Arm motion planning failed on action 0: move(Pose(p=0.783, -0.056, 0.573, q=0.000, 1.000, -0.002, 0.007))    {'pre_dis': 0.008, 'constraint_pose': [1, 1, 1, 1, 1, 0], 'time_
+[2026-12-14 18:13:26] Complete collection, success rate: 0/1 (0.00%)
+68:[N0VTLA] uipc cfg: dt=0.00833 gravity=(0.0, 0.0, -9.8) log=Error sanity=True/quiet | contact friction_ratio=0.0 enable_friction=True d_hat=0.0005 eps_velocity=0.1 resistance=10.0 | newton max_iter=1024 velocity_tol=0.
+253:2026-12-14 18:13:25 [130,610ms] [Error] [Task] Arm motion planning failed on action 0: move(Pose(p=0.783, -0.056, 0.573, q=0.000, 1.000, -0.002, 0.007))    {'pre_dis': 0.008, 'constraint_pose': [1, 1, 1, 1, 1, 0], 't
+=== N0VTLA_LIFT_OBJ=prism:0.15
+[N0VTLA] overrides: SIM_DEVICE= NO_CCD= CARB= TRACE=/home/eliseevds/work/cv/tmp/tactile-vla/runs/trace
+[N0VTLA] exit code 0 за 81 с (124 = timeout)
+[N0VTLA] uipc cfg: dt=0.00833 gravity=(0.0, 0.0, -9.8) log=Error sanity=True/quiet | contact friction_ratio=0.5 enable_friction=True d_hat=0.0005 eps_velocity=0.1 resistance=10.0 | newton max_iter=1024 velocity_tol=0.05 
+[N0VTLA] override spawn prism: +[0.0, 0.0, 0.15] m -> [0.400, 0.000, 0.155, 1.000, 0.000, 0.000, 0.000]
+[N0VTLA] tstep    2 move#1 gripper_z=0.1685 obj=[0.400, -0.000, 0.153, 1.000, -0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep    4 move#1 gripper_z=0.1685 obj=[0.400, 0.000, 0.148, 1.000, 0.000, 0.000, 0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep    6 move#1 gripper_z=0.1685 obj=[0.400, 0.000, 0.141, 1.000, 0.000, -0.000, 0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep    8 move#1 gripper_z=0.1685 obj=[0.400, 0.000, 0.130, 1.000, 0.000, -0.000, 0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   10 move#1 gripper_z=0.1685 obj=[0.400, 0.000, 0.118, 1.000, 0.000, -0.000, 0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   12 move#1 gripper_z=0.1685 obj=[0.400, -0.000, 0.102, 1.000, -0.000, -0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   14 move#1 gripper_z=0.1685 obj=[0.400, -0.000, 0.084, 1.000, -0.000, -0.000, 0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   16 move#1 gripper_z=0.1685 obj=[0.400, 0.000, 0.062, 1.000, 0.000, -0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   18 move#1 gripper_z=0.1685 obj=[0.400, 0.000, 0.039, 1.000, 0.000, -0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   20 move#1 gripper_z=0.1685 obj=[0.400, -0.000, 0.039, 1.000, -0.000, 0.001, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   24 move#1 gripper_z=0.1685 obj=[0.400, 0.000, 0.038, 1.000, -0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   28 move#1 gripper_z=0.1685 obj=[0.400, 0.000, 0.038, 1.000, -0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   40 move#1 gripper_z=0.1685 obj=[0.400, 0.000, 0.038, 1.000, -0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+2026-12-14 18:14:45 [75,221ms] [Error] [Task] Arm motion planning failed on action 0: move(Pose(p=0.400, 0.000, 0.268, q=0.000, 1.000, 0.000, 0.000))    {'pre_dis': 0.0, 'constraint_pose': None, 'time_dilation_factor': N
+[2026-12-14 18:14:46] Complete collection, success rate: 0/1 (0.00%)
+68:[N0VTLA] uipc cfg: dt=0.00833 gravity=(0.0, 0.0, -9.8) log=Error sanity=True/quiet | contact friction_ratio=0.5 enable_friction=True d_hat=0.0005 eps_velocity=0.1 resistance=10.0 | newton max_iter=1024 velocity_tol=0.
+197:2026-12-14 18:14:45 [75,221ms] [Error] [Task] Arm motion planning failed on action 0: move(Pose(p=0.400, 0.000, 0.268, q=0.000, 1.000, 0.000, 0.000))    {'pre_dis': 0.0, 'constraint_pose': None, 'time_dilation_factor
+[N0VTLA] overrides armed: device=- no_ccd=False carb=[] trace=/home/eliseevds/work/cv/tmp/tactile-vla/runs/trace
+=== N0VTLA_SHIFT_OBJ=prism:0/0.1/0.03
+[N0VTLA] overrides: SIM_DEVICE= NO_CCD= CARB= TRACE=/home/eliseevds/work/cv/tmp/tactile-vla/runs/trace
+[N0VTLA] exit code 0 за 82 с (124 = timeout)
+[N0VTLA] uipc cfg: dt=0.00833 gravity=(0.0, 0.0, -9.8) log=Error sanity=True/quiet | contact friction_ratio=0.5 enable_friction=True d_hat=0.0005 eps_velocity=0.1 resistance=10.0 | newton max_iter=1024 velocity_tol=0.05 
+[N0VTLA] override spawn prism: +[0.0, 0.1, 0.03] m -> [0.400, 0.100, 0.035, 1.000, 0.000, 0.000, 0.000]
+[N0VTLA] tstep    2 move#1 gripper_z=0.1685 obj=[0.400, 0.100, 0.033, 1.000, 0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep    4 move#1 gripper_z=0.1685 obj=[0.400, 0.100, 0.028, 1.000, 0.000, 0.000, 0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep    6 move#1 gripper_z=0.1685 obj=[0.400, 0.100, 0.021, 1.000, -0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep    8 move#1 gripper_z=0.1685 obj=[0.400, 0.100, 0.011, 1.000, -0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   10 move#1 gripper_z=0.1685 obj=[0.400, 0.100, 0.001, 1.000, 0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   12 move#1 gripper_z=0.1685 obj=[0.400, 0.100, 0.001, 1.000, 0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   14 move#1 gripper_z=0.1685 obj=[0.400, 0.100, 0.001, 1.000, 0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   16 move#1 gripper_z=0.1685 obj=[0.400, 0.100, 0.001, 1.000, 0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   18 move#1 gripper_z=0.1685 obj=[0.400, 0.100, 0.001, 1.000, 0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   20 move#1 gripper_z=0.1685 obj=[0.400, 0.100, 0.001, 1.000, 0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   24 move#1 gripper_z=0.1685 obj=[0.400, 0.100, 0.001, 1.000, 0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   28 move#1 gripper_z=0.1685 obj=[0.400, 0.100, 0.001, 1.000, 0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   40 move#1 gripper_z=0.1685 obj=[0.400, 0.100, 0.001, 1.000, 0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+2026-12-14 18:16:07 [76,298ms] [Error] [Task] Arm motion planning failed on action 0: move(Pose(p=0.400, 0.100, 0.231, q=0.000, 1.000, 0.000, 0.000))    {'pre_dis': 0.0, 'constraint_pose': None, 'time_dilation_factor': N
+[2026-12-14 18:16:08] Complete collection, success rate: 0/1 (0.00%)
+68:[N0VTLA] uipc cfg: dt=0.00833 gravity=(0.0, 0.0, -9.8) log=Error sanity=True/quiet | contact friction_ratio=0.5 enable_friction=True d_hat=0.0005 eps_velocity=0.1 resistance=10.0 | newton max_iter=1024 velocity_tol=0.
+197:2026-12-14 18:16:07 [76,298ms] [Error] [Task] Arm motion planning failed on action 0: move(Pose(p=0.400, 0.100, 0.231, q=0.000, 1.000, 0.000, 0.000))    {'pre_dis': 0.0, 'constraint_pose': None, 'time_dilation_factor
+[N0VTLA] overrides armed: device=- no_ccd=False carb=[] trace=/home/eliseevds/work/cv/tmp/tactile-vla/runs/trace

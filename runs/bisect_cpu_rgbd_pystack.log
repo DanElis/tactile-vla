@@ -1,0 +1,208 @@
+[N0VTLA] pystack: pid=94626 every=60s argv=['scripts/hang_bisect.py', '--device', 'cpu', '--camera', 'rgbd']
+Timeout (0:01:00)!
+Thread 0x00007f22037ff640 (most recent call first):
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/concurrent/futures/thread.py", line 81 in _worker
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 953 in run
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Thread 0x00007f2f6affd640 (most recent call first):
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/concurrent/futures/thread.py", line 81 in _worker
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 953 in run
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Thread 0x00007f2faebff640 (most recent call first):
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/concurrent/futures/thread.py", line 81 in _worker
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 953 in run
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Thread 0x00007f2faffff640 (most recent call first):
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/concurrent/futures/thread.py", line 81 in _worker
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 953 in run
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Thread 0x00007f33d303d740 (most recent call first):
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab/isaaclab/sim/simulation_context.py", line 624 in render
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab/isaaclab/sim/simulation_context.py", line 770 in _app_control_on_stop_handle_fn
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab/isaaclab/sim/simulation_context.py", line 223 in <lambda>
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/isaacsim/extscache/omni.replicator.core-1.11.35+106.5.0.lx64.r.cp310/omni/replicator/core/scripts/orchestrator.py", line 212 in _on_status_change
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/isaacsim/extscache/omni.replicator.core-1.11.35+106.5.0.lx64.r.cp310/omni/replicator/core/scripts/orchestrator.py", line 703 in _notify_status_observers
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/isaacsim/extscache/omni.replicator.core-1.11.35+106.5.0.lx64.r.cp310/omni/replicator/core/scripts/orchestrator.py", line 699 in status
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/isaacsim/extscache/omni.replicator.core-1.11.35+106.5.0.lx64.r.cp310/omni/replicator/core/scripts/orchestrator.py", line 759 in stop
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/isaacsim/extscache/omni.replicator.core-1.11.35+106.5.0.lx64.r.cp310/omni/replicator/core/scripts/orchestrator.py", line 1109 in stop
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/isaacsim/exts/isaacsim.simulation_app/isaacsim/simulation_app/simulation_app.py", line 568 in close
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/scripts/hang_bisect.py", line 74 in <module>
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 86 in _run_code
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 96 in _run_module_code
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 289 in run_path
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/scripts/pystack_run.py", line 101 in <module>
+Timeout (0:01:00)!
+Thread 0x00007f22037ff640 (most recent call first):
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/concurrent/futures/thread.py", line 81 in _worker
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 953 in run
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Thread 0x00007f2f6affd640 (most recent call first):
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/concurrent/futures/thread.py", line 81 in _worker
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 953 in run
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Thread 0x00007f2faebff640 (most recent call first):
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/concurrent/futures/thread.py", line 81 in _worker
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 953 in run
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Thread 0x00007f2faffff640 (most recent call first):
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/concurrent/futures/thread.py", line 81 in _worker
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 953 in run
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Thread 0x00007f33d303d740 (most recent call first):
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab/isaaclab/sim/simulation_context.py", line 624 in render
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab/isaaclab/sim/simulation_context.py", line 770 in _app_control_on_stop_handle_fn
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab/isaaclab/sim/simulation_context.py", line 223 in <lambda>
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/isaacsim/extscache/omni.replicator.core-1.11.35+106.5.0.lx64.r.cp310/omni/replicator/core/scripts/orchestrator.py", line 212 in _on_status_change
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/isaacsim/extscache/omni.replicator.core-1.11.35+106.5.0.lx64.r.cp310/omni/replicator/core/scripts/orchestrator.py", line 703 in _notify_status_observers
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/isaacsim/extscache/omni.replicator.core-1.11.35+106.5.0.lx64.r.cp310/omni/replicator/core/scripts/orchestrator.py", line 699 in status
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/isaacsim/extscache/omni.replicator.core-1.11.35+106.5.0.lx64.r.cp310/omni/replicator/core/scripts/orchestrator.py", line 759 in stop
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/isaacsim/extscache/omni.replicator.core-1.11.35+106.5.0.lx64.r.cp310/omni/replicator/core/scripts/orchestrator.py", line 1109 in stop
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/isaacsim/exts/isaacsim.simulation_app/isaacsim/simulation_app/simulation_app.py", line 568 in close
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/scripts/hang_bisect.py", line 74 in <module>
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 86 in _run_code
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 96 in _run_module_code
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 289 in run_path
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/scripts/pystack_run.py", line 101 in <module>
+Timeout (0:01:00)!
+Thread 0x00007f22037ff640 (most recent call first):
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/concurrent/futures/thread.py", line 81 in _worker
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 953 in run
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Thread 0x00007f2f6affd640 (most recent call first):
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/concurrent/futures/thread.py", line 81 in _worker
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 953 in run
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Thread 0x00007f2faebff640 (most recent call first):
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/concurrent/futures/thread.py", line 81 in _worker
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 953 in run
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Thread 0x00007f2faffff640 (most recent call first):
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/concurrent/futures/thread.py", line 81 in _worker
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 953 in run
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Thread 0x00007f33d303d740 (most recent call first):
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/asyncio/base_events.py", line 777 in _call_soon
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/asyncio/base_events.py", line 760 in call_soon
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/omni/extscore/omni.kit.async_engine/omni/kit/async_engine/async_engine.py", line 206 in run_once
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/omni/extscore/omni.kit.async_engine/omni/kit/async_engine/async_engine.py", line 263 in <lambda>
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab/isaaclab/sim/simulation_context.py", line 624 in render
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab/isaaclab/sim/simulation_context.py", line 770 in _app_control_on_stop_handle_fn
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab/isaaclab/sim/simulation_context.py", line 223 in <lambda>
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/isaacsim/extscache/omni.replicator.core-1.11.35+106.5.0.lx64.r.cp310/omni/replicator/core/scripts/orchestrator.py", line 212 in _on_status_change
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/isaacsim/extscache/omni.replicator.core-1.11.35+106.5.0.lx64.r.cp310/omni/replicator/core/scripts/orchestrator.py", line 703 in _notify_status_observers
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/isaacsim/extscache/omni.replicator.core-1.11.35+106.5.0.lx64.r.cp310/omni/replicator/core/scripts/orchestrator.py", line 699 in status
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/isaacsim/extscache/omni.replicator.core-1.11.35+106.5.0.lx64.r.cp310/omni/replicator/core/scripts/orchestrator.py", line 759 in stop
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/isaacsim/extscache/omni.replicator.core-1.11.35+106.5.0.lx64.r.cp310/omni/replicator/core/scripts/orchestrator.py", line 1109 in stop
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/isaacsim/exts/isaacsim.simulation_app/isaacsim/simulation_app/simulation_app.py", line 568 in close
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/scripts/hang_bisect.py", line 74 in <module>
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 86 in _run_code
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 96 in _run_module_code
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 289 in run_path
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/scripts/pystack_run.py", line 101 in <module>
+Timeout (0:01:00)!
+Thread 0x00007f22037ff640 (most recent call first):
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/concurrent/futures/thread.py", line 81 in _worker
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 953 in run
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Thread 0x00007f2f6affd640 (most recent call first):
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/concurrent/futures/thread.py", line 81 in _worker
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 953 in run
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Thread 0x00007f2faebff640 (most recent call first):
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/concurrent/futures/thread.py", line 81 in _worker
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 953 in run
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Thread 0x00007f2faffff640 (most recent call first):
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/concurrent/futures/thread.py", line 81 in _worker
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 953 in run
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Thread 0x00007f33d303d740 (most recent call first):
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab/isaaclab/sim/simulation_context.py", line 624 in render
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab/isaaclab/sim/simulation_context.py", line 770 in _app_control_on_stop_handle_fn
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab/isaaclab/sim/simulation_context.py", line 223 in <lambda>
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/isaacsim/extscache/omni.replicator.core-1.11.35+106.5.0.lx64.r.cp310/omni/replicator/core/scripts/orchestrator.py", line 212 in _on_status_change
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/isaacsim/extscache/omni.replicator.core-1.11.35+106.5.0.lx64.r.cp310/omni/replicator/core/scripts/orchestrator.py", line 703 in _notify_status_observers
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/isaacsim/extscache/omni.replicator.core-1.11.35+106.5.0.lx64.r.cp310/omni/replicator/core/scripts/orchestrator.py", line 699 in status
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/isaacsim/extscache/omni.replicator.core-1.11.35+106.5.0.lx64.r.cp310/omni/replicator/core/scripts/orchestrator.py", line 759 in stop
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/isaacsim/extscache/omni.replicator.core-1.11.35+106.5.0.lx64.r.cp310/omni/replicator/core/scripts/orchestrator.py", line 1109 in stop
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/isaacsim/exts/isaacsim.simulation_app/isaacsim/simulation_app/simulation_app.py", line 568 in close
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/scripts/hang_bisect.py", line 74 in <module>
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 86 in _run_code
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 96 in _run_module_code
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 289 in run_path
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/scripts/pystack_run.py", line 101 in <module>
+Timeout (0:01:00)!
+Thread 0x00007f22037ff640 (most recent call first):
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/concurrent/futures/thread.py", line 81 in _worker
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 953 in run
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Thread 0x00007f2f6affd640 (most recent call first):
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/concurrent/futures/thread.py", line 81 in _worker
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 953 in run
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Thread 0x00007f2faebff640 (most recent call first):
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/concurrent/futures/thread.py", line 81 in _worker
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 953 in run
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Thread 0x00007f2faffff640 (most recent call first):
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/concurrent/futures/thread.py", line 81 in _worker
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 953 in run
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Thread 0x00007f33d303d740 (most recent call first):
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/isaacsim/exts/isaacsim.simulation_app/isaacsim/simulation_app/simulation_app.py", line 571 in close
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab/isaaclab/app/app_launcher.py", line 915 in _abort_signal_handle_callback
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/omni/extscore/omni.kit.async_engine/omni/kit/async_engine/async_engine.py", line 263 in <lambda>
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab/isaaclab/sim/simulation_context.py", line 624 in render
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab/isaaclab/sim/simulation_context.py", line 770 in _app_control_on_stop_handle_fn
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab/isaaclab/sim/simulation_context.py", line 223 in <lambda>
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/isaacsim/extscache/omni.replicator.core-1.11.35+106.5.0.lx64.r.cp310/omni/replicator/core/scripts/orchestrator.py", line 212 in _on_status_change
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/isaacsim/extscache/omni.replicator.core-1.11.35+106.5.0.lx64.r.cp310/omni/replicator/core/scripts/orchestrator.py", line 703 in _notify_status_observers
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/isaacsim/extscache/omni.replicator.core-1.11.35+106.5.0.lx64.r.cp310/omni/replicator/core/scripts/orchestrator.py", line 699 in status
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/isaacsim/extscache/omni.replicator.core-1.11.35+106.5.0.lx64.r.cp310/omni/replicator/core/scripts/orchestrator.py", line 759 in stop
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/isaacsim/extscache/omni.replicator.core-1.11.35+106.5.0.lx64.r.cp310/omni/replicator/core/scripts/orchestrator.py", line 1109 in stop
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/isaacsim/exts/isaacsim.simulation_app/isaacsim/simulation_app/simulation_app.py", line 568 in close
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/scripts/hang_bisect.py", line 74 in <module>
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 86 in _run_code
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 96 in _run_module_code
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 289 in run_path
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/scripts/pystack_run.py", line 101 in <module>

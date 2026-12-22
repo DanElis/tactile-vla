@@ -1,0 +1,5 @@
+[N0VTLA] exit code 0 за 122 с (124 = timeout)
+[N0VTLA] uipc cfg: dt=0.00833 gravity=(0.0, 0.0, -9.8) log=Error sanity=True/quiet | contact friction_ratio=0.5 enable_friction=True d_hat=0.0005 eps_velocity=0.1 resistance=10.0 | newton max_iter=1024 velocity_tol=0.05 transrate_tol=0.1 ccd_tol=1.0 adaptive=False | linsys solver=linear_pcg tol_rate=0.001
+2026-12-14 18:25:46 [116,343ms] [Error] [Task] Arm motion planning failed on action 0: move(Pose(p=0.783, -0.055, 0.594, q=0.000, 1.000, 0.000, 0.006))    {'pre_dis': 0.008, 'constraint_pose': [1, 1, 1, 1, 1, 0], 'time_dilation_factor': None}
+69:[N0VTLA] uipc cfg: dt=0.00833 gravity=(0.0, 0.0, -9.8) log=Error sanity=True/quiet | contact friction_ratio=0.5 enable_friction=True d_hat=0.0005 eps_velocity=0.1 resistance=10.0 | newton max_iter=1024 velocity_tol=0.05 transrate_tol=0.1 ccd_tol=1.0 adaptive=False | linsys solver=linear_pcg tol_rate=0.001
+195:2026-12-14 18:25:46 [116,343ms] [Error] [Task] Arm motion planning failed on action 0: move(Pose(p=0.783, -0.055, 0.594, q=0.000, 1.000, 0.000, 0.006))    {'pre_dis': 0.008, 'constraint_pose': [1, 1, 1, 1, 1, 0], 'time_dilation_factor': None}

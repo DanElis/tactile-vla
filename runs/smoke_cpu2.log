@@ -1,0 +1,113 @@
+[N0VTLA] env: venv=/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/nvidia_icd.json syslibs=yes CUDA_HOME=/home/eliseevds/work/cv/tmp/tactile-vla/external/cuda-12.4 vcpkg=yes
+[N0VTLA] UniVTAC 0dafa10; task=insert_hole cfg=demo seeds 0..4; timeout 10 мин
+[N0VTLA] полный лог: runs/smoke_collect_insert_hole.log
+[N0VTLA] overrides: SIM_DEVICE=cpu NO_CCD= CARB=
+[N0VTLA] стеки потоков каждые 120 с: runs/smoke_pystack_insert_hole.log (сразу: kill -USR1 <pid python>)
+scripts/smoke_univtac.sh: line 73: 1054891 Killed                  timeout -k 120 "${TIMEOUT_MIN}m" "${CMD[@]}" > "$LOG" 2>&1
+[N0VTLA] exit code 137 за 720 с (124 = timeout)
+[N0VTLA] --- строки задачи (seed / success / plan):
+[N0VTLA] override SimulationCfg: device=cpu enable_ccd=True
+[INFO]: Time taken for scene creation : 2.450248 seconds
+[N0VTLA] --- ошибки:
+42:2026-12-08 10:04:34 [1,663ms] [Error] [omni.appwindow.plugin] Failed to acquire IWindowing interface
+43:2026-12-08 10:04:34 [1,663ms] [Error] [omni.appwindow.plugin] IAppWindow::startup failed
+50:2026-12-08 10:04:35 [2,153ms] [Error] [omni.kit.window.drop_support.drop_support] Cannot setup ExternalDragDrop without a default window
+51:2026-12-08 10:04:35 [2,153ms] [Error] [omni.ui.python] AttributeError: 'NoneType' object has no attribute 'get_window_minimize_event_stream'
+75:2026-12-08 10:04:35 [2,216ms] [Error] [omni.kit.window.drop_support.drop_support] Cannot setup ExternalDragDrop without a default window
+78:2026-12-08 10:04:36 [3,931ms] [Error] [carb.scripting-python.plugin] AttributeError: 'NoneType' object has no attribute 'get_keyboard'
+98:2026-12-08 10:04:36 [3,931ms] [Error] [omni.ext.plugin] [ext: omni.physx.ui-106.5.7] Failed to startup python extension.
+110:2026-12-08 10:04:39 [6,918ms] [Error] [omni.kit.window.drop_support.drop_support] Cannot setup ExternalDragDrop without a default window
+111:2026-12-08 10:04:39 [6,921ms] [Error] [omni.kit.window.drop_support.drop_support] Cannot setup ExternalDragDrop without a default window
+112:2026-12-08 10:04:39 [6,970ms] [Error] [omni.kit.menu.utils.app_menu] Hotkeys cannot be setup without a default window
+[N0VTLA] --- переопределения:
+[N0VTLA] pystack: pid=1054892 every=120s argv=['scripts/collect_data.py', 'insert_hole', 'demo', '--start_seed', '0', '--max_seed', '4', '--episode_num', '1', '--gpu', '0']
+[N0VTLA] sim overrides armed: device=cpu no_ccd=False carb=[]
+[N0VTLA] SimulationContext patched (at audit event import)
+[N0VTLA] override SimulationCfg: device=cpu enable_ccd=True
+[N0VTLA] --- хвост лога Kit (/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/omni/logs/Kit/Isaac-Sim/4.5/kit_20261208_100433.log, 6883 строк):
+|   2   | panda_joint3        |  400.000  |  80.000 |  0.000   |  0.000   | [-2.897, 2.897]  |      2.175      |     87.000    |
+|   3   | panda_joint4        |  400.000  |  80.000 |  0.000   |  0.000   | [-3.072, -0.070] |      2.175      |     87.000    |
+|   4   | panda_joint5        |  400.000  |  80.000 |  0.000   |  0.000   | [-2.897, 2.897]  |      2.610      |     12.000    |
+|   5   | panda_joint6        |  400.000  |  80.000 |  0.000   |  0.000   | [-0.018, 3.753]  |      2.610      |     12.000    |
+|   6   | panda_joint7        |  400.000  |  80.000 |  0.000   |  0.000   | [-2.897, 2.897]  |      2.610      |     12.000    |
+|   7   | panda_finger_joint1 |  2000.000 | 100.000 |  0.000   |  0.000   |  [0.000, 0.040]  |      0.200      |    200.000    |
+|   8   | panda_finger_joint2 |  2000.000 | 100.000 |  0.000   |  0.000   |  [0.000, 0.040]  |      0.200      |    200.000    |
++-------+---------------------+-----------+---------+----------+----------+------------------+-----------------+---------------+
+2026-12-08 10:05:18 [45,425ms] [Info] [isaaclab.assets.rigid_object.rigid_object] Rigid body initialized at: /World/envs/env_.*/ground_plate with root '/World/envs/env_.*/ground_plate'.
+2026-12-08 10:05:18 [45,425ms] [Info] [isaaclab.assets.rigid_object.rigid_object] Number of instances: 1
+2026-12-08 10:05:18 [45,425ms] [Info] [isaaclab.assets.rigid_object.rigid_object] Number of bodies: 1
+2026-12-08 10:05:18 [45,425ms] [Info] [isaaclab.assets.rigid_object.rigid_object] Body names: ['ground_plate']
+2026-12-08 10:05:18 [45,426ms] [Info] [tacex_uipc.objects.uipc_object] obj id of /World/envs/env_.*/slot: 1 
+2026-12-08 10:05:18 [45,426ms] [Info] [tacex_uipc.objects.uipc_object] UIPC body initialized at: /World/envs/env_.*/slot.
+2026-12-08 10:05:18 [45,426ms] [Info] [tacex_uipc.objects.uipc_object] Number of instances: 1
+2026-12-08 10:05:18 [45,426ms] [Info] [tacex_uipc.objects.uipc_object] obj id of /World/envs/env_.*/prism_base: 2 
+2026-12-08 10:05:18 [45,427ms] [Info] [tacex_uipc.objects.uipc_object] UIPC body initialized at: /World/envs/env_.*/prism_base.
+2026-12-08 10:05:18 [45,427ms] [Info] [tacex_uipc.objects.uipc_object] Number of instances: 1
+2026-12-08 10:05:18 [45,427ms] [Info] [tacex_uipc.objects.uipc_object] obj id of /World/envs/env_.*/prism: 3 
+2026-12-08 10:05:18 [45,427ms] [Info] [tacex_uipc.objects.uipc_object] UIPC body initialized at: /World/envs/env_.*/prism.
+2026-12-08 10:05:18 [45,427ms] [Info] [tacex_uipc.objects.uipc_object] Number of instances: 1
+2026-12-08 10:05:18 [45,428ms] [Info] [tacex_uipc.objects.uipc_object] obj id of /World/envs/env_.*/Robot/gelpad_left: 4 
+2026-12-08 10:05:18 [45,428ms] [Info] [tacex_uipc.objects.uipc_object] UIPC body initialized at: /World/envs/env_.*/Robot/gelpad_left.
+2026-12-08 10:05:18 [45,428ms] [Info] [tacex_uipc.objects.uipc_object] Number of instances: 1
+2026-12-08 10:05:18 [45,438ms] [Info] [omni.hydratexture.plugin] HydraTexture with name 'Replicator' has settings-path of '/exts/omni.kit.hydra_texture/Replicator/'
+2026-12-08 10:05:18 [45,442ms] [Info] [omni.usd] [MBVH]: enableHydraengineMasking: OFF, for indexForEngineInstance: 0
+2026-12-08 10:05:18 [45,442ms] [Info] [omni.usd] [MBVH]: raytracingMotion/enable: ON, for indexForEngineInstance: 0
+2026-12-08 10:05:18 [45,442ms] [Info] [omni.usd] [MBVH]: Forcing hydraengine 0 to have motion raytracing ON
+2026-12-08 10:05:18 [45,445ms] [Info] [omni.replicator.core.scripts.annotators] Attaching distance_to_image_plane to render product(s) ['/Render/OmniverseKit/HydraTextures/Replicator']
+2026-12-08 10:05:18 [45,471ms] [Info] [omni.replicator.core.scripts.annotators] Attaching rgb to render product(s) ['/Render/OmniverseKit/HydraTextures/Replicator']
+2026-12-08 10:05:18 [45,772ms] [Info] [tacex_uipc.objects.uipc_object] obj id of /World/envs/env_.*/Robot/gelpad_right: 5 
+2026-12-08 10:05:18 [45,772ms] [Info] [tacex_uipc.objects.uipc_object] UIPC body initialized at: /World/envs/env_.*/Robot/gelpad_right.
+2026-12-08 10:05:18 [45,772ms] [Info] [tacex_uipc.objects.uipc_object] Number of instances: 1
+2026-12-08 10:05:18 [45,781ms] [Info] [omni.hydratexture.plugin] HydraTexture with name 'Replicator_01' has settings-path of '/exts/omni.kit.hydra_texture/Replicator_01/'
+2026-12-08 10:05:18 [45,784ms] [Info] [omni.usd] [MBVH]: enableHydraengineMasking: OFF, for indexForEngineInstance: 0
+2026-12-08 10:05:18 [45,784ms] [Info] [omni.usd] [MBVH]: raytracingMotion/enable: ON, for indexForEngineInstance: 0
+2026-12-08 10:05:18 [45,784ms] [Info] [omni.usd] [MBVH]: Forcing hydraengine 0 to have motion raytracing ON
+2026-12-08 10:05:18 [45,788ms] [Info] [omni.replicator.core.scripts.annotators] Attaching distance_to_image_plane to render product(s) ['/Render/OmniverseKit/HydraTextures/Replicator_01']
+2026-12-08 10:05:18 [45,807ms] [Info] [omni.replicator.core.scripts.annotators] Attaching rgb to render product(s) ['/Render/OmniverseKit/HydraTextures/Replicator_01']
+2026-12-08 10:05:18 [45,903ms] [Info] [omni.physx.plugin] Using CUDA device ordinal 0.
+[N0VTLA] --- последний снимок стеков (главный поток — тот, что 'most recent call first' в начале):
+Timeout (0:02:00)!
+Thread 0x00007f9daa2ed640 (most recent call first):
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/concurrent/futures/thread.py", line 81 in _worker
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 953 in run
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 973 in _bootstrap
+Thread 0x00007f9e197ff640 (most recent call first):
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/concurrent/futures/thread.py", line 81 in _worker
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 953 in run
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 973 in _bootstrap
+Thread 0x00007f9e1a3fe640 (most recent call first):
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/concurrent/futures/thread.py", line 81 in _worker
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 953 in run
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 973 in _bootstrap
+Thread 0x00007f9e65fff640 (most recent call first):
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/concurrent/futures/thread.py", line 81 in _worker
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 953 in run
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 973 in _bootstrap
+Thread 0x00007f9e753fe640 (most recent call first):
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/concurrent/futures/thread.py", line 81 in _worker
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 953 in run
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 973 in _bootstrap
+Thread 0x00007f9e77fff640 (most recent call first):
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/concurrent/futures/thread.py", line 81 in _worker
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 953 in run
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 973 in _bootstrap
+Thread 0x00007fa2b7e34740 (most recent call first):
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/isaacsim/exts/isaacsim.core.api/isaacsim/core/api/simulation_context/simulation_context.py", line 864 in play
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/isaacsim/exts/isaacsim.core.api/isaacsim/core/api/simulation_context/simulation_context.py", line 601 in reset
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab/isaaclab/sim/simulation_context.py", line 533 in reset
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/TacEx/source/tacex_uipc/tacex_uipc/envs/direct_uipc_rl_env.py", line 133 in __init__
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/./envs/_base_task.py", line 215 in __init__
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/./envs/insert_hole.py", line 10 in __init__
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/scripts/collect_data.py", line 195 in main
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/scripts/collect_data.py", line 213 in <module>
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 86 in _run_code
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 96 in _run_module_code
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 289 in run_path
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/scripts/pystack_run.py", line 91 in <module>
+[N0VTLA] --- новые файлы в data/:

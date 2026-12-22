@@ -1,0 +1,34 @@
+[N0VTLA] env: venv=/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/nvidia_icd.json syslibs=yes CUDA_HOME=<unset> vcpkg=no
+[N0VTLA] ===== шаг preflight
+[N0VTLA] GPU: NVIDIA A100-SXM4-80GB, 550.163.01, 81920 MiB; cc=8.0
+[N0VTLA] OS: Ubuntu 22.04.5 LTS
+[N0VTLA]   gcc: gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+[N0VTLA]   g++: g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+[N0VTLA]   make: GNU Make 4.3
+[N0VTLA]   git: git version 2.34.1
+[N0VTLA]   curl: curl 7.81.0 (x86_64-pc-linux-gnu) libcurl/7.81.0 OpenSSL/3.0.2 zlib/1.3.1 brotli/1.0.9 zstd/1.4.8 libidn2/2.3.2 libpsl/0.21.0 (+libidn2/2.3.2) libssh/0.10.6/openssl/zlib nghttp2/1.43.0 librtmp/2.3 OpenLDAP/2.5.19
+[N0VTLA]   tar: tar (GNU tar) 1.34
+[N0VTLA]   zip: есть
+[N0VTLA]   unzip: есть
+[N0VTLA]   pkg-config: 0.29.2
+[N0VTLA]   git-lfs: git-lfs/3.0.2 (GitHub; linux amd64; go 1.18.1)
+[N0VTLA]   nvcc: release 12.4 (/usr/local/cuda/bin/nvcc)
+[N0VTLA]   cmake: НЕТ
+[N0VTLA]   ninja: НЕТ
+[N0VTLA]   apt-get: apt 2.4.15 (amd64)
+[N0VTLA]   dpkg: Debian 'dpkg' package management program version 1.21.1 (amd64).
+[N0VTLA] CUDA toolkit-ы на машине (версия корень):
+[N0VTLA]     12.4 /usr/local/cuda-12.4
+[N0VTLA] диск: 60G свободно (нужно ~40 ГБ: CUDA ~8, vcpkg+сборка ~10, кэши)
+[N0VTLA] proxy: http_proxy=set https_proxy=set no_proxy=set
+[N0VTLA]   net 200 0.177924s https://github.com
+[N0VTLA]   net 200 0.168291s https://pypi.org/simple/
+[N0VTLA]   net 200 0.362234s https://pypi.nvidia.com
+[N0VTLA]   net 200 0.406465s https://download.pytorch.org/whl/cu124/
+[N0VTLA]   net 200 0.575884s https://data.pyg.org/whl/torch-2.5.1+cu124.html
+[N0VTLA]   net 200 0.713456s https://developer.download.nvidia.com/compute/cuda/12.4.1/local_installers/cuda_12.4.1_550.54.15_linux.run
+[N0VTLA]   net 200 0.319608s https://huggingface.co
+[N0VTLA]   net 200 0.316885s https://storage.googleapis.com/big_vision/paligemma_tokenizer.model
+[N0VTLA]   net 200 1.179188s https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/4.5/Isaac/Environments/Grid/Materials/Textures/Wireframe_blue.png
+[N0VTLA] ===== шаг preflight: готово за 6 с
+[N0VTLA] install_univtac_uv: всё (preflight)

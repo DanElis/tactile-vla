@@ -1,0 +1,73 @@
+[BISECT] t=   0.0s variant: device=cpu ccd=False camera=rgb
+[INFO][AppLauncher]: Using device: cpu
+[INFO][AppLauncher]: Loading experience file: /home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/apps/isaaclab.python.headless.rendering.kit
+[Warning] [simulation_app.simulation_app] Modules: ['omni.kit_app'] were loaded before SimulationApp was started and might not be loaded correctly.
+[Warning] [simulation_app.simulation_app] Please check to make sure no extra omniverse or pxr modules are imported before the call to SimulationApp(...)
+Loading user config located at: '/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/omni/data/Kit/Isaac-Sim/4.5/user.config.json'
+[Info] [carb] Logging to file: /home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/omni/logs/Kit/Isaac-Sim/4.5/kit_20261205_152729.log
+2026-12-05 15:27:29 [0ms] [Warning] [omni.kit.app.plugin] No crash reporter present, dumps uploading isn't available.
+2026-12-05 15:27:29 [3ms] [Warning] [omni.ext.plugin] [ext: rendering_modes] Extensions config 'extension.toml' doesn't exist '/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/apps/rendering_modes' or '/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/apps/rendering_modes/config'
+2026-12-05 15:27:29 [173ms] [Warning] [omni.datastore] OmniHub is inaccessible
+2026-12-05 15:27:29 [189ms] [Warning] [carb.windowing-glfw.plugin] GLFW initialization failed.
+2026-12-05 15:27:29 [189ms] [Warning] [carb] Failed to startup plugin carb.windowing-glfw.plugin (interfaces: [carb::windowing::IGLContext v1.0],[carb::windowing::IWindowing v1.5]) (impl: carb.windowing-glfw.plugin)
+2026-12-05 15:27:29 [202ms] [Warning] [omni.platforminfo.plugin] failed to open the default display.  Can't verify X Server version.
+
+|---------------------------------------------------------------------------------------------|
+| Driver Version: 550.163.01    | Graphics API: Vulkan
+|=============================================================================================|
+| GPU | Name                             | Active | LDA | GPU Memory | Vendor-ID | LUID       |
+|     |                                  |        |     |            | Device-ID | UUID       |
+|     |                                  |        |     |            | Bus-ID    |            |
+|---------------------------------------------------------------------------------------------|
+| 0   | NVIDIA A100-SXM4-80GB            | Yes: 0 |     | 81920   MB | 10de      | 0          |
+|     |                                  |        |     |            | 20b2      | 04c3b04a.. |
+|     |                                  |        |     |            | 3         |            |
+|=============================================================================================|
+| OS: 22.04.5 LTS (Jammy Jellyfish) ubuntu, Version: 22.04.5, Kernel: 5.15.0-204-generic
+| Processor: Intel(R) Xeon(R) Platinum 8362 CPU @ 2.80GHz
+| Cores: 30 | Logical Cores: 30
+|---------------------------------------------------------------------------------------------|
+| Total Memory (MB): 419014 | Free Memory: 392441
+| Total Page/Swap (MB): 8191 | Free Page/Swap: 8191
+|---------------------------------------------------------------------------------------------|
+2026-12-05 15:27:30 [953ms] [Warning] [gpu.foundation.plugin] ECC is enabled on physical device 0
+2026-12-05 15:27:30 [1,507ms] [Warning] [carb.windowing-glfw.plugin] GLFW initialization failed.
+2026-12-05 15:27:30 [1,507ms] [Warning] [carb] Failed to startup plugin carb.windowing-glfw.plugin (interfaces: [carb::windowing::IGLContext v1.0],[carb::windowing::IWindowing v1.5]) (impl: carb.windowing-glfw.plugin)
+2026-12-05 15:27:30 [1,523ms] [Warning] [carb.windowing-glfw.plugin] GLFW initialization failed.
+2026-12-05 15:27:30 [1,523ms] [Warning] [carb] Failed to startup plugin carb.windowing-glfw.plugin (interfaces: [carb::windowing::IGLContext v1.0],[carb::windowing::IWindowing v1.5]) (impl: carb.windowing-glfw.plugin)
+2026-12-05 15:27:30 [1,530ms] [Warning] [carb.windowing-glfw.plugin] GLFW initialization failed.
+2026-12-05 15:27:30 [1,530ms] [Warning] [carb] Failed to startup plugin carb.windowing-glfw.plugin (interfaces: [carb::windowing::IGLContext v1.0],[carb::windowing::IWindowing v1.5]) (impl: carb.windowing-glfw.plugin)
+2026-12-05 15:27:30 [1,547ms] [Warning] [carb.windowing-glfw.plugin] GLFW initialization failed.
+2026-12-05 15:27:30 [1,547ms] [Warning] [carb] Failed to startup plugin carb.windowing-glfw.plugin (interfaces: [carb::windowing::IGLContext v1.0],[carb::windowing::IWindowing v1.5]) (impl: carb.windowing-glfw.plugin)
+2026-12-05 15:27:30 [1,548ms] [Warning] [carb.windowing-glfw.plugin] GLFW initialization failed.
+2026-12-05 15:27:30 [1,548ms] [Warning] [carb] Failed to startup plugin carb.windowing-glfw.plugin (interfaces: [carb::windowing::IGLContext v1.0],[carb::windowing::IWindowing v1.5]) (impl: carb.windowing-glfw.plugin)
+2026-12-05 15:27:30 [1,549ms] [Warning] [carb.windowing-glfw.plugin] GLFW initialization failed.
+2026-12-05 15:27:30 [1,549ms] [Warning] [carb] Failed to startup plugin carb.windowing-glfw.plugin (interfaces: [carb::windowing::IGLContext v1.0],[carb::windowing::IWindowing v1.5]) (impl: carb.windowing-glfw.plugin)
+2026-12-05 15:27:31 [1,846ms] [Warning] [omni.isaac.dynamic_control] omni.isaac.dynamic_control is deprecated as of Isaac Sim 4.5. No action is needed from end-users.
+2026-12-05 15:27:32 [3,434ms] [Warning] [omni.log] Source: omni.hydra was already registered.
+2026-12-05 15:27:33 [3,947ms] [Warning] [omni.replicator.core.scripts.extension] No material configuration file, adding configuration to material settings directly.
+2026-12-05 15:27:35 [6,140ms] [Warning] [omni.usd-abi.plugin] No setting was found for '/rtx-defaults/ambientOcclusion/enabled'
+2026-12-05 15:27:35 [6,140ms] [Warning] [omni.usd-abi.plugin] No setting was found for '/rtx-defaults/directLighting/sampledLighting/enabled'
+2026-12-05 15:27:35 [6,140ms] [Warning] [omni.usd-abi.plugin] No setting was found for '/rtx-defaults/indirectDiffuse/enabled'
+2026-12-05 15:27:35 [6,140ms] [Warning] [omni.usd-abi.plugin] No setting was found for '/rtx-defaults/raytracing/cached/enabled'
+2026-12-05 15:27:35 [6,140ms] [Warning] [omni.usd-abi.plugin] No setting was found for '/rtx-defaults/reflections/enabled'
+2026-12-05 15:27:35 [6,140ms] [Warning] [omni.usd-abi.plugin] No setting was found for '/rtx-defaults/sceneDb/ambientLightIntensity'
+2026-12-05 15:27:35 [6,140ms] [Warning] [omni.usd-abi.plugin] No setting was found for '/rtx-defaults/translucency/enabled'
+2026-12-05 15:27:35 [6,140ms] [Warning] [omni.usd-abi.plugin] No setting was found for '/rtx-defaults/viewTile/limit'
+2026-12-05 15:27:35 [6,255ms] [Warning] [rtx.neuraylib.plugin] [IRAY:RENDER]   1.1   IRAY   rend warn : CUDA device 0 (NVIDIA A100-SXM4-80GB): ECC is enabled, this will reduce rendering performance (it is strongly recommended to disable ECC with iray)
+2026-12-05 15:27:35 [6,261ms] [Warning] [rtx.scenedb.plugin] SceneDbContext : TLAS limit buffer size 2571065600
+2026-12-05 15:27:35 [6,261ms] [Warning] [rtx.scenedb.plugin] SceneDbContext : TLAS limit : valid true, within: false
+2026-12-05 15:28:00 [31,544ms] [Warning] [omni.usd-abi.plugin] No setting was found for '/rtx-defaults/directLighting/sampledLighting/samplesPerPixel'
+2026-12-05 15:28:00 [31,544ms] [Warning] [omni.usd-abi.plugin] No setting was found for '/rtx-defaults/pathtracing/maxSamplesPerLaunch'
+2026-12-05 15:28:00 [31,544ms] [Warning] [omni.usd-abi.plugin] No setting was found for '/rtx-defaults-transient/meshlights/forceDisable'
+2026-12-05 15:28:00 [31,583ms] [Warning] [omni.usd-abi.plugin] No setting was found for '/rtx-defaults/post/dlss/execMode'
+2026-12-05 15:28:03 [33,915ms] [Warning] [rtx.postprocessing.plugin] DLSS-RR is not supported in the current build due to some known bugs with this GPU: NVIDIA A100-SXM4-80GB.Note that RTX Real-Time raytracing mode will not be able to denoise the output correctly.
+[BISECT] t=  35.4s app started
+[BISECT] t=  35.4s SimulationContext: device=cpu render_mode=1
+[BISECT] t=  37.5s scene built, calling sim.reset() (this is where UniVTAC hangs)
+2026-12-05 15:28:10 [40,855ms] [Warning] [rtx.postprocessing.plugin] DLSS increasing input dimensions: Render resolution of (186, 139) is below minimal input resolution of 300.
+2026-12-05 15:28:10 [41,512ms] [Warning] [omni.syntheticdata.plugin] OgnSdPostRenderVarToHost : rendervar copy from texture directly to host buffer is counter-performant. Please use copy from texture to device buffer first.
+[BISECT] t=  41.6s sim.reset() done in 4.0s
+[BISECT] t=  41.8s 30 steps done
+[BISECT] t=  41.8s   rgb: shape=(1, 240, 320, 3) dtype=torch.uint8 mean=242.121
+[BISECT] t=  41.8s VERDICT OK

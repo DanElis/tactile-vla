@@ -1,0 +1,11 @@
+nohup: ignoring input
+[N0VTLA] === рендер off: код 0; [N0VTLA] eval exit code 0 за 139 с (124 = timeout); [2026-12-22 16:07:40] Final Result: 1/1(100.00%) success.
+[N0VTLA] === рендер q1: код 0; [N0VTLA] eval exit code 0 за 143 с (124 = timeout); [2026-12-22 16:11:16] Final Result: 1/1(100.00%) success.
+[N0VTLA] override render q1: /rtx/rendermode='RaytracedLighting', /rtx/directLighting/sampledLighting/samplesPerPixel=1, /rtx-transient/dldenoiser/enabled=True, /rtx/post/dlss/execMode=2, /rtx/post/aa/op=4, /rtx/indirectDiffuse/enabled=True
+[N0VTLA] === рендер q16: код 0; [N0VTLA] eval exit code 0 за 162 с (124 = timeout); [2026-12-22 16:15:11] Final Result: 1/1(100.00%) success.
+[N0VTLA] override render q16: /rtx/rendermode='RaytracedLighting', /rtx/directLighting/sampledLighting/samplesPerPixel=16, /rtx-transient/dldenoiser/enabled=True, /rtx/post/dlss/execMode=2, /rtx/post/aa/op=4, /rtx/indirectDiffuse/enabled=True
+[N0VTLA] === рендер q64: код 0; [N0VTLA] eval exit code 0 за 160 с (124 = timeout); [2026-12-22 16:19:04] Final Result: 1/1(100.00%) success.
+[N0VTLA] override render q64: /rtx/rendermode='RaytracedLighting', /rtx/directLighting/sampledLighting/samplesPerPixel=64, /rtx-transient/dldenoiser/enabled=True, /rtx/post/dlss/execMode=2, /rtx/post/aa/op=4, /rtx/indirectDiffuse/enabled=True
+[N0VTLA] === рендер n16: код 0; [N0VTLA] eval exit code 0 за 163 с (124 = timeout); [2026-12-22 16:23:00] Final Result: 1/1(100.00%) success.
+[N0VTLA] override render n16: /rtx/rendermode='RaytracedLighting', /rtx/directLighting/sampledLighting/samplesPerPixel=16, /rtx-transient/dldenoiser/enabled=False, /rtx/post/dlss/execMode=2, /rtx/post/aa/op=4, /rtx/indirectDiffuse/enabled=True
+Дальше: git add -f runs/*_render_* && git commit -m 'run: render probe' -- runs && git pull --no-rebase --no-edit && git push

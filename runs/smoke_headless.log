@@ -1,0 +1,100 @@
+[N0VTLA] env: HEADLESS=1 venv=/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/nvidia_icd.json syslibs=yes CUDA_HOME=/home/eliseevds/work/cv/tmp/tactile-vla/external/cuda-12.4 vcpkg=yes
+[N0VTLA] UniVTAC 0dafa10; task=insert_hole cfg=demo seeds 0..4; timeout 30 мин
+[N0VTLA] полный лог: runs/smoke_collect_insert_hole.log
+[N0VTLA] overrides: SIM_DEVICE= NO_CCD= CARB=
+[N0VTLA] стеки потоков каждые 120 с: runs/smoke_pystack_insert_hole.log (сразу: kill -USR1 <pid python>)
+[N0VTLA] ptrace_scope=1
+[N0VTLA] exit code 0 за 323 с (124 = timeout)
+[N0VTLA] --- строки задачи (seed / success / plan):
+[INFO][AppLauncher]: Loading experience file: /home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/apps/isaaclab.python.headless.rendering.kit
+[INFO]: Time taken for scene creation : 1.108975 seconds
+[INFO]: Time taken for simulation start : 25.559430 seconds
+[2026-12-08 18:18:19] Starting from seed 0.
+[2026-12-08 18:19:06] [0  ] Seed 0 failed in 47.02 s.
+Plan False, Check False
+[2026-12-08 18:19:59] [0  ] Seed 1 failed in 52.25 s.
+Plan False, Check False
+[2026-12-08 18:20:46] [0  ] Seed 2 failed in 47.02 s.
+Plan False, Check False
+[2026-12-08 18:21:33] [0  ] Seed 3 failed in 47.25 s.
+Plan False, Check False
+[2026-12-08 18:22:21] [0  ] Seed 4 failed in 47.61 s.
+Plan False, Check False
+[2026-12-08 18:22:21] Complete collection, success rate: 0/5 (0.00%)
+[N0VTLA] --- ошибки:
+167:TaskCfg(viewer=ViewerCfg(eye=(0.6, 0.15, 0.05), lookat=(-3.0, -4.5, -0.6), cam_prim_path='/OmniverseKit_Persp', resolution=(1280, 720), origin_type='world', env_index=0, asset_name=None, body_name=None), sim=SimulationCfg(physics_prim_path='/physicsScene', device='cuda:0', dt=0.008333333333333333, render_interval=1, gravity=(0.0, 0.0, -9.81), enable_scene_query_support=False, use_fabric=True, physx=PhysxCfg(solver_type=1, min_position_iteration_count=1, max_position_iteration_count=255, min_velocity_iteration_count=0, max_velocity_iteration_count=255, enable_ccd=True, enable_stabilization=
+173:Step     1(   N/A%), save False, FPS   0.41, Running    2.44s, Atom ID:  0, Tag:                     Step     2(   N/A%), save False, FPS   0.77, Running    2.60s, Atom ID:  0, Tag:                     Step     3(   N/A%), save False, FPS   1.10, Running    2.74s, Atom ID:  0, Tag:                     Step     4(   N/A%), save False, FPS   1.39, Running    2.87s, Atom ID:  0, Tag:                     Step     5(   N/A%), save False, FPS   1.64, Running    3.04s, Atom ID:  0, Tag:                     Step     6(   N/A%), save False, FPS   1.78, Running    3.38s, Atom ID:  0, Tag:      
+177:Step     1(   N/A%), save False, FPS   6.44, Running    0.16s, Atom ID:  0, Tag:                     Step     2(   N/A%), save False, FPS   6.08, Running    0.33s, Atom ID:  0, Tag:                     Step     3(   N/A%), save False, FPS   5.80, Running    0.52s, Atom ID:  0, Tag:                     Step     4(   N/A%), save False, FPS   5.73, Running    0.70s, Atom ID:  0, Tag:                     Step     5(   N/A%), save False, FPS   5.74, Running    0.87s, Atom ID:  0, Tag:                     Step     6(   N/A%), save False, FPS   5.88, Running    1.02s, Atom ID:  0, Tag:      
+181:Step     1(   N/A%), save False, FPS   4.42, Running    0.23s, Atom ID:  0, Tag:                     Step     2(   N/A%), save False, FPS   5.71, Running    0.35s, Atom ID:  0, Tag:                     Step     3(   N/A%), save False, FPS   6.31, Running    0.48s, Atom ID:  0, Tag:                     Step     4(   N/A%), save False, FPS   6.16, Running    0.65s, Atom ID:  0, Tag:                     Step     5(   N/A%), save False, FPS   6.07, Running    0.82s, Atom ID:  0, Tag:                     Step     6(   N/A%), save False, FPS   6.16, Running    0.97s, Atom ID:  0, Tag:      
+185:Step     1(   N/A%), save False, FPS   4.41, Running    0.23s, Atom ID:  0, Tag:                     Step     2(   N/A%), save False, FPS   5.72, Running    0.35s, Atom ID:  0, Tag:                     Step     3(   N/A%), save False, FPS   6.34, Running    0.47s, Atom ID:  0, Tag:                     Step     4(   N/A%), save False, FPS   6.20, Running    0.65s, Atom ID:  0, Tag:                     Step     5(   N/A%), save False, FPS   6.11, Running    0.82s, Atom ID:  0, Tag:                     Step     6(   N/A%), save False, FPS   6.19, Running    0.97s, Atom ID:  0, Tag:      
+189:Step     1(   N/A%), save False, FPS   4.18, Running    0.24s, Atom ID:  0, Tag:                     Step     2(   N/A%), save False, FPS   5.49, Running    0.36s, Atom ID:  0, Tag:                     Step     3(   N/A%), save False, FPS   6.06, Running    0.49s, Atom ID:  0, Tag:                     Step     4(   N/A%), save False, FPS   5.97, Running    0.67s, Atom ID:  0, Tag:                     Step     5(   N/A%), save False, FPS   5.93, Running    0.84s, Atom ID:  0, Tag:                     Step     6(   N/A%), save False, FPS   6.03, Running    0.99s, Atom ID:  0, Tag:      
+[N0VTLA] --- последний снимок стеков (главный поток — тот, что 'most recent call first' в начале):
+Timeout (0:02:00)!
+Thread 0x00007f5e69ffc640 (most recent call first):
+  <no Python frame>
+Thread 0x00007f60803f8640 (most recent call first):
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/concurrent/futures/thread.py", line 81 in _worker
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 953 in run
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 973 in _bootstrap
+Thread 0x00007f6dfffff640 (most recent call first):
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/concurrent/futures/thread.py", line 81 in _worker
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 953 in run
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 973 in _bootstrap
+Thread 0x00007f6e279ff640 (most recent call first):
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/concurrent/futures/thread.py", line 81 in _worker
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 953 in run
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 973 in _bootstrap
+Thread 0x00007f6e28dff640 (most recent call first):
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/concurrent/futures/thread.py", line 81 in _worker
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 953 in run
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 973 in _bootstrap
+Thread 0x00007f7241134740 (most recent call first):
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/TacEx/source/tacex/tacex/simulation_approaches/gpu_taxim/sim/taxim_torch.py", line 467 in __compute_gel_pad_deformation
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/TacEx/source/tacex/tacex/simulation_approaches/gpu_taxim/sim/taxim_torch.py", line 235 in __render
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/TacEx/source/tacex/tacex/simulation_approaches/gpu_taxim/sim/taxim_torch.py", line 192 in _render_impl
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/TacEx/source/tacex/tacex/simulation_approaches/gpu_taxim/sim/taxim_impl.py", line 163 in render_direct
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/TacEx/source/tacex/tacex/simulation_approaches/gpu_taxim/taxim_sim.py", line 104 in optical_simulation
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/TacEx/source/tacex/tacex/gelsight_sensor.py", line 390 in _update_buffers_impl
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab/isaaclab/sensors/sensor_base.py", line 327 in _update_outdated_buffers
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab/isaaclab/sensors/sensor_base.py", line 202 in update
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/./envs/sensors/tactile.py", line 310 in update
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/./envs/sensors/tactile.py", line 359 in update
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/./envs/_base_task.py", line 478 in _update_render
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/./envs/_base_task.py", line 555 in _step
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/./envs/_base_task.py", line 815 in take_dense_action
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/./envs/_base_task.py", line 755 in move
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/./envs/insert_hole.py", line 54 in pre_move
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/./envs/_base_task.py", line 425 in reset
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/scripts/collect_data.py", line 126 in run
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/scripts/collect_data.py", line 204 in main
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/scripts/collect_data.py", line 213 in <module>
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 86 in _run_code
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 96 in _run_module_code
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 289 in run_path
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/scripts/pystack_run.py", line 91 in <module>
+[N0VTLA] --- новые файлы в data/:
+  4.0K  data/insert_hole/demo/metadata.json
+  4.0K  data/insert_hole/demo/video/1_fail.mp4
+  4.0K  data/insert_hole/demo/video/3_fail.mp4
+  4.0K  data/insert_hole/demo/video/0_fail.mp4
+  4.0K  data/insert_hole/demo/video/2_fail.mp4
+  4.0K  data/insert_hole/demo/video/4_fail.mp4
+  20K  data/insert_hole/demo/2026-12-08_18:18:19.log
+  4.0K  data/insert_hole/demo/suc_map.txt
+  24K  data/insert_hole/demo/scene/systems.json
+  4.0K  data/insert_hole/demo/scene/dump/common/sim_engine.cpp/state.5.json
+  4.0K  data/insert_hole/demo/scene/dump/cuda/affine_body/affine_body_dynamics.cu/q_prev.5
+  4.0K  data/insert_hole/demo/scene/dump/cuda/affine_body/affine_body_dynamics.cu/q.5
+  4.0K  data/insert_hole/demo/scene/dump/cuda/affine_body/affine_body_dynamics.cu/q_v.5
+  8.0K  data/insert_hole/demo/scene/dump/cuda/finite_element/finite_element_method.cu/q_prev.5
+  8.0K  data/insert_hole/demo/scene/dump/cuda/finite_element/finite_element_method.cu/q.5
+  8.0K  data/insert_hole/demo/scene/dump/cuda/finite_element/finite_element_method.cu/q_v.5
+  112K  data/insert_hole/demo/scene/dump/cuda/global_geometry/global_vertex_manager.cu/prev_positions.5
+  112K  data/insert_hole/demo/scene/dump/cuda/global_geometry/global_vertex_manager.cu/positions.5
+[N0VTLA] видео: data/insert_hole/demo/video/1_fail.mp4
+[N0VTLA] видео: data/insert_hole/demo/video/3_fail.mp4
+[N0VTLA] видео: data/insert_hole/demo/video/0_fail.mp4

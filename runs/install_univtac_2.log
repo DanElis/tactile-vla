@@ -1,0 +1,1868 @@
+[N0VTLA] env: venv=/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/nvidia_icd.json syslibs=yes CUDA_HOME=/home/eliseevds/work/cv/tmp/tactile-vla/external/cuda-12.4 vcpkg=no
+[N0VTLA] ===== шаг tacex
+[N0VTLA] пробую скачать torch_scatter-2.1.2+pt25cu124-cp310-cp310-linux_x86_64.whl с data.pyg.org
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0 10.2M    0 16366    0     0  12201      0  0:14:41  0:00:01  0:14:40 12195  0 10.2M    0 16366    0     0   6986      0  0:25:39  0:00:02  0:25:37  6985  0 10.2M    0 16366    0     0   4894      0  0:36:36  0:00:03  0:36:33  4894  0 10.2M    0 16366    0     0   3766      0  0:47:34  0:00:04  0:47:30  3766  0 10.2M    0 16366    0     0   3061      0  0:58:32  0:00:05  0:58:27  3180  0 10.2M    0 16366    0     0   2578      0  1:09:30  0:00:06  1:09:24     0  0 10.2M    0 16366    0     0   2227      0  1:20:27  0:00:07  1:20:20     0  0 10.2M    0 16366    0     0   1960      0  1:31:25  0:00:08  1:31:17     0  0 10.2M    0 16366    0     0   1750      0  1:42:23  0:00:09  1:42:14     0  0 10.2M    0 16366    0     0   1581      0  1:53:20  0:00:10  1:53:10     0  0 10.2M    0 16366    0     0   1441      0  2:04:21  0:00:11  2:04:10     0  0 10.2M    0 16366    0     0   1324      0  2:15:20  0:00:12  2:15:08     0  0 10.2M    0 16366    0     0   1225      0  2:26:16  0:00:13  2:26:03     0  0 10.2M    0 16366    0     0   1140      0  2:37:11  0:00:14  2:36:57     0  0 10.2M    0 16366    0     0   1065      0  2:48:15  0:00:15  2:48:00     0  0 10.2M    0 16366    0     0   1000      0  2:59:11  0:00:16  2:58:55     0  0 10.2M    0 16366    0     0    942      0  3:10:13  0:00:17  3:09:56     0  0 10.2M    0 16366    0     0    891      0  3:21:06  0:00:18  3:20:48     0  0 10.2M    0 16366    0     0    845      0  3:32:03  0:00:19  3:31:44     0  0 10.2M    0 16366    0     0    803      0  3:43:09  0:00:20  3:42:49     0  0 10.2M    0 16366    0     0    766      0  3:53:56  0:00:21  3:53:35     0  0 10.2M    0 16366    0     0    731      0  4:05:08  0:00:22  4:04:46     0  0 10.2M    0 16366    0     0    700      0  4:15:59  0:00:23  4:15:36     0  0 10.2M    0 16366    0     0    671      0  4:27:03  0:00:24  4:26:39     0  0 10.2M    0 16366    0     0    645      0  4:37:49  0:00:25  4:37:24     0  0 10.2M    0 16366    0     0    620      0  4:49:01  0:00:26  4:48:35     0  0 10.2M    0 16366    0     0    597      0  5:00:09  0:00:27  4:59:42     0  0 10.2M    0 16366    0     0    576      0  5:11:05  0:00:28  5:10:37     0  0 10.2M    0 16366    0     0    557      0  5:21:42  0:00:29  5:21:13     0  0 10.2M    0 16366    0     0    538      0  5:33:04  0:00:30  5:32:34     0  0 10.2M    0 16366    0     0    521      0  5:43:56  0:00:31  5:43:25     0  0 10.2M    0 16366    0     0    505      0  5:54:50  0:00:32  5:54:18     0  0 10.2M    0 16366    0     0    490      0  6:05:42  0:00:33  6:05:09     0  0 10.2M    0 16366    0     0    476      0  6:16:27  0:00:34  6:15:53     0  0 10.2M    0 16366    0     0    462      0  6:27:51  0:00:35  6:27:16     0  0 10.2M    0 16366    0     0    449      0  6:39:05  0:00:36  6:38:29     0  0 10.2M    0 16366    0     0    437      0  6:50:03  0:00:37  6:49:26     0  0 10.2M    0 16366    0     0    426      0  7:00:38  0:00:38  7:00:00     0  0 10.2M    0 16366    0     0    415      0  7:11:47  0:00:39  7:11:08     0  0 10.2M    0 16366    0     0    405      0  7:22:27  0:00:40  7:21:47     0  0 10.2M    0 16366    0     0    395      0  7:33:39  0:00:41  7:32:58     0  0 10.2M    0 16366    0     0    386      0  7:44:13  0:00:42  7:43:31     0  0 10.2M    0 16366    0     0    377      0  7:55:18  0:00:43  7:54:35     0  0 10.2M    0 16366    0     0    368      0  8:06:56  0:00:44  8:06:12     0  0 10.2M    0 16366    0     0    360      0  8:17:45  0:00:45  8:17:00     0  0 10.2M    0 16366    0     0    352      0  8:29:04  0:00:46  8:28:18     0  0 10.2M    0 16366    0     0    345      0  8:39:24  0:00:47  8:38:37     0  0 10.2M    0 16366    0     0    338      0  8:50:09  0:00:48  8:49:21     0  0 10.2M    0 16366    0     0    331      0  9:01:22  0:00:49  9:00:33     0  0 10.2M    0 16366    0     0    324      0  9:13:03  0:00:50  9:12:13     0  0 10.2M    0 16366    0     0    318      0  9:23:30  0:00:51  9:22:39     0  0 10.2M    0 16366    0     0    312      0  9:34:20  0:00:52  9:33:28     0  0 10.2M    0 16366    0     0    306      0  9:45:35  0:00:53  9:44:42     0  0 10.2M    0 16366    0     0    300      0  9:57:18  0:00:54  9:56:24     0  0 10.2M    0 16366    0     0    295      0 10:07:26  0:00:55 10:06:31     0  0 10.2M    0 16366    0     0    290      0 10:17:54  0:00:56 10:16:58     0  0 10.2M    0 16366    0     0    285      0 10:28:44  0:00:57 10:27:47     0  0 10.2M    0 16366    0     0    280      0 10:39:58  0:00:58 10:39:00     0  0 10.2M    0 16366    0     0    275      0 10:51:36  0:00:59 10:50:37     0  0 10.2M    0 16366    0     0    270      0 11:03:40  0:01:00 11:02:40     0  0 10.2M    0 16366    0     0    270      0 11:03:40  0:01:00 11:02:40     0
+curl: (28) Operation too slow. Less than 20000 bytes/sec transferred the last 60 seconds
+Warning: Problem : timeout. Will retry in 1 seconds. 2 retries left.
+Throwing away 16366 bytes
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:02 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:03 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:04 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:05 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:06 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:07 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:08 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:09 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:10 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:11 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:12 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:13 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:14 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:15 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:16 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:17 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:18 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:19 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:20 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:21 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:22 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:23 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:24 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:25 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:26 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:27 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:28 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:29 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:30 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:31 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:32 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:33 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:34 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:35 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:36 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:37 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:38 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:39 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:40 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:41 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:42 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:43 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:44 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:45 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:46 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:47 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:48 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:49 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:50 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:51 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:52 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:53 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:54 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:55 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:56 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:57 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:58 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:59 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:00 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:00 --:--:--     0
+curl: (28) Operation too slow. Less than 20000 bytes/sec transferred the last 60 seconds
+Warning: Problem : timeout. Will retry in 2 seconds. 1 retries left.
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:02 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:03 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:04 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:05 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:06 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:07 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:08 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:09 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:10 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:11 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:12 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:13 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:14 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:15 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:16 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:17 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:18 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:19 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:20 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:21 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:22 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:23 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:24 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:25 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:26 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:27 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:28 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:29 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:30 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:31 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:32 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:33 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:34 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:35 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:36 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:37 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:38 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:39 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:40 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:41 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:42 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:43 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:44 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:45 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:46 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:47 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:48 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:49 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:50 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:51 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:52 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:53 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:54 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:55 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:56 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:57 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:58 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:59 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:00 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:01:00 --:--:--     0
+curl: (28) Operation too slow. Less than 20000 bytes/sec transferred the last 60 seconds
+[N0VTLA] data.pyg.org не отдаёт колесо — соберу torch-scatter из исходников (PyPI)
+[N0VTLA] сборка из sdist: TORCH_CUDA_ARCH_LIST=8.0 MAX_JOBS=30 CUDA_HOME=/home/eliseevds/work/cv/tmp/tactile-vla/external/cuda-12.4
+DEBUG copying build/lib.linux-x86_64-cpython-310/torch_scatter/_version_cpu.so -> build/bdist.linux-x86_64/wheel/./torch_scatter
+DEBUG copying build/lib.linux-x86_64-cpython-310/torch_scatter/placeholder.py -> build/bdist.linux-x86_64/wheel/./torch_scatter
+DEBUG copying build/lib.linux-x86_64-cpython-310/torch_scatter/segment_csr.py -> build/bdist.linux-x86_64/wheel/./torch_scatter
+DEBUG copying build/lib.linux-x86_64-cpython-310/torch_scatter/_segment_csr_cpu.so -> build/bdist.linux-x86_64/wheel/./torch_scatter
+DEBUG running install_egg_info
+DEBUG Copying torch_scatter.egg-info to build/bdist.linux-x86_64/wheel/./torch_scatter-2.1.2-py3.10.egg-info
+DEBUG running install_scripts
+DEBUG creating build/bdist.linux-x86_64/wheel/torch_scatter-2.1.2.dist-info/WHEEL
+DEBUG creating '/home/eliseevds/.cache/uv/builds-v0/.tmpMzxNh3/.tmp-lzn2pzyk/torch_scatter-2.1.2-cp310-cp310-linux_x86_64.whl' and adding 'build/bdist.linux-x86_64/wheel' to it
+DEBUG adding 'torch_scatter/__init__.py'
+DEBUG adding 'torch_scatter/_scatter_cpu.so'
+DEBUG adding 'torch_scatter/_scatter_cuda.so'
+DEBUG adding 'torch_scatter/_segment_coo_cpu.so'
+DEBUG adding 'torch_scatter/_segment_coo_cuda.so'
+DEBUG adding 'torch_scatter/_segment_csr_cpu.so'
+DEBUG adding 'torch_scatter/_segment_csr_cuda.so'
+DEBUG adding 'torch_scatter/_version_cpu.so'
+DEBUG adding 'torch_scatter/_version_cuda.so'
+DEBUG adding 'torch_scatter/placeholder.py'
+DEBUG adding 'torch_scatter/scatter.py'
+DEBUG adding 'torch_scatter/segment_coo.py'
+DEBUG adding 'torch_scatter/segment_csr.py'
+DEBUG adding 'torch_scatter/testing.py'
+DEBUG adding 'torch_scatter/utils.py'
+DEBUG adding 'torch_scatter/composite/__init__.py'
+DEBUG adding 'torch_scatter/composite/logsumexp.py'
+DEBUG adding 'torch_scatter/composite/softmax.py'
+DEBUG adding 'torch_scatter/composite/std.py'
+DEBUG adding 'torch_scatter-2.1.2.dist-info/licenses/LICENSE'
+DEBUG adding 'torch_scatter-2.1.2.dist-info/METADATA'
+DEBUG adding 'torch_scatter-2.1.2.dist-info/WHEEL'
+DEBUG adding 'torch_scatter-2.1.2.dist-info/top_level.txt'
+DEBUG adding 'torch_scatter-2.1.2.dist-info/RECORD'
+DEBUG removing build/bdist.linux-x86_64/wheel
+DEBUG Built `torch-scatter==2.1.2` into `torch_scatter-2.1.2-cp310-cp310-linux_x86_64.whl`
+      Built torch-scatter==2.1.2
+Prepared 1 package in 8m 59s
+DEBUG Failed to reflink `/home/eliseevds/.cache/uv/archive-v0/xm_-kd4w8rYT7NaV/torch_scatter-2.1.2.dist-info/top_level.txt` to `/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/torch_scatter-2.1.2.dist-info/top_level.txt`: Operation not supported (os error 95), falling back
+Installed 1 package in 0.55ms
+ + torch-scatter==2.1.2
+[N0VTLA] torch_scatter поставлен за 542 с
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+Using Python 3.10.21 environment at: external/venvs/univtac
+Resolved 55 packages in 977ms
+Installed 5 packages in 6ms
+   Building tacex @ file:///home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/TacEx/source/tacex
+   Building tacex-assets @ file:///home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/TacEx/source/tacex_assets
+   Building tacex-tasks @ file:///home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/TacEx/source/tacex_tasks
+Downloading virtualenv (5.5MiB)
+Downloading debugpy (2.9MiB)
+      Built tacex @ file:///home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/TacEx/source/tacex
+      Built tacex-tasks @ file:///home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/TacEx/source/tacex_tasks
+      Built tacex-assets @ file:///home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/TacEx/source/tacex_assets
+ Downloaded debugpy
+ Downloaded virtualenv
+Prepared 11 packages without build isolation in 1.92s
+Installed 11 packages in 3ms
+ + arm-pytorch-utilities==0.5.0
+ + cfgv==3.5.0
+ + debugpy==1.8.22
+ + distlib==0.4.4
+ + identify==2.6.20
+ + nodeenv==1.12.0
+ + nvidia-ml-py==13.615.71
+ + platformdirs==4.12.4
+ + pre-commit==4.6.2
+ + python-discovery==1.9.8
+ + pytorch-kinematics==0.10.0
+ + pytorch-seed==0.2.0
+ + tacex==0.1.0 (from file:///home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/TacEx/source/tacex)
+ + tacex-assets==0.1.0 (from file:///home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/TacEx/source/tacex_assets)
+ + tacex-tasks==0.1.0 (from file:///home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/TacEx/source/tacex_tasks)
+ + virtualenv==21.15.14
+[N0VTLA] torch_scatter 2.1.2 cuda scatter_sum: [1.0, 5.0, 9.0]
+[N0VTLA] ===== шаг tacex: готово за 732 с
+[N0VTLA] ===== шаг uipc
+Cloning into '/home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg'...
+Downloading vcpkg-glibc...
+vcpkg package management program version 2026-10-29-139f2e53438b1529e178f6295bc563f4e0de734f
+
+See LICENSE.txt for license information.
+[N0VTLA] env: venv=/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/nvidia_icd.json syslibs=yes CUDA_HOME=/home/eliseevds/work/cv/tmp/tactile-vla/external/cuda-12.4 vcpkg=yes
+[N0VTLA] CMAKE_CUDA_ARCHITECTURES=80 CMAKE_TOOLCHAIN_FILE=/home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/scripts/buildsystems/vcpkg.cmake
+DEBUG Skipping `pyproject.toml` in `/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/TacEx/source/tacex_uipc` (no `[tool]` section)
+DEBUG Searching for user configuration in: `/home/eliseevds/.config/uv/uv.toml`
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+DEBUG uv 0.12.13 (x86_64-unknown-linux-gnu)
+DEBUG Marking explicit source tree for reinstall: `/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/TacEx/source/tacex_uipc`
+DEBUG Checking for Python interpreter at path `/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/bin/python`
+Using Python 3.10.21 environment at: /home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac
+DEBUG Using request connect timeout of 10s and read timeout of 300s
+DEBUG No static `pyproject.toml` available for: file:///home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/TacEx/source/tacex_uipc (FieldNotFound("project"))
+DEBUG Computed cache info: Timestamp(SystemTime { tv_sec: 1795111881, tv_nsec: 773404262 }), None, None, {}, {"src": None}. Most recently modified: pyproject.toml
+DEBUG Preparing metadata for: file:///home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/TacEx/source/tacex_uipc
+DEBUG Assessing Python executable as base candidate: /home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/bin/python
+DEBUG Assessing Python executable as base candidate: /home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/bin/python3.10
+DEBUG Proceeding without build isolation
+DEBUG Locking the source tree for setuptools
+DEBUG Calling `setuptools.build_meta.prepare_metadata_for_build_editable()`
+DEBUG running dist_info
+DEBUG creating /home/eliseevds/.cache/uv/builds-v0/.tmp19Lpp1/metadata_directory/tacex_uipc.egg-info
+DEBUG writing /home/eliseevds/.cache/uv/builds-v0/.tmp19Lpp1/metadata_directory/tacex_uipc.egg-info/PKG-INFO
+DEBUG writing dependency_links to /home/eliseevds/.cache/uv/builds-v0/.tmp19Lpp1/metadata_directory/tacex_uipc.egg-info/dependency_links.txt
+DEBUG writing requirements to /home/eliseevds/.cache/uv/builds-v0/.tmp19Lpp1/metadata_directory/tacex_uipc.egg-info/requires.txt
+DEBUG writing top-level names to /home/eliseevds/.cache/uv/builds-v0/.tmp19Lpp1/metadata_directory/tacex_uipc.egg-info/top_level.txt
+DEBUG writing manifest file '/home/eliseevds/.cache/uv/builds-v0/.tmp19Lpp1/metadata_directory/tacex_uipc.egg-info/SOURCES.txt'
+DEBUG writing manifest file '/home/eliseevds/.cache/uv/builds-v0/.tmp19Lpp1/metadata_directory/tacex_uipc.egg-info/SOURCES.txt'
+DEBUG creating '/home/eliseevds/.cache/uv/builds-v0/.tmp19Lpp1/metadata_directory/tacex_uipc-0.1.0.dist-info'
+DEBUG Prepared metadata for: file:///home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/TacEx/source/tacex_uipc
+DEBUG Solving with installed Python version: 3.10.21
+DEBUG Solving with target Python version: >=3.10.21
+DEBUG Adding direct dependency: tacex-uipc*
+DEBUG Searching for a compatible version of tacex-uipc @ file:///home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/TacEx/source/tacex_uipc (*)
+DEBUG Adding transitive dependency for tacex-uipc==0.1.0: wildmeshing>=0.4.1
+DEBUG No cache entry for: https://pypi.org/simple/wildmeshing/
+DEBUG Sending fresh GET request for: https://pypi.org/simple/wildmeshing/
+DEBUG Transient request failure for https://pypi.org/simple/wildmeshing/, retrying: error sending request for url (https://pypi.org/simple/wildmeshing/)
+  Caused by: client error (Connect)
+  Caused by: operation timed out
+DEBUG Transient request failure for https://pypi.org/simple/wildmeshing/, retrying: error sending request for url (https://pypi.org/simple/wildmeshing/)
+  Caused by: client error (Connect)
+  Caused by: operation timed out
+DEBUG Transient request failure for https://pypi.org/simple/wildmeshing/, retrying: error sending request for url (https://pypi.org/simple/wildmeshing/)
+  Caused by: client error (Connect)
+  Caused by: operation timed out
+DEBUG Searching for a compatible version of wildmeshing (>=0.4.1)
+DEBUG Selecting: wildmeshing==2.0.0 [compatible] (wildmeshing-2.0.0-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl)
+DEBUG No cache entry for: https://files.pythonhosted.org/packages/13/ff/2eafba269723148a021ae182ce1d5952e2dc27a75e68e55fd2d6b3474601/wildmeshing-2.0.0-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata
+DEBUG Sending fresh GET request for: https://files.pythonhosted.org/packages/13/ff/2eafba269723148a021ae182ce1d5952e2dc27a75e68e55fd2d6b3474601/wildmeshing-2.0.0-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata
+DEBUG Adding transitive dependency for wildmeshing==2.0.0: numpy>=1.23
+DEBUG Adding transitive dependency for wildmeshing==2.0.0: numpy>=1.26.4, <1.26.4+
+DEBUG Found fresh response for: https://pypi.org/simple/numpy/
+DEBUG Searching for a compatible version of numpy (>=1.26.4, <1.26.4+)
+DEBUG Selecting: numpy==1.26.4 [installed] (installed)
+DEBUG Tried 3 versions: numpy 1, tacex-uipc 1, wildmeshing 1
+DEBUG marker environment resolution took 40.780s
+Resolved 3 packages in 41.25s
+DEBUG Requirement already installed: numpy==1.26.4
+DEBUG Must revalidate requirement: tacex-uipc
+DEBUG Identified uncached distribution: wildmeshing==2.0.0
+DEBUG Unnecessary package: absl-py==2.5.1
+DEBUG Unnecessary package: annotated-doc==0.0.6
+DEBUG Unnecessary package: annotated-types==0.8.0
+DEBUG Unnecessary package: antlr4-python3-runtime==4.9.3
+DEBUG Unnecessary package: anyio==4.16.0
+DEBUG Unnecessary package: anytree==2.13.0
+DEBUG Unnecessary package: arm-pytorch-utilities==0.5.0
+DEBUG Unnecessary package: ast-serialize==0.13.1
+DEBUG Unnecessary package: asttokens==3.0.2
+DEBUG Unnecessary package: attrs==26.1.0
+DEBUG Unnecessary package: boto3==1.44.10
+DEBUG Unnecessary package: botocore==1.44.10
+DEBUG Unnecessary package: certifi==2026.11.20
+DEBUG Unnecessary package: cfgv==3.5.0
+DEBUG Unnecessary package: charset-normalizer==3.5.3
+DEBUG Unnecessary package: click==8.5.1
+DEBUG Unnecessary package: cloudpickle==3.1.3
+DEBUG Unnecessary package: cmake==3.26.4
+DEBUG Unnecessary package: cmeel==0.62.0
+DEBUG Unnecessary package: cmeel-assimp==5.4.3.1
+DEBUG Unnecessary package: cmeel-boost==1.83.0
+DEBUG Unnecessary package: cmeel-console-bridge==1.0.2.3
+DEBUG Unnecessary package: cmeel-octomap==1.10.0
+DEBUG Unnecessary package: cmeel-qhull==8.0.2.1
+DEBUG Unnecessary package: cmeel-tinyxml==2.6.2.3
+DEBUG Unnecessary package: cmeel-urdfdom==3.1.1.1
+DEBUG Unnecessary package: cmeel-zlib==1.3.2
+DEBUG Unnecessary package: colorlog==6.12.0
+DEBUG Unnecessary package: comm==0.2.3
+DEBUG Unnecessary package: contourpy==1.3.2
+DEBUG Unnecessary package: cycler==0.12.1
+DEBUG Unnecessary package: debugpy==1.8.22
+DEBUG Unnecessary package: decorator==5.3.2
+DEBUG Unnecessary package: dex-retargeting==0.4.6
+DEBUG Unnecessary package: distlib==0.4.4
+DEBUG Unnecessary package: eigenpy==3.5.1
+DEBUG Unnecessary package: einops==0.8.2
+DEBUG Unnecessary package: embreex==4.4.0.post1
+DEBUG Unnecessary package: exceptiongroup==1.3.2
+DEBUG Unnecessary package: executing==2.3.0
+DEBUG Unnecessary package: farama-notifications==0.0.6
+DEBUG Unnecessary package: filelock==4.1.0
+DEBUG Unnecessary package: flatdict==4.0.1
+DEBUG Unnecessary package: fonttools==4.65.0
+DEBUG Unnecessary package: fsspec==2026.9.0
+DEBUG Unnecessary package: grpcio==1.85.4
+DEBUG Unnecessary package: gymnasium==1.2.0
+DEBUG Unnecessary package: h11==0.16.0
+DEBUG Unnecessary package: h5py==3.16.0
+DEBUG Unnecessary package: hf-xet==1.8.0
+DEBUG Unnecessary package: hidapi==0.14.0.post2
+DEBUG Unnecessary package: hpp-fcl==2.4.4
+DEBUG Unnecessary package: httpcore==1.0.9
+DEBUG Unnecessary package: httpcore2==2.14.0
+DEBUG Unnecessary package: httpx==0.29.0
+DEBUG Unnecessary package: httpx2==2.14.0
+DEBUG Unnecessary package: huggingface-hub==2.5.0
+DEBUG Unnecessary package: hydra-core==1.3.8
+DEBUG Unnecessary package: identify==2.6.20
+DEBUG Unnecessary package: idna==3.20
+DEBUG Unnecessary package: imageio==2.38.0
+DEBUG Unnecessary package: imageio-ffmpeg==0.8.2
+DEBUG Unnecessary package: importlib-resources==7.1.0
+DEBUG Unnecessary package: iniconfig==2.3.1
+DEBUG Unnecessary package: ipython==8.39.0
+DEBUG Unnecessary package: ipywidgets==8.1.5
+DEBUG Unnecessary package: isaaclab==0.41.3 (from file:///home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab)
+DEBUG Unnecessary package: isaaclab-assets==0.2.2 (from file:///home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab_assets)
+DEBUG Unnecessary package: isaaclab-mimic==1.0.7 (from file:///home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab_mimic)
+DEBUG Unnecessary package: isaaclab-rl==0.1.8 (from file:///home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab_rl)
+DEBUG Unnecessary package: isaaclab-tasks==0.10.36 (from file:///home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab_tasks)
+DEBUG Unnecessary package: isaacsim==4.5.0.0
+DEBUG Unnecessary package: isaacsim-app==4.5.0.0
+DEBUG Unnecessary package: isaacsim-asset==4.5.0.0
+DEBUG Unnecessary package: isaacsim-benchmark==4.5.0.0
+DEBUG Unnecessary package: isaacsim-code-editor==4.5.0.0
+DEBUG Unnecessary package: isaacsim-core==4.5.0.0
+DEBUG Unnecessary package: isaacsim-cortex==4.5.0.0
+DEBUG Unnecessary package: isaacsim-example==4.5.0.0
+DEBUG Unnecessary package: isaacsim-extscache-kit==4.5.0.0
+DEBUG Unnecessary package: isaacsim-extscache-kit-sdk==4.5.0.0
+DEBUG Unnecessary package: isaacsim-extscache-physics==4.5.0.0
+DEBUG Unnecessary package: isaacsim-gui==4.5.0.0
+DEBUG Unnecessary package: isaacsim-kernel==4.5.0.0
+DEBUG Unnecessary package: isaacsim-replicator==4.5.0.0
+DEBUG Unnecessary package: isaacsim-rl==4.5.0.0
+DEBUG Unnecessary package: isaacsim-robot==4.5.0.0
+DEBUG Unnecessary package: isaacsim-robot-motion==4.5.0.0
+DEBUG Unnecessary package: isaacsim-robot-setup==4.5.0.0
+DEBUG Unnecessary package: isaacsim-ros1==4.5.0.0
+DEBUG Unnecessary package: isaacsim-ros2==4.5.0.0
+DEBUG Unnecessary package: isaacsim-sensor==4.5.0.0
+DEBUG Unnecessary package: isaacsim-storage==4.5.0.0
+DEBUG Unnecessary package: isaacsim-template==4.5.0.0
+DEBUG Unnecessary package: isaacsim-test==4.5.0.0
+DEBUG Unnecessary package: isaacsim-utils==4.5.0.0
+DEBUG Unnecessary package: jedi==0.20.1
+DEBUG Unnecessary package: jinja2==3.1.6
+DEBUG Unnecessary package: jmespath==1.1.0
+DEBUG Unnecessary package: joblib==1.6.0
+DEBUG Unnecessary package: jsonschema==4.26.0
+DEBUG Unnecessary package: jsonschema-specifications==2025.9.1
+DEBUG Unnecessary package: junitparser==5.0.3
+DEBUG Unnecessary package: jupyterlab-widgets==3.0.17
+DEBUG Unnecessary package: kiwisolver==1.5.1
+DEBUG Unnecessary package: lazy-loader==0.6
+DEBUG Unnecessary package: librt==0.17.0
+DEBUG Unnecessary package: llvmlite==0.50.0
+DEBUG Unnecessary package: loop-rate-limiters==1.2.0
+DEBUG Unnecessary package: lxml==6.2.0
+DEBUG Unnecessary package: manifold3d==3.5.5
+DEBUG Unnecessary package: mapbox-earcut==2.1.0
+DEBUG Unnecessary package: markdown==3.10.3
+DEBUG Unnecessary package: markdown-it-py==4.3.0
+DEBUG Unnecessary package: markupsafe==3.0.3
+DEBUG Unnecessary package: matplotlib==3.10.9
+DEBUG Unnecessary package: matplotlib-inline==0.2.2
+DEBUG Unnecessary package: mdurl==0.1.2
+DEBUG Unnecessary package: moviepy==2.2.1
+DEBUG Unnecessary package: mpmath==1.3.0
+DEBUG Unnecessary package: mypy==2.4.1
+DEBUG Unnecessary package: mypy-extensions==1.2.0
+DEBUG Unnecessary package: networkx==3.4.2
+DEBUG Unnecessary package: ninja==1.13.2
+DEBUG Unnecessary package: nlopt==2.7.1
+DEBUG Unnecessary package: nodeenv==1.12.0
+DEBUG Unnecessary package: numba==0.68.1
+DEBUG Unnecessary package: numpy-quaternion==2024.0.13
+DEBUG Unnecessary package: nvidia-cublas-cu12==12.4.5.8
+DEBUG Unnecessary package: nvidia-cuda-cupti-cu12==12.4.127
+DEBUG Unnecessary package: nvidia-cuda-nvrtc-cu12==12.4.127
+DEBUG Unnecessary package: nvidia-cuda-runtime-cu12==12.4.127
+DEBUG Unnecessary package: nvidia-cudnn-cu12==9.1.0.70
+DEBUG Unnecessary package: nvidia-cufft-cu12==11.2.1.3
+DEBUG Unnecessary package: nvidia-curand-cu12==10.3.5.147
+DEBUG Unnecessary package: nvidia-curobo==0.7.7 (from file:///home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/curobo)
+DEBUG Unnecessary package: nvidia-cusolver-cu12==11.6.1.9
+DEBUG Unnecessary package: nvidia-cusparse-cu12==12.3.1.170
+DEBUG Unnecessary package: nvidia-ml-py==13.615.71
+DEBUG Unnecessary package: nvidia-nccl-cu12==2.21.5
+DEBUG Unnecessary package: nvidia-nvjitlink-cu12==12.4.127
+DEBUG Unnecessary package: nvidia-nvtx-cu12==12.4.127
+DEBUG Unnecessary package: omegaconf==2.3.1
+DEBUG Unnecessary package: omniverse-kit==106.5.0.162521
+DEBUG Unnecessary package: onnx==1.16.1
+DEBUG Unnecessary package: opencv-python==4.11.0.86
+DEBUG Unnecessary package: osqp==0.6.7.post3
+DEBUG Unnecessary package: packaging==26.4
+DEBUG Unnecessary package: parso==0.8.7
+DEBUG Unnecessary package: pathspec==1.1.1
+DEBUG Unnecessary package: pexpect==4.9.0
+DEBUG Unnecessary package: pillow==11.2.1
+DEBUG Unnecessary package: pin==2.7.0
+DEBUG Unnecessary package: pin-pink==3.1.0
+DEBUG Unnecessary package: pip==26.3
+DEBUG Unnecessary package: platformdirs==4.12.4
+DEBUG Unnecessary package: pluggy==1.7.0
+DEBUG Unnecessary package: pre-commit==4.6.2
+DEBUG Unnecessary package: prettytable==3.3.0
+DEBUG Unnecessary package: proglog==0.1.12
+DEBUG Unnecessary package: prompt-toolkit==3.0.53
+DEBUG Unnecessary package: protobuf==7.36.2
+DEBUG Unnecessary package: psutil==7.2.2
+DEBUG Unnecessary package: ptyprocess==0.7.0
+DEBUG Unnecessary package: pure-eval==0.2.4
+DEBUG Unnecessary package: pybind11==3.1.0
+DEBUG Unnecessary package: pycollada==0.9.3
+DEBUG Unnecessary package: pydantic==2.14.4
+DEBUG Unnecessary package: pydantic-core==2.50.5
+DEBUG Unnecessary package: pyglet==1.5.31
+DEBUG Unnecessary package: pygments==2.21.0
+DEBUG Unnecessary package: pyparsing==3.3.3
+DEBUG Unnecessary package: pyperclip==1.11.0
+DEBUG Unnecessary package: pytest==9.2.0
+DEBUG Unnecessary package: pytest-mock==3.17.0
+DEBUG Unnecessary package: python-dateutil==2.9.0.post0
+DEBUG Unnecessary package: python-discovery==1.9.8
+DEBUG Unnecessary package: python-dotenv==1.2.4
+DEBUG Unnecessary package: pytorch-kinematics==0.10.0
+DEBUG Unnecessary package: pytorch-seed==0.2.0
+DEBUG Unnecessary package: pytransform3d==3.18.0
+DEBUG Unnecessary package: pyyaml==6.0.4
+DEBUG Unnecessary package: qdldl==0.1.9.post1
+DEBUG Unnecessary package: qpsolvers==4.13.0
+DEBUG Unnecessary package: quadprog==0.1.13
+DEBUG Unnecessary package: referencing==0.37.0
+DEBUG Unnecessary package: regex==2026.9.29
+DEBUG Unnecessary package: requests==2.34.2
+DEBUG Unnecessary package: rich==15.0.0
+DEBUG Unnecessary package: rpds-py==0.30.0
+DEBUG Unnecessary package: rtree==1.4.1
+DEBUG Unnecessary package: s3transfer==0.19.3
+DEBUG Unnecessary package: safetensors==0.8.0
+DEBUG Unnecessary package: scikit-image==0.25.2
+DEBUG Unnecessary package: scikit-learn==1.7.2
+DEBUG Unnecessary package: scipy==1.15.3
+DEBUG Unnecessary package: setuptools==81.0.0
+DEBUG Unnecessary package: setuptools-scm==10.3.4
+DEBUG Unnecessary package: shapely==2.1.2
+DEBUG Unnecessary package: shellingham==1.5.4
+DEBUG Unnecessary package: six==1.17.0
+DEBUG Unnecessary package: stack-data==0.6.3
+DEBUG Unnecessary package: starlette==0.45.3
+DEBUG Unnecessary package: svg-path==7.1
+DEBUG Unnecessary package: sympy==1.13.1
+DEBUG Unnecessary package: tacex==0.1.0 (from file:///home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/TacEx/source/tacex)
+DEBUG Unnecessary package: tacex-assets==0.1.0 (from file:///home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/TacEx/source/tacex_assets)
+DEBUG Unnecessary package: tacex-tasks==0.1.0 (from file:///home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/TacEx/source/tacex_tasks)
+DEBUG Unnecessary package: tensorboard==2.21.0
+DEBUG Unnecessary package: tensorboard-data-server==0.7.2
+DEBUG Unnecessary package: threadpoolctl==3.8.0
+DEBUG Unnecessary package: tifffile==2025.5.10
+DEBUG Unnecessary package: tokenizers==0.23.3
+DEBUG Unnecessary package: toml==0.10.2
+DEBUG Unnecessary package: tomli==2.5.0
+DEBUG Unnecessary package: torch==2.5.1+cu124
+DEBUG Unnecessary package: torch-scatter==2.1.2
+DEBUG Unnecessary package: torchvision==0.20.1+cu124
+DEBUG Unnecessary package: tqdm==4.70.1
+DEBUG Unnecessary package: traitlets==5.16.1
+DEBUG Unnecessary package: transformers==5.20.2
+DEBUG Unnecessary package: trimesh==5.2.2
+DEBUG Unnecessary package: triton==3.1.0
+DEBUG Unnecessary package: truststore==0.10.5
+DEBUG Unnecessary package: typer==0.29.1
+DEBUG Unnecessary package: typing-extensions==4.16.0
+DEBUG Unnecessary package: typing-inspection==0.4.5
+DEBUG Unnecessary package: urllib3==2.8.0
+DEBUG Unnecessary package: vcs-versioning==2.6.0
+DEBUG Unnecessary package: vhacdx==0.1.1
+DEBUG Unnecessary package: virtualenv==21.15.14
+DEBUG Unnecessary package: warp-lang==1.0.0
+DEBUG Unnecessary package: wcwidth==0.9.5
+DEBUG Unnecessary package: werkzeug==3.1.9
+DEBUG Unnecessary package: wheel==0.48.0
+DEBUG Unnecessary package: widgetsnbextension==4.0.16
+DEBUG Unnecessary package: xxhash==4.1.0
+DEBUG Unnecessary package: yourdfpy==0.0.60
+DEBUG Computed cache info: Timestamp(SystemTime { tv_sec: 1795111881, tv_nsec: 773404262 }), None, None, {}, {"src": None}. Most recently modified: pyproject.toml
+   Building tacex-uipc @ file:///home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/TacEx/source/tacex_uipc
+DEBUG Building: tacex-uipc @ file:///home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/TacEx/source/tacex_uipc
+DEBUG Assessing Python executable as base candidate: /home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/bin/python
+DEBUG Assessing Python executable as base candidate: /home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/bin/python3.10
+DEBUG Reusing existing build environment for: tacex-uipc @ file:///home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/TacEx/source/tacex_uipc
+DEBUG Locking the source tree for setuptools
+DEBUG No cache entry for: https://files.pythonhosted.org/packages/13/ff/2eafba269723148a021ae182ce1d5952e2dc27a75e68e55fd2d6b3474601/wildmeshing-2.0.0-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+DEBUG Sending fresh GET request for: https://files.pythonhosted.org/packages/13/ff/2eafba269723148a021ae182ce1d5952e2dc27a75e68e55fd2d6b3474601/wildmeshing-2.0.0-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+DEBUG Calling `setuptools.build_meta.build_editable(__import__("os").fsdecode(b"/home/eliseevds/.cache/uv/builds-v0/.tmpMNS3Yy"), {}, __import__("os").fsdecode(b"/home/eliseevds/.cache/uv/builds-v0/.tmp19Lpp1/metadata_directory/tacex_uipc-0.1.0.dist-info"))`
+Downloading wildmeshing (8.1MiB)
+DEBUG running editable_wheel
+DEBUG creating /home/eliseevds/.cache/uv/builds-v0/.tmpMNS3Yy/.tmp-n9zfqnfv/tacex_uipc.egg-info
+DEBUG writing /home/eliseevds/.cache/uv/builds-v0/.tmpMNS3Yy/.tmp-n9zfqnfv/tacex_uipc.egg-info/PKG-INFO
+DEBUG writing dependency_links to /home/eliseevds/.cache/uv/builds-v0/.tmpMNS3Yy/.tmp-n9zfqnfv/tacex_uipc.egg-info/dependency_links.txt
+DEBUG writing requirements to /home/eliseevds/.cache/uv/builds-v0/.tmpMNS3Yy/.tmp-n9zfqnfv/tacex_uipc.egg-info/requires.txt
+DEBUG writing top-level names to /home/eliseevds/.cache/uv/builds-v0/.tmpMNS3Yy/.tmp-n9zfqnfv/tacex_uipc.egg-info/top_level.txt
+DEBUG writing manifest file '/home/eliseevds/.cache/uv/builds-v0/.tmpMNS3Yy/.tmp-n9zfqnfv/tacex_uipc.egg-info/SOURCES.txt'
+DEBUG writing manifest file '/home/eliseevds/.cache/uv/builds-v0/.tmpMNS3Yy/.tmp-n9zfqnfv/tacex_uipc.egg-info/SOURCES.txt'
+DEBUG creating '/home/eliseevds/.cache/uv/builds-v0/.tmpMNS3Yy/.tmp-n9zfqnfv/tacex_uipc-0.1.0.dist-info'
+DEBUG creating /home/eliseevds/.cache/uv/builds-v0/.tmpMNS3Yy/.tmp-n9zfqnfv/tacex_uipc-0.1.0.dist-info/WHEEL
+ Downloaded wildmeshing
+DEBUG running build_py
+DEBUG running build_ext
+DEBUG -- 
+DEBUG -----------------------------------------------------------------------------------
+DEBUG                                    v 0.9.0
+DEBUG                 ██      ██ ██████  ██    ██ ██ ██████   ██████
+DEBUG                 ██      ██ ██   ██ ██    ██ ██ ██   ██ ██     
+DEBUG                 ██      ██ ██████  ██    ██ ██ ██████  ██     
+DEBUG                 ██      ██ ██   ██ ██    ██ ██ ██      ██     
+DEBUG                 ███████ ██ ██████   ██████  ██ ██       ██████
+DEBUG         LIBUIPC: A C++20 Unified Incremental Potentional Contact Library
+DEBUG -----------------------------------------------------------------------------------
+DEBUG -- [libuipc] Options:
+DEBUG --     * UIPC_DEV_MODE: 1
+DEBUG --     * UIPC_BUILD_GUI: 0
+DEBUG --     * UIPC_BUILD_PYBIND: 1
+DEBUG --     * UIPC_USING_LOCAL_VCPKG: ON
+DEBUG --     * UIPC_BUILD_EXAMPLES: ON
+DEBUG --     * UIPC_BUILD_TESTS: ON
+DEBUG --     * UIPC_BUILD_BENCHMARKS: ON
+DEBUG --     * UIPC_WITH_CUDA_BACKEND: ON
+DEBUG --     * UIPC_PYTHON_EXECUTABLE_PATH: /home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/bin/python3.10
+DEBUG -- [libuipc] CMAKE_TOOLCHAIN_FILE: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/scripts/buildsystems/vcpkg.cmake
+DEBUG [libuipc] Generating vcpkg.json with args:
+DEBUG     * output_dir: /home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/TacEx/source/tacex_uipc/build
+DEBUG     * build_gui: 0
+DEBUG     * dev_mode: 1
+DEBUG [libuipc] Vcpkg Tag: 2024.11.16
+DEBUG [libuipc] Generated vcpkg.json at:
+DEBUG     /home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/TacEx/source/tacex_uipc/build/vcpkg.json
+DEBUG [libuipc] Writing vcpkg.json with dependencies:
+DEBUG     * eigen3 [3.4.0]
+DEBUG     * catch2 [3.5.3]
+DEBUG     * libigl [2.5.0]
+DEBUG     * spdlog [1.12.0]
+DEBUG     * fmt [10.2.1]
+DEBUG     * cppitertools [2.1#3]
+DEBUG     * dylib [2.2.1]
+DEBUG     * nlohmann-json [3.11.2]
+DEBUG     * magic-enum [0.9.3]
+DEBUG     * tinygltf [2.8.22]
+DEBUG     * tbb [2022.0.0]
+DEBUG     * urdfdom [3.1.1]
+DEBUG     * cpptrace [0.8.3]
+DEBUG -- [libuipc] Package install directory: /home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/TacEx/source/tacex_uipc/build/vcpkg_installed
+DEBUG -- Running vcpkg install
+DEBUG A suitable version of cmake was not found (required v4.4.5).
+DEBUG Downloading https://github.com/Kitware/CMake/releases/download/v4.4.5/cmake-4.4.5-linux-x86_64.tar.gz -> cmake-4.4.5-linux-x86_64.tar.gz
+DEBUG Successfully downloaded cmake-4.4.5-linux-x86_64.tar.gz
+DEBUG Extracting cmake...
+DEBUG Detecting compiler hash for triplet x64-linux...
+DEBUG Compiler found: /usr/bin/c++
+DEBUG The following packages will be built and installed:
+DEBUG   * boost-assert:x64-linux@1.86.0
+DEBUG   * boost-cmake:x64-linux@1.86.0
+DEBUG   * boost-config:x64-linux@1.86.0
+DEBUG   * boost-core:x64-linux@1.86.0
+DEBUG   * boost-detail:x64-linux@1.86.0
+DEBUG   * boost-headers:x64-linux@1.86.0
+DEBUG   * boost-io:x64-linux@1.86.0
+DEBUG   * boost-move:x64-linux@1.86.0
+DEBUG   * boost-optional:x64-linux@1.86.0
+DEBUG   * boost-predef:x64-linux@1.86.0
+DEBUG   * boost-preprocessor:x64-linux@1.86.0
+DEBUG   * boost-static-assert:x64-linux@1.86.0
+DEBUG   * boost-throw-exception:x64-linux@1.86.0
+DEBUG   * boost-type-traits:x64-linux@1.86.0
+DEBUG   * boost-uninstall:x64-linux@1.86.0
+DEBUG   * boost-utility:x64-linux@1.86.0
+DEBUG     catch2:x64-linux@3.7.1
+DEBUG   * console-bridge:x64-linux@1.0.2
+DEBUG     cppitertools:x64-linux@2.1#3
+DEBUG     cpptrace:x64-linux@0.8.3
+DEBUG     dylib:x64-linux@2.2.1
+DEBUG     eigen3:x64-linux@3.4.0#4
+DEBUG     fmt:x64-linux@10.2.1
+DEBUG   * libdwarf:x64-linux@0.11.0
+DEBUG     libigl:x64-linux@2.5.0#2
+DEBUG     magic-enum:x64-linux@0.9.6#1
+DEBUG     nlohmann-json:x64-linux@3.11.3#1
+DEBUG     spdlog:x64-linux@1.12.0
+DEBUG   * stb:x64-linux@2024-07-29#1
+DEBUG     tbb:x64-linux@2022.0.0
+DEBUG     tinygltf:x64-linux@2.9.3
+DEBUG   * tinyxml:x64-linux@2.6.2#10
+DEBUG     urdfdom:x64-linux@3.1.1
+DEBUG   * urdfdom-headers:x64-linux@1.1.1
+DEBUG   * vcpkg-boost:x64-linux@2024-05-15
+DEBUG   * vcpkg-cmake:x64-linux@2024-04-23
+DEBUG   * vcpkg-cmake-config:x64-linux@2024-05-23
+DEBUG   * zlib:x64-linux@1.3.1
+DEBUG   * zstd:x64-linux@1.5.6
+DEBUG Additional packages (*) will be modified to complete this operation.
+DEBUG Restored 0 package(s) from /home/eliseevds/.cache/vcpkg/archives in 32 us. Use --debug to see more details.
+DEBUG Installing 1/39 vcpkg-cmake-config:x64-linux@2024-05-23...
+DEBUG vcpkg-cmake-config:x64-linux@2024-05-23 package ABI: b9138232189376262021a1bdfe842840cd4360ab236a99c02ba1f6bd09573adf
+DEBUG Building vcpkg-cmake-config:x64-linux@2024-05-23...
+DEBUG -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/vcpkg-cmake-config_x64-linux/share/vcpkg-cmake-config/vcpkg_cmake_config_fixup.cmake
+DEBUG -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/vcpkg-cmake-config_x64-linux/share/vcpkg-cmake-config/vcpkg-port-config.cmake
+DEBUG -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/vcpkg-cmake-config_x64-linux/share/vcpkg-cmake-config/copyright
+DEBUG -- Skipping post-build validation due to VCPKG_POLICY_EMPTY_PACKAGE
+DEBUG Starting submission of vcpkg-cmake-config:x64-linux@2024-05-23 to 1 binary cache(s) in the background
+DEBUG Elapsed time to handle vcpkg-cmake-config:x64-linux: 13.9 ms
+DEBUG Installing 2/39 vcpkg-cmake:x64-linux@2024-04-23...
+DEBUG vcpkg-cmake:x64-linux@2024-04-23 package ABI: 2faafe4ae8b77f8f2aab0427a19ff7d85ec8bc33cc239795e7967939496ce86e
+DEBUG Building vcpkg-cmake:x64-linux@2024-04-23...
+DEBUG -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/vcpkg-cmake_x64-linux/share/vcpkg-cmake/vcpkg_cmake_configure.cmake
+DEBUG -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/vcpkg-cmake_x64-linux/share/vcpkg-cmake/vcpkg_cmake_build.cmake
+DEBUG -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/vcpkg-cmake_x64-linux/share/vcpkg-cmake/vcpkg_cmake_install.cmake
+DEBUG -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/vcpkg-cmake_x64-linux/share/vcpkg-cmake/vcpkg-port-config.cmake
+DEBUG -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/vcpkg-cmake_x64-linux/share/vcpkg-cmake/copyright
+DEBUG -- Performing post-build validation
+DEBUG Starting submission of vcpkg-cmake:x64-linux@2024-04-23 to 1 binary cache(s) in the background
+DEBUG Elapsed time to handle vcpkg-cmake:x64-linux: 14.8 ms
+DEBUG Completed submission of vcpkg-cmake-config:x64-linux@2024-05-23 to 1 binary cache(s) in 2.15 ms
+DEBUG Installing 3/39 catch2:x64-linux@3.7.1...
+DEBUG catch2:x64-linux@3.7.1 package ABI: 1e8d19c3cb54015bfe8fa4a3db13b58bf0881d66b620f8482ecd969da30863e8
+DEBUG Building catch2:x64-linux@3.7.1...
+DEBUG Downloading https://github.com/catchorg/Catch2/archive/v3.7.1.tar.gz -> catchorg-Catch2-v3.7.1.tar.gz
+DEBUG Successfully downloaded catchorg-Catch2-v3.7.1.tar.gz
+DEBUG -- Extracting source /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/downloads/catchorg-Catch2-v3.7.1.tar.gz
+DEBUG -- Applying patch fix-install-path.patch
+DEBUG -- Using source at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/buildtrees/catch2/src/v3.7.1-253f17e323.clean
+DEBUG -- Configuring x64-linux
+DEBUG -- Building x64-linux-dbg
+DEBUG -- Building x64-linux-rel
+DEBUG -- Fixing pkgconfig file: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/catch2_x64-linux/lib/pkgconfig/catch2-with-main.pc
+DEBUG -- Fixing pkgconfig file: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/catch2_x64-linux/lib/pkgconfig/catch2.pc
+DEBUG -- Fixing pkgconfig file: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/catch2_x64-linux/debug/lib/pkgconfig/catch2-with-main.pc
+DEBUG -- Fixing pkgconfig file: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/catch2_x64-linux/debug/lib/pkgconfig/catch2.pc
+DEBUG -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/catch2_x64-linux/share/catch2/copyright
+DEBUG Downloading https://github.com/NixOS/patchelf/releases/download/0.19.2/patchelf-0.19.2-x86_64.tar.gz -> patchelf-0.19.2-x86_64.tar.gz
+DEBUG Successfully downloaded patchelf-0.19.2-x86_64.tar.gz
+DEBUG -- Performing post-build validation
+DEBUG Starting submission of catch2:x64-linux@3.7.1 to 1 binary cache(s) in the background
+DEBUG Elapsed time to handle catch2:x64-linux: 9.3 s
+DEBUG Completed submission of vcpkg-cmake:x64-linux@2024-04-23 to 1 binary cache(s) in 2.27 ms
+DEBUG Installing 4/39 vcpkg-boost:x64-linux@2024-05-15...
+DEBUG vcpkg-boost:x64-linux@2024-05-15 package ABI: c527bd3e5e447855fa88eade3abd1442d54d2c61c6e3a3010adaec88a60abf6d
+DEBUG Building vcpkg-boost:x64-linux@2024-05-15...
+DEBUG -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/vcpkg-boost_x64-linux/share/vcpkg-boost/usage.in
+DEBUG -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/vcpkg-boost_x64-linux/share/vcpkg-boost/boost-install.cmake
+DEBUG -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/vcpkg-boost_x64-linux/share/vcpkg-boost/vcpkg-port-config.cmake
+DEBUG -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/vcpkg-boost_x64-linux/share/vcpkg-boost/copyright
+DEBUG -- Performing post-build validation
+DEBUG Starting submission of vcpkg-boost:x64-linux@2024-05-15 to 1 binary cache(s) in the background
+DEBUG Elapsed time to handle vcpkg-boost:x64-linux: 14.8 ms
+DEBUG Installing 5/39 boost-uninstall:x64-linux@1.86.0...
+DEBUG boost-uninstall:x64-linux@1.86.0 package ABI: d3420816db2a2410831b86e57990ccbcf2af0e4549019000cf928ce141a5f14c
+DEBUG Building boost-uninstall:x64-linux@1.86.0...
+DEBUG -- 
+DEBUG Please use the following command when you need to remove all boost ports/components:
+DEBUG     "./vcpkg remove boost-uninstall:x64-linux --recurse"
+DEBUG 
+DEBUG -- Skipping post-build validation due to VCPKG_POLICY_EMPTY_PACKAGE
+DEBUG Starting submission of boost-uninstall:x64-linux@1.86.0 to 1 binary cache(s) in the background
+DEBUG Elapsed time to handle boost-uninstall:x64-linux: 13.7 ms
+DEBUG Installing 6/39 boost-cmake:x64-linux@1.86.0...
+DEBUG boost-cmake:x64-linux@1.86.0 package ABI: 8c16b0a38c48c290f315a115bcac983bb23e8594dcd9461d61ce018d461b37bb
+DEBUG Building boost-cmake:x64-linux@1.86.0...
+DEBUG Downloading https://github.com/boostorg/boost/archive/boost-1.86.0.tar.gz -> boostorg-boost-boost-1.86.0.tar.gz
+DEBUG Successfully downloaded boostorg-boost-boost-1.86.0.tar.gz
+DEBUG -- Extracting source /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/downloads/boostorg-boost-boost-1.86.0.tar.gz
+DEBUG -- Using source at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/buildtrees/boost-cmake/src/ost-1.86.0-da01bebc44.clean
+DEBUG Downloading https://github.com/boostorg/cmake/archive/boost-1.86.0.tar.gz -> boostorg-cmake-boost-1.86.0.tar.gz
+DEBUG Successfully downloaded boostorg-cmake-boost-1.86.0.tar.gz
+DEBUG -- Extracting source /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/downloads/boostorg-cmake-boost-1.86.0.tar.gz
+DEBUG -- Applying patch vcpkg-build.diff
+DEBUG -- Applying patch fix-mpi.diff
+DEBUG -- Applying patch no-prefix.diff
+DEBUG -- Applying patch no-config-suffix.diff
+DEBUG -- Applying patch no-honor-static.diff
+DEBUG -- Applying patch add-optional-deps.diff
+DEBUG -- Using source at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/buildtrees/boost-cmake/src/ost-1.86.0-196b676d9e.clean
+DEBUG -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/boost-cmake_x64-linux/share/boost-cmake/usage
+DEBUG -- Configuring x64-linux
+DEBUG -- Building x64-linux-dbg
+DEBUG -- Building x64-linux-rel
+DEBUG -- Up-to-date: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/boost-cmake_x64-linux/share/boost/cmake-build
+DEBUG -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/boost-cmake_x64-linux/share/boost/cmake-build/BoostRoot.cmake
+DEBUG -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/boost-cmake_x64-linux/share/boost/cmake-build/BoostFetch.cmake
+DEBUG -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/boost-cmake_x64-linux/share/boost/cmake-build/BoostMessage.cmake
+DEBUG -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/boost-cmake_x64-linux/share/boost/cmake-build/BoostInstall.cmake
+DEBUG -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/boost-cmake_x64-linux/share/boost/cmake-build/BoostTestJamfile.cmake
+DEBUG -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/boost-cmake_x64-linux/share/boost/cmake-build/BoostTest.cmake
+DEBUG -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/boost-cmake_x64-linux/share/boost-cmake/vcpkg-port-config.cmake
+DEBUG -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/boost-cmake_x64-linux/share/boost-cmake/copyright
+DEBUG -- Performing post-build validation
+DEBUG Starting submission of boost-cmake:x64-linux@1.86.0 to 1 binary cache(s) in the background
+DEBUG Elapsed time to handle boost-cmake:x64-linux: 2 s
+DEBUG Completed submission of catch2:x64-linux@3.7.1 to 1 binary cache(s) in 1.2 s
+DEBUG Completed submission of vcpkg-boost:x64-linux@2024-05-15 to 1 binary cache(s) in 2.17 ms
+DEBUG Completed submission of boost-uninstall:x64-linux@1.86.0 to 1 binary cache(s) in 1.88 ms
+DEBUG Installing 7/39 boost-headers:x64-linux@1.86.0...
+DEBUG boost-headers:x64-linux@1.86.0 package ABI: ac50781565902970ca57f645e7f6b3ece1db931d76c91cc0226d5fe1e15534e5
+DEBUG Building boost-headers:x64-linux@1.86.0...
+DEBUG Downloading https://github.com/boostorg/headers/archive/boost-1.86.0.tar.gz -> boostorg-headers-boost-1.86.0.tar.gz
+DEBUG Successfully downloaded boostorg-headers-boost-1.86.0.tar.gz
+DEBUG -- Extracting source /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/downloads/boostorg-headers-boost-1.86.0.tar.gz
+DEBUG -- Using source at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/buildtrees/boost-headers/src/ost-1.86.0-7dc5ae651a.clean
+DEBUG -- Configuring x64-linux
+DEBUG -- Building x64-linux-rel
+DEBUG -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/boost-headers_x64-linux/share/boost-headers/copyright
+DEBUG -- Performing post-build validation
+DEBUG Starting submission of boost-headers:x64-linux@1.86.0 to 1 binary cache(s) in the background
+DEBUG Elapsed time to handle boost-headers:x64-linux: 871 ms
+DEBUG Completed submission of boost-cmake:x64-linux@1.86.0 to 1 binary cache(s) in 3.09 ms
+DEBUG Installing 8/39 boost-config:x64-linux@1.86.0...
+DEBUG boost-config:x64-linux@1.86.0 package ABI: b9b3671b911e4addc9ffcedf7e79dad5c990fc5fe17919bd97f70faddd578fbb
+DEBUG Building boost-config:x64-linux@1.86.0...
+DEBUG Downloading https://github.com/boostorg/config/archive/boost-1.86.0.tar.gz -> boostorg-config-boost-1.86.0.tar.gz
+DEBUG Successfully downloaded boostorg-config-boost-1.86.0.tar.gz
+DEBUG -- Extracting source /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/downloads/boostorg-config-boost-1.86.0.tar.gz
+DEBUG -- Using source at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/buildtrees/boost-config/src/ost-1.86.0-8ca7c2ca3e.clean
+DEBUG -- Configuring x64-linux
+DEBUG -- Building x64-linux-rel
+DEBUG -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/boost-config_x64-linux/share/boost-config/copyright
+DEBUG -- Performing post-build validation
+DEBUG Starting submission of boost-config:x64-linux@1.86.0 to 1 binary cache(s) in the background
+DEBUG Elapsed time to handle boost-config:x64-linux: 1.1 s
+DEBUG Completed submission of boost-headers:x64-linux@1.86.0 to 1 binary cache(s) in 2.79 ms
+DEBUG Installing 9/39 boost-static-assert:x64-linux@1.86.0...
+DEBUG boost-static-assert:x64-linux@1.86.0 package ABI: 69b2bd7350aa0ef4161ad72af8e45e2676c23888fe61451fad4ae21d668f4796
+DEBUG Building boost-static-assert:x64-linux@1.86.0...
+DEBUG Downloading https://github.com/boostorg/static_assert/archive/boost-1.86.0.tar.gz -> boostorg-static_assert-boost-1.86.0.tar.gz
+DEBUG Successfully downloaded boostorg-static_assert-boost-1.86.0.tar.gz
+DEBUG -- Extracting source /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/downloads/boostorg-static_assert-boost-1.86.0.tar.gz
+DEBUG -- Using source at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/buildtrees/boost-static-assert/src/ost-1.86.0-e7e646c10a.clean
+DEBUG -- Configuring x64-linux
+DEBUG -- Building x64-linux-rel
+DEBUG -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/boost-static-assert_x64-linux/share/boost-static-assert/copyright
+DEBUG -- Performing post-build validation
+DEBUG Starting submission of boost-static-assert:x64-linux@1.86.0 to 1 binary cache(s) in the background
+DEBUG Elapsed time to handle boost-static-assert:x64-linux: 936 ms
+DEBUG Completed submission of boost-config:x64-linux@1.86.0 to 1 binary cache(s) in 21.3 ms
+DEBUG Installing 10/39 boost-type-traits:x64-linux@1.86.0...
+DEBUG boost-type-traits:x64-linux@1.86.0 package ABI: f1b5680cf3404cd300f44cb0a305dac3b80810a02f0ceabc607e3ca111868ffa
+DEBUG Building boost-type-traits:x64-linux@1.86.0...
+DEBUG Downloading https://github.com/boostorg/type_traits/archive/boost-1.86.0.tar.gz -> boostorg-type_traits-boost-1.86.0.tar.gz
+DEBUG Successfully downloaded boostorg-type_traits-boost-1.86.0.tar.gz
+DEBUG -- Extracting source /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/downloads/boostorg-type_traits-boost-1.86.0.tar.gz
+DEBUG -- Using source at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/buildtrees/boost-type-traits/src/ost-1.86.0-53c11c29f7.clean
+DEBUG -- Configuring x64-linux
+DEBUG -- Building x64-linux-rel
+DEBUG -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/boost-type-traits_x64-linux/share/boost-type-traits/copyright
+DEBUG -- Performing post-build validation
+DEBUG Starting submission of boost-type-traits:x64-linux@1.86.0 to 1 binary cache(s) in the background
+DEBUG Elapsed time to handle boost-type-traits:x64-linux: 1.2 s
+DEBUG Completed submission of boost-static-assert:x64-linux@1.86.0 to 1 binary cache(s) in 2.42 ms
+DEBUG Installing 11/39 boost-assert:x64-linux@1.86.0...
+DEBUG boost-assert:x64-linux@1.86.0 package ABI: d274def56d35d2915a8382e9fb902979a40b6698418e92ac74629c0076efde4d
+DEBUG Building boost-assert:x64-linux@1.86.0...
+DEBUG Downloading https://github.com/boostorg/assert/archive/boost-1.86.0.tar.gz -> boostorg-assert-boost-1.86.0.tar.gz
+DEBUG Successfully downloaded boostorg-assert-boost-1.86.0.tar.gz
+DEBUG -- Extracting source /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/downloads/boostorg-assert-boost-1.86.0.tar.gz
+DEBUG -- Using source at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/buildtrees/boost-assert/src/ost-1.86.0-cff5da31ed.clean
+DEBUG -- Configuring x64-linux
+DEBUG -- Building x64-linux-rel
+DEBUG -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/boost-assert_x64-linux/share/boost-assert/copyright
+DEBUG -- Performing post-build validation
+DEBUG Starting submission of boost-assert:x64-linux@1.86.0 to 1 binary cache(s) in the background
+DEBUG Elapsed time to handle boost-assert:x64-linux: 950 ms
+DEBUG Completed submission of boost-type-traits:x64-linux@1.86.0 to 1 binary cache(s) in 19.3 ms
+DEBUG Installing 12/39 boost-throw-exception:x64-linux@1.86.0...
+DEBUG boost-throw-exception:x64-linux@1.86.0 package ABI: 87b49371aa6f3aa80f9f9f1e37bbb4bd752da3468e7cd43247b88dfa8396414a
+DEBUG Building boost-throw-exception:x64-linux@1.86.0...
+DEBUG Downloading https://github.com/boostorg/throw_exception/archive/boost-1.86.0.tar.gz -> boostorg-throw_exception-boost-1.86.0.tar.gz
+DEBUG Successfully downloaded boostorg-throw_exception-boost-1.86.0.tar.gz
+DEBUG -- Extracting source /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/downloads/boostorg-throw_exception-boost-1.86.0.tar.gz
+DEBUG -- Using source at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/buildtrees/boost-throw-exception/src/ost-1.86.0-03f9559308.clean
+DEBUG -- Configuring x64-linux
+DEBUG -- Building x64-linux-rel
+DEBUG -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/boost-throw-exception_x64-linux/share/boost-throw-exception/copyright
+DEBUG -- Performing post-build validation
+DEBUG Starting submission of boost-throw-exception:x64-linux@1.86.0 to 1 binary cache(s) in the background
+DEBUG Elapsed time to handle boost-throw-exception:x64-linux: 922 ms
+DEBUG Completed submission of boost-assert:x64-linux@1.86.0 to 1 binary cache(s) in 2.55 ms
+DEBUG Installing 13/39 boost-preprocessor:x64-linux@1.86.0...
+DEBUG boost-preprocessor:x64-linux@1.86.0 package ABI: f2d67bf6667600d60a9301ea015302a08dcb8ec0dfdd7a709975d4f64f5250af
+DEBUG Building boost-preprocessor:x64-linux@1.86.0...
+DEBUG Downloading https://github.com/boostorg/preprocessor/archive/boost-1.86.0.tar.gz -> boostorg-preprocessor-boost-1.86.0.tar.gz
+DEBUG Successfully downloaded boostorg-preprocessor-boost-1.86.0.tar.gz
+DEBUG -- Extracting source /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/downloads/boostorg-preprocessor-boost-1.86.0.tar.gz
+DEBUG -- Using source at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/buildtrees/boost-preprocessor/src/ost-1.86.0-84266ceb21.clean
+DEBUG -- Configuring x64-linux
+DEBUG -- Building x64-linux-rel
+DEBUG -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/boost-preprocessor_x64-linux/share/boost-preprocessor/copyright
+DEBUG -- Performing post-build validation
+DEBUG Starting submission of boost-preprocessor:x64-linux@1.86.0 to 1 binary cache(s) in the background
+DEBUG Elapsed time to handle boost-preprocessor:x64-linux: 1.3 s
+DEBUG Completed submission of boost-throw-exception:x64-linux@1.86.0 to 1 binary cache(s) in 2.54 ms
+DEBUG Installing 14/39 boost-io:x64-linux@1.86.0...
+DEBUG boost-io:x64-linux@1.86.0 package ABI: c20f35ae47667dcfe1b53e9526642853ec3fee36370787140e4d61c00fd13d6d
+DEBUG Building boost-io:x64-linux@1.86.0...
+DEBUG Downloading https://github.com/boostorg/io/archive/boost-1.86.0.tar.gz -> boostorg-io-boost-1.86.0.tar.gz
+DEBUG Successfully downloaded boostorg-io-boost-1.86.0.tar.gz
+DEBUG -- Extracting source /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/downloads/boostorg-io-boost-1.86.0.tar.gz
+DEBUG -- Using source at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/buildtrees/boost-io/src/ost-1.86.0-8ea8d85cc0.clean
+DEBUG -- Configuring x64-linux
+DEBUG -- Building x64-linux-rel
+DEBUG -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/boost-io_x64-linux/share/boost-io/copyright
+DEBUG -- Performing post-build validation
+DEBUG Starting submission of boost-io:x64-linux@1.86.0 to 1 binary cache(s) in the background
+DEBUG Elapsed time to handle boost-io:x64-linux: 957 ms
+DEBUG Completed submission of boost-preprocessor:x64-linux@1.86.0 to 1 binary cache(s) in 83.2 ms
+DEBUG Installing 15/39 boost-core:x64-linux@1.86.0...
+DEBUG boost-core:x64-linux@1.86.0 package ABI: de10c139d0863c80a89a6e4e5c04ec91d81d76a76701c05cfe94039ce7db3918
+DEBUG Building boost-core:x64-linux@1.86.0...
+DEBUG Downloading https://github.com/boostorg/core/archive/boost-1.86.0.tar.gz -> boostorg-core-boost-1.86.0.tar.gz
+DEBUG Successfully downloaded boostorg-core-boost-1.86.0.tar.gz
+DEBUG -- Extracting source /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/downloads/boostorg-core-boost-1.86.0.tar.gz
+DEBUG -- Using source at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/buildtrees/boost-core/src/ost-1.86.0-8eea1d4843.clean
+DEBUG -- Configuring x64-linux
+DEBUG -- Building x64-linux-rel
+DEBUG -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/boost-core_x64-linux/share/boost-core/copyright
+DEBUG -- Performing post-build validation
+DEBUG Starting submission of boost-core:x64-linux@1.86.0 to 1 binary cache(s) in the background
+DEBUG Elapsed time to handle boost-core:x64-linux: 1 s
+DEBUG Completed submission of boost-io:x64-linux@1.86.0 to 1 binary cache(s) in 2.74 ms
+DEBUG Installing 16/39 boost-utility:x64-linux@1.86.0...
+DEBUG boost-utility:x64-linux@1.86.0 package ABI: e18fbf2ac35fe75322389fe56848e0958a320d78125690bc537a116e0877f8d0
+DEBUG Building boost-utility:x64-linux@1.86.0...
+DEBUG Downloading https://github.com/boostorg/utility/archive/boost-1.86.0.tar.gz -> boostorg-utility-boost-1.86.0.tar.gz
+DEBUG Successfully downloaded boostorg-utility-boost-1.86.0.tar.gz
+DEBUG -- Extracting source /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/downloads/boostorg-utility-boost-1.86.0.tar.gz
+DEBUG -- Using source at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/buildtrees/boost-utility/src/ost-1.86.0-6d9df6b1ea.clean
+DEBUG -- Configuring x64-linux
+DEBUG -- Building x64-linux-rel
+DEBUG -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/boost-utility_x64-linux/share/boost-utility/copyright
+DEBUG -- Performing post-build validation
+DEBUG Starting submission of boost-utility:x64-linux@1.86.0 to 1 binary cache(s) in the background
+DEBUG Elapsed time to handle boost-utility:x64-linux: 1.8 s
+DEBUG Completed submission of boost-core:x64-linux@1.86.0 to 1 binary cache(s) in 8.62 ms
+DEBUG Installing 17/39 boost-predef:x64-linux@1.86.0...
+DEBUG boost-predef:x64-linux@1.86.0 package ABI: 1859a5057552fed32c7cce67c73c31bfedfee651b559bf44b73694ab5b50b54f
+DEBUG Building boost-predef:x64-linux@1.86.0...
+DEBUG Downloading https://github.com/boostorg/predef/archive/boost-1.86.0.tar.gz -> boostorg-predef-boost-1.86.0.tar.gz
+DEBUG Successfully downloaded boostorg-predef-boost-1.86.0.tar.gz
+DEBUG -- Extracting source /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/downloads/boostorg-predef-boost-1.86.0.tar.gz
+DEBUG -- Using source at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/buildtrees/boost-predef/src/ost-1.86.0-5ef4c73c71.clean
+DEBUG -- Configuring x64-linux
+DEBUG -- Building x64-linux-rel
+DEBUG -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/boost-predef_x64-linux/share/boost-predef/copyright
+DEBUG -- Performing post-build validation
+DEBUG Starting submission of boost-predef:x64-linux@1.86.0 to 1 binary cache(s) in the background
+DEBUG Elapsed time to handle boost-predef:x64-linux: 1 s
+DEBUG Completed submission of boost-utility:x64-linux@1.86.0 to 1 binary cache(s) in 7.1 ms
+DEBUG Installing 18/39 boost-move:x64-linux@1.86.0...
+DEBUG boost-move:x64-linux@1.86.0 package ABI: 84baedb6ba3208c29e53ce73f69dafa3c7e3c203cfd9ff60b77fdf23923729a4
+DEBUG Building boost-move:x64-linux@1.86.0...
+DEBUG Downloading https://github.com/boostorg/move/archive/boost-1.86.0.tar.gz -> boostorg-move-boost-1.86.0.tar.gz
+DEBUG Successfully downloaded boostorg-move-boost-1.86.0.tar.gz
+DEBUG -- Extracting source /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/downloads/boostorg-move-boost-1.86.0.tar.gz
+DEBUG -- Using source at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/buildtrees/boost-move/src/ost-1.86.0-a83c27c31c.clean
+DEBUG -- Configuring x64-linux
+DEBUG -- Building x64-linux-rel
+DEBUG -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/boost-move_x64-linux/share/boost-move/copyright
+DEBUG -- Performing post-build validation
+DEBUG Starting submission of boost-move:x64-linux@1.86.0 to 1 binary cache(s) in the background
+DEBUG Elapsed time to handle boost-move:x64-linux: 1.1 s
+DEBUG Completed submission of boost-predef:x64-linux@1.86.0 to 1 binary cache(s) in 11.1 ms
+DEBUG Installing 19/39 boost-detail:x64-linux@1.86.0...
+DEBUG boost-detail:x64-linux@1.86.0 package ABI: b77e3a59ecf3babc99121cc62084462767e7d4fb25ed6da9bdb76cdc99c357ef
+DEBUG Building boost-detail:x64-linux@1.86.0...
+DEBUG Downloading https://github.com/boostorg/detail/archive/boost-1.86.0.tar.gz -> boostorg-detail-boost-1.86.0.tar.gz
+DEBUG Successfully downloaded boostorg-detail-boost-1.86.0.tar.gz
+DEBUG -- Extracting source /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/downloads/boostorg-detail-boost-1.86.0.tar.gz
+DEBUG -- Using source at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/buildtrees/boost-detail/src/ost-1.86.0-3e51be0057.clean
+DEBUG -- Configuring x64-linux
+DEBUG -- Building x64-linux-rel
+DEBUG -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/boost-detail_x64-linux/share/boost-detail/copyright
+DEBUG -- Performing post-build validation
+DEBUG Starting submission of boost-detail:x64-linux@1.86.0 to 1 binary cache(s) in the background
+DEBUG Elapsed time to handle boost-detail:x64-linux: 1 s
+DEBUG Completed submission of boost-move:x64-linux@1.86.0 to 1 binary cache(s) in 12.2 ms
+DEBUG Installing 20/39 boost-optional:x64-linux@1.86.0...
+DEBUG boost-optional:x64-linux@1.86.0 package ABI: 712a54a031dbe6b1395c675379c433d31cc1e8106b1c7046fd78197df2b57775
+DEBUG Building boost-optional:x64-linux@1.86.0...
+DEBUG Downloading https://github.com/boostorg/optional/archive/boost-1.86.0.tar.gz -> boostorg-optional-boost-1.86.0.tar.gz
+DEBUG Successfully downloaded boostorg-optional-boost-1.86.0.tar.gz
+DEBUG -- Extracting source /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/downloads/boostorg-optional-boost-1.86.0.tar.gz
+DEBUG -- Using source at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/buildtrees/boost-optional/src/ost-1.86.0-3b4831e768.clean
+DEBUG -- Configuring x64-linux
+DEBUG -- Building x64-linux-rel
+DEBUG -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/boost-optional_x64-linux/share/boost-optional/copyright
+DEBUG -- Performing post-build validation
+DEBUG Starting submission of boost-optional:x64-linux@1.86.0 to 1 binary cache(s) in the background
+DEBUG Elapsed time to handle boost-optional:x64-linux: 1.1 s
+DEBUG Completed submission of boost-detail:x64-linux@1.86.0 to 1 binary cache(s) in 4.48 ms
+DEBUG Installing 21/39 cppitertools:x64-linux@2.1#3...
+DEBUG cppitertools:x64-linux@2.1#3 package ABI: a272b98817826180b6d84ebc5ab05701fc68d5c49691bda3830c6eb7396a4b61
+DEBUG Building cppitertools:x64-linux@2.1#3...
+DEBUG Downloading https://github.com/ryanhaining/cppitertools/archive/539a5be8359c4330b3f88ed1821f32bb5c89f5f6.tar.gz -> ryanhaining-cppitertools-539a5be8359c4330b3f88ed1821f32bb5c89f5f6.tar.gz
+DEBUG Successfully downloaded ryanhaining-cppitertools-539a5be8359c4330b3f88ed1821f32bb5c89f5f6.tar.gz
+DEBUG -- Extracting source /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/downloads/ryanhaining-cppitertools-539a5be8359c4330b3f88ed1821f32bb5c89f5f6.tar.gz
+DEBUG -- Using source at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/buildtrees/cppitertools/src/bb5c89f5f6-22c9aa306d.clean
+DEBUG -- Configuring x64-linux
+DEBUG -- Building x64-linux-dbg
+DEBUG -- Building x64-linux-rel
+DEBUG -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/cppitertools_x64-linux/share/cppitertools/copyright
+DEBUG -- Performing post-build validation
+DEBUG Starting submission of cppitertools:x64-linux@2.1#3 to 1 binary cache(s) in the background
+DEBUG Elapsed time to handle cppitertools:x64-linux: 1.2 s
+DEBUG Completed submission of boost-optional:x64-linux@1.86.0 to 1 binary cache(s) in 5.26 ms
+DEBUG Installing 22/39 zstd:x64-linux@1.5.6...
+DEBUG zstd:x64-linux@1.5.6 package ABI: a97ab48c428d9a391e13ae9d34c182f20adc470c95502a4f7aee733067df66c5
+DEBUG Building zstd:x64-linux@1.5.6...
+DEBUG Downloading https://github.com/facebook/zstd/archive/v1.5.6.tar.gz -> facebook-zstd-v1.5.6.tar.gz
+DEBUG Successfully downloaded facebook-zstd-v1.5.6.tar.gz
+DEBUG -- Extracting source /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/downloads/facebook-zstd-v1.5.6.tar.gz
+DEBUG -- Applying patch no-static-suffix.patch
+DEBUG -- Applying patch fix-emscripten-and-clang-cl.patch
+DEBUG -- Applying patch fix-windows-rc-compile.patch
+DEBUG -- Using source at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/buildtrees/zstd/src/v1.5.6-6d2acef635.clean
+DEBUG -- Configuring x64-linux
+DEBUG -- Building x64-linux-dbg
+DEBUG -- Building x64-linux-rel
+DEBUG -- Fixing pkgconfig file: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/zstd_x64-linux/lib/pkgconfig/libzstd.pc
+DEBUG -- Fixing pkgconfig file: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/zstd_x64-linux/debug/lib/pkgconfig/libzstd.pc
+DEBUG -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/zstd_x64-linux/share/zstd/usage
+DEBUG -- Performing post-build validation
+DEBUG Starting submission of zstd:x64-linux@1.5.6 to 1 binary cache(s) in the background
+DEBUG Elapsed time to handle zstd:x64-linux: 9.8 s
+DEBUG Completed submission of cppitertools:x64-linux@2.1#3 to 1 binary cache(s) in 12.9 ms
+DEBUG Installing 23/39 zlib:x64-linux@1.3.1...
+DEBUG zlib:x64-linux@1.3.1 package ABI: c33daa277a12c6eb67e94f917aae4be3c47b7f5dbc9741a0731f722a45716bd3
+DEBUG Building zlib:x64-linux@1.3.1...
+DEBUG Downloading https://github.com/madler/zlib/archive/v1.3.1.tar.gz -> madler-zlib-v1.3.1.tar.gz
+DEBUG Successfully downloaded madler-zlib-v1.3.1.tar.gz
+DEBUG -- Extracting source /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/downloads/madler-zlib-v1.3.1.tar.gz
+DEBUG -- Applying patch 0001-Prevent-invalid-inclusions-when-HAVE_-is-set-to-0.patch
+DEBUG -- Applying patch 0002-build-static-or-shared-not-both.patch
+DEBUG -- Applying patch 0003-android-and-mingw-fixes.patch
+DEBUG -- Using source at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/buildtrees/zlib/src/v1.3.1-2e5db616bf.clean
+DEBUG -- Configuring x64-linux
+DEBUG -- Building x64-linux-dbg
+DEBUG -- Building x64-linux-rel
+DEBUG -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/zlib_x64-linux/share/zlib/vcpkg-cmake-wrapper.cmake
+DEBUG -- Fixing pkgconfig file: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/zlib_x64-linux/lib/pkgconfig/zlib.pc
+DEBUG -- Fixing pkgconfig file: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/zlib_x64-linux/debug/lib/pkgconfig/zlib.pc
+DEBUG -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/zlib_x64-linux/share/zlib/copyright
+DEBUG -- Performing post-build validation
+DEBUG Starting submission of zlib:x64-linux@1.3.1 to 1 binary cache(s) in the background
+DEBUG Elapsed time to handle zlib:x64-linux: 1.9 s
+DEBUG Completed submission of zstd:x64-linux@1.5.6 to 1 binary cache(s) in 267 ms
+DEBUG Installing 24/39 libdwarf:x64-linux@0.11.0...
+DEBUG libdwarf:x64-linux@0.11.0 package ABI: 0fee0f87e9b5ca610ffd2854379929d7146d271892f9ccfc79e83ce2aec9a880
+DEBUG Building libdwarf:x64-linux@0.11.0...
+DEBUG Downloading https://github.com/davea42/libdwarf-code/archive/v0.11.0.tar.gz -> davea42-libdwarf-code-v0.11.0.tar.gz
+DEBUG Successfully downloaded davea42-libdwarf-code-v0.11.0.tar.gz
+DEBUG -- Extracting source /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/downloads/davea42-libdwarf-code-v0.11.0.tar.gz
+DEBUG -- Applying patch include-dir.diff
+DEBUG -- Applying patch dependencies.diff
+DEBUG -- Applying patch msvc-runtime.diff
+DEBUG -- Applying patch off_t.diff
+DEBUG -- Applying patch dwarfdump-conf.diff
+DEBUG -- Using source at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/buildtrees/libdwarf/src/v0.11.0-204da47bab.clean
+DEBUG -- Configuring x64-linux
+DEBUG -- Building x64-linux-dbg
+DEBUG -- Building x64-linux-rel
+DEBUG -- Fixing pkgconfig file: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/libdwarf_x64-linux/lib/pkgconfig/libdwarf.pc
+DEBUG -- Fixing pkgconfig file: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/libdwarf_x64-linux/debug/lib/pkgconfig/libdwarf.pc
+DEBUG -- Adjusted RPATH of '/home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/libdwarf_x64-linux/tools/libdwarf/dwarfdump' (From '' -> To '$ORIGIN:$ORIGIN/../../lib')
+DEBUG -- Performing post-build validation
+DEBUG Starting submission of libdwarf:x64-linux@0.11.0 to 1 binary cache(s) in the background
+DEBUG Elapsed time to handle libdwarf:x64-linux: 4 s
+DEBUG Completed submission of zlib:x64-linux@1.3.1 to 1 binary cache(s) in 28.2 ms
+DEBUG Installing 25/39 cpptrace:x64-linux@0.8.3...
+DEBUG cpptrace:x64-linux@0.8.3 package ABI: 53351aee6d9533fac267eb0aedd2337e9a5b7a1dbbb603e0eef4d7a307e33705
+DEBUG Building cpptrace:x64-linux@0.8.3...
+DEBUG Downloading https://github.com/jeremy-rifkin/cpptrace/archive/v0.8.3.tar.gz -> jeremy-rifkin-cpptrace-v0.8.3.tar.gz
+DEBUG Successfully downloaded jeremy-rifkin-cpptrace-v0.8.3.tar.gz
+DEBUG -- Extracting source /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/downloads/jeremy-rifkin-cpptrace-v0.8.3.tar.gz
+DEBUG -- Using source at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/buildtrees/cpptrace/src/v0.8.3-a014eb9bfd.clean
+DEBUG -- Configuring x64-linux
+DEBUG -- Building x64-linux-dbg
+DEBUG -- Building x64-linux-rel
+DEBUG -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/cpptrace_x64-linux/share/cpptrace/usage
+DEBUG -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/cpptrace_x64-linux/share/cpptrace/copyright
+DEBUG -- Performing post-build validation
+DEBUG Starting submission of cpptrace:x64-linux@0.8.3 to 1 binary cache(s) in the background
+DEBUG Elapsed time to handle cpptrace:x64-linux: 6.3 s
+DEBUG Completed submission of libdwarf:x64-linux@0.11.0 to 1 binary cache(s) in 258 ms
+DEBUG Installing 26/39 dylib:x64-linux@2.2.1...
+DEBUG dylib:x64-linux@2.2.1 package ABI: 37bfc3a2e47cdfde33fa8b01d9ae5a05e7cd75fc64c2702f73c38c5ace3d0354
+DEBUG Building dylib:x64-linux@2.2.1...
+DEBUG Downloading https://github.com/martin-olivier/dylib/archive/v2.2.1.tar.gz -> martin-olivier-dylib-v2.2.1.tar.gz
+DEBUG Successfully downloaded martin-olivier-dylib-v2.2.1.tar.gz
+DEBUG -- Extracting source /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/downloads/martin-olivier-dylib-v2.2.1.tar.gz
+DEBUG -- Using source at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/buildtrees/dylib/src/v2.2.1-29b6356534.clean
+DEBUG -- Configuring x64-linux
+DEBUG -- Building x64-linux-dbg
+DEBUG -- Building x64-linux-rel
+DEBUG -- Fixing pkgconfig file: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/dylib_x64-linux/lib/pkgconfig/dylib.pc
+DEBUG -- Fixing pkgconfig file: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/dylib_x64-linux/debug/lib/pkgconfig/dylib.pc
+DEBUG -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/dylib_x64-linux/share/dylib/copyright
+DEBUG -- Performing post-build validation
+DEBUG Starting submission of dylib:x64-linux@2.2.1 to 1 binary cache(s) in the background
+DEBUG Elapsed time to handle dylib:x64-linux: 993 ms
+DEBUG Completed submission of cpptrace:x64-linux@0.8.3 to 1 binary cache(s) in 513 ms
+DEBUG Installing 27/39 eigen3:x64-linux@3.4.0#4...
+DEBUG eigen3:x64-linux@3.4.0#4 package ABI: 590b8e0b9cb3c83103ae2e99be36a5138f2032d288b4004166ada59096d1d9c5
+DEBUG Building eigen3:x64-linux@3.4.0#4...
+DEBUG Downloading https://gitlab.com/libeigen/eigen/-/archive/3.4.0/eigen-3.4.0.tar.gz -> libeigen-eigen-3.4.0.tar.gz
+DEBUG Successfully downloaded libeigen-eigen-3.4.0.tar.gz
+DEBUG -- Extracting source /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/downloads/libeigen-eigen-3.4.0.tar.gz
+DEBUG -- Applying patch remove_configure_checks.patch
+DEBUG -- Applying patch fix-vectorized-reductions-half.patch
+DEBUG -- Using source at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/buildtrees/eigen3/src/3.4.0-1beca8819c.clean
+DEBUG -- Configuring x64-linux
+DEBUG -- Building x64-linux-rel
+DEBUG -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/eigen3_x64-linux/debug/lib/pkgconfig/eigen3.pc
+DEBUG -- Fixing pkgconfig file: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/eigen3_x64-linux/lib/pkgconfig/eigen3.pc
+DEBUG -- Fixing pkgconfig file: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/eigen3_x64-linux/debug/lib/pkgconfig/eigen3.pc
+DEBUG -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/eigen3_x64-linux/share/eigen3/copyright
+DEBUG -- Performing post-build validation
+DEBUG Starting submission of eigen3:x64-linux@3.4.0#4 to 1 binary cache(s) in the background
+DEBUG Elapsed time to handle eigen3:x64-linux: 1.4 s
+DEBUG Completed submission of dylib:x64-linux@2.2.1 to 1 binary cache(s) in 2.33 ms
+DEBUG Installing 28/39 fmt:x64-linux@10.2.1...
+DEBUG fmt:x64-linux@10.2.1 package ABI: 4e2df49c4cf4dc14763d30890c36e1f16d5beae65d683e7e7fbf6d99f613cad6
+DEBUG Building fmt:x64-linux@10.2.1...
+DEBUG Downloading https://github.com/fmtlib/fmt/archive/10.2.1.tar.gz -> fmtlib-fmt-10.2.1.tar.gz
+DEBUG Successfully downloaded fmtlib-fmt-10.2.1.tar.gz
+DEBUG -- Extracting source /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/downloads/fmtlib-fmt-10.2.1.tar.gz
+DEBUG -- Applying patch fix-write-batch.patch
+DEBUG -- Using source at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/buildtrees/fmt/src/10.2.1-18aef696b6.clean
+DEBUG -- Configuring x64-linux
+DEBUG -- Building x64-linux-dbg
+DEBUG -- Building x64-linux-rel
+DEBUG -- Fixing pkgconfig file: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/fmt_x64-linux/lib/pkgconfig/fmt.pc
+DEBUG -- Fixing pkgconfig file: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/fmt_x64-linux/debug/lib/pkgconfig/fmt.pc
+DEBUG -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/fmt_x64-linux/share/fmt/usage
+DEBUG -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/fmt_x64-linux/share/fmt/copyright
+DEBUG -- Performing post-build validation
+DEBUG Starting submission of fmt:x64-linux@10.2.1 to 1 binary cache(s) in the background
+DEBUG Elapsed time to handle fmt:x64-linux: 5.7 s
+DEBUG Completed submission of eigen3:x64-linux@3.4.0#4 to 1 binary cache(s) in 348 ms
+DEBUG Installing 29/39 stb:x64-linux@2024-07-29#1...
+DEBUG stb:x64-linux@2024-07-29#1 package ABI: a80b85852e9f0ca9adc2cac1fd87f9ee80831c22326c1a8278912b121c61a37a
+DEBUG Building stb:x64-linux@2024-07-29#1...
+DEBUG Downloading https://github.com/nothings/stb/archive/f75e8d1cad7d90d72ef7a4661f1b994ef78b4e31.tar.gz -> nothings-stb-f75e8d1cad7d90d72ef7a4661f1b994ef78b4e31.tar.gz
+DEBUG Successfully downloaded nothings-stb-f75e8d1cad7d90d72ef7a4661f1b994ef78b4e31.tar.gz
+DEBUG -- Extracting source /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/downloads/nothings-stb-f75e8d1cad7d90d72ef7a4661f1b994ef78b4e31.tar.gz
+DEBUG -- Using source at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/buildtrees/stb/src/4ef78b4e31-bf024d35de.clean
+DEBUG -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/stb_x64-linux/share/stb/FindStb.cmake
+DEBUG -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/stb_x64-linux/share/stb/vcpkg-cmake-wrapper.cmake
+DEBUG -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/stb_x64-linux/share/stb/usage
+DEBUG -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/stb_x64-linux/share/stb/copyright
+DEBUG -- Performing post-build validation
+DEBUG Starting submission of stb:x64-linux@2024-07-29#1 to 1 binary cache(s) in the background
+DEBUG Elapsed time to handle stb:x64-linux: 1.3 s
+DEBUG Completed submission of fmt:x64-linux@10.2.1 to 1 binary cache(s) in 90.6 ms
+DEBUG Installing 30/39 libigl:x64-linux@2.5.0#2...
+DEBUG libigl:x64-linux@2.5.0#2 package ABI: 6c854629be1dabd204a49ec0db3812b3bdd70f4f76906c6530786ee01cf1cc3b
+DEBUG Building libigl:x64-linux@2.5.0#2...
+DEBUG Downloading https://github.com/libigl/libigl/archive/v2.5.0.tar.gz -> libigl-libigl-v2.5.0.tar.gz
+DEBUG Successfully downloaded libigl-libigl-v2.5.0.tar.gz
+DEBUG -- Extracting source /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/downloads/libigl-libigl-v2.5.0.tar.gz
+DEBUG -- Applying patch dependencies.patch
+DEBUG -- Applying patch install-extra-targets.patch
+DEBUG -- Using source at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/buildtrees/libigl/src/v2.5.0-93d2620e8a.clean
+DEBUG -- Configuring x64-linux-rel
+DEBUG -- Building x64-linux-rel
+DEBUG -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/libigl_x64-linux/share/libigl/copyright
+DEBUG -- Performing post-build validation
+DEBUG Starting submission of libigl:x64-linux@2.5.0#2 to 1 binary cache(s) in the background
+DEBUG Elapsed time to handle libigl:x64-linux: 2.1 s
+DEBUG Completed submission of stb:x64-linux@2024-07-29#1 to 1 binary cache(s) in 54.5 ms
+DEBUG Installing 31/39 magic-enum:x64-linux@0.9.6#1...
+DEBUG magic-enum:x64-linux@0.9.6#1 package ABI: 1666fe4af952f92d876a1c425bc4b48deafeb8af529d8356e2eb63f6caf37b91
+DEBUG Building magic-enum:x64-linux@0.9.6#1...
+DEBUG Downloading https://github.com/Neargye/magic_enum/archive/v0.9.6.tar.gz -> Neargye-magic_enum-v0.9.6.tar.gz
+DEBUG Successfully downloaded Neargye-magic_enum-v0.9.6.tar.gz
+DEBUG -- Extracting source /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/downloads/Neargye-magic_enum-v0.9.6.tar.gz
+DEBUG -- Using source at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/buildtrees/magic-enum/src/v0.9.6-27d538d611.clean
+DEBUG -- Configuring x64-linux
+DEBUG -- Building x64-linux-rel
+DEBUG -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/magic-enum_x64-linux/share/magic-enum/usage
+DEBUG -- Performing post-build validation
+DEBUG Starting submission of magic-enum:x64-linux@0.9.6#1 to 1 binary cache(s) in the background
+DEBUG Elapsed time to handle magic-enum:x64-linux: 1.2 s
+DEBUG Completed submission of libigl:x64-linux@2.5.0#2 to 1 binary cache(s) in 101 ms
+DEBUG Installing 32/39 nlohmann-json:x64-linux@3.11.3#1...
+DEBUG nlohmann-json:x64-linux@3.11.3#1 package ABI: 112da218039abe20ddfed28f02642787e5b28b184d3c87da1904739c828b4420
+DEBUG Building nlohmann-json:x64-linux@3.11.3#1...
+DEBUG Downloading https://github.com/nlohmann/json/archive/v3.11.3.tar.gz -> nlohmann-json-v3.11.3.tar.gz
+DEBUG Successfully downloaded nlohmann-json-v3.11.3.tar.gz
+DEBUG -- Extracting source /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/downloads/nlohmann-json-v3.11.3.tar.gz
+DEBUG -- Using source at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/buildtrees/nlohmann-json/src/v3.11.3-434e7fbc3e.clean
+DEBUG -- Configuring x64-linux
+DEBUG -- Building x64-linux-dbg
+DEBUG -- Building x64-linux-rel
+DEBUG -- Fixing pkgconfig file: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/nlohmann-json_x64-linux/share/pkgconfig/nlohmann_json.pc
+DEBUG -- Fixing pkgconfig file: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/nlohmann-json_x64-linux/debug/share/pkgconfig/nlohmann_json.pc
+DEBUG -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/nlohmann-json_x64-linux/share/nlohmann-json/copyright
+DEBUG -- Performing post-build validation
+DEBUG Starting submission of nlohmann-json:x64-linux@3.11.3#1 to 1 binary cache(s) in the background
+DEBUG Elapsed time to handle nlohmann-json:x64-linux: 1.4 s
+DEBUG Completed submission of magic-enum:x64-linux@0.9.6#1 to 1 binary cache(s) in 5.28 ms
+DEBUG Installing 33/39 spdlog:x64-linux@1.12.0...
+DEBUG spdlog:x64-linux@1.12.0 package ABI: 88a35358e211d3735691ef2690ef968338290f7173b70b049cc576cbaf04a420
+DEBUG Building spdlog:x64-linux@1.12.0...
+DEBUG Downloading https://github.com/gabime/spdlog/archive/v1.12.0.tar.gz -> gabime-spdlog-v1.12.0.tar.gz
+DEBUG Successfully downloaded gabime-spdlog-v1.12.0.tar.gz
+DEBUG -- Extracting source /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/downloads/gabime-spdlog-v1.12.0.tar.gz
+DEBUG -- Using source at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/buildtrees/spdlog/src/v1.12.0-7bc8dad862.clean
+DEBUG -- Configuring x64-linux
+DEBUG -- Building x64-linux-dbg
+DEBUG -- Building x64-linux-rel
+DEBUG -- Fixing pkgconfig file: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/spdlog_x64-linux/lib/pkgconfig/spdlog.pc
+DEBUG -- Fixing pkgconfig file: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/spdlog_x64-linux/debug/lib/pkgconfig/spdlog.pc
+DEBUG -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/spdlog_x64-linux/share/spdlog/usage
+DEBUG -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/spdlog_x64-linux/share/spdlog/copyright
+DEBUG -- Performing post-build validation
+DEBUG Starting submission of spdlog:x64-linux@1.12.0 to 1 binary cache(s) in the background
+DEBUG Elapsed time to handle spdlog:x64-linux: 9.6 s
+DEBUG Completed submission of nlohmann-json:x64-linux@3.11.3#1 to 1 binary cache(s) in 19.5 ms
+DEBUG Installing 34/39 tbb:x64-linux@2022.0.0...
+DEBUG tbb:x64-linux@2022.0.0 package ABI: 3c51b7747adb3893a2679740d280c3fb5a37a7c6c9293f39cb1e85ba3970e39b
+DEBUG Building tbb:x64-linux@2022.0.0...
+DEBUG Downloading https://github.com/oneapi-src/oneTBB/archive/v2022.0.0.tar.gz -> oneapi-src-oneTBB-v2022.0.0.tar.gz
+DEBUG Successfully downloaded oneapi-src-oneTBB-v2022.0.0.tar.gz
+DEBUG -- Extracting source /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/downloads/oneapi-src-oneTBB-v2022.0.0.tar.gz
+DEBUG -- Using source at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/buildtrees/tbb/src/v2022.0.0-3c0387beea.clean
+DEBUG -- Configuring x64-linux
+DEBUG -- Building x64-linux-dbg
+DEBUG -- Building x64-linux-rel
+DEBUG -- Fixing pkgconfig file: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/tbb_x64-linux/lib/pkgconfig/tbb.pc
+DEBUG -- Fixing pkgconfig file: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/tbb_x64-linux/debug/lib/pkgconfig/tbb.pc
+DEBUG -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/tbb_x64-linux/share/tbb/copyright
+DEBUG -- Performing post-build validation
+DEBUG Starting submission of tbb:x64-linux@2022.0.0 to 1 binary cache(s) in the background
+DEBUG Elapsed time to handle tbb:x64-linux: 5.2 s
+DEBUG Completed submission of spdlog:x64-linux@1.12.0 to 1 binary cache(s) in 416 ms
+DEBUG Installing 35/39 tinygltf:x64-linux@2.9.3...
+DEBUG tinygltf:x64-linux@2.9.3 package ABI: 081eb3f65d674dda44c1c287b810e3e79ff9b2f040adbe1e7ed80850cbbf1817
+DEBUG Building tinygltf:x64-linux@2.9.3...
+DEBUG Downloading https://github.com/syoyo/tinygltf/archive/v2.9.3.tar.gz -> syoyo-tinygltf-v2.9.3.tar.gz
+DEBUG syoyo-tinygltf-v2.9.3.tar.gz.806326.part: error: download from https://github.com/syoyo/tinygltf/archive/v2.9.3.tar.gz had an unexpected hash
+DEBUG note: Expected: 4f4d479a8ad8dd858340b0bfa5af4fdc9073279e59c4240918d5dfce94d2b50b87bc0acad0a2e7659d090dd4aa3b34b456550749fe57bb4f7b58ac2f2b6927aa
+DEBUG note: Actual  : 6dbcff3ea602d0aa45ddd87a87d32ab5ab5453901891dbccfbc660746fe11c5bd814d6f74707244351dd6326e17f6d9ad7c384417db126122cc4a2cba20b205c
+DEBUG CMake Error at scripts/cmake/vcpkg_download_distfile.cmake:134 (message):
+DEBUG   Download failed, halting portfile.
+DEBUG Call Stack (most recent call first):
+DEBUG   scripts/cmake/vcpkg_from_github.cmake:120 (z_vcpkg_download_distfile)
+DEBUG   buildtrees/versioning_/versions/tinygltf/79294fe8043f1405ad2595c7e4847e597951e3b5/portfile.cmake:2 (vcpkg_from_github)
+DEBUG   scripts/ports.cmake:210 (include)
+DEBUG 
+DEBUG 
+DEBUG error: building tinygltf:x64-linux failed with: BUILD_FAILED
+DEBUG See https://learn.microsoft.com/vcpkg/troubleshoot/build-failures?WT.mc_id=vcpkg_inproduct_cli for more information.
+DEBUG Elapsed time to handle tinygltf:x64-linux: 1.3 s
+DEBUG Please ensure you're using the latest port files with `git pull` and `vcpkg update`.
+DEBUG Then check for known issues at:
+DEBUG   https://github.com/microsoft/vcpkg/issues?q=is%3Aissue+is%3Aopen+in%3Atitle+tinygltf
+DEBUG You can submit a new issue at:
+DEBUG   https://github.com/microsoft/vcpkg/issues/new?title=%5Btinygltf%5D%20build%20error%20on%20x64-linux&body=Copy%20issue%20body%20from%20%2Fhome%2Feliseevds%2Fwork%2Fcv%2Ftmp%2Ftactile-vla%2Fexternal%2FUniVTAC%2Fthird_party%2FTacEx%2Fsource%2Ftacex_uipc%2Fbuild%2Fvcpkg_installed%2Fvcpkg%2Fissue_body.md
+DEBUG 
+DEBUG Completed submission of tbb:x64-linux@2022.0.0 to 1 binary cache(s) in 670 ms
+DEBUG -- Running vcpkg install - failed
+DEBUG CMake Error at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/scripts/buildsystems/vcpkg.cmake:1002 (message):
+DEBUG   vcpkg install failed.  See logs for more information:
+DEBUG   /home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/TacEx/source/tacex_uipc/build/vcpkg-manifest-install.log
+DEBUG Call Stack (most recent call first):
+DEBUG   /home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/cmake/data/share/cmake-3.26/Modules/CMakeDetermineSystem.cmake:148 (include)
+DEBUG   CMakeLists.txt:45 (project)
+DEBUG 
+DEBUG 
+DEBUG CMake Error: CMake was unable to find a build program corresponding to "Unix Makefiles".  CMAKE_MAKE_PROGRAM is not set.  You probably need to select a different build tool.
+DEBUG CMake Error: CMAKE_C_COMPILER not set, after EnableLanguage
+DEBUG CMake Error: CMAKE_CXX_COMPILER not set, after EnableLanguage
+DEBUG -- Configuring incomplete, errors occurred!
+DEBUG Traceback (most recent call last):
+DEBUG   File "<string>", line 11, in <module>
+DEBUG   File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/setuptools/build_meta.py", line 474, in build_editable
+DEBUG     return self._build_with_temp_dir(
+DEBUG   File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/setuptools/build_meta.py", line 410, in _build_with_temp_dir
+DEBUG     self.run_setup()
+DEBUG   File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/setuptools/build_meta.py", line 317, in run_setup
+DEBUG     exec(code, locals())
+DEBUG   File "<string>", line 105, in <module>
+DEBUG   File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/setuptools/__init__.py", line 117, in setup
+DEBUG     return distutils.core.setup(**attrs)  # type: ignore[return-value]
+DEBUG   File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/setuptools/_distutils/core.py", line 186, in setup
+DEBUG     return run_commands(dist)
+DEBUG   File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/setuptools/_distutils/core.py", line 202, in run_commands
+DEBUG     dist.run_commands()
+DEBUG   File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/setuptools/_distutils/dist.py", line 1000, in run_commands
+DEBUG     self.run_command(cmd)
+DEBUG   File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/setuptools/dist.py", line 1107, in run_command
+DEBUG     super().run_command(command)
+DEBUG   File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/setuptools/_distutils/dist.py", line 1019, in run_command
+DEBUG     cmd_obj.run()
+DEBUG   File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/setuptools/command/editable_wheel.py", line 140, in run
+DEBUG     self._create_wheel_file(bdist_wheel)
+DEBUG   File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/setuptools/command/editable_wheel.py", line 350, in _create_wheel_file
+DEBUG     files, mapping = self._run_build_commands(dist_name, unpacked, lib, tmp)
+DEBUG   File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/setuptools/command/editable_wheel.py", line 273, in _run_build_commands
+DEBUG     self._run_build_subcommands()
+DEBUG   File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/setuptools/command/editable_wheel.py", line 300, in _run_build_subcommands
+DEBUG     self.run_command(name)
+DEBUG   File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/setuptools/_distutils/cmd.py", line 341, in run_command
+DEBUG     self.distribution.run_command(command)
+DEBUG   File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/setuptools/dist.py", line 1107, in run_command
+DEBUG     super().run_command(command)
+DEBUG   File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/setuptools/_distutils/dist.py", line 1019, in run_command
+DEBUG     cmd_obj.run()
+DEBUG   File "<string>", line 63, in run
+DEBUG   File "<string>", line 100, in build_extension
+DEBUG   File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/subprocess.py", line 369, in check_call
+DEBUG     raise CalledProcessError(retcode, cmd)
+DEBUG subprocess.CalledProcessError: Command '['cmake', '/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/TacEx/source/tacex_uipc/libuipc', '-DCMAKE_LIBRARY_OUTPUT_DIRECTORY=/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/TacEx/source/tacex_uipc', '-DCMAKE_EXPORT_COMPILE_COMMANDS=1', '-DCMAKE_COLOR_DIAGNOSTICS=1', '-DUIPC_BUILD_PYBIND=1', '-DUIPC_DEV_MODE=1', '-DUIPC_BUILD_GUI=0', '-DCMAKE_CUDA_ARCHITECTURES=80', '-DCMAKE_BUILD_TYPE=Release']' returned non-zero exit status 1.
+DEBUG cuda_architectures 80
+  × Failed to build `tacex-uipc @ file:///home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/TacEx/source/tacex_uipc`
+  ├─▶ The build backend returned an error
+  ╰─▶ Call to `setuptools.build_meta.build_editable` failed (exit status: 1)
+
+      [stdout]
+      running editable_wheel
+      creating /home/eliseevds/.cache/uv/builds-v0/.tmpMNS3Yy/.tmp-n9zfqnfv/tacex_uipc.egg-info
+      writing /home/eliseevds/.cache/uv/builds-v0/.tmpMNS3Yy/.tmp-n9zfqnfv/tacex_uipc.egg-info/PKG-INFO
+      writing dependency_links to /home/eliseevds/.cache/uv/builds-v0/.tmpMNS3Yy/.tmp-n9zfqnfv/tacex_uipc.egg-info/dependency_links.txt
+      writing requirements to /home/eliseevds/.cache/uv/builds-v0/.tmpMNS3Yy/.tmp-n9zfqnfv/tacex_uipc.egg-info/requires.txt
+      writing top-level names to /home/eliseevds/.cache/uv/builds-v0/.tmpMNS3Yy/.tmp-n9zfqnfv/tacex_uipc.egg-info/top_level.txt
+      writing manifest file '/home/eliseevds/.cache/uv/builds-v0/.tmpMNS3Yy/.tmp-n9zfqnfv/tacex_uipc.egg-info/SOURCES.txt'
+      writing manifest file '/home/eliseevds/.cache/uv/builds-v0/.tmpMNS3Yy/.tmp-n9zfqnfv/tacex_uipc.egg-info/SOURCES.txt'
+      creating '/home/eliseevds/.cache/uv/builds-v0/.tmpMNS3Yy/.tmp-n9zfqnfv/tacex_uipc-0.1.0.dist-info'
+      creating /home/eliseevds/.cache/uv/builds-v0/.tmpMNS3Yy/.tmp-n9zfqnfv/tacex_uipc-0.1.0.dist-info/WHEEL
+      running build_py
+      running build_ext
+      --
+      -----------------------------------------------------------------------------------
+                                         v 0.9.0
+                      ██      ██ ██████  ██    ██ ██ ██████   ██████
+                      ██      ██ ██   ██ ██    ██ ██ ██   ██ ██
+                      ██      ██ ██████  ██    ██ ██ ██████  ██
+                      ██      ██ ██   ██ ██    ██ ██ ██      ██
+                      ███████ ██ ██████   ██████  ██ ██       ██████
+              LIBUIPC: A C++20 Unified Incremental Potentional Contact Library
+      -----------------------------------------------------------------------------------
+      -- [libuipc] Options:
+      --     * UIPC_DEV_MODE: 1
+      --     * UIPC_BUILD_GUI: 0
+      --     * UIPC_BUILD_PYBIND: 1
+      --     * UIPC_USING_LOCAL_VCPKG: ON
+      --     * UIPC_BUILD_EXAMPLES: ON
+      --     * UIPC_BUILD_TESTS: ON
+      --     * UIPC_BUILD_BENCHMARKS: ON
+      --     * UIPC_WITH_CUDA_BACKEND: ON
+      --     * UIPC_PYTHON_EXECUTABLE_PATH: /home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/bin/python3.10
+      -- [libuipc] CMAKE_TOOLCHAIN_FILE: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/scripts/buildsystems/vcpkg.cmake
+      [libuipc] Generating vcpkg.json with args:
+          * output_dir: /home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/TacEx/source/tacex_uipc/build
+          * build_gui: 0
+          * dev_mode: 1
+      [libuipc] Vcpkg Tag: 2024.11.16
+      [libuipc] Generated vcpkg.json at:
+          /home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/TacEx/source/tacex_uipc/build/vcpkg.json
+      [libuipc] Writing vcpkg.json with dependencies:
+          * eigen3 [3.4.0]
+          * catch2 [3.5.3]
+          * libigl [2.5.0]
+          * spdlog [1.12.0]
+          * fmt [10.2.1]
+          * cppitertools [2.1#3]
+          * dylib [2.2.1]
+          * nlohmann-json [3.11.2]
+          * magic-enum [0.9.3]
+          * tinygltf [2.8.22]
+          * tbb [2022.0.0]
+          * urdfdom [3.1.1]
+          * cpptrace [0.8.3]
+      -- [libuipc] Package install directory: /home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/TacEx/source/tacex_uipc/build/vcpkg_installed
+      -- Running vcpkg install
+      A suitable version of cmake was not found (required v4.4.5).
+      Downloading https://github.com/Kitware/CMake/releases/download/v4.4.5/cmake-4.4.5-linux-x86_64.tar.gz -> cmake-4.4.5-linux-x86_64.tar.gz
+      Successfully downloaded cmake-4.4.5-linux-x86_64.tar.gz
+      Extracting cmake...
+      Detecting compiler hash for triplet x64-linux...
+      Compiler found: /usr/bin/c++
+      The following packages will be built and installed:
+        * boost-assert:x64-linux@1.86.0
+        * boost-cmake:x64-linux@1.86.0
+        * boost-config:x64-linux@1.86.0
+        * boost-core:x64-linux@1.86.0
+        * boost-detail:x64-linux@1.86.0
+        * boost-headers:x64-linux@1.86.0
+        * boost-io:x64-linux@1.86.0
+        * boost-move:x64-linux@1.86.0
+        * boost-optional:x64-linux@1.86.0
+        * boost-predef:x64-linux@1.86.0
+        * boost-preprocessor:x64-linux@1.86.0
+        * boost-static-assert:x64-linux@1.86.0
+        * boost-throw-exception:x64-linux@1.86.0
+        * boost-type-traits:x64-linux@1.86.0
+        * boost-uninstall:x64-linux@1.86.0
+        * boost-utility:x64-linux@1.86.0
+          catch2:x64-linux@3.7.1
+        * console-bridge:x64-linux@1.0.2
+          cppitertools:x64-linux@2.1#3
+          cpptrace:x64-linux@0.8.3
+          dylib:x64-linux@2.2.1
+          eigen3:x64-linux@3.4.0#4
+          fmt:x64-linux@10.2.1
+        * libdwarf:x64-linux@0.11.0
+          libigl:x64-linux@2.5.0#2
+          magic-enum:x64-linux@0.9.6#1
+          nlohmann-json:x64-linux@3.11.3#1
+          spdlog:x64-linux@1.12.0
+        * stb:x64-linux@2024-07-29#1
+          tbb:x64-linux@2022.0.0
+          tinygltf:x64-linux@2.9.3
+        * tinyxml:x64-linux@2.6.2#10
+          urdfdom:x64-linux@3.1.1
+        * urdfdom-headers:x64-linux@1.1.1
+        * vcpkg-boost:x64-linux@2024-05-15
+        * vcpkg-cmake:x64-linux@2024-04-23
+        * vcpkg-cmake-config:x64-linux@2024-05-23
+        * zlib:x64-linux@1.3.1
+        * zstd:x64-linux@1.5.6
+      Additional packages (*) will be modified to complete this operation.
+      Restored 0 package(s) from /home/eliseevds/.cache/vcpkg/archives in 32 us. Use --debug to see more details.
+      Installing 1/39 vcpkg-cmake-config:x64-linux@2024-05-23...
+      vcpkg-cmake-config:x64-linux@2024-05-23 package ABI: b9138232189376262021a1bdfe842840cd4360ab236a99c02ba1f6bd09573adf
+      Building vcpkg-cmake-config:x64-linux@2024-05-23...
+      -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/vcpkg-cmake-config_x64-linux/share/vcpkg-cmake-config/vcpkg_cmake_config_fixup.cmake
+      -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/vcpkg-cmake-config_x64-linux/share/vcpkg-cmake-config/vcpkg-port-config.cmake
+      -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/vcpkg-cmake-config_x64-linux/share/vcpkg-cmake-config/copyright
+      -- Skipping post-build validation due to VCPKG_POLICY_EMPTY_PACKAGE
+      Starting submission of vcpkg-cmake-config:x64-linux@2024-05-23 to 1 binary cache(s) in the background
+      Elapsed time to handle vcpkg-cmake-config:x64-linux: 13.9 ms
+      Installing 2/39 vcpkg-cmake:x64-linux@2024-04-23...
+      vcpkg-cmake:x64-linux@2024-04-23 package ABI: 2faafe4ae8b77f8f2aab0427a19ff7d85ec8bc33cc239795e7967939496ce86e
+      Building vcpkg-cmake:x64-linux@2024-04-23...
+      -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/vcpkg-cmake_x64-linux/share/vcpkg-cmake/vcpkg_cmake_configure.cmake
+      -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/vcpkg-cmake_x64-linux/share/vcpkg-cmake/vcpkg_cmake_build.cmake
+      -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/vcpkg-cmake_x64-linux/share/vcpkg-cmake/vcpkg_cmake_install.cmake
+      -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/vcpkg-cmake_x64-linux/share/vcpkg-cmake/vcpkg-port-config.cmake
+      -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/vcpkg-cmake_x64-linux/share/vcpkg-cmake/copyright
+      -- Performing post-build validation
+      Starting submission of vcpkg-cmake:x64-linux@2024-04-23 to 1 binary cache(s) in the background
+      Elapsed time to handle vcpkg-cmake:x64-linux: 14.8 ms
+      Completed submission of vcpkg-cmake-config:x64-linux@2024-05-23 to 1 binary cache(s) in 2.15 ms
+      Installing 3/39 catch2:x64-linux@3.7.1...
+      catch2:x64-linux@3.7.1 package ABI: 1e8d19c3cb54015bfe8fa4a3db13b58bf0881d66b620f8482ecd969da30863e8
+      Building catch2:x64-linux@3.7.1...
+      Downloading https://github.com/catchorg/Catch2/archive/v3.7.1.tar.gz -> catchorg-Catch2-v3.7.1.tar.gz
+      Successfully downloaded catchorg-Catch2-v3.7.1.tar.gz
+      -- Extracting source /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/downloads/catchorg-Catch2-v3.7.1.tar.gz
+      -- Applying patch fix-install-path.patch
+      -- Using source at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/buildtrees/catch2/src/v3.7.1-253f17e323.clean
+      -- Configuring x64-linux
+      -- Building x64-linux-dbg
+      -- Building x64-linux-rel
+      -- Fixing pkgconfig file: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/catch2_x64-linux/lib/pkgconfig/catch2-with-main.pc
+      -- Fixing pkgconfig file: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/catch2_x64-linux/lib/pkgconfig/catch2.pc
+      -- Fixing pkgconfig file: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/catch2_x64-linux/debug/lib/pkgconfig/catch2-with-main.pc
+      -- Fixing pkgconfig file: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/catch2_x64-linux/debug/lib/pkgconfig/catch2.pc
+      -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/catch2_x64-linux/share/catch2/copyright
+      Downloading https://github.com/NixOS/patchelf/releases/download/0.19.2/patchelf-0.19.2-x86_64.tar.gz -> patchelf-0.19.2-x86_64.tar.gz
+      Successfully downloaded patchelf-0.19.2-x86_64.tar.gz
+      -- Performing post-build validation
+      Starting submission of catch2:x64-linux@3.7.1 to 1 binary cache(s) in the background
+      Elapsed time to handle catch2:x64-linux: 9.3 s
+      Completed submission of vcpkg-cmake:x64-linux@2024-04-23 to 1 binary cache(s) in 2.27 ms
+      Installing 4/39 vcpkg-boost:x64-linux@2024-05-15...
+      vcpkg-boost:x64-linux@2024-05-15 package ABI: c527bd3e5e447855fa88eade3abd1442d54d2c61c6e3a3010adaec88a60abf6d
+      Building vcpkg-boost:x64-linux@2024-05-15...
+      -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/vcpkg-boost_x64-linux/share/vcpkg-boost/usage.in
+      -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/vcpkg-boost_x64-linux/share/vcpkg-boost/boost-install.cmake
+      -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/vcpkg-boost_x64-linux/share/vcpkg-boost/vcpkg-port-config.cmake
+      -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/vcpkg-boost_x64-linux/share/vcpkg-boost/copyright
+      -- Performing post-build validation
+      Starting submission of vcpkg-boost:x64-linux@2024-05-15 to 1 binary cache(s) in the background
+      Elapsed time to handle vcpkg-boost:x64-linux: 14.8 ms
+      Installing 5/39 boost-uninstall:x64-linux@1.86.0...
+      boost-uninstall:x64-linux@1.86.0 package ABI: d3420816db2a2410831b86e57990ccbcf2af0e4549019000cf928ce141a5f14c
+      Building boost-uninstall:x64-linux@1.86.0...
+      --
+      Please use the following command when you need to remove all boost ports/components:
+          "./vcpkg remove boost-uninstall:x64-linux --recurse"
+
+      -- Skipping post-build validation due to VCPKG_POLICY_EMPTY_PACKAGE
+      Starting submission of boost-uninstall:x64-linux@1.86.0 to 1 binary cache(s) in the background
+      Elapsed time to handle boost-uninstall:x64-linux: 13.7 ms
+      Installing 6/39 boost-cmake:x64-linux@1.86.0...
+      boost-cmake:x64-linux@1.86.0 package ABI: 8c16b0a38c48c290f315a115bcac983bb23e8594dcd9461d61ce018d461b37bb
+      Building boost-cmake:x64-linux@1.86.0...
+      Downloading https://github.com/boostorg/boost/archive/boost-1.86.0.tar.gz -> boostorg-boost-boost-1.86.0.tar.gz
+      Successfully downloaded boostorg-boost-boost-1.86.0.tar.gz
+      -- Extracting source /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/downloads/boostorg-boost-boost-1.86.0.tar.gz
+      -- Using source at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/buildtrees/boost-cmake/src/ost-1.86.0-da01bebc44.clean
+      Downloading https://github.com/boostorg/cmake/archive/boost-1.86.0.tar.gz -> boostorg-cmake-boost-1.86.0.tar.gz
+      Successfully downloaded boostorg-cmake-boost-1.86.0.tar.gz
+      -- Extracting source /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/downloads/boostorg-cmake-boost-1.86.0.tar.gz
+      -- Applying patch vcpkg-build.diff
+      -- Applying patch fix-mpi.diff
+      -- Applying patch no-prefix.diff
+      -- Applying patch no-config-suffix.diff
+      -- Applying patch no-honor-static.diff
+      -- Applying patch add-optional-deps.diff
+      -- Using source at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/buildtrees/boost-cmake/src/ost-1.86.0-196b676d9e.clean
+      -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/boost-cmake_x64-linux/share/boost-cmake/usage
+      -- Configuring x64-linux
+      -- Building x64-linux-dbg
+      -- Building x64-linux-rel
+      -- Up-to-date: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/boost-cmake_x64-linux/share/boost/cmake-build
+      -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/boost-cmake_x64-linux/share/boost/cmake-build/BoostRoot.cmake
+      -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/boost-cmake_x64-linux/share/boost/cmake-build/BoostFetch.cmake
+      -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/boost-cmake_x64-linux/share/boost/cmake-build/BoostMessage.cmake
+      -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/boost-cmake_x64-linux/share/boost/cmake-build/BoostInstall.cmake
+      -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/boost-cmake_x64-linux/share/boost/cmake-build/BoostTestJamfile.cmake
+      -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/boost-cmake_x64-linux/share/boost/cmake-build/BoostTest.cmake
+      -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/boost-cmake_x64-linux/share/boost-cmake/vcpkg-port-config.cmake
+      -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/boost-cmake_x64-linux/share/boost-cmake/copyright
+      -- Performing post-build validation
+      Starting submission of boost-cmake:x64-linux@1.86.0 to 1 binary cache(s) in the background
+      Elapsed time to handle boost-cmake:x64-linux: 2 s
+      Completed submission of catch2:x64-linux@3.7.1 to 1 binary cache(s) in 1.2 s
+      Completed submission of vcpkg-boost:x64-linux@2024-05-15 to 1 binary cache(s) in 2.17 ms
+      Completed submission of boost-uninstall:x64-linux@1.86.0 to 1 binary cache(s) in 1.88 ms
+      Installing 7/39 boost-headers:x64-linux@1.86.0...
+      boost-headers:x64-linux@1.86.0 package ABI: ac50781565902970ca57f645e7f6b3ece1db931d76c91cc0226d5fe1e15534e5
+      Building boost-headers:x64-linux@1.86.0...
+      Downloading https://github.com/boostorg/headers/archive/boost-1.86.0.tar.gz -> boostorg-headers-boost-1.86.0.tar.gz
+      Successfully downloaded boostorg-headers-boost-1.86.0.tar.gz
+      -- Extracting source /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/downloads/boostorg-headers-boost-1.86.0.tar.gz
+      -- Using source at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/buildtrees/boost-headers/src/ost-1.86.0-7dc5ae651a.clean
+      -- Configuring x64-linux
+      -- Building x64-linux-rel
+      -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/boost-headers_x64-linux/share/boost-headers/copyright
+      -- Performing post-build validation
+      Starting submission of boost-headers:x64-linux@1.86.0 to 1 binary cache(s) in the background
+      Elapsed time to handle boost-headers:x64-linux: 871 ms
+      Completed submission of boost-cmake:x64-linux@1.86.0 to 1 binary cache(s) in 3.09 ms
+      Installing 8/39 boost-config:x64-linux@1.86.0...
+      boost-config:x64-linux@1.86.0 package ABI: b9b3671b911e4addc9ffcedf7e79dad5c990fc5fe17919bd97f70faddd578fbb
+      Building boost-config:x64-linux@1.86.0...
+      Downloading https://github.com/boostorg/config/archive/boost-1.86.0.tar.gz -> boostorg-config-boost-1.86.0.tar.gz
+      Successfully downloaded boostorg-config-boost-1.86.0.tar.gz
+      -- Extracting source /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/downloads/boostorg-config-boost-1.86.0.tar.gz
+      -- Using source at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/buildtrees/boost-config/src/ost-1.86.0-8ca7c2ca3e.clean
+      -- Configuring x64-linux
+      -- Building x64-linux-rel
+      -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/boost-config_x64-linux/share/boost-config/copyright
+      -- Performing post-build validation
+      Starting submission of boost-config:x64-linux@1.86.0 to 1 binary cache(s) in the background
+      Elapsed time to handle boost-config:x64-linux: 1.1 s
+      Completed submission of boost-headers:x64-linux@1.86.0 to 1 binary cache(s) in 2.79 ms
+      Installing 9/39 boost-static-assert:x64-linux@1.86.0...
+      boost-static-assert:x64-linux@1.86.0 package ABI: 69b2bd7350aa0ef4161ad72af8e45e2676c23888fe61451fad4ae21d668f4796
+      Building boost-static-assert:x64-linux@1.86.0...
+      Downloading https://github.com/boostorg/static_assert/archive/boost-1.86.0.tar.gz -> boostorg-static_assert-boost-1.86.0.tar.gz
+      Successfully downloaded boostorg-static_assert-boost-1.86.0.tar.gz
+      -- Extracting source /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/downloads/boostorg-static_assert-boost-1.86.0.tar.gz
+      -- Using source at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/buildtrees/boost-static-assert/src/ost-1.86.0-e7e646c10a.clean
+      -- Configuring x64-linux
+      -- Building x64-linux-rel
+      -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/boost-static-assert_x64-linux/share/boost-static-assert/copyright
+      -- Performing post-build validation
+      Starting submission of boost-static-assert:x64-linux@1.86.0 to 1 binary cache(s) in the background
+      Elapsed time to handle boost-static-assert:x64-linux: 936 ms
+      Completed submission of boost-config:x64-linux@1.86.0 to 1 binary cache(s) in 21.3 ms
+      Installing 10/39 boost-type-traits:x64-linux@1.86.0...
+      boost-type-traits:x64-linux@1.86.0 package ABI: f1b5680cf3404cd300f44cb0a305dac3b80810a02f0ceabc607e3ca111868ffa
+      Building boost-type-traits:x64-linux@1.86.0...
+      Downloading https://github.com/boostorg/type_traits/archive/boost-1.86.0.tar.gz -> boostorg-type_traits-boost-1.86.0.tar.gz
+      Successfully downloaded boostorg-type_traits-boost-1.86.0.tar.gz
+      -- Extracting source /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/downloads/boostorg-type_traits-boost-1.86.0.tar.gz
+      -- Using source at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/buildtrees/boost-type-traits/src/ost-1.86.0-53c11c29f7.clean
+      -- Configuring x64-linux
+      -- Building x64-linux-rel
+      -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/boost-type-traits_x64-linux/share/boost-type-traits/copyright
+      -- Performing post-build validation
+      Starting submission of boost-type-traits:x64-linux@1.86.0 to 1 binary cache(s) in the background
+      Elapsed time to handle boost-type-traits:x64-linux: 1.2 s
+      Completed submission of boost-static-assert:x64-linux@1.86.0 to 1 binary cache(s) in 2.42 ms
+      Installing 11/39 boost-assert:x64-linux@1.86.0...
+      boost-assert:x64-linux@1.86.0 package ABI: d274def56d35d2915a8382e9fb902979a40b6698418e92ac74629c0076efde4d
+      Building boost-assert:x64-linux@1.86.0...
+      Downloading https://github.com/boostorg/assert/archive/boost-1.86.0.tar.gz -> boostorg-assert-boost-1.86.0.tar.gz
+      Successfully downloaded boostorg-assert-boost-1.86.0.tar.gz
+      -- Extracting source /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/downloads/boostorg-assert-boost-1.86.0.tar.gz
+      -- Using source at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/buildtrees/boost-assert/src/ost-1.86.0-cff5da31ed.clean
+      -- Configuring x64-linux
+      -- Building x64-linux-rel
+      -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/boost-assert_x64-linux/share/boost-assert/copyright
+      -- Performing post-build validation
+      Starting submission of boost-assert:x64-linux@1.86.0 to 1 binary cache(s) in the background
+      Elapsed time to handle boost-assert:x64-linux: 950 ms
+      Completed submission of boost-type-traits:x64-linux@1.86.0 to 1 binary cache(s) in 19.3 ms
+      Installing 12/39 boost-throw-exception:x64-linux@1.86.0...
+      boost-throw-exception:x64-linux@1.86.0 package ABI: 87b49371aa6f3aa80f9f9f1e37bbb4bd752da3468e7cd43247b88dfa8396414a
+      Building boost-throw-exception:x64-linux@1.86.0...
+      Downloading https://github.com/boostorg/throw_exception/archive/boost-1.86.0.tar.gz -> boostorg-throw_exception-boost-1.86.0.tar.gz
+      Successfully downloaded boostorg-throw_exception-boost-1.86.0.tar.gz
+      -- Extracting source /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/downloads/boostorg-throw_exception-boost-1.86.0.tar.gz
+      -- Using source at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/buildtrees/boost-throw-exception/src/ost-1.86.0-03f9559308.clean
+      -- Configuring x64-linux
+      -- Building x64-linux-rel
+      -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/boost-throw-exception_x64-linux/share/boost-throw-exception/copyright
+      -- Performing post-build validation
+      Starting submission of boost-throw-exception:x64-linux@1.86.0 to 1 binary cache(s) in the background
+      Elapsed time to handle boost-throw-exception:x64-linux: 922 ms
+      Completed submission of boost-assert:x64-linux@1.86.0 to 1 binary cache(s) in 2.55 ms
+      Installing 13/39 boost-preprocessor:x64-linux@1.86.0...
+      boost-preprocessor:x64-linux@1.86.0 package ABI: f2d67bf6667600d60a9301ea015302a08dcb8ec0dfdd7a709975d4f64f5250af
+      Building boost-preprocessor:x64-linux@1.86.0...
+      Downloading https://github.com/boostorg/preprocessor/archive/boost-1.86.0.tar.gz -> boostorg-preprocessor-boost-1.86.0.tar.gz
+      Successfully downloaded boostorg-preprocessor-boost-1.86.0.tar.gz
+      -- Extracting source /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/downloads/boostorg-preprocessor-boost-1.86.0.tar.gz
+      -- Using source at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/buildtrees/boost-preprocessor/src/ost-1.86.0-84266ceb21.clean
+      -- Configuring x64-linux
+      -- Building x64-linux-rel
+      -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/boost-preprocessor_x64-linux/share/boost-preprocessor/copyright
+      -- Performing post-build validation
+      Starting submission of boost-preprocessor:x64-linux@1.86.0 to 1 binary cache(s) in the background
+      Elapsed time to handle boost-preprocessor:x64-linux: 1.3 s
+      Completed submission of boost-throw-exception:x64-linux@1.86.0 to 1 binary cache(s) in 2.54 ms
+      Installing 14/39 boost-io:x64-linux@1.86.0...
+      boost-io:x64-linux@1.86.0 package ABI: c20f35ae47667dcfe1b53e9526642853ec3fee36370787140e4d61c00fd13d6d
+      Building boost-io:x64-linux@1.86.0...
+      Downloading https://github.com/boostorg/io/archive/boost-1.86.0.tar.gz -> boostorg-io-boost-1.86.0.tar.gz
+      Successfully downloaded boostorg-io-boost-1.86.0.tar.gz
+      -- Extracting source /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/downloads/boostorg-io-boost-1.86.0.tar.gz
+      -- Using source at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/buildtrees/boost-io/src/ost-1.86.0-8ea8d85cc0.clean
+      -- Configuring x64-linux
+      -- Building x64-linux-rel
+      -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/boost-io_x64-linux/share/boost-io/copyright
+      -- Performing post-build validation
+      Starting submission of boost-io:x64-linux@1.86.0 to 1 binary cache(s) in the background
+      Elapsed time to handle boost-io:x64-linux: 957 ms
+      Completed submission of boost-preprocessor:x64-linux@1.86.0 to 1 binary cache(s) in 83.2 ms
+      Installing 15/39 boost-core:x64-linux@1.86.0...
+      boost-core:x64-linux@1.86.0 package ABI: de10c139d0863c80a89a6e4e5c04ec91d81d76a76701c05cfe94039ce7db3918
+      Building boost-core:x64-linux@1.86.0...
+      Downloading https://github.com/boostorg/core/archive/boost-1.86.0.tar.gz -> boostorg-core-boost-1.86.0.tar.gz
+      Successfully downloaded boostorg-core-boost-1.86.0.tar.gz
+      -- Extracting source /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/downloads/boostorg-core-boost-1.86.0.tar.gz
+      -- Using source at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/buildtrees/boost-core/src/ost-1.86.0-8eea1d4843.clean
+      -- Configuring x64-linux
+      -- Building x64-linux-rel
+      -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/boost-core_x64-linux/share/boost-core/copyright
+      -- Performing post-build validation
+      Starting submission of boost-core:x64-linux@1.86.0 to 1 binary cache(s) in the background
+      Elapsed time to handle boost-core:x64-linux: 1 s
+      Completed submission of boost-io:x64-linux@1.86.0 to 1 binary cache(s) in 2.74 ms
+      Installing 16/39 boost-utility:x64-linux@1.86.0...
+      boost-utility:x64-linux@1.86.0 package ABI: e18fbf2ac35fe75322389fe56848e0958a320d78125690bc537a116e0877f8d0
+      Building boost-utility:x64-linux@1.86.0...
+      Downloading https://github.com/boostorg/utility/archive/boost-1.86.0.tar.gz -> boostorg-utility-boost-1.86.0.tar.gz
+      Successfully downloaded boostorg-utility-boost-1.86.0.tar.gz
+      -- Extracting source /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/downloads/boostorg-utility-boost-1.86.0.tar.gz
+      -- Using source at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/buildtrees/boost-utility/src/ost-1.86.0-6d9df6b1ea.clean
+      -- Configuring x64-linux
+      -- Building x64-linux-rel
+      -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/boost-utility_x64-linux/share/boost-utility/copyright
+      -- Performing post-build validation
+      Starting submission of boost-utility:x64-linux@1.86.0 to 1 binary cache(s) in the background
+      Elapsed time to handle boost-utility:x64-linux: 1.8 s
+      Completed submission of boost-core:x64-linux@1.86.0 to 1 binary cache(s) in 8.62 ms
+      Installing 17/39 boost-predef:x64-linux@1.86.0...
+      boost-predef:x64-linux@1.86.0 package ABI: 1859a5057552fed32c7cce67c73c31bfedfee651b559bf44b73694ab5b50b54f
+      Building boost-predef:x64-linux@1.86.0...
+      Downloading https://github.com/boostorg/predef/archive/boost-1.86.0.tar.gz -> boostorg-predef-boost-1.86.0.tar.gz
+      Successfully downloaded boostorg-predef-boost-1.86.0.tar.gz
+      -- Extracting source /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/downloads/boostorg-predef-boost-1.86.0.tar.gz
+      -- Using source at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/buildtrees/boost-predef/src/ost-1.86.0-5ef4c73c71.clean
+      -- Configuring x64-linux
+      -- Building x64-linux-rel
+      -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/boost-predef_x64-linux/share/boost-predef/copyright
+      -- Performing post-build validation
+      Starting submission of boost-predef:x64-linux@1.86.0 to 1 binary cache(s) in the background
+      Elapsed time to handle boost-predef:x64-linux: 1 s
+      Completed submission of boost-utility:x64-linux@1.86.0 to 1 binary cache(s) in 7.1 ms
+      Installing 18/39 boost-move:x64-linux@1.86.0...
+      boost-move:x64-linux@1.86.0 package ABI: 84baedb6ba3208c29e53ce73f69dafa3c7e3c203cfd9ff60b77fdf23923729a4
+      Building boost-move:x64-linux@1.86.0...
+      Downloading https://github.com/boostorg/move/archive/boost-1.86.0.tar.gz -> boostorg-move-boost-1.86.0.tar.gz
+      Successfully downloaded boostorg-move-boost-1.86.0.tar.gz
+      -- Extracting source /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/downloads/boostorg-move-boost-1.86.0.tar.gz
+      -- Using source at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/buildtrees/boost-move/src/ost-1.86.0-a83c27c31c.clean
+      -- Configuring x64-linux
+      -- Building x64-linux-rel
+      -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/boost-move_x64-linux/share/boost-move/copyright
+      -- Performing post-build validation
+      Starting submission of boost-move:x64-linux@1.86.0 to 1 binary cache(s) in the background
+      Elapsed time to handle boost-move:x64-linux: 1.1 s
+      Completed submission of boost-predef:x64-linux@1.86.0 to 1 binary cache(s) in 11.1 ms
+      Installing 19/39 boost-detail:x64-linux@1.86.0...
+      boost-detail:x64-linux@1.86.0 package ABI: b77e3a59ecf3babc99121cc62084462767e7d4fb25ed6da9bdb76cdc99c357ef
+      Building boost-detail:x64-linux@1.86.0...
+      Downloading https://github.com/boostorg/detail/archive/boost-1.86.0.tar.gz -> boostorg-detail-boost-1.86.0.tar.gz
+      Successfully downloaded boostorg-detail-boost-1.86.0.tar.gz
+      -- Extracting source /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/downloads/boostorg-detail-boost-1.86.0.tar.gz
+      -- Using source at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/buildtrees/boost-detail/src/ost-1.86.0-3e51be0057.clean
+      -- Configuring x64-linux
+      -- Building x64-linux-rel
+      -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/boost-detail_x64-linux/share/boost-detail/copyright
+      -- Performing post-build validation
+      Starting submission of boost-detail:x64-linux@1.86.0 to 1 binary cache(s) in the background
+      Elapsed time to handle boost-detail:x64-linux: 1 s
+      Completed submission of boost-move:x64-linux@1.86.0 to 1 binary cache(s) in 12.2 ms
+      Installing 20/39 boost-optional:x64-linux@1.86.0...
+      boost-optional:x64-linux@1.86.0 package ABI: 712a54a031dbe6b1395c675379c433d31cc1e8106b1c7046fd78197df2b57775
+      Building boost-optional:x64-linux@1.86.0...
+      Downloading https://github.com/boostorg/optional/archive/boost-1.86.0.tar.gz -> boostorg-optional-boost-1.86.0.tar.gz
+      Successfully downloaded boostorg-optional-boost-1.86.0.tar.gz
+      -- Extracting source /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/downloads/boostorg-optional-boost-1.86.0.tar.gz
+      -- Using source at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/buildtrees/boost-optional/src/ost-1.86.0-3b4831e768.clean
+      -- Configuring x64-linux
+      -- Building x64-linux-rel
+      -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/boost-optional_x64-linux/share/boost-optional/copyright
+      -- Performing post-build validation
+      Starting submission of boost-optional:x64-linux@1.86.0 to 1 binary cache(s) in the background
+      Elapsed time to handle boost-optional:x64-linux: 1.1 s
+      Completed submission of boost-detail:x64-linux@1.86.0 to 1 binary cache(s) in 4.48 ms
+      Installing 21/39 cppitertools:x64-linux@2.1#3...
+      cppitertools:x64-linux@2.1#3 package ABI: a272b98817826180b6d84ebc5ab05701fc68d5c49691bda3830c6eb7396a4b61
+      Building cppitertools:x64-linux@2.1#3...
+      Downloading https://github.com/ryanhaining/cppitertools/archive/539a5be8359c4330b3f88ed1821f32bb5c89f5f6.tar.gz -> ryanhaining-cppitertools-539a5be8359c4330b3f88ed1821f32bb5c89f5f6.tar.gz
+      Successfully downloaded ryanhaining-cppitertools-539a5be8359c4330b3f88ed1821f32bb5c89f5f6.tar.gz
+      -- Extracting source /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/downloads/ryanhaining-cppitertools-539a5be8359c4330b3f88ed1821f32bb5c89f5f6.tar.gz
+      -- Using source at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/buildtrees/cppitertools/src/bb5c89f5f6-22c9aa306d.clean
+      -- Configuring x64-linux
+      -- Building x64-linux-dbg
+      -- Building x64-linux-rel
+      -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/cppitertools_x64-linux/share/cppitertools/copyright
+      -- Performing post-build validation
+      Starting submission of cppitertools:x64-linux@2.1#3 to 1 binary cache(s) in the background
+      Elapsed time to handle cppitertools:x64-linux: 1.2 s
+      Completed submission of boost-optional:x64-linux@1.86.0 to 1 binary cache(s) in 5.26 ms
+      Installing 22/39 zstd:x64-linux@1.5.6...
+      zstd:x64-linux@1.5.6 package ABI: a97ab48c428d9a391e13ae9d34c182f20adc470c95502a4f7aee733067df66c5
+      Building zstd:x64-linux@1.5.6...
+      Downloading https://github.com/facebook/zstd/archive/v1.5.6.tar.gz -> facebook-zstd-v1.5.6.tar.gz
+      Successfully downloaded facebook-zstd-v1.5.6.tar.gz
+      -- Extracting source /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/downloads/facebook-zstd-v1.5.6.tar.gz
+      -- Applying patch no-static-suffix.patch
+      -- Applying patch fix-emscripten-and-clang-cl.patch
+      -- Applying patch fix-windows-rc-compile.patch
+      -- Using source at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/buildtrees/zstd/src/v1.5.6-6d2acef635.clean
+      -- Configuring x64-linux
+      -- Building x64-linux-dbg
+      -- Building x64-linux-rel
+      -- Fixing pkgconfig file: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/zstd_x64-linux/lib/pkgconfig/libzstd.pc
+      -- Fixing pkgconfig file: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/zstd_x64-linux/debug/lib/pkgconfig/libzstd.pc
+      -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/zstd_x64-linux/share/zstd/usage
+      -- Performing post-build validation
+      Starting submission of zstd:x64-linux@1.5.6 to 1 binary cache(s) in the background
+      Elapsed time to handle zstd:x64-linux: 9.8 s
+      Completed submission of cppitertools:x64-linux@2.1#3 to 1 binary cache(s) in 12.9 ms
+      Installing 23/39 zlib:x64-linux@1.3.1...
+      zlib:x64-linux@1.3.1 package ABI: c33daa277a12c6eb67e94f917aae4be3c47b7f5dbc9741a0731f722a45716bd3
+      Building zlib:x64-linux@1.3.1...
+      Downloading https://github.com/madler/zlib/archive/v1.3.1.tar.gz -> madler-zlib-v1.3.1.tar.gz
+      Successfully downloaded madler-zlib-v1.3.1.tar.gz
+      -- Extracting source /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/downloads/madler-zlib-v1.3.1.tar.gz
+      -- Applying patch 0001-Prevent-invalid-inclusions-when-HAVE_-is-set-to-0.patch
+      -- Applying patch 0002-build-static-or-shared-not-both.patch
+      -- Applying patch 0003-android-and-mingw-fixes.patch
+      -- Using source at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/buildtrees/zlib/src/v1.3.1-2e5db616bf.clean
+      -- Configuring x64-linux
+      -- Building x64-linux-dbg
+      -- Building x64-linux-rel
+      -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/zlib_x64-linux/share/zlib/vcpkg-cmake-wrapper.cmake
+      -- Fixing pkgconfig file: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/zlib_x64-linux/lib/pkgconfig/zlib.pc
+      -- Fixing pkgconfig file: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/zlib_x64-linux/debug/lib/pkgconfig/zlib.pc
+      -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/zlib_x64-linux/share/zlib/copyright
+      -- Performing post-build validation
+      Starting submission of zlib:x64-linux@1.3.1 to 1 binary cache(s) in the background
+      Elapsed time to handle zlib:x64-linux: 1.9 s
+      Completed submission of zstd:x64-linux@1.5.6 to 1 binary cache(s) in 267 ms
+      Installing 24/39 libdwarf:x64-linux@0.11.0...
+      libdwarf:x64-linux@0.11.0 package ABI: 0fee0f87e9b5ca610ffd2854379929d7146d271892f9ccfc79e83ce2aec9a880
+      Building libdwarf:x64-linux@0.11.0...
+      Downloading https://github.com/davea42/libdwarf-code/archive/v0.11.0.tar.gz -> davea42-libdwarf-code-v0.11.0.tar.gz
+      Successfully downloaded davea42-libdwarf-code-v0.11.0.tar.gz
+      -- Extracting source /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/downloads/davea42-libdwarf-code-v0.11.0.tar.gz
+      -- Applying patch include-dir.diff
+      -- Applying patch dependencies.diff
+      -- Applying patch msvc-runtime.diff
+      -- Applying patch off_t.diff
+      -- Applying patch dwarfdump-conf.diff
+      -- Using source at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/buildtrees/libdwarf/src/v0.11.0-204da47bab.clean
+      -- Configuring x64-linux
+      -- Building x64-linux-dbg
+      -- Building x64-linux-rel
+      -- Fixing pkgconfig file: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/libdwarf_x64-linux/lib/pkgconfig/libdwarf.pc
+      -- Fixing pkgconfig file: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/libdwarf_x64-linux/debug/lib/pkgconfig/libdwarf.pc
+      -- Adjusted RPATH of '/home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/libdwarf_x64-linux/tools/libdwarf/dwarfdump' (From '' -> To '$ORIGIN:$ORIGIN/../../lib')
+      -- Performing post-build validation
+      Starting submission of libdwarf:x64-linux@0.11.0 to 1 binary cache(s) in the background
+      Elapsed time to handle libdwarf:x64-linux: 4 s
+      Completed submission of zlib:x64-linux@1.3.1 to 1 binary cache(s) in 28.2 ms
+      Installing 25/39 cpptrace:x64-linux@0.8.3...
+      cpptrace:x64-linux@0.8.3 package ABI: 53351aee6d9533fac267eb0aedd2337e9a5b7a1dbbb603e0eef4d7a307e33705
+      Building cpptrace:x64-linux@0.8.3...
+      Downloading https://github.com/jeremy-rifkin/cpptrace/archive/v0.8.3.tar.gz -> jeremy-rifkin-cpptrace-v0.8.3.tar.gz
+      Successfully downloaded jeremy-rifkin-cpptrace-v0.8.3.tar.gz
+      -- Extracting source /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/downloads/jeremy-rifkin-cpptrace-v0.8.3.tar.gz
+      -- Using source at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/buildtrees/cpptrace/src/v0.8.3-a014eb9bfd.clean
+      -- Configuring x64-linux
+      -- Building x64-linux-dbg
+      -- Building x64-linux-rel
+      -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/cpptrace_x64-linux/share/cpptrace/usage
+      -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/cpptrace_x64-linux/share/cpptrace/copyright
+      -- Performing post-build validation
+      Starting submission of cpptrace:x64-linux@0.8.3 to 1 binary cache(s) in the background
+      Elapsed time to handle cpptrace:x64-linux: 6.3 s
+      Completed submission of libdwarf:x64-linux@0.11.0 to 1 binary cache(s) in 258 ms
+      Installing 26/39 dylib:x64-linux@2.2.1...
+      dylib:x64-linux@2.2.1 package ABI: 37bfc3a2e47cdfde33fa8b01d9ae5a05e7cd75fc64c2702f73c38c5ace3d0354
+      Building dylib:x64-linux@2.2.1...
+      Downloading https://github.com/martin-olivier/dylib/archive/v2.2.1.tar.gz -> martin-olivier-dylib-v2.2.1.tar.gz
+      Successfully downloaded martin-olivier-dylib-v2.2.1.tar.gz
+      -- Extracting source /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/downloads/martin-olivier-dylib-v2.2.1.tar.gz
+      -- Using source at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/buildtrees/dylib/src/v2.2.1-29b6356534.clean
+      -- Configuring x64-linux
+      -- Building x64-linux-dbg
+      -- Building x64-linux-rel
+      -- Fixing pkgconfig file: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/dylib_x64-linux/lib/pkgconfig/dylib.pc
+      -- Fixing pkgconfig file: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/dylib_x64-linux/debug/lib/pkgconfig/dylib.pc
+      -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/dylib_x64-linux/share/dylib/copyright
+      -- Performing post-build validation
+      Starting submission of dylib:x64-linux@2.2.1 to 1 binary cache(s) in the background
+      Elapsed time to handle dylib:x64-linux: 993 ms
+      Completed submission of cpptrace:x64-linux@0.8.3 to 1 binary cache(s) in 513 ms
+      Installing 27/39 eigen3:x64-linux@3.4.0#4...
+      eigen3:x64-linux@3.4.0#4 package ABI: 590b8e0b9cb3c83103ae2e99be36a5138f2032d288b4004166ada59096d1d9c5
+      Building eigen3:x64-linux@3.4.0#4...
+      Downloading https://gitlab.com/libeigen/eigen/-/archive/3.4.0/eigen-3.4.0.tar.gz -> libeigen-eigen-3.4.0.tar.gz
+      Successfully downloaded libeigen-eigen-3.4.0.tar.gz
+      -- Extracting source /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/downloads/libeigen-eigen-3.4.0.tar.gz
+      -- Applying patch remove_configure_checks.patch
+      -- Applying patch fix-vectorized-reductions-half.patch
+      -- Using source at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/buildtrees/eigen3/src/3.4.0-1beca8819c.clean
+      -- Configuring x64-linux
+      -- Building x64-linux-rel
+      -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/eigen3_x64-linux/debug/lib/pkgconfig/eigen3.pc
+      -- Fixing pkgconfig file: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/eigen3_x64-linux/lib/pkgconfig/eigen3.pc
+      -- Fixing pkgconfig file: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/eigen3_x64-linux/debug/lib/pkgconfig/eigen3.pc
+      -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/eigen3_x64-linux/share/eigen3/copyright
+      -- Performing post-build validation
+      Starting submission of eigen3:x64-linux@3.4.0#4 to 1 binary cache(s) in the background
+      Elapsed time to handle eigen3:x64-linux: 1.4 s
+      Completed submission of dylib:x64-linux@2.2.1 to 1 binary cache(s) in 2.33 ms
+      Installing 28/39 fmt:x64-linux@10.2.1...
+      fmt:x64-linux@10.2.1 package ABI: 4e2df49c4cf4dc14763d30890c36e1f16d5beae65d683e7e7fbf6d99f613cad6
+      Building fmt:x64-linux@10.2.1...
+      Downloading https://github.com/fmtlib/fmt/archive/10.2.1.tar.gz -> fmtlib-fmt-10.2.1.tar.gz
+      Successfully downloaded fmtlib-fmt-10.2.1.tar.gz
+      -- Extracting source /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/downloads/fmtlib-fmt-10.2.1.tar.gz
+      -- Applying patch fix-write-batch.patch
+      -- Using source at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/buildtrees/fmt/src/10.2.1-18aef696b6.clean
+      -- Configuring x64-linux
+      -- Building x64-linux-dbg
+      -- Building x64-linux-rel
+      -- Fixing pkgconfig file: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/fmt_x64-linux/lib/pkgconfig/fmt.pc
+      -- Fixing pkgconfig file: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/fmt_x64-linux/debug/lib/pkgconfig/fmt.pc
+      -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/fmt_x64-linux/share/fmt/usage
+      -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/fmt_x64-linux/share/fmt/copyright
+      -- Performing post-build validation
+      Starting submission of fmt:x64-linux@10.2.1 to 1 binary cache(s) in the background
+      Elapsed time to handle fmt:x64-linux: 5.7 s
+      Completed submission of eigen3:x64-linux@3.4.0#4 to 1 binary cache(s) in 348 ms
+      Installing 29/39 stb:x64-linux@2024-07-29#1...
+      stb:x64-linux@2024-07-29#1 package ABI: a80b85852e9f0ca9adc2cac1fd87f9ee80831c22326c1a8278912b121c61a37a
+      Building stb:x64-linux@2024-07-29#1...
+      Downloading https://github.com/nothings/stb/archive/f75e8d1cad7d90d72ef7a4661f1b994ef78b4e31.tar.gz -> nothings-stb-f75e8d1cad7d90d72ef7a4661f1b994ef78b4e31.tar.gz
+      Successfully downloaded nothings-stb-f75e8d1cad7d90d72ef7a4661f1b994ef78b4e31.tar.gz
+      -- Extracting source /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/downloads/nothings-stb-f75e8d1cad7d90d72ef7a4661f1b994ef78b4e31.tar.gz
+      -- Using source at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/buildtrees/stb/src/4ef78b4e31-bf024d35de.clean
+      -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/stb_x64-linux/share/stb/FindStb.cmake
+      -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/stb_x64-linux/share/stb/vcpkg-cmake-wrapper.cmake
+      -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/stb_x64-linux/share/stb/usage
+      -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/stb_x64-linux/share/stb/copyright
+      -- Performing post-build validation
+      Starting submission of stb:x64-linux@2024-07-29#1 to 1 binary cache(s) in the background
+      Elapsed time to handle stb:x64-linux: 1.3 s
+      Completed submission of fmt:x64-linux@10.2.1 to 1 binary cache(s) in 90.6 ms
+      Installing 30/39 libigl:x64-linux@2.5.0#2...
+      libigl:x64-linux@2.5.0#2 package ABI: 6c854629be1dabd204a49ec0db3812b3bdd70f4f76906c6530786ee01cf1cc3b
+      Building libigl:x64-linux@2.5.0#2...
+      Downloading https://github.com/libigl/libigl/archive/v2.5.0.tar.gz -> libigl-libigl-v2.5.0.tar.gz
+      Successfully downloaded libigl-libigl-v2.5.0.tar.gz
+      -- Extracting source /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/downloads/libigl-libigl-v2.5.0.tar.gz
+      -- Applying patch dependencies.patch
+      -- Applying patch install-extra-targets.patch
+      -- Using source at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/buildtrees/libigl/src/v2.5.0-93d2620e8a.clean
+      -- Configuring x64-linux-rel
+      -- Building x64-linux-rel
+      -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/libigl_x64-linux/share/libigl/copyright
+      -- Performing post-build validation
+      Starting submission of libigl:x64-linux@2.5.0#2 to 1 binary cache(s) in the background
+      Elapsed time to handle libigl:x64-linux: 2.1 s
+      Completed submission of stb:x64-linux@2024-07-29#1 to 1 binary cache(s) in 54.5 ms
+      Installing 31/39 magic-enum:x64-linux@0.9.6#1...
+      magic-enum:x64-linux@0.9.6#1 package ABI: 1666fe4af952f92d876a1c425bc4b48deafeb8af529d8356e2eb63f6caf37b91
+      Building magic-enum:x64-linux@0.9.6#1...
+      Downloading https://github.com/Neargye/magic_enum/archive/v0.9.6.tar.gz -> Neargye-magic_enum-v0.9.6.tar.gz
+      Successfully downloaded Neargye-magic_enum-v0.9.6.tar.gz
+      -- Extracting source /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/downloads/Neargye-magic_enum-v0.9.6.tar.gz
+      -- Using source at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/buildtrees/magic-enum/src/v0.9.6-27d538d611.clean
+      -- Configuring x64-linux
+      -- Building x64-linux-rel
+      -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/magic-enum_x64-linux/share/magic-enum/usage
+      -- Performing post-build validation
+      Starting submission of magic-enum:x64-linux@0.9.6#1 to 1 binary cache(s) in the background
+      Elapsed time to handle magic-enum:x64-linux: 1.2 s
+      Completed submission of libigl:x64-linux@2.5.0#2 to 1 binary cache(s) in 101 ms
+      Installing 32/39 nlohmann-json:x64-linux@3.11.3#1...
+      nlohmann-json:x64-linux@3.11.3#1 package ABI: 112da218039abe20ddfed28f02642787e5b28b184d3c87da1904739c828b4420
+      Building nlohmann-json:x64-linux@3.11.3#1...
+      Downloading https://github.com/nlohmann/json/archive/v3.11.3.tar.gz -> nlohmann-json-v3.11.3.tar.gz
+      Successfully downloaded nlohmann-json-v3.11.3.tar.gz
+      -- Extracting source /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/downloads/nlohmann-json-v3.11.3.tar.gz
+      -- Using source at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/buildtrees/nlohmann-json/src/v3.11.3-434e7fbc3e.clean
+      -- Configuring x64-linux
+      -- Building x64-linux-dbg
+      -- Building x64-linux-rel
+      -- Fixing pkgconfig file: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/nlohmann-json_x64-linux/share/pkgconfig/nlohmann_json.pc
+      -- Fixing pkgconfig file: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/nlohmann-json_x64-linux/debug/share/pkgconfig/nlohmann_json.pc
+      -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/nlohmann-json_x64-linux/share/nlohmann-json/copyright
+      -- Performing post-build validation
+      Starting submission of nlohmann-json:x64-linux@3.11.3#1 to 1 binary cache(s) in the background
+      Elapsed time to handle nlohmann-json:x64-linux: 1.4 s
+      Completed submission of magic-enum:x64-linux@0.9.6#1 to 1 binary cache(s) in 5.28 ms
+      Installing 33/39 spdlog:x64-linux@1.12.0...
+      spdlog:x64-linux@1.12.0 package ABI: 88a35358e211d3735691ef2690ef968338290f7173b70b049cc576cbaf04a420
+      Building spdlog:x64-linux@1.12.0...
+      Downloading https://github.com/gabime/spdlog/archive/v1.12.0.tar.gz -> gabime-spdlog-v1.12.0.tar.gz
+      Successfully downloaded gabime-spdlog-v1.12.0.tar.gz
+      -- Extracting source /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/downloads/gabime-spdlog-v1.12.0.tar.gz
+      -- Using source at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/buildtrees/spdlog/src/v1.12.0-7bc8dad862.clean
+      -- Configuring x64-linux
+      -- Building x64-linux-dbg
+      -- Building x64-linux-rel
+      -- Fixing pkgconfig file: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/spdlog_x64-linux/lib/pkgconfig/spdlog.pc
+      -- Fixing pkgconfig file: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/spdlog_x64-linux/debug/lib/pkgconfig/spdlog.pc
+      -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/spdlog_x64-linux/share/spdlog/usage
+      -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/spdlog_x64-linux/share/spdlog/copyright
+      -- Performing post-build validation
+      Starting submission of spdlog:x64-linux@1.12.0 to 1 binary cache(s) in the background
+      Elapsed time to handle spdlog:x64-linux: 9.6 s
+      Completed submission of nlohmann-json:x64-linux@3.11.3#1 to 1 binary cache(s) in 19.5 ms
+      Installing 34/39 tbb:x64-linux@2022.0.0...
+      tbb:x64-linux@2022.0.0 package ABI: 3c51b7747adb3893a2679740d280c3fb5a37a7c6c9293f39cb1e85ba3970e39b
+      Building tbb:x64-linux@2022.0.0...
+      Downloading https://github.com/oneapi-src/oneTBB/archive/v2022.0.0.tar.gz -> oneapi-src-oneTBB-v2022.0.0.tar.gz
+      Successfully downloaded oneapi-src-oneTBB-v2022.0.0.tar.gz
+      -- Extracting source /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/downloads/oneapi-src-oneTBB-v2022.0.0.tar.gz
+      -- Using source at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/buildtrees/tbb/src/v2022.0.0-3c0387beea.clean
+      -- Configuring x64-linux
+      -- Building x64-linux-dbg
+      -- Building x64-linux-rel
+      -- Fixing pkgconfig file: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/tbb_x64-linux/lib/pkgconfig/tbb.pc
+      -- Fixing pkgconfig file: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/tbb_x64-linux/debug/lib/pkgconfig/tbb.pc
+      -- Installing: /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/packages/tbb_x64-linux/share/tbb/copyright
+      -- Performing post-build validation
+      Starting submission of tbb:x64-linux@2022.0.0 to 1 binary cache(s) in the background
+      Elapsed time to handle tbb:x64-linux: 5.2 s
+      Completed submission of spdlog:x64-linux@1.12.0 to 1 binary cache(s) in 416 ms
+      Installing 35/39 tinygltf:x64-linux@2.9.3...
+      tinygltf:x64-linux@2.9.3 package ABI: 081eb3f65d674dda44c1c287b810e3e79ff9b2f040adbe1e7ed80850cbbf1817
+      Building tinygltf:x64-linux@2.9.3...
+      Downloading https://github.com/syoyo/tinygltf/archive/v2.9.3.tar.gz -> syoyo-tinygltf-v2.9.3.tar.gz
+      syoyo-tinygltf-v2.9.3.tar.gz.806326.part: error: download from https://github.com/syoyo/tinygltf/archive/v2.9.3.tar.gz had an unexpected hash
+      note: Expected: 4f4d479a8ad8dd858340b0bfa5af4fdc9073279e59c4240918d5dfce94d2b50b87bc0acad0a2e7659d090dd4aa3b34b456550749fe57bb4f7b58ac2f2b6927aa
+      note: Actual  : 6dbcff3ea602d0aa45ddd87a87d32ab5ab5453901891dbccfbc660746fe11c5bd814d6f74707244351dd6326e17f6d9ad7c384417db126122cc4a2cba20b205c
+      CMake Error at scripts/cmake/vcpkg_download_distfile.cmake:134 (message):
+        Download failed, halting portfile.
+      Call Stack (most recent call first):
+        scripts/cmake/vcpkg_from_github.cmake:120 (z_vcpkg_download_distfile)
+        buildtrees/versioning_/versions/tinygltf/79294fe8043f1405ad2595c7e4847e597951e3b5/portfile.cmake:2 (vcpkg_from_github)
+        scripts/ports.cmake:210 (include)
+
+
+      error: building tinygltf:x64-linux failed with: BUILD_FAILED
+      See https://learn.microsoft.com/vcpkg/troubleshoot/build-failures?WT.mc_id=vcpkg_inproduct_cli for more information.
+      Elapsed time to handle tinygltf:x64-linux: 1.3 s
+      Please ensure you're using the latest port files with `git pull` and `vcpkg update`.
+      Then check for known issues at:
+        https://github.com/microsoft/vcpkg/issues?q=is%3Aissue+is%3Aopen+in%3Atitle+tinygltf
+      You can submit a new issue at:
+        https://github.com/microsoft/vcpkg/issues/new?title=%5Btinygltf%5D%20build%20error%20on%20x64-linux&body=Copy%20issue%20body%20from%20%2Fhome%2Feliseevds%2Fwork%2Fcv%2Ftmp%2Ftactile-vla%2Fexternal%2FUniVTAC%2Fthird_party%2FTacEx%2Fsource%2Ftacex_uipc%2Fbuild%2Fvcpkg_installed%2Fvcpkg%2Fissue_body.md
+
+      Completed submission of tbb:x64-linux@2022.0.0 to 1 binary cache(s) in 670 ms
+      -- Running vcpkg install - failed
+      -- Configuring incomplete, errors occurred!
+      cuda_architectures 80
+
+      [stderr]
+      CMake Error at /home/eliseevds/work/cv/tmp/tactile-vla/external/vcpkg/scripts/buildsystems/vcpkg.cmake:1002 (message):
+        vcpkg install failed.  See logs for more information:
+        /home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/TacEx/source/tacex_uipc/build/vcpkg-manifest-install.log
+      Call Stack (most recent call first):
+        /home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/cmake/data/share/cmake-3.26/Modules/CMakeDetermineSystem.cmake:148 (include)
+        CMakeLists.txt:45 (project)
+
+
+      CMake Error: CMake was unable to find a build program corresponding to "Unix Makefiles".  CMAKE_MAKE_PROGRAM is not set.  You probably need to select a different build tool.
+      CMake Error: CMAKE_C_COMPILER not set, after EnableLanguage
+      CMake Error: CMAKE_CXX_COMPILER not set, after EnableLanguage
+      Traceback (most recent call last):
+        File "<string>", line 11, in <module>
+        File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/setuptools/build_meta.py", line 474, in build_editable
+          return self._build_with_temp_dir(
+        File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/setuptools/build_meta.py", line 410, in _build_with_temp_dir
+          self.run_setup()
+        File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/setuptools/build_meta.py", line 317, in run_setup
+          exec(code, locals())
+        File "<string>", line 105, in <module>
+        File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/setuptools/__init__.py", line 117, in setup
+          return distutils.core.setup(**attrs)  # type: ignore[return-value]
+        File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/setuptools/_distutils/core.py", line 186, in setup
+          return run_commands(dist)
+        File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/setuptools/_distutils/core.py", line 202, in run_commands
+          dist.run_commands()
+        File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/setuptools/_distutils/dist.py", line 1000, in run_commands
+          self.run_command(cmd)
+        File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/setuptools/dist.py", line 1107, in run_command
+          super().run_command(command)
+        File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/setuptools/_distutils/dist.py", line 1019, in run_command
+          cmd_obj.run()
+        File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/setuptools/command/editable_wheel.py", line 140, in run
+          self._create_wheel_file(bdist_wheel)
+        File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/setuptools/command/editable_wheel.py", line 350, in _create_wheel_file
+          files, mapping = self._run_build_commands(dist_name, unpacked, lib, tmp)
+        File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/setuptools/command/editable_wheel.py", line 273, in _run_build_commands
+          self._run_build_subcommands()
+        File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/setuptools/command/editable_wheel.py", line 300, in _run_build_subcommands
+          self.run_command(name)
+        File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/setuptools/_distutils/cmd.py", line 341, in run_command
+          self.distribution.run_command(command)
+        File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/setuptools/dist.py", line 1107, in run_command
+          super().run_command(command)
+        File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/setuptools/_distutils/dist.py", line 1019, in run_command
+          cmd_obj.run()
+        File "<string>", line 63, in run
+        File "<string>", line 100, in build_extension
+        File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/subprocess.py", line 369, in check_call
+          raise CalledProcessError(retcode, cmd)
+      subprocess.CalledProcessError: Command '['cmake', '/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/TacEx/source/tacex_uipc/libuipc',
+      '-DCMAKE_LIBRARY_OUTPUT_DIRECTORY=/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/TacEx/source/tacex_uipc', '-DCMAKE_EXPORT_COMPILE_COMMANDS=1',
+      '-DCMAKE_COLOR_DIAGNOSTICS=1', '-DUIPC_BUILD_PYBIND=1', '-DUIPC_DEV_MODE=1', '-DUIPC_BUILD_GUI=0', '-DCMAKE_CUDA_ARCHITECTURES=80', '-DCMAKE_BUILD_TYPE=Release']' returned non-zero exit status
+      1.
+
+
+hint: Build failures usually indicate a problem with the package or the build environment
+[N0VTLA] FAILED in step: uipc (line 244). Пришлите хвост лога.

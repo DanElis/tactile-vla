@@ -1,0 +1,8 @@
+[N0VTLA] env: venv=/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/nvidia_icd.json syslibs=yes CUDA_HOME=/home/eliseevds/work/cv/tmp/tactile-vla/external/cuda-12.4 vcpkg=yes
+[N0VTLA] ===== шаг lfs
+[N0VTLA] LFS: univtac/UniVTAC @ 0dafa10, папки: third_party/TacEx assets envs task_config
+[N0VTLA] указателей LFS: 114
+[N0VTLA] LFS: скачано 114 (226 МБ), ошибок 0
+[N0VTLA] осталось указателей: 0
+[N0VTLA] ===== шаг lfs: готово за 87 с
+[N0VTLA] install_univtac_uv: всё (lfs)

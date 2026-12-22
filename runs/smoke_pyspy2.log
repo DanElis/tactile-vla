@@ -1,0 +1,181 @@
+[N0VTLA] env: venv=/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/nvidia_icd.json syslibs=yes CUDA_HOME=/home/eliseevds/work/cv/tmp/tactile-vla/external/cuda-12.4 vcpkg=yes
+[N0VTLA] UniVTAC 0dafa10; task=insert_hole cfg=demo seeds 0..4; timeout 6 мин
+[N0VTLA] полный лог: runs/smoke_collect_insert_hole.log
+[N0VTLA] overrides: SIM_DEVICE= NO_CCD= CARB=
+[N0VTLA] стеки потоков каждые 120 с: runs/smoke_pystack_insert_hole.log (сразу: kill -USR1 <pid python>)
+[N0VTLA] ptrace_scope=1
+[N0VTLA] режим PYSPY: py-spy 0.4.4, запись 6 мин -> runs/smoke_pyspy_insert_hole.txt
+[N0VTLA] py-spy: py-spy> Sampling process 5 times a second for 360 seconds. Press Control-C to exit.
+[N0VTLA] py-spy: 2026-12-08 15:20:42 [2,186ms] [Error] [omni.ui.python] AttributeError: 'NoneType' object has no attribute 'get_window_minimize_event_stream'
+[N0VTLA] py-spy: 2026-12-08 15:20:45 [4,476ms] [Error] [carb.scripting-python.plugin] AttributeError: 'NoneType' object has no attribute 'get_keyboard'
+[N0VTLA] py-spy: py-spy> Wrote raw flamegraph data to '/home/eliseevds/work/cv/tmp/tactile-vla/runs/smoke_pyspy_insert_hole.txt'. Samples: 1670 Errors: 0
+[N0VTLA] py-spy: py-spy> You can use the flamegraph.pl script from https://github.com/brendangregg/flamegraph to generate a SVG
+[N0VTLA] maps: 6952 строк; nm: /usr/bin/nm
+[N0VTLA] py-spy: 1670 samples, 3 threads; maps: 4694 file mappings
+[N0VTLA]      1667  thread (1199024): MainThread
+[N0VTLA]         2  thread (1199368): ThreadPoolExecutor-0_4
+[N0VTLA]         1  thread (1199285): ThreadPoolExecutor-0_0
+[N0VTLA] --- thread (1199024): MainThread: top stacks (leaf first, one frame per line)
+[N0VTLA]   [812 samples]
+[N0VTLA]       libc.so.6!sigaction@@GLIBC_2.2.5+0x4f
+[N0VTLA]       libomni.usdphysicsui.plugin.so!std::_Hashtable<std::string, std::pair<std::string const, pxrInternal_v0_22__pxrReserved__+0x5e9a
+[N0VTLA]       libomni.stageupdate.plugin.so!carbOnPluginPostShutdown+0x18f
+[N0VTLA]       libomni.stageupdate.plugin.so!carbOnPluginShutdown+0x513a
+[N0VTLA]       libomni.usd.so!omni::usd::Picking* std::__uninitialized_copy<false>::__uninit_copy<__gnu_cxx::__normal_it+0x5b02
+[N0VTLA]       libomni.usd.so!omni::usd::Picking* std::__uninitialized_copy<false>::__uninit_copy<__gnu_cxx::__normal_it+0x5ed8
+[N0VTLA]       libomni.usd.so!std::string::compare(char const*) const+0x2c6e
+[N0VTLA]       libcarb.events.plugin.so!std::string __gnu_cxx::__to_xstring<std::string, char>(int (*)(char*, unsigned long, char +0x6d99
+[N0VTLA]       libcarb.events.plugin.so!std::string __gnu_cxx::__to_xstring<std::string, char>(int (*)(char*, unsigned long, char +0x7144
+[N0VTLA]       libomni.timeline.plugin.so!std::string __gnu_cxx::__to_xstring<std::string, char>(int (*)(char*, unsigned long, char +0x2cc8
+[N0VTLA]       libomni.timeline.plugin.so!std::string __gnu_cxx::__to_xstring<std::string, char>(int (*)(char*, unsigned long, char +0x3917
+[N0VTLA]       libomni.timeline.plugin.so!carbOnPluginPreStartup+0xade
+[N0VTLA]       libcarb.events.plugin.so!std::string __gnu_cxx::__to_xstring<std::string, char>(int (*)(char*, unsigned long, char +0x6d99
+[N0VTLA]       libcarb.events.plugin.so!std::string __gnu_cxx::__to_xstring<std::string, char>(int (*)(char*, unsigned long, char +0x7144
+[N0VTLA]       libcarb.events.plugin.so!std::string __gnu_cxx::__to_xstring<std::string, char>(int (*)(char*, unsigned long, char +0x7280
+[N0VTLA]       libomni.kit.loop-isaac.plugin.so!std::char_traits<char>::length(char const*)+0x1f3b
+[N0VTLA]       libomni.kit.loop-isaac.plugin.so!std::string::replace(unsigned long, unsigned long, char const*, unsigned long)+0x1125e
+[N0VTLA]       libomni.kit.app.plugin.so!_init+0x7881
+[N0VTLA]       libomni.kit.app.plugin.so!carbOnPluginPreStartup+0x211c
+[N0VTLA]       _app.cpython-310-x86_64-linux-gnu.so!std::string __gnu_cxx::__to_xstring<std::string, char>(int (*)(char*, unsigned long, char +0xb258
+[N0VTLA]       _app.cpython-310-x86_64-linux-gnu.so!std::string __gnu_cxx::__to_xstring<std::string, char>(int (*)(char*, unsigned long, char +0xd266
+[N0VTLA]       play
+[N0VTLA]   [740 samples]
+[N0VTLA]       libomni.usdphysicsui.plugin.so!std::_Hashtable<std::string, std::pair<std::string const, pxrInternal_v0_22__pxrReserved__+0x5e9a
+[N0VTLA]       libomni.stageupdate.plugin.so!carbOnPluginPostShutdown+0x18f
+[N0VTLA]       libomni.stageupdate.plugin.so!carbOnPluginShutdown+0x513a
+[N0VTLA]       libomni.usd.so!omni::usd::Picking* std::__uninitialized_copy<false>::__uninit_copy<__gnu_cxx::__normal_it+0x5b02
+[N0VTLA]       libomni.usd.so!omni::usd::Picking* std::__uninitialized_copy<false>::__uninit_copy<__gnu_cxx::__normal_it+0x5ed8
+[N0VTLA]       libomni.usd.so!std::string::compare(char const*) const+0x2c6e
+[N0VTLA]       libcarb.events.plugin.so!std::string __gnu_cxx::__to_xstring<std::string, char>(int (*)(char*, unsigned long, char +0x6d99
+[N0VTLA]       libcarb.events.plugin.so!std::string __gnu_cxx::__to_xstring<std::string, char>(int (*)(char*, unsigned long, char +0x7144
+[N0VTLA]       libomni.timeline.plugin.so!std::string __gnu_cxx::__to_xstring<std::string, char>(int (*)(char*, unsigned long, char +0x2cc8
+[N0VTLA]       libomni.timeline.plugin.so!std::string __gnu_cxx::__to_xstring<std::string, char>(int (*)(char*, unsigned long, char +0x3917
+[N0VTLA]       libomni.timeline.plugin.so!carbOnPluginPreStartup+0xade
+[N0VTLA]       libcarb.events.plugin.so!std::string __gnu_cxx::__to_xstring<std::string, char>(int (*)(char*, unsigned long, char +0x6d99
+[N0VTLA]       libcarb.events.plugin.so!std::string __gnu_cxx::__to_xstring<std::string, char>(int (*)(char*, unsigned long, char +0x7144
+[N0VTLA]       libcarb.events.plugin.so!std::string __gnu_cxx::__to_xstring<std::string, char>(int (*)(char*, unsigned long, char +0x7280
+[N0VTLA]       libomni.kit.loop-isaac.plugin.so!std::char_traits<char>::length(char const*)+0x1f3b
+[N0VTLA]       libomni.kit.loop-isaac.plugin.so!std::string::replace(unsigned long, unsigned long, char const*, unsigned long)+0x1125e
+[N0VTLA]       libomni.kit.app.plugin.so!_init+0x7881
+[N0VTLA]       libomni.kit.app.plugin.so!carbOnPluginPreStartup+0x211c
+[N0VTLA]       _app.cpython-310-x86_64-linux-gnu.so!std::string __gnu_cxx::__to_xstring<std::string, char>(int (*)(char*, unsigned long, char +0xb258
+[N0VTLA]       _app.cpython-310-x86_64-linux-gnu.so!std::string __gnu_cxx::__to_xstring<std::string, char>(int (*)(char*, unsigned long, char +0xd266
+[N0VTLA]       play
+[N0VTLA]       reset
+[N0VTLA]   [15 samples]
+[N0VTLA]       clock_nanosleep
+[N0VTLA]       nanosleep
+[N0VTLA]       libomni.kit.loop-isaac.plugin.so!std::string::replace(unsigned long, unsigned long, char const*, unsigned long)+0x121cc
+[N0VTLA]       libomni.kit.app.plugin.so!_init+0x7881
+[N0VTLA]       libomni.kit.app.plugin.so!carbOnPluginPreStartup+0x211c
+[N0VTLA]       _app.cpython-310-x86_64-linux-gnu.so!std::string __gnu_cxx::__to_xstring<std::string, char>(int (*)(char*, unsigned long, char +0xb258
+[N0VTLA]       _app.cpython-310-x86_64-linux-gnu.so!std::string __gnu_cxx::__to_xstring<std::string, char>(int (*)(char*, unsigned long, char +0xd266
+[N0VTLA]       _wait_for_viewport
+[N0VTLA]       __init__
+[N0VTLA]       _create_app
+[N0VTLA]       __init__
+[N0VTLA]       <module>
+[N0VTLA]       _run_code
+[N0VTLA]       _run_module_code
+[N0VTLA]       run_path
+[N0VTLA]       <module>
+[N0VTLA]       libc.so.6!__libc_init_first@@GLIBC_2.2.5+0x8f
+[N0VTLA]       thread
+[N0VTLA] --- thread (1199368): ThreadPoolExecutor-0_4: top stacks (leaf first, one frame per line)
+[N0VTLA]   [1 samples]
+[N0VTLA]       pthread_cond_signal
+[N0VTLA]       _profiler.cpython-310-x86_64-linux-gnu.so!_init+0x5058
+[N0VTLA]       _profiler.cpython-310-x86_64-linux-gnu.so!std::__detail::_Map_base<std::string, std::pair<std::string const, void*>, std::allocator<+0x123c7
+[N0VTLA]       __register_nodes
+[N0VTLA]       run
+[N0VTLA]       _worker
+[N0VTLA]       run
+[N0VTLA]       _bootstrap_inner
+[N0VTLA]       _bootstrap
+[N0VTLA]       thread_run
+[N0VTLA]       libc.so.6!pthread_condattr_setpshared@GLIBC_2.2.5+0x512
+[N0VTLA]       libc.so.6!__xmknodat@@GLIBC_2.4+0x22f
+[N0VTLA]       thread
+[N0VTLA]   [1 samples]
+[N0VTLA]       libc.so.6!__nptl_death_event@@GLIBC_PRIVATE+0x186
+[N0VTLA]       pthread_cond_timedwait
+[N0VTLA]       os_stat
+[N0VTLA]       stat
+[N0VTLA]       is_dir
+[N0VTLA]       load_module_from_file
+[N0VTLA]       do_import_node_definition
+[N0VTLA]       do_python_imports
+[N0VTLA]       register_python_ogn
+[N0VTLA]       wrapper
+[N0VTLA]       __init__
+[N0VTLA]       __register_nodes
+[N0VTLA]       run
+[N0VTLA]       _worker
+[N0VTLA]       run
+[N0VTLA]       _bootstrap_inner
+[N0VTLA]       _bootstrap
+[N0VTLA]       thread_run
+[N0VTLA]       libc.so.6!pthread_condattr_setpshared@GLIBC_2.2.5+0x512
+[N0VTLA]       libc.so.6!__xmknodat@@GLIBC_2.4+0x22f
+[N0VTLA]       thread
+[N0VTLA] exit code 0 за 372 с (124 = timeout)
+[N0VTLA] --- строки задачи (seed / success / plan):
+[INFO]: Time taken for scene creation : 1.634164 seconds
+[N0VTLA] --- ошибки:
+44:2026-12-08 15:20:42 [1,751ms] [Error] [omni.appwindow.plugin] Failed to acquire IWindowing interface
+45:2026-12-08 15:20:42 [1,752ms] [Error] [omni.appwindow.plugin] IAppWindow::startup failed
+52:2026-12-08 15:20:42 [2,186ms] [Error] [omni.kit.window.drop_support.drop_support] Cannot setup ExternalDragDrop without a default window
+53:2026-12-08 15:20:42 [2,186ms] [Error] [omni.ui.python] AttributeError: 'NoneType' object has no attribute 'get_window_minimize_event_stream'
+77:2026-12-08 15:20:42 [2,241ms] [Error] [omni.kit.window.drop_support.drop_support] Cannot setup ExternalDragDrop without a default window
+80:2026-12-08 15:20:45 [4,476ms] [Error] [carb.scripting-python.plugin] AttributeError: 'NoneType' object has no attribute 'get_keyboard'
+100:2026-12-08 15:20:45 [4,476ms] [Error] [omni.ext.plugin] [ext: omni.physx.ui-106.5.7] Failed to startup python extension.
+104:2026-12-08 15:20:48 [7,665ms] [Error] [omni.kit.window.drop_support.drop_support] Cannot setup ExternalDragDrop without a default window
+113:2026-12-08 15:20:48 [7,669ms] [Error] [omni.kit.window.drop_support.drop_support] Cannot setup ExternalDragDrop without a default window
+114:2026-12-08 15:20:48 [7,715ms] [Error] [omni.kit.menu.utils.app_menu] Hotkeys cannot be setup without a default window
+157:py-spy> Wrote raw flamegraph data to '/home/eliseevds/work/cv/tmp/tactile-vla/runs/smoke_pyspy_insert_hole.txt'. Samples: 1670 Errors: 0
+[N0VTLA] --- последний снимок стеков (главный поток — тот, что 'most recent call first' в начале):
+Timeout (0:02:00)!
+Thread 0x00007fae0c2ed640 (most recent call first):
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/concurrent/futures/thread.py", line 81 in _worker
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 953 in run
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 973 in _bootstrap
+Thread 0x00007fae7affd640 (most recent call first):
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/concurrent/futures/thread.py", line 81 in _worker
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 953 in run
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 973 in _bootstrap
+Thread 0x00007fae7bfff640 (most recent call first):
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/concurrent/futures/thread.py", line 81 in _worker
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 953 in run
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 973 in _bootstrap
+Thread 0x00007faed0bff640 (most recent call first):
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/concurrent/futures/thread.py", line 81 in _worker
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 953 in run
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 973 in _bootstrap
+Thread 0x00007faed3bff640 (most recent call first):
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/concurrent/futures/thread.py", line 81 in _worker
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 953 in run
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 973 in _bootstrap
+Thread 0x00007faeda3ff640 (most recent call first):
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/concurrent/futures/thread.py", line 81 in _worker
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 953 in run
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 973 in _bootstrap
+Thread 0x00007fb319345740 (most recent call first):
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/isaacsim/exts/isaacsim.core.api/isaacsim/core/api/simulation_context/simulation_context.py", line 864 in play
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/isaacsim/exts/isaacsim.core.api/isaacsim/core/api/simulation_context/simulation_context.py", line 601 in reset
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab/isaaclab/sim/simulation_context.py", line 533 in reset
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/TacEx/source/tacex_uipc/tacex_uipc/envs/direct_uipc_rl_env.py", line 133 in __init__
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/./envs/_base_task.py", line 215 in __init__
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/./envs/insert_hole.py", line 10 in __init__
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/scripts/collect_data.py", line 195 in main
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/scripts/collect_data.py", line 213 in <module>
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 86 in _run_code
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 96 in _run_module_code
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 289 in run_path
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/scripts/pystack_run.py", line 91 in <module>
+[N0VTLA] --- новые файлы в data/:

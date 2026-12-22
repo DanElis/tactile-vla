@@ -1,0 +1,47 @@
+INFO:root:Loading model...
+INFO:root:Norm stats not found in /home/eliseevds/work/cv/tmp/tactile-vla/external/N0-VTLA/assets/sim_single_arm_tactile/n0_insert_hole_norm, skipping.
+INFO:root:Loaded norm stats from /home/eliseevds/work/cv/tmp/tactile-vla/external/N0-VTLA/checkpoints/n0_VTLA_insert_hole/assets/n0_insert_hole_norm
+INFO:root:model loaded: config=sim_single_arm_tactile ckpt=checkpoints/n0_VTLA_insert_hole tactile=True views=['tactile_a', 'tactile_b']
+INFO:root:proprio width: 8 (from data.raw_action_dim)
+INFO:root:single-arm config: accepting cameras ['cam_high', 'cam_left_wrist'] (no right wrist)
+INFO:root:N0-VTLA ZMQ server on tcp://*:5557 (horizon=50, tactile=True, views=['tactile_a', 'tactile_b'])
+INFO:root:reset: cleared tactile baseline (2 views)
+INFO:root:captured tactile baseline for views: ['tactile_a', 'tactile_b']
+INFO:root:reset: cleared tactile baseline (2 views)
+INFO:root:captured tactile baseline for views: ['tactile_a', 'tactile_b']
+INFO:root:reset: cleared tactile baseline (2 views)
+INFO:root:captured tactile baseline for views: ['tactile_a', 'tactile_b']
+INFO:root:reset: cleared tactile baseline (2 views)
+INFO:root:captured tactile baseline for views: ['tactile_a', 'tactile_b']
+INFO:root:reset: cleared tactile baseline (2 views)
+INFO:root:captured tactile baseline for views: ['tactile_a', 'tactile_b']
+INFO:root:reset: cleared tactile baseline (2 views)
+INFO:root:captured tactile baseline for views: ['tactile_a', 'tactile_b']
+INFO:root:reset: cleared tactile baseline (2 views)
+INFO:root:captured tactile baseline for views: ['tactile_a', 'tactile_b']
+INFO:root:reset: cleared tactile baseline (2 views)
+INFO:root:captured tactile baseline for views: ['tactile_a', 'tactile_b']
+INFO:root:reset: cleared tactile baseline (2 views)
+INFO:root:captured tactile baseline for views: ['tactile_a', 'tactile_b']
+INFO:root:reset: cleared tactile baseline (2 views)
+INFO:root:captured tactile baseline for views: ['tactile_a', 'tactile_b']
+INFO:root:reset: cleared tactile baseline (2 views)
+INFO:root:captured tactile baseline for views: ['tactile_a', 'tactile_b']
+INFO:root:reset: cleared tactile baseline (2 views)
+INFO:root:captured tactile baseline for views: ['tactile_a', 'tactile_b']
+INFO:root:reset: cleared tactile baseline (2 views)
+INFO:root:captured tactile baseline for views: ['tactile_a', 'tactile_b']
+INFO:root:reset: cleared tactile baseline (2 views)
+INFO:root:captured tactile baseline for views: ['tactile_a', 'tactile_b']
+INFO:root:reset: cleared tactile baseline (2 views)
+INFO:root:captured tactile baseline for views: ['tactile_a', 'tactile_b']
+INFO:root:reset: cleared tactile baseline (2 views)
+INFO:root:captured tactile baseline for views: ['tactile_a', 'tactile_b']
+INFO:root:reset: cleared tactile baseline (2 views)
+INFO:root:captured tactile baseline for views: ['tactile_a', 'tactile_b']
+INFO:root:reset: cleared tactile baseline (2 views)
+INFO:root:captured tactile baseline for views: ['tactile_a', 'tactile_b']
+INFO:root:reset: cleared tactile baseline (2 views)
+INFO:root:captured tactile baseline for views: ['tactile_a', 'tactile_b']
+INFO:root:reset: cleared tactile baseline (2 views)
+INFO:root:captured tactile baseline for views: ['tactile_a', 'tactile_b']

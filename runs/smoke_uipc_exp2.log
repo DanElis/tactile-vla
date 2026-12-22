@@ -1,0 +1,46 @@
+=== N0VTLA_OBJ_DENSITY=prism:1000
+[N0VTLA] overrides: SIM_DEVICE= NO_CCD= CARB= TRACE=/home/eliseevds/work/cv/tmp/tactile-vla/runs/trace
+[N0VTLA] exit code 0 за 127 с (124 = timeout)
+[N0VTLA] uipc cfg: dt=0.00833 gravity=(0.0, 0.0, -9.8) log=Error sanity=True/quiet | contact friction_ratio=0.5 enable_friction=True d_hat=0.0005 eps_velocity=0.1 resistance=10.0 | newton max_iter=1024 velocity_tol=0.05 transrate_tol=0.1 ccd_tol=1.0 adaptive=False | linsys solver=linear_pcg tol_rate=0.001
+[N0VTLA] override spawn prism: +0.03 m -> [0.400, 0.000, 0.035, 1.000, 0.000, 0.000, 0.000]
+[N0VTLA] override density prism: 10 -> 1000.0
+[N0VTLA] tstep    4 move#1 gripper_z=0.1685 obj=[0.400, -0.000, 0.033, 1.000, -0.000, 0.000, 0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   20 move#1 gripper_z=0.1685 obj=[0.400, -0.000, 0.025, 1.000, -0.000, 0.000, 0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   40 move#1 gripper_z=0.1685 obj=[0.400, -0.000, 0.019, 1.000, -0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   80 move#1 gripper_z=0.1164 obj=[0.400, -0.000, 0.010, 1.000, -0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep  128 move#1 gripper_z=0.1175 obj=[0.400, -0.000, 0.002, 1.000, -0.000, 0.000, 0.000] fingers=[0.0058, 0.0058] min_depth=[27.38, 27.54]
+[N0VTLA] tstep  148 move#2 gripper_z=0.1627 obj=[0.400, -0.000, 0.002, 1.000, -0.000, 0.000, 0.000] fingers=[0.0058, 0.0058] min_depth=[34.0, 34.0]
+[N0VTLA] tstep  168 move#2 gripper_z=0.2568 obj=[0.400, -0.000, 0.002, 1.000, -0.000, 0.000, 0.000] fingers=[0.0058, 0.0058] min_depth=[34.0, 34.0]
+[N0VTLA] tstep  188 move#2 gripper_z=0.2710 obj=[0.400, -0.000, 0.002, 1.000, -0.000, 0.000, 0.000] fingers=[0.0058, 0.0058] min_depth=[34.0, 34.0]
+[2026-12-14 17:28:11] Complete collection, success rate: 0/1 (0.00%)
+68:[N0VTLA] uipc cfg: dt=0.00833 gravity=(0.0, 0.0, -9.8) log=Error sanity=True/quiet | contact friction_ratio=0.5 enable_friction=True d_hat=0.0005 eps_velocity=0.1 resistance=10.0 | newton max_iter=1024 velocity_tol=0.05 transrate_tol=0.1 ccd_tol=1.0 adaptive=False | linsys solver=linear_pcg tol_rate=0.001
+=== N0VTLA_UIPC_LINSYS=tol_rate=1e-6
+[N0VTLA] overrides: SIM_DEVICE= NO_CCD= CARB= TRACE=/home/eliseevds/work/cv/tmp/tactile-vla/runs/trace
+[N0VTLA] exit code 0 за 123 с (124 = timeout)
+[N0VTLA] uipc cfg: dt=0.00833 gravity=(0.0, 0.0, -9.8) log=Error sanity=True/quiet | contact friction_ratio=0.5 enable_friction=True d_hat=0.0005 eps_velocity=0.1 resistance=10.0 | newton max_iter=1024 velocity_tol=0.05 transrate_tol=0.1 ccd_tol=1.0 adaptive=False | linsys solver=linear_pcg tol_rate=1e-06
+[N0VTLA] override spawn prism: +0.03 m -> [0.400, 0.000, 0.035, 1.000, 0.000, 0.000, 0.000]
+[N0VTLA] tstep    4 move#1 gripper_z=0.1685 obj=[0.400, 0.000, 0.034, 1.000, -0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   20 move#1 gripper_z=0.1685 obj=[0.400, 0.000, 0.034, 1.000, -0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   40 move#1 gripper_z=0.1685 obj=[0.400, 0.000, 0.034, 1.000, -0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   80 move#1 gripper_z=0.1320 obj=[0.400, 0.000, 0.034, 1.000, -0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep  128 move#1 gripper_z=0.1328 obj=[0.400, 0.000, 0.034, 1.000, -0.000, 0.000, -0.000] fingers=[0.0058, 0.0058] min_depth=[27.38, 27.54]
+[N0VTLA] tstep  148 move#2 gripper_z=0.1825 obj=[0.400, 0.000, 0.034, 1.000, -0.000, 0.000, -0.000] fingers=[0.0058, 0.0058] min_depth=[34.0, 34.0]
+[N0VTLA] tstep  168 move#2 gripper_z=0.2748 obj=[0.400, 0.000, 0.034, 1.000, -0.000, 0.000, -0.000] fingers=[0.0058, 0.0058] min_depth=[34.0, 34.0]
+[2026-12-14 17:30:13] Complete collection, success rate: 0/1 (0.00%)
+68:[N0VTLA] uipc cfg: dt=0.00833 gravity=(0.0, 0.0, -9.8) log=Error sanity=True/quiet | contact friction_ratio=0.5 enable_friction=True d_hat=0.0005 eps_velocity=0.1 resistance=10.0 | newton max_iter=1024 velocity_tol=0.05 transrate_tol=0.1 ccd_tol=1.0 adaptive=False | linsys solver=linear_pcg tol_rate=1e-06
+=== N0VTLA_OBJ_DENSITY=prism:1000 N0VTLA_UIPC_LINSYS=tol_rate=1e-6
+[N0VTLA] overrides: SIM_DEVICE= NO_CCD= CARB= TRACE=/home/eliseevds/work/cv/tmp/tactile-vla/runs/trace
+[N0VTLA] exit code 0 за 121 с (124 = timeout)
+[N0VTLA] uipc cfg: dt=0.00833 gravity=(0.0, 0.0, -9.8) log=Error sanity=True/quiet | contact friction_ratio=0.5 enable_friction=True d_hat=0.0005 eps_velocity=0.1 resistance=10.0 | newton max_iter=1024 velocity_tol=0.05 transrate_tol=0.1 ccd_tol=1.0 adaptive=False | linsys solver=linear_pcg tol_rate=1e-06
+[N0VTLA] override spawn prism: +0.03 m -> [0.400, 0.000, 0.035, 1.000, 0.000, 0.000, 0.000]
+[N0VTLA] override density prism: 10 -> 1000.0
+[N0VTLA] tstep    4 move#1 gripper_z=0.1685 obj=[0.400, 0.000, 0.032, 1.000, 0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   20 move#1 gripper_z=0.1685 obj=[0.400, 0.000, 0.024, 1.000, -0.000, 0.000, 0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   40 move#1 gripper_z=0.1685 obj=[0.400, 0.000, 0.018, 1.000, -0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   80 move#1 gripper_z=0.1159 obj=[0.400, 0.000, 0.010, 1.000, -0.000, 0.000, 0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep  128 move#1 gripper_z=0.1167 obj=[0.400, 0.000, 0.002, 1.000, 0.000, 0.000, -0.000] fingers=[0.0058, 0.0058] min_depth=[27.37, 27.54]
+[N0VTLA] tstep  148 move#2 gripper_z=0.1563 obj=[0.400, 0.000, 0.002, 1.000, -0.000, 0.000, -0.000] fingers=[0.0058, 0.0058] min_depth=[34.0, 34.0]
+[N0VTLA] tstep  168 move#2 gripper_z=0.2487 obj=[0.400, 0.000, 0.002, 1.000, -0.000, 0.000, -0.000] fingers=[0.0058, 0.0058] min_depth=[34.0, 34.0]
+[N0VTLA] tstep  188 move#2 gripper_z=0.2704 obj=[0.400, 0.000, 0.002, 1.000, -0.000, 0.000, -0.000] fingers=[0.0058, 0.0058] min_depth=[34.0, 34.0]
+[2026-12-14 17:32:15] Complete collection, success rate: 0/1 (0.00%)
+68:[N0VTLA] uipc cfg: dt=0.00833 gravity=(0.0, 0.0, -9.8) log=Error sanity=True/quiet | contact friction_ratio=0.5 enable_friction=True d_hat=0.0005 eps_velocity=0.1 resistance=10.0 | newton max_iter=1024 velocity_tol=0.05 transrate_tol=0.1 ccd_tol=1.0 adaptive=False | linsys solver=linear_pcg tol_rate=1e-06

@@ -1,0 +1,2 @@
+[N0VTLA] токенизатора PaliGemma нет в external/N0-VTLA/models — сервер скачает его из gs://big_vision (нужна сеть)
+[N0VTLA] сервер: ckpt=n0_VTLA_insert_hole asset=n0_insert_hole_norm prompt='insert hole' port=5557 gpu=0, лог runs/server.log

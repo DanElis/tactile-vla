@@ -1,0 +1,31 @@
+[2026-12-22 13:13:05] Task Name: insert_hole
+[2026-12-22 13:13:05] Task Config: /home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/task_config/demo.yml
+[2026-12-22 13:13:05] Eval Config: {
+    "policy_name": "N0VTLA",
+    "seed": 0,
+    "instruction_type": "seen",
+    "instuction_file": null,
+    "server_addr": "tcp://127.0.0.1:5557",
+    "request_timeout_ms": 60000,
+    "tactile_type": "rgb_marker",
+    "action_dim": 8,
+    "prompt": null,
+    "exec_steps": null,
+    "debug": true,
+    "dump_first_obs_dir": "eval_result/N0VTLA/first_obs",
+    "task_name": "insert_hole",
+    "task_config": "demo"
+}
+--------------------
+
+[2026-12-22 13:13:05] Task init finish in 26.44 seconds.
+[2026-12-22 13:13:05] Policy init finish in 0.00 seconds.
+[2026-12-22 13:14:41] [1  ] Seed 1000000 failed after 94.95 s.
+steps: 662  , actions: 270  .
+Instruction: Empty
+Total 0/1(0.00%) success.
+[2026-12-22 13:16:24] [2  ] Seed 1000001 failed after 102.73 s.
+steps: 726  , actions: 300  .
+Instruction: Empty
+Total 0/2(0.00%) success.
+[2026-12-22 13:16:24] Final Result: 0/2(0.00%) success.

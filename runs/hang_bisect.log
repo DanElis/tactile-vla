@@ -1,0 +1,61 @@
+[N0VTLA] env: venv=/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/nvidia_icd.json syslibs=yes CUDA_HOME=/home/eliseevds/work/cv/tmp/tactile-vla/external/cuda-12.4 vcpkg=yes
+[N0VTLA] ===== cpu_none: --device cpu --camera none  (timeout 5 мин, лог runs/bisect_cpu_none.log)
+[BISECT] t=   0.0s variant: device=cpu ccd=False camera=none
+[BISECT] t=   5.1s app started
+[BISECT] t=   5.1s SimulationContext: device=cpu render_mode=-1
+[BISECT] t=   6.7s scene built, calling sim.reset() (this is where UniVTAC hangs)
+[BISECT] t=   6.7s sim.reset() done in 0.0s
+[BISECT] t=   6.7s 30 steps done
+[BISECT] t=   6.7s VERDICT OK
+[N0VTLA] ===== cuda_none: --device cuda:0 --camera none  (timeout 5 мин, лог runs/bisect_cuda_none.log)
+[BISECT] t=   0.0s variant: device=cuda:0 ccd=False camera=none
+[BISECT] t=   5.1s app started
+[BISECT] t=   5.1s SimulationContext: device=cuda:0 render_mode=-1
+[BISECT] t=   6.6s scene built, calling sim.reset() (this is where UniVTAC hangs)
+[BISECT] t=   6.9s sim.reset() done in 0.3s
+[BISECT] t=   7.0s 30 steps done
+[BISECT] t=   7.0s VERDICT OK
+[N0VTLA] ===== cuda_ccd_none: --device cuda:0 --ccd --camera none  (timeout 5 мин, лог runs/bisect_cuda_ccd_none.log)
+[BISECT] t=   0.0s variant: device=cuda:0 ccd=True camera=none
+[BISECT] t=   5.1s app started
+[BISECT] t=   5.1s SimulationContext: device=cuda:0 render_mode=-1
+[BISECT] t=   6.8s scene built, calling sim.reset() (this is where UniVTAC hangs)
+[BISECT] t=   7.1s sim.reset() done in 0.3s
+[BISECT] t=   7.1s 30 steps done
+[BISECT] t=   7.1s VERDICT OK
+[N0VTLA] ===== cpu_rgb: --device cpu --camera rgb  (timeout 5 мин, лог runs/bisect_cpu_rgb.log)
+[BISECT] t=   0.0s variant: device=cpu ccd=False camera=rgb
+[BISECT] t=  35.4s app started
+[BISECT] t=  35.4s SimulationContext: device=cpu render_mode=1
+[BISECT] t=  37.5s scene built, calling sim.reset() (this is where UniVTAC hangs)
+[BISECT] t=  41.6s sim.reset() done in 4.0s
+[BISECT] t=  41.8s 30 steps done
+[BISECT] t=  41.8s   rgb: shape=(1, 240, 320, 3) dtype=torch.uint8 mean=242.121
+[BISECT] t=  41.8s VERDICT OK
+[N0VTLA] ===== cpu_rgbd: --device cpu --camera rgbd  (timeout 5 мин, лог runs/bisect_cpu_rgbd.log)
+[BISECT] t=   0.0s variant: device=cpu ccd=False camera=rgbd
+[BISECT] t=  35.4s app started
+[BISECT] t=  35.4s SimulationContext: device=cpu render_mode=1
+[BISECT] t=  37.0s scene built, calling sim.reset() (this is where UniVTAC hangs)
+[BISECT] t=  38.9s sim.reset() done in 1.9s
+[BISECT] t=  39.2s 30 steps done
+[BISECT] t=  39.2s   rgb: shape=(1, 240, 320, 3) dtype=torch.uint8 mean=242.121
+[BISECT] t=  39.2s   distance_to_image_plane: shape=(1, 240, 320, 1) dtype=torch.float32 mean=inf
+[BISECT] t=  39.2s VERDICT OK
+[N0VTLA] ===== cuda_ccd_rgbd: --device cuda:0 --ccd --camera rgbd  (timeout 5 мин, лог runs/bisect_cuda_ccd_rgbd.log)
+[BISECT] t=   0.0s variant: device=cuda:0 ccd=True camera=rgbd
+[BISECT] t=  36.0s app started
+[BISECT] t=  36.0s SimulationContext: device=cuda:0 render_mode=1
+[BISECT] t=  37.7s scene built, calling sim.reset() (this is where UniVTAC hangs)
+[BISECT] t=  40.0s sim.reset() done in 2.3s
+[BISECT] t=  40.3s 30 steps done
+[BISECT] t=  40.3s   rgb: shape=(1, 240, 320, 3) dtype=torch.uint8 mean=242.121
+[BISECT] t=  40.3s   distance_to_image_plane: shape=(1, 240, 320, 1) dtype=torch.float32 mean=inf
+[BISECT] t=  40.3s VERDICT OK
+[N0VTLA] ===== итог:
+[N0VTLA]   cpu_none       OK (300s)
+[N0VTLA]   cuda_none      OK (300s)
+[N0VTLA]   cuda_ccd_none  OK (301s)
+[N0VTLA]   cpu_rgb        OK (301s)
+[N0VTLA]   cpu_rgbd       OK (302s)
+[N0VTLA]   cuda_ccd_rgbd  OK (302s)

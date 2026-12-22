@@ -1,0 +1,6 @@
+[N0VTLA] pystack: pid=3619854 every=300s argv=['scripts/eval_policy.py', 'insert_hole', 'demo', 'N0VTLA/deploy', '--total_num', '1', '--start_seed', '1000000', '--max_seed', '1000001']
+[N0VTLA] overrides armed: device=- no_ccd=False scene_query=True carb=[] trace=-
+[N0VTLA] patched isaaclab.sim.simulation_context.SimulationContext (at audit event import)
+[N0VTLA] patched isaaclab.app.app_launcher.AppLauncher (at audit event open)
+[N0VTLA] patched tacex_uipc.sim.uipc_attachments.UipcIsaacAttachments (at audit event import)
+[N0VTLA] patched tacex_uipc.sim.uipc_sim.UipcSim (at audit event import)

@@ -1,0 +1,38 @@
+=== N0VTLA_UIPC_LOG=Warn
+[N0VTLA] overrides: SIM_DEVICE= NO_CCD= CARB= TRACE=/home/eliseevds/work/cv/tmp/tactile-vla/runs/trace
+[N0VTLA] exit code 0 за 129 с (124 = timeout)
+[N0VTLA] uipc cfg: dt=0.00833 gravity=(0.0, 0.0, -9.8) log=Warn sanity=True/quiet | contact friction_ratio=0.5 enable_friction=True d_hat=0.0005 eps_velocity=0.1 resistance=10.0 | newton max_iter=1024 velocity_tol=0.05 transrate_tol=0.1 ccd_tol=1.0 adaptive=False
+[N0VTLA] override spawn prism: +0.03 m -> [0.400, 0.000, 0.035, 1.000, 0.000, 0.000, 0.000]
+[N0VTLA] uipc setup_sim: world.is_valid=True frame=0 objects=['slot', 'prism_base', 'prism', 'gelpad_left', 'gelpad_right']
+[N0VTLA] tstep    4 move#1 gripper_z=0.1685 obj=[0.400, -0.000, 0.034, 1.000, -0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   20 move#1 gripper_z=0.1685 obj=[0.400, -0.000, 0.034, 1.000, -0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   40 move#1 gripper_z=0.1685 obj=[0.400, -0.000, 0.034, 1.000, -0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   80 move#1 gripper_z=0.1325 obj=[0.400, -0.000, 0.034, 1.000, -0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep  128 move#1 gripper_z=0.1327 obj=[0.400, -0.000, 0.034, 1.000, -0.000, 0.000, -0.000] fingers=[0.0058, 0.0058] min_depth=[27.38, 27.55]
+[2026-12-14 17:05:28] Complete collection, success rate: 0/1 (0.00%)
+=== N0VTLA_UIPC_GRAVITY=-200
+[N0VTLA] overrides: SIM_DEVICE= NO_CCD= CARB= TRACE=/home/eliseevds/work/cv/tmp/tactile-vla/runs/trace
+[N0VTLA] exit code 0 за 132 с (124 = timeout)
+[N0VTLA] uipc cfg: dt=0.00833 gravity=(0.0, 0.0, -200.0) log=Error sanity=True/quiet | contact friction_ratio=0.5 enable_friction=True d_hat=0.0005 eps_velocity=0.1 resistance=10.0 | newton max_iter=1024 velocity_tol=0.05 transrate_tol=0.1 ccd_tol=1.0 adaptive=False
+[N0VTLA] override spawn prism: +0.03 m -> [0.400, 0.000, 0.035, 1.000, 0.000, 0.000, 0.000]
+[N0VTLA] uipc setup_sim: world.is_valid=True frame=0 objects=['slot', 'prism_base', 'prism', 'gelpad_left', 'gelpad_right']
+[N0VTLA] tstep    4 move#1 gripper_z=0.1685 obj=[0.400, 0.000, 0.033, 1.000, -0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   20 move#1 gripper_z=0.1685 obj=[0.400, 0.000, 0.031, 1.000, -0.000, 0.000, 0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   40 move#1 gripper_z=0.1685 obj=[0.400, 0.000, 0.029, 1.000, -0.000, 0.000, 0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   80 move#1 gripper_z=0.1273 obj=[0.400, 0.000, 0.026, 1.000, -0.000, 0.000, 0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep  128 move#1 gripper_z=0.1281 obj=[0.400, -0.000, 0.023, 1.000, -0.000, 0.000, -0.000] fingers=[0.0058, 0.0058] min_depth=[27.38, 27.55]
+[2026-12-14 17:07:39] Complete collection, success rate: 0/1 (0.00%)
+68:[N0VTLA] uipc cfg: dt=0.00833 gravity=(0.0, 0.0, -200.0) log=Error sanity=True/quiet | contact friction_ratio=0.5 enable_friction=True d_hat=0.0005 eps_velocity=0.1 resistance=10.0 | newton max_iter=1024 velocity_tol=0.05 transrate_tol=0.1 ccd_tol=1.0 adaptive=False
+=== N0VTLA_UIPC_NEWTON=velocity_tol=0.001,transrate_tol=0.001
+[N0VTLA] overrides: SIM_DEVICE= NO_CCD= CARB= TRACE=/home/eliseevds/work/cv/tmp/tactile-vla/runs/trace
+[N0VTLA] exit code 0 за 131 с (124 = timeout)
+[N0VTLA] uipc cfg: dt=0.00833 gravity=(0.0, 0.0, -9.8) log=Error sanity=True/quiet | contact friction_ratio=0.5 enable_friction=True d_hat=0.0005 eps_velocity=0.1 resistance=10.0 | newton max_iter=1024 velocity_tol=0.001 transrate_tol=0.001 ccd_tol=1.0 adaptive=False
+[N0VTLA] override spawn prism: +0.03 m -> [0.400, 0.000, 0.035, 1.000, 0.000, 0.000, 0.000]
+[N0VTLA] uipc setup_sim: world.is_valid=True frame=0 objects=['slot', 'prism_base', 'prism', 'gelpad_left', 'gelpad_right']
+[N0VTLA] tstep    4 move#1 gripper_z=0.1685 obj=[0.400, 0.000, 0.034, 1.000, -0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   20 move#1 gripper_z=0.1685 obj=[0.400, 0.000, 0.034, 1.000, -0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   40 move#1 gripper_z=0.1685 obj=[0.400, 0.000, 0.034, 1.000, -0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   80 move#1 gripper_z=0.1321 obj=[0.400, 0.000, 0.034, 1.000, -0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep  128 move#1 gripper_z=0.1327 obj=[0.400, 0.000, 0.034, 1.000, -0.000, 0.000, -0.000] fingers=[0.0058, 0.0058] min_depth=[27.38, 27.54]
+[2026-12-14 17:09:51] Complete collection, success rate: 0/1 (0.00%)
+68:[N0VTLA] uipc cfg: dt=0.00833 gravity=(0.0, 0.0, -9.8) log=Error sanity=True/quiet | contact friction_ratio=0.5 enable_friction=True d_hat=0.0005 eps_velocity=0.1 resistance=10.0 | newton max_iter=1024 velocity_tol=0.001 transrate_tol=0.001 ccd_tol=1.0 adaptive=False

@@ -1,0 +1,32 @@
+==> uv 0.12.13 (x86_64-unknown-linux-gnu)
+==> python: Python 3.10.21 (/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/bin/python)
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+Using Python 3.10.21 environment at: external/venvs/univtac
+Resolved 5 packages in 407ms
+Prepared 2 packages in 180ms
+Installed 4 packages in 5ms
+ + certifi==2026.11.20
+ + charset-normalizer==3.5.3
+ + idna==3.20
+ + requests==2.34.2
+==> Докачиваю libGLU в /home/eliseevds/work/cv/tmp/tactile-vla/external/syslibs (без sudo)
+Get:1 https://rgm-s-nx01.hq.root.ad/repository/ubuntu-jammy jammy/main amd64 libglu1-mesa amd64 9.0.2-1 [145 kB]
+Fetched 145 kB in 0s (323 kB/s)
+[N0VTLA] env: venv=/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/nvidia_icd.json syslibs=yes
+==> torch 2.5.1+cu124 cuda True NVIDIA A100-SXM4-80GB
+==> Тест рендера камеры (полный лог: runs/rtx_check.log)
+==> exit code 0
+==> Сводка:
+[RTXCHECK] experiences in /home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/isaacsim/apps: ['isaacsim.exp.base.kit', 'isaacsim.exp.base.python.kit', 'isaacsim.exp.base.xr.openxr.kit', 'isaacsim.exp.base.xr.vr.kit', 'isaacsim.exp.base.zero_delay.kit', 'isaacsim.exp.full.fabric.kit', 'isaacsim.exp.full.kit', 'isaacsim.exp.full.old_streaming.kit', 'isaacsim.e
+[RTXCHECK] VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/nvidia_icd.json
+[RTXCHECK] experience: <default>
+| 0   | NVIDIA A100-SXM4-80GB            | Yes: 0 |     | 81920   MB | 10de      | 0          |
+[RTXCHECK] SimulationApp started in 100s
+[RTXCHECK] renderer: None  rtx mode: RaytracedLighting
+2026-11-28 13:51:42 [1,347,519ms] [Error] [gpu.foundation.plugin] Failed to read texture file https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/4.5/Isaac/Environments/Grid/Materials/Textures/WireframeBlur_basecolor.png or file is empty
+2026-11-28 14:12:17 [2,582,853ms] [Error] [gpu.foundation.plugin] Failed to read texture file https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/4.5/Isaac/Environments/Grid/Materials/Textures/Wireframe_blue.png or file is empty
+2026-11-28 14:33:03 [3,829,181ms] [Error] [gpu.foundation.plugin] Failed to read texture file https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/4.5/Isaac/Environments/Grid/Materials/Textures/WireframeBlur_blue.png or file is empty
+[RTXCHECK] got non-empty frame at step 3
+[RTXCHECK] frame shape=(240, 320, 3) min=0 max=255 std=108.7 mean_rgb=[43.6, 195.8, 195.8]
+[RTXCHECK] saved runs/rtx_check/rgb.png
+[RTXCHECK] VERDICT: OK  (OK = cameras render, UniVTAC can run on this GPU)

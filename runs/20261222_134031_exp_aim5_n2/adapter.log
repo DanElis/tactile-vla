@@ -1,0 +1,83 @@
+[N0VTLA] attach: compute_attachment_data is staticmethod
+[N0VTLA] connected to tcp://127.0.0.1:5557, tactile=rgb_marker, action_dim=8, exec_steps=None, speed=1.0, cam_noise=0.0, timeout=60000ms
+[N0VTLA] override SimulationCfg: device=cuda:0 enable_ccd=True scene_query=True
+[N0VTLA] uipc cfg: dt=0.00833 gravity=(0.0, 0.0, -9.8) log=Error sanity=True/quiet | contact friction_ratio=0.5 enable_friction=True d_hat=0.0002 eps_velocity=0.1 resistance=10.0 | newton max_iter=1024 velocity_tol=0.05 transrate_tol=0.1 ccd_tol=1.0 adaptive=False | linsys solver=linear_pcg tol_rate=0.001
+[N0VTLA] attach compute_attachment_data ?: args=['/World/envs/env_.*/Robot/.*gelsight_mini_case_left', ndarray(169, 3), ndarray(424, 4), 0.0005] kw={} -> tuple[5] items=[ndarray(83, 3), list[83], list[1], ndarray(83, 3), ndarray(3,)]
+[N0VTLA] attach init #1: cfg={'attachment_points_radius': 0.0005, 'constraint_strength_ratio': 10000.0, 'body_name': 'gelsight_mini_case_left', 'isaac_rigid_prim_path': None, 'compute_attachment_data': True}
+[N0VTLA] attach compute_attachment_data ?: args=['/World/envs/env_.*/Robot/.*gelsight_mini_case_right', ndarray(169, 3), ndarray(424, 4), 0.0005] kw={} -> tuple[5] items=[ndarray(83, 3), list[83], list[1], ndarray(83, 3), ndarray(3,)]
+[N0VTLA] attach init #2: cfg={'attachment_points_radius': 0.0005, 'constraint_strength_ratio': 10000.0, 'body_name': 'gelsight_mini_case_right', 'isaac_rigid_prim_path': None, 'compute_attachment_data': True}
+[N0VTLA] attach _create_animation gelsight_mini_case_left -> None
+[N0VTLA] attach after _initialize_impl gelsight_mini_case_left: init=False n_points=83 rigid_body_id=[13] offsets=ndarray(83, 3) init_pos=ndarray(0,)
+[N0VTLA] attach after _initialize_impl gelsight_mini_case_left uipc_object attrs: cfg=UipcObjectCfg, _is_initialized=True, _initialize_handle=ISubscription, _invalidate_initialize_handle=ISubscription, _prim_deletion_callback_id=37, _debug_vis_handle=None, _uipc_sim=UipcSim, _prim_view=XFormPrim, stage=Stage, uipc_scene_objects=list[1], geo_slot_list=list[1], uipc_meshes=list[1], init_world_transform=Tensor(4, 4), constitution=StableNeoHookean, _system_name='uipc::backend::cuda::FiniteElementMethod', fabric_prim=Prim, _vertex_count=169, local_system_id=1, global_system_id=0, _data=UipcObjectDeformableData, _backend='torch', _device='cuda:0', obj_id=4, init_vertex_pos=Tensor(169, 3), _ALL_INDICES=Tensor(1,)
+[N0VTLA] attach after _initialize_impl gelsight_mini_case_left uipc_object.init_vertex_pos n=169 min=[0.0837, -0.0126, 0.795] max=[0.1005, 0.0042, 0.8202]
+[N0VTLA] attach after _initialize_impl gelsight_mini_case_left body ['gelsight_mini_case_left'] pos_w=[[0.1214, -0.0428, 0.8181]] quat_w=[[0.3398, -0.6446, 0.3295, 0.6004]]
+[N0VTLA] attach _create_animation gelsight_mini_case_right -> None
+[N0VTLA] attach after _initialize_impl gelsight_mini_case_right: init=False n_points=83 rigid_body_id=[14] offsets=ndarray(83, 3) init_pos=ndarray(0,)
+[N0VTLA] attach after _initialize_impl gelsight_mini_case_right uipc_object attrs: cfg=UipcObjectCfg, _is_initialized=True, _initialize_handle=ISubscription, _invalidate_initialize_handle=ISubscription, _prim_deletion_callback_id=43, _debug_vis_handle=None, _uipc_sim=UipcSim, _prim_view=XFormPrim, stage=Stage, uipc_scene_objects=list[1], geo_slot_list=list[1], uipc_meshes=list[1], init_world_transform=Tensor(4, 4), constitution=StableNeoHookean, _system_name='uipc::backend::cuda::FiniteElementMethod', fabric_prim=Prim, _vertex_count=169, local_system_id=2, global_system_id=0, _data=UipcObjectDeformableData, _backend='torch', _device='cuda:0', obj_id=5, init_vertex_pos=Tensor(169, 3), _ALL_INDICES=Tensor(1,)
+[N0VTLA] attach after _initialize_impl gelsight_mini_case_right uipc_object.init_vertex_pos n=169 min=[0.075, -0.0041, 0.7954] max=[0.0918, 0.0127, 0.8207]
+[N0VTLA] attach after _initialize_impl gelsight_mini_case_right body ['gelsight_mini_case_right'] pos_w=[[0.0865, 0.01, 0.8151]] quat_w=[[0.3295, 0.6004, -0.3398, 0.6446]]
+[N0VTLA] uipc setup_sim: world.is_valid=True frame=0 objects=['slot', 'prism_base', 'prism', 'gelpad_left', 'gelpad_right']
+[N0VTLA] attach aim gelsight_mini_case_left call 1: pad lag 741.87 mm n=83 min=[0.4757, -0.0278, 0.1681] max=[0.4974, -0.0269, 0.1941]
+[N0VTLA] attach snap gelsight_mini_case_left #1 (aim call 1): pad was 0.7419 m off, fit residual 0.000 mm, pad now n=169 min=[0.4756, -0.0278, 0.1681] max=[0.4974, -0.023, 0.1941]
+[N0VTLA] attach aim gelsight_mini_case_right call 1: pad lag 745.98 mm n=83 min=[0.4732, 0.0273, 0.1684] max=[0.4949, 0.0282, 0.1945]
+[N0VTLA] attach snap gelsight_mini_case_right #1 (aim call 1): pad was 0.7460 m off, fit residual 0.000 mm, pad now n=169 min=[0.4732, 0.0234, 0.1684] max=[0.495, 0.0282, 0.1945]
+[N0VTLA] attach aim gelsight_mini_case_left call 2: pad lag 0.00 mm n=83 min=[0.4757, -0.0278, 0.1681] max=[0.4974, -0.0269, 0.1941]
+[N0VTLA] attach aim gelsight_mini_case_right call 2: pad lag 0.00 mm n=83 min=[0.4732, 0.0273, 0.1684] max=[0.4949, 0.0282, 0.1945]
+[N0VTLA] attach aim gelsight_mini_case_left call 10: pad lag 0.00 mm n=83 min=[0.4757, -0.0278, 0.1681] max=[0.4974, -0.0269, 0.1941]
+[N0VTLA] attach aim gelsight_mini_case_right call 10: pad lag 0.00 mm n=83 min=[0.4732, 0.0273, 0.1684] max=[0.4949, 0.0282, 0.1945]
+[N0VTLA] attach aim gelsight_mini_case_left call 100: pad lag 0.55 mm n=83 min=[0.3893, -0.0219, 0.0983] max=[0.4101, -0.0219, 0.1236]
+[N0VTLA] attach aim gelsight_mini_case_right call 100: pad lag 0.54 mm n=83 min=[0.3892, 0.0214, 0.0988] max=[0.41, 0.0214, 0.124]
+[N0VTLA] attach aim gelsight_mini_case_left call 200: pad lag 5.02 mm n=83 min=[0.3884, -0.0135, 0.1965] max=[0.4094, -0.0135, 0.2219]
+[N0VTLA] attach aim gelsight_mini_case_right call 200: pad lag 5.05 mm n=83 min=[0.3883, 0.0131, 0.1969] max=[0.4092, 0.0131, 0.2223]
+[N0VTLA] attach aim gelsight_mini_case_left call 300: pad lag 0.28 mm n=83 min=[0.5729, -0.0125, 0.2065] max=[0.5943, -0.0114, 0.2323]
+[N0VTLA] attach aim gelsight_mini_case_right call 300: pad lag 0.31 mm n=83 min=[0.5716, 0.0141, 0.207] max=[0.5929, 0.0151, 0.2328]
+[N0VTLA] aim shift seed=1000000: asked [-4.8, -1.3] mm, tube-hole xy offset now [-4.8, -1.2] mm
+[N0VTLA] step_lim 300 -> 300 (speed=1.0)
+[N0VTLA] observation structure (first call):
+[N0VTLA]   observation.head.rgb: Tensor(270, 480, 3) torch.uint8 cuda:0 [0..254]
+[N0VTLA]   observation.wrist.rgb: Tensor(270, 480, 3) torch.uint8 cuda:0 [0..254]
+[N0VTLA]   embodiment.ee: Tensor(7,) torch.float32 cuda:0 [-0.00884..1]
+[N0VTLA]   embodiment.joint: Tensor(9,) torch.float32 cuda:0 [-2.04..2.25]
+[N0VTLA]   tactile.left_tactile.rgb: Tensor(240, 320, 3) torch.float32 cuda:0 [1..210]
+[N0VTLA]   tactile.left_tactile.rgb_marker: Tensor(240, 320, 3) torch.uint8 cuda:0 [0..210]
+[N0VTLA]   tactile.left_tactile.marker: Tensor(2, 64, 2) torch.float32 cuda:0 [32.2..283]
+[N0VTLA]   tactile.left_tactile.depth: Tensor(240, 320) torch.float32 cuda:0 [27.6..34]
+[N0VTLA]   tactile.left_tactile.pose: Tensor(7,) torch.float32 cpu [-0.51..0.586]
+[N0VTLA]   tactile.right_tactile.rgb: Tensor(240, 320, 3) torch.float32 cuda:0 [3..206]
+[N0VTLA]   tactile.right_tactile.rgb_marker: Tensor(240, 320, 3) torch.uint8 cuda:0 [0..206]
+[N0VTLA]   tactile.right_tactile.marker: Tensor(2, 64, 2) torch.float32 cuda:0 [32.1..290]
+[N0VTLA]   tactile.right_tactile.depth: Tensor(240, 320) torch.float32 cuda:0 [27.3..34]
+[N0VTLA]   tactile.right_tactile.pose: Tensor(7,) torch.float32 cpu [-0.48..0.581]
+[N0VTLA]   actor.slot: Tensor(7,) torch.float32 cpu [-1..0.588]
+[N0VTLA]   actor.prism_base: Tensor(7,) torch.float32 cpu [-1.59e-05..1]
+[N0VTLA]   actor.prism: Tensor(7,) torch.float32 cpu [-0.00875..1]
+[N0VTLA]   step: int 388
+[N0VTLA]   atom.id: int 0
+[N0VTLA]   atom.tag: str 
+[N0VTLA] dumped first observation images to eval_result/N0VTLA/first_obs
+[N0VTLA] ep=0 step=0 chunk (50, 32) -> exec 50; infer=654ms roundtrip=655ms; state=[-0.007, 0.228, 0.01, -2.038, -0.004, 2.249, 0.73, 0.006]; a[0]=[-0.00800000037997961, 0.2290000021457672, 0.009999999776482582, -2.0390000343322754, -0.003000000026077032, 2.246999979019165, 0.7300000190734863, 0.006000000052154064]; a[-1]=[-0.00800000037997961, 0.26100000739097595, 0.012000000104308128, -2.0460000038146973, -0.003000000026077032, 2.2860000133514404, 0.7319999933242798, 0.006000000052154064]
+[N0VTLA] attach aim gelsight_mini_case_left call 400: pad lag 0.56 mm n=83 min=[0.5727, -0.0122, 0.195] max=[0.5939, -0.0109, 0.2207]
+[N0VTLA] attach aim gelsight_mini_case_right call 400: pad lag 0.48 mm n=83 min=[0.571, 0.0145, 0.1955] max=[0.5923, 0.0157, 0.2212]
+[N0VTLA] ep=0 step=50 chunk (50, 32) -> exec 50; infer=297ms roundtrip=298ms; state=[-0.008, 0.261, 0.012, -2.046, -0.003, 2.286, 0.732, 0.006]; a[0]=[-0.008999999612569809, 0.26100000739097595, 0.012000000104308128, -2.046999931335449, -0.0020000000949949026, 2.2860000133514404, 0.7329999804496765, 0.006000000052154064]; a[-1]=[-0.008999999612569809, 0.3160000145435333, 0.012000000104308128, -1.9889999628067017, -0.0, 2.2829999923706055, 0.7310000061988831, 0.006000000052154064]
+[N0VTLA] ep=0 step=100 chunk (50, 32) -> exec 50; infer=293ms roundtrip=294ms; state=[-0.009, 0.316, 0.012, -1.989, -0.0, 2.283, 0.731, 0.006]; a[0]=[-0.009999999776482582, 0.3190000057220459, 0.013000000268220901, -1.9859999418258667, -0.0010000000474974513, 2.2820000648498535, 0.7289999723434448, 0.006000000052154064]; a[-1]=[-0.007000000216066837, 0.39899998903274536, 0.009999999776482582, -1.9179999828338623, -0.0010000000474974513, 2.2939999103546143, 0.7329999804496765, 0.006000000052154064]
+[N0VTLA] attach aim gelsight_mini_case_left call 500: pad lag 1.48 mm n=83 min=[0.604, -0.0122, 0.1668] max=[0.6253, -0.0109, 0.1925]
+[N0VTLA] attach aim gelsight_mini_case_right call 500: pad lag 1.49 mm n=83 min=[0.6024, 0.0141, 0.1673] max=[0.6237, 0.0154, 0.1931]
+[N0VTLA] ep=0 step=150 chunk (50, 32) -> exec 50; infer=297ms roundtrip=298ms; state=[-0.007, 0.399, 0.01, -1.918, -0.001, 2.294, 0.733, 0.006]; a[0]=[-0.00800000037997961, 0.39800000190734863, 0.010999999940395355, -1.9199999570846558, -0.0, 2.2939999103546143, 0.7319999933242798, 0.006000000052154064]; a[-1]=[-0.010999999940395355, 0.40400001406669617, 0.013000000268220901, -1.975000023841858, -0.003000000026077032, 2.3510000705718994, 0.7329999804496765, 0.004999999888241291]
+[N0VTLA] attach aim gelsight_mini_case_left call 600: pad lag 1.86 mm n=83 min=[0.4704, -0.0277, 0.1633] max=[0.492, -0.0268, 0.1893]
+[N0VTLA] attach aim gelsight_mini_case_right call 600: pad lag 1.87 mm n=83 min=[0.4679, 0.0274, 0.1636] max=[0.4896, 0.0283, 0.1896]
+[N0VTLA] attach aim gelsight_mini_case_left call 700: pad lag 0.05 mm n=83 min=[0.3895, -0.0144, 0.0993] max=[0.4102, -0.0144, 0.1245]
+[N0VTLA] attach aim gelsight_mini_case_right call 700: pad lag 0.05 mm n=83 min=[0.3894, 0.0142, 0.0997] max=[0.4102, 0.0142, 0.1249]
+[N0VTLA] attach aim gelsight_mini_case_left call 800: pad lag 0.33 mm n=83 min=[0.3916, -0.0133, 0.2528] max=[0.4126, -0.0133, 0.2782]
+[N0VTLA] attach aim gelsight_mini_case_right call 800: pad lag 0.35 mm n=83 min=[0.3915, 0.0132, 0.2532] max=[0.4125, 0.0133, 0.2786]
+[N0VTLA] attach aim gelsight_mini_case_left call 900: pad lag 0.27 mm n=83 min=[0.6124, -0.0213, 0.2091] max=[0.6336, -0.021, 0.2347]
+[N0VTLA] attach aim gelsight_mini_case_right call 900: pad lag 0.27 mm n=83 min=[0.612, 0.0052, 0.2095] max=[0.6332, 0.0055, 0.2351]
+[N0VTLA] aim shift seed=1000001: asked [3.3, 3.7] mm, tube-hole xy offset now [2.7, 3.7] mm
+[N0VTLA] episode 0 done: 169 steps, mean inference 385 ms over 4 chunks
+[N0VTLA] ep=1 step=0 chunk (50, 32) -> exec 50; infer=296ms roundtrip=297ms; state=[-0.011, 0.336, -0.002, -1.877, -0.001, 2.194, 0.76, 0.006]; a[0]=[-0.010999999940395355, 0.335999995470047, -0.0010000000474974513, -1.878000020980835, -0.0010000000474974513, 2.193000078201294, 0.7590000033378601, 0.006000000052154064]; a[-1]=[-0.012000000104308128, 0.35100001096725464, -0.0010000000474974513, -1.8969999551773071, -0.0010000000474974513, 2.2260000705718994, 0.7609999775886536, 0.006000000052154064]
+[N0VTLA] attach aim gelsight_mini_case_left call 1000: pad lag 0.56 mm n=83 min=[0.6113, -0.0212, 0.1883] max=[0.6326, -0.0209, 0.214]
+[N0VTLA] attach aim gelsight_mini_case_right call 1000: pad lag 0.86 mm n=83 min=[0.6108, 0.0053, 0.1888] max=[0.6322, 0.0056, 0.2145]
+[N0VTLA] ep=1 step=50 chunk (50, 32) -> exec 50; infer=302ms roundtrip=303ms; state=[-0.012, 0.351, -0.001, -1.897, -0.001, 2.226, 0.761, 0.006]; a[0]=[-0.010999999940395355, 0.3499999940395355, 0.0010000000474974513, -1.8990000486373901, -0.0010000000474974513, 2.2260000705718994, 0.7609999775886536, 0.006000000052154064]; a[-1]=[-0.01600000075995922, 0.32899999618530273, 0.0, -1.9620000123977661, -0.003000000026077032, 2.2669999599456787, 0.7599999904632568, 0.006000000052154064]
+[N0VTLA] ep=1 step=100 chunk (50, 32) -> exec 50; infer=298ms roundtrip=299ms; state=[-0.016, 0.329, 0.0, -1.962, -0.003, 2.267, 0.76, 0.006]; a[0]=[-0.01600000075995922, 0.3269999921321869, 0.0010000000474974513, -1.965000033378601, -0.003000000026077032, 2.2660000324249268, 0.7620000243186951, 0.006000000052154064]; a[-1]=[-0.017999999225139618, 0.3400000035762787, 0.0020000000949949026, -2.00600004196167, -0.004000000189989805, 2.313999891281128, 0.7609999775886536, 0.006000000052154064]
+[N0VTLA] attach aim gelsight_mini_case_left call 1100: pad lag 0.91 mm n=83 min=[0.5816, -0.0219, 0.163] max=[0.6031, -0.0216, 0.1888]
+[N0VTLA] attach aim gelsight_mini_case_right call 1100: pad lag 1.07 mm n=83 min=[0.5812, 0.0043, 0.1634] max=[0.6027, 0.0046, 0.1892]
+[N0VTLA] ep=1 step=150 chunk (50, 32) -> exec 50; infer=299ms roundtrip=300ms; state=[-0.018, 0.34, 0.002, -2.006, -0.004, 2.314, 0.761, 0.006]; a[0]=[-0.017999999225139618, 0.33799999952316284, 0.003000000026077032, -2.009000062942505, -0.003000000026077032, 2.313999891281128, 0.7609999775886536, 0.006000000052154064]; a[-1]=[-0.017999999225139618, 0.382999986410141, 0.004000000189989805, -2.0, -0.004000000189989805, 2.3459999561309814, 0.7620000243186951, 0.004999999888241291]

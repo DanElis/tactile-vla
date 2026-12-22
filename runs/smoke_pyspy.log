@@ -1,0 +1,97 @@
+[N0VTLA] env: venv=/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/nvidia_icd.json syslibs=yes CUDA_HOME=/home/eliseevds/work/cv/tmp/tactile-vla/external/cuda-12.4 vcpkg=yes
+[N0VTLA] UniVTAC 0dafa10; task=insert_hole cfg=demo seeds 0..4; timeout 6 мин
+[N0VTLA] полный лог: runs/smoke_collect_insert_hole.log
+[N0VTLA] overrides: SIM_DEVICE= NO_CCD= CARB=
+[N0VTLA] стеки потоков каждые 120 с: runs/smoke_pystack_insert_hole.log (сразу: kill -USR1 <pid python>)
+[N0VTLA] ptrace_scope=1
+[N0VTLA] режим PYSPY: py-spy 0.4.4, запись 6 мин -> runs/smoke_pyspy_insert_hole.txt
+[N0VTLA] py-spy: py-spy> Sampling process 5 times a second for 360 seconds. Press Control-C to exit.
+[N0VTLA] py-spy: 2026-12-08 14:08:02 [3,666ms] [Error] [omni.ui.python] AttributeError: 'NoneType' object has no attribute 'get_window_minimize_event_stream'
+[N0VTLA] py-spy: py-spy> 1.20s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+[N0VTLA] py-spy: py-spy> 2.37s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+[N0VTLA] py-spy: py-spy> 3.64s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+[N0VTLA] py-spy: 1654 samples, 30 threads; busiest:
+[N0VTLA]      1608  thread (1166822): MainThread
+[N0VTLA]         6  thread (1167123): ThreadPoolExecutor-0_0
+[N0VTLA]         5  thread (1167133): ThreadPoolExecutor-0_1
+[N0VTLA]         3  thread (1166822)
+[N0VTLA]         3  thread (1167142)
+[N0VTLA]         3  thread (1167141)
+[N0VTLA]         2  thread (1167151)
+[N0VTLA]         2  thread (1167168)
+[N0VTLA] --- thread (1166822): MainThread: top stacks (leaf first)
+[N0VTLA]   [756] 0x7f91a1e514b0 <- 0x7f8ce7e362cb <- 0x7f8dfc413f40 <- 0x7f8dfc41a3fb <- 0x7f8e01b28cd3 <- 0x7f8e01b290a9 <- 0x7f8e01a8556f <- 0x7f9087c1e4ea <- 0x7f9087c1e895 <- 0x7f8e08617199 <- 0x7f8e08617de8 <- 0x7f8e0860d4df <- 0x7f9087c1e4ea <- 0x7f9087c1e895
+[N0VTLA]   [730] 0x7f8ce7e362cb <- 0x7f8dfc413f40 <- 0x7f8dfc41a3fb <- 0x7f8e01b28cd3 <- 0x7f8e01b290a9 <- 0x7f8e01a8556f <- 0x7f9087c1e4ea <- 0x7f9087c1e895 <- 0x7f8e08617199 <- 0x7f8e08617de8 <- 0x7f8e0860d4df <- 0x7f9087c1e4ea <- 0x7f9087c1e895 <- 0x7f9087c1e9d1
+[N0VTLA]   [12] clock_nanosleep <- nanosleep <- 0x7f8e8a42645d <- 0x7f908ee23642 <- 0x7f908ee709ad <- 0x7f908f62be59 <- 0x7f908f62de67 <- _wait_for_viewport <- __init__ <- _create_app <- __init__ <- <module> <- _run_code <- _run_module_code
+[N0VTLA]   [4] getmodule <- getsourcefile <- findsource <- getframeinfo <- getouterframes <- stack <- set_module_options <- <module> <- _call_with_frames_removed <- exec_module <- _load_unlocked <- _find_and_load_unlocked <- _find_and_load <- <module>
+[N0VTLA] --- thread (1167123): ThreadPoolExecutor-0_0: top stacks (leaf first)
+[N0VTLA]   [2] 0x7f91a1ea0037 <- pthread_cond_timedwait <- get_data <- get_code <- exec_module <- load_module_from_file <- do_import_test_definition <- do_python_imports <- register_python_ogn <- wrapper <- __init__ <- __register_nodes <- run <- _worker
+[N0VTLA]   [1] pthread_cond_signal <- 0x7f9090a13d31 <- 0x7f9090a34b98 <- __register_nodes <- run <- _worker <- run <- _bootstrap_inner <- _bootstrap <- thread_run <- 0x7f91a1ea39e3 <- 0x7f91a1f35860 <- thread
+[N0VTLA]   [1] make_full_qualified_name <- wrapper <- kernel <- <module> <- _call_with_frames_removed <- exec_module <- load_module_from_file <- do_import_node_definition <- do_python_imports <- register_python_ogn <- wrapper <- __init__ <- __register_nodes <- run
+[N0VTLA]   [1] malloc <- unicode_join <- getsource <- __init__ <- __init__ <- wrapper <- kernel <- <module> <- _call_with_frames_removed <- exec_module <- load_module_from_file <- do_import_node_definition <- do_python_imports <- register_python_ogn
+[N0VTLA] --- thread (1167133): ThreadPoolExecutor-0_1: top stacks (leaf first)
+[N0VTLA]   [2] 0x7f91a1ea0037 <- 0x7f91a1eabb98 <- PyThread_acquire_lock_timed <- _worker <- run <- _bootstrap_inner <- _bootstrap <- thread_run <- 0x7f91a1ea39e3 <- 0x7f91a1f35860 <- thread
+[N0VTLA]   [1] 0x7f91a1ea0037 <- pthread_cond_timedwait <- get_data <- get_code <- exec_module <- load_module_from_file <- do_import_test_definition <- do_python_imports <- register_python_ogn <- wrapper <- __init__ <- __register_nodes <- run <- _worker
+[N0VTLA]   [1] 0x7f91a1ea0037 <- pthread_cond_timedwait <- os_stat <- stat <- is_dir <- load_module_from_file <- do_import_node_definition <- do_python_imports <- register_python_ogn <- wrapper <- __init__ <- __register_nodes <- run <- _worker
+[N0VTLA]   [1] set_versions_from_database <- run_processing <- __scan_ogn_directory <- wrapper <- scan_for_nodes <- wrapper <- register_python_ogn <- wrapper <- __init__ <- __register_nodes <- run <- _worker <- run <- _bootstrap_inner
+[N0VTLA] exit code 0 за 370 с (124 = timeout)
+[N0VTLA] --- строки задачи (seed / success / plan):
+[INFO]: Time taken for scene creation : 1.719065 seconds
+[N0VTLA] --- ошибки:
+44:2026-12-08 14:08:02 [2,748ms] [Error] [omni.appwindow.plugin] Failed to acquire IWindowing interface
+45:2026-12-08 14:08:02 [2,748ms] [Error] [omni.appwindow.plugin] IAppWindow::startup failed
+52:2026-12-08 14:08:02 [3,666ms] [Error] [omni.kit.window.drop_support.drop_support] Cannot setup ExternalDragDrop without a default window
+53:2026-12-08 14:08:02 [3,666ms] [Error] [omni.ui.python] AttributeError: 'NoneType' object has no attribute 'get_window_minimize_event_stream'
+77:2026-12-08 14:08:03 [3,758ms] [Error] [omni.kit.window.drop_support.drop_support] Cannot setup ExternalDragDrop without a default window
+84:2026-12-08 14:08:15 [15,922ms] [Error] [carb.scripting-python.plugin] AttributeError: 'NoneType' object has no attribute 'get_keyboard'
+104:2026-12-08 14:08:15 [15,922ms] [Error] [omni.ext.plugin] [ext: omni.physx.ui-106.5.7] Failed to startup python extension.
+116:2026-12-08 14:08:19 [20,481ms] [Error] [omni.kit.window.drop_support.drop_support] Cannot setup ExternalDragDrop without a default window
+117:2026-12-08 14:08:19 [20,485ms] [Error] [omni.kit.window.drop_support.drop_support] Cannot setup ExternalDragDrop without a default window
+118:2026-12-08 14:08:19 [20,550ms] [Error] [omni.kit.menu.utils.app_menu] Hotkeys cannot be setup without a default window
+161:py-spy> Wrote raw flamegraph data to '/home/eliseevds/work/cv/tmp/tactile-vla/runs/smoke_pyspy_insert_hole.txt'. Samples: 1654 Errors: 0
+[N0VTLA] --- последний снимок стеков (главный поток — тот, что 'most recent call first' в начале):
+Timeout (0:02:00)!
+Thread 0x00007f8c91aee640 (most recent call first):
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/concurrent/futures/thread.py", line 81 in _worker
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 953 in run
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 973 in _bootstrap
+Thread 0x00007f8d07fff640 (most recent call first):
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/concurrent/futures/thread.py", line 81 in _worker
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 953 in run
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 973 in _bootstrap
+Thread 0x00007f8d057ff640 (most recent call first):
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/concurrent/futures/thread.py", line 81 in _worker
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 953 in run
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 973 in _bootstrap
+Thread 0x00007f8d461ff640 (most recent call first):
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/concurrent/futures/thread.py", line 81 in _worker
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 953 in run
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 973 in _bootstrap
+Thread 0x00007f8d609ff640 (most recent call first):
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/concurrent/futures/thread.py", line 81 in _worker
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 953 in run
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 973 in _bootstrap
+Thread 0x00007f8d62dff640 (most recent call first):
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/concurrent/futures/thread.py", line 81 in _worker
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 953 in run
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 973 in _bootstrap
+Thread 0x00007f91a1e0c740 (most recent call first):
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/isaacsim/exts/isaacsim.core.api/isaacsim/core/api/simulation_context/simulation_context.py", line 864 in play
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/isaacsim/exts/isaacsim.core.api/isaacsim/core/api/simulation_context/simulation_context.py", line 601 in reset
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab/isaaclab/sim/simulation_context.py", line 533 in reset
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/TacEx/source/tacex_uipc/tacex_uipc/envs/direct_uipc_rl_env.py", line 133 in __init__
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/./envs/_base_task.py", line 215 in __init__
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/./envs/insert_hole.py", line 10 in __init__
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/scripts/collect_data.py", line 195 in main
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/scripts/collect_data.py", line 213 in <module>
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 86 in _run_code
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 96 in _run_module_code
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 289 in run_path
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/scripts/pystack_run.py", line 91 in <module>
+[N0VTLA] --- новые файлы в data/:

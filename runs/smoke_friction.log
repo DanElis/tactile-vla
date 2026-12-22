@@ -1,0 +1,156 @@
+[N0VTLA] env: HEADLESS=1 venv=/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/nvidia_icd.json syslibs=yes CUDA_HOME=/home/eliseevds/work/cv/tmp/tactile-vla/external/cuda-12.4 vcpkg=yes
+[N0VTLA] UniVTAC 0dafa10; task=insert_hole cfg=demo seeds 0..0; timeout 10 мин
+[N0VTLA] полный лог: runs/smoke_collect_insert_hole.log
+[N0VTLA] overrides: SIM_DEVICE= NO_CCD= CARB= TRACE=/home/eliseevds/work/cv/tmp/tactile-vla/runs/trace
+[N0VTLA] стеки потоков каждые 120 с: runs/smoke_pystack_insert_hole.log (сразу: kill -USR1 <pid python>)
+[N0VTLA] ptrace_scope=1
+[N0VTLA] exit code 0 за 125 с (124 = timeout)
+[N0VTLA] --- строки задачи (seed / success / plan):
+[INFO][AppLauncher]: Loading experience file: /home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/apps/isaaclab.python.headless.rendering.kit
+[N0VTLA] override uipc contact: friction_ratio=3.0 enable_friction=True d_hat=0.0005 eps_velocity=0.1
+[INFO]: Time taken for scene creation : 1.278038 seconds
+[INFO]: Time taken for simulation start : 8.985595 seconds
+[2026-12-14 16:17:15] Starting from seed 0.
+[N0VTLA] tstep    4 move#1 gripper_z=0.1685 obj=[0.400, -0.000, 0.004, 1.000, -0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep    8 move#1 gripper_z=0.1685 obj=[0.400, -0.000, 0.004, 1.000, -0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   12 move#1 gripper_z=0.1685 obj=[0.400, -0.000, 0.004, 1.000, -0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   16 move#1 gripper_z=0.1685 obj=[0.400, -0.000, 0.004, 1.000, -0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   20 move#1 gripper_z=0.1685 obj=[0.400, -0.000, 0.004, 1.000, -0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   24 move#1 gripper_z=0.1685 obj=[0.400, -0.000, 0.004, 1.000, -0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   28 move#1 gripper_z=0.1685 obj=[0.400, -0.000, 0.004, 1.000, -0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   32 move#1 gripper_z=0.1685 obj=[0.400, -0.000, 0.004, 1.000, -0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   36 move#1 gripper_z=0.1685 obj=[0.400, -0.000, 0.004, 1.000, -0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   40 move#1 gripper_z=0.1685 obj=[0.400, -0.000, 0.004, 1.000, -0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] plan ok=True status=None target=[0.400, 0.000, 0.234, 0.000, 1.000, 0.000, 0.000] pre_dis=0.0 constraint=None q0=[0.0, 0.0, 0.0, -2.46, 0.0, 2.5, 0.741]
+[N0VTLA] tstep   44 move#1 gripper_z=0.1680 obj=[0.400, -0.000, 0.004, 1.000, -0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   48 move#1 gripper_z=0.1641 obj=[0.400, 0.000, 0.004, 1.000, -0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   52 move#1 gripper_z=0.1552 obj=[0.400, -0.000, 0.004, 1.000, -0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   56 move#1 gripper_z=0.1420 obj=[0.400, -0.000, 0.004, 1.000, -0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   60 move#1 gripper_z=0.1289 obj=[0.400, -0.000, 0.004, 1.000, -0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   64 move#1 gripper_z=0.1171 obj=[0.400, -0.000, 0.004, 1.000, -0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   68 move#1 gripper_z=0.1078 obj=[0.400, -0.000, 0.004, 1.000, -0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   72 move#1 gripper_z=0.1032 obj=[0.400, -0.000, 0.004, 1.000, -0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   76 move#1 gripper_z=0.1022 obj=[0.400, -0.000, 0.004, 1.000, -0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   80 move#1 gripper_z=0.1017 obj=[0.400, -0.000, 0.004, 1.000, -0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   84 move#1 gripper_z=0.1010 obj=[0.400, -0.000, 0.004, 1.000, -0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   88 move#1 gripper_z=0.1010 obj=[0.400, -0.000, 0.004, 1.000, -0.000, 0.000, -0.000] fingers=[0.02, 0.02] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   92 move#1 gripper_z=0.1031 obj=[0.400, -0.000, 0.004, 1.000, -0.000, 0.000, -0.000] fingers=[0.0163, 0.0163] min_depth=[34.0, 34.0]
+[N0VTLA] tstep   96 move#1 gripper_z=0.1031 obj=[0.400, -0.000, 0.004, 1.000, -0.000, 0.000, -0.000] fingers=[0.0126, 0.0126] min_depth=[34.0, 34.0]
+[N0VTLA] tstep  100 move#1 gripper_z=0.1031 obj=[0.400, -0.000, 0.004, 1.000, -0.000, 0.000, -0.000] fingers=[0.0089, 0.0089] min_depth=[34.0, 34.0]
+[N0VTLA] tstep  104 move#1 gripper_z=0.1031 obj=[0.400, -0.000, 0.004, 1.000, -0.000, 0.000, -0.000] fingers=[0.0069, 0.0069] min_depth=[28.48, 28.63]
+[N0VTLA] tstep  108 move#1 gripper_z=0.1031 obj=[0.400, -0.000, 0.004, 1.000, -0.000, 0.000, -0.000] fingers=[0.0065, 0.0065] min_depth=[28.11, 28.27]
+[N0VTLA] tstep  112 move#1 gripper_z=0.1031 obj=[0.400, -0.000, 0.004, 1.000, -0.000, 0.000, -0.000] fingers=[0.0061, 0.0061] min_depth=[27.74, 27.9]
+[N0VTLA] tstep  116 move#1 gripper_z=0.1031 obj=[0.400, -0.000, 0.004, 1.000, -0.000, 0.000, -0.000] fingers=[0.0058, 0.0058] min_depth=[27.39, 27.55]
+[N0VTLA] tstep  120 move#1 gripper_z=0.1031 obj=[0.400, -0.000, 0.004, 1.000, -0.000, 0.000, -0.000] fingers=[0.0058, 0.0058] min_depth=[27.39, 27.55]
+[N0VTLA] tstep  124 move#1 gripper_z=0.1031 obj=[0.400, -0.000, 0.004, 1.000, -0.000, 0.000, -0.000] fingers=[0.0058, 0.0058] min_depth=[27.4, 27.55]
+[N0VTLA] tstep  128 move#1 gripper_z=0.1031 obj=[0.400, -0.000, 0.004, 1.000, -0.000, 0.000, -0.000] fingers=[0.0058, 0.0058] min_depth=[27.4, 27.54]
+[N0VTLA] trace s0_m01 move ok=True plan_success=True step=128 gripper=[0.400, -0.000, 0.103, -0.000, 1.000, 0.000, -0.000] uipc_frame=128 uipc_steps=128 fingers=[0.0058, 0.0058] slot=[0.591, -0.028, 0.001, 0.000, 0.000, 0.000, 1.000] prism_base=[0.400, -0.000, 0.001, 1.000, -0.000, 0.000, -0.000] prism=[0.400, -0.000, 0.004, 1.000, -0.000, 0.000, -0.000]
+[N0VTLA] trace s0_m01 animate={'prism': {'calls': 128, 'status': 'unset', 'constrained': [0]}, 'prism_base': {'calls': 128, 'status': 'unset', 'constrained': [0]}, 'slot': {'calls': 128, 'status': 'unset', 'constrained': [0]}}
+[N0VTLA] trace s0_m01 tactile far_plane=34.0 min_depth=[27.3959, 27.5419] left_tactile.depth(240, 320) float32 min=27.3959 max=34.0000 mean=30.9823 uniq=1726 right_tactile.depth(240, 320) float32 min=27.5419 max=34.0000 mean=31.1808 uniq=1339
+[N0VTLA] plan ok=True status=None target=[0.400, -0.000, 0.384, -0.000, 1.000, 0.000, -0.000] pre_dis=None constraint=[1, 1, 1, 1, 1, 0] q0=[0.001, -0.034, -0.001, -2.728, -0.0, 2.694, 0.785]
+[N0VTLA] tstep  132 move#2 gripper_z=0.1038 obj=[0.400, -0.000, 0.004, 1.000, -0.000, 0.000, -0.000] fingers=[0.0058, 0.0058] min_depth=[27.39, 27.54]
+[N0VTLA] tstep  136 move#2 gripper_z=0.1087 obj=[0.400, -0.000, 0.004, 1.000, -0.000, 0.000, -0.000] fingers=[0.0058, 0.0058] min_depth=[27.37, 27.56]
+[N0VTLA] tstep  140 move#2 gripper_z=0.1176 obj=[0.400, -0.000, 0.004, 1.000, -0.000, 0.000, -0.000] fingers=[0.0058, 0.0058] min_depth=[27.36, 27.57]
+[N0VTLA] tstep  144 move#2 gripper_z=0.1300 obj=[0.400, -0.000, 0.004, 1.000, -0.000, 0.000, -0.000] fingers=[0.0058, 0.0058] min_depth=[27.37, 27.57]
+[N0VTLA] tstep  148 move#2 gripper_z=0.1453 obj=[0.400, -0.000, 0.004, 1.000, -0.000, 0.000, -0.000] fingers=[0.0058, 0.0058] min_depth=[34.0, 34.0]
+[N0VTLA] tstep  152 move#2 gripper_z=0.1626 obj=[0.400, -0.000, 0.004, 1.000, -0.000, 0.000, -0.000] fingers=[0.0058, 0.0058] min_depth=[34.0, 34.0]
+[N0VTLA] tstep  156 move#2 gripper_z=0.1815 obj=[0.400, -0.000, 0.004, 1.000, -0.000, 0.000, -0.000] fingers=[0.0058, 0.0058] min_depth=[34.0, 34.0]
+[N0VTLA] tstep  160 move#2 gripper_z=0.2013 obj=[0.400, -0.000, 0.004, 1.000, -0.000, 0.000, -0.000] fingers=[0.0058, 0.0058] min_depth=[34.0, 34.0]
+[N0VTLA] tstep  164 move#2 gripper_z=0.2202 obj=[0.400, -0.000, 0.004, 1.000, -0.000, 0.000, -0.000] fingers=[0.0058, 0.0058] min_depth=[34.0, 34.0]
+[N0VTLA] tstep  168 move#2 gripper_z=0.2364 obj=[0.400, -0.000, 0.004, 1.000, -0.000, 0.000, -0.000] fingers=[0.0058, 0.0058] min_depth=[34.0, 34.0]
+[N0VTLA] tstep  172 move#2 gripper_z=0.2482 obj=[0.400, -0.000, 0.004, 1.000, -0.000, 0.000, -0.000] fingers=[0.0058, 0.0058] min_depth=[34.0, 34.0]
+[N0VTLA] tstep  176 move#2 gripper_z=0.2544 obj=[0.400, -0.000, 0.004, 1.000, -0.000, 0.000, -0.000] fingers=[0.0058, 0.0058] min_depth=[34.0, 34.0]
+[N0VTLA] tstep  180 move#2 gripper_z=0.2541 obj=[0.400, -0.000, 0.004, 1.000, -0.000, 0.000, -0.000] fingers=[0.0058, 0.0058] min_depth=[34.0, 34.0]
+[N0VTLA] tstep  184 move#2 gripper_z=0.2562 obj=[0.400, -0.000, 0.004, 1.000, -0.000, 0.000, -0.000] fingers=[0.0058, 0.0058] min_depth=[34.0, 34.0]
+[N0VTLA] tstep  188 move#2 gripper_z=0.2566 obj=[0.400, -0.000, 0.004, 1.000, -0.000, 0.000, -0.000] fingers=[0.0058, 0.0058] min_depth=[34.0, 34.0]
+[N0VTLA] trace s0_m02 move ok=True plan_success=True step=190 gripper=[0.402, 0.000, 0.256, 0.000, 1.000, 0.000, 0.004] uipc_frame=190 uipc_steps=190 fingers=[0.0058, 0.0058] slot=[0.591, -0.028, 0.001, 0.000, 0.000, 0.000, 1.000] prism_base=[0.400, -0.000, 0.001, 1.000, -0.000, 0.000, -0.000] prism=[0.400, -0.000, 0.004, 1.000, -0.000, 0.000, -0.000]
+[N0VTLA] trace s0_m02 animate={'prism': {'calls': 190, 'status': 'unset', 'constrained': [0]}, 'prism_base': {'calls': 190, 'status': 'unset', 'constrained': [0]}, 'slot': {'calls': 190, 'status': 'unset', 'constrained': [0]}}
+[N0VTLA] trace s0_m02 tactile far_plane=34.0 min_depth=[34.0, 34.0] left_tactile.depth(240, 320) float32 min=34.0000 max=34.0000 mean=34.0000 uniq=1 right_tactile.depth(240, 320) float32 min=34.0000 max=34.0000 mean=34.0000 uniq=1
+[N0VTLA] plan ok=True status=None target=[0.592, -0.027, 0.494, 0.000, 1.000, 0.000, 0.004] pre_dis=0.04 constraint=None q0=[-0.01, -0.395, 0.01, -2.604, 0.005, 2.219, 0.781]
+[N0VTLA] trace s0_m03 move ok=True plan_success=True step=286 gripper=[0.593, -0.028, 0.365, 0.000, 1.000, 0.000, 0.006] uipc_frame=286 uipc_steps=286 fingers=[0.0058, 0.0058] slot=[0.591, -0.028, 0.001, 0.000, 0.000, 0.000, 1.000] prism_base=[0.400, -0.000, 0.001, 1.000, -0.000, 0.000, -0.000] prism=[0.400, -0.000, 0.004, 1.000, -0.000, 0.000, -0.000]
+[N0VTLA] trace s0_m03 animate={'prism': {'calls': 286, 'status': 'unset', 'constrained': [0]}, 'prism_base': {'calls': 286, 'status': 'unset', 'constrained': [0]}, 'slot': {'calls': 286, 'status': 'unset', 'constrained': [0]}}
+[N0VTLA] trace s0_m03 tactile far_plane=34.0 min_depth=[34.0, 34.0] left_tactile.depth(240, 320) float32 min=34.0000 max=34.0000 mean=34.0000 uniq=1 right_tactile.depth(240, 320) float32 min=34.0000 max=34.0000 mean=34.0000 uniq=1
+[N0VTLA] plan ok=False status=MotionGenStatus.INVALID_PARTIAL_POSE_COST_METRIC target=[0.783, -0.055, 0.595, 0.000, 1.000, 0.000, 0.006] pre_dis=0.008 constraint=[1, 1, 1, 1, 1, 0] q0=[-0.047, 0.095, 0.0, -1.784, -0.0, 1.892, 0.738]
+2026-12-14 16:18:11 [119,888ms] [Error] [Task] Arm motion planning failed on action 0: move(Pose(p=0.783, -0.055, 0.595, q=0.000, 1.000, 0.000, 0.006))    {'pre_dis': 0.008, 'constraint_pose': [1, 1, 1, 1, 1, 0], 'time_dilation_factor': None}
+[N0VTLA] trace s0_m04 move ok=False plan_success=False step=286 gripper=[0.593, -0.028, 0.365, 0.000, 1.000, 0.000, 0.006] uipc_frame=286 uipc_steps=286 fingers=[0.0058, 0.0058] slot=[0.591, -0.028, 0.001, 0.000, 0.000, 0.000, 1.000] prism_base=[0.400, -0.000, 0.001, 1.000, -0.000, 0.000, -0.000] prism=[0.400, -0.000, 0.004, 1.000, -0.000, 0.000, -0.000]
+[N0VTLA] trace s0_m04 animate={'prism': {'calls': 286, 'status': 'unset', 'constrained': [0]}, 'prism_base': {'calls': 286, 'status': 'unset', 'constrained': [0]}, 'slot': {'calls': 286, 'status': 'unset', 'constrained': [0]}}
+[N0VTLA] trace s0_m04 tactile far_plane=34.0 min_depth=[34.0, 34.0] left_tactile.depth(240, 320) float32 min=34.0000 max=34.0000 mean=34.0000 uniq=1 right_tactile.depth(240, 320) float32 min=34.0000 max=34.0000 mean=34.0000 uniq=1
+[N0VTLA] trace s0_m05 move ok=False plan_success=False step=286 gripper=[0.593, -0.028, 0.365, 0.000, 1.000, 0.000, 0.006] uipc_frame=286 uipc_steps=286 fingers=[0.0058, 0.0058] slot=[0.591, -0.028, 0.001, 0.000, 0.000, 0.000, 1.000] prism_base=[0.400, -0.000, 0.001, 1.000, -0.000, 0.000, -0.000] prism=[0.400, -0.000, 0.004, 1.000, -0.000, 0.000, -0.000]
+[N0VTLA] trace s0_m05 animate={'prism': {'calls': 286, 'status': 'unset', 'constrained': [0]}, 'prism_base': {'calls': 286, 'status': 'unset', 'constrained': [0]}, 'slot': {'calls': 286, 'status': 'unset', 'constrained': [0]}}
+[N0VTLA] trace s0_m05 tactile far_plane=34.0 min_depth=[34.0, 34.0] left_tactile.depth(240, 320) float32 min=34.0000 max=34.0000 mean=34.0000 uniq=1 right_tactile.depth(240, 320) float32 min=34.0000 max=34.0000 mean=34.0000 uniq=1
+[N0VTLA] trace s0_m06 move ok=False plan_success=False step=286 gripper=[0.593, -0.028, 0.365, 0.000, 1.000, 0.000, 0.006] uipc_frame=286 uipc_steps=286 fingers=[0.0058, 0.0058] slot=[0.591, -0.028, 0.001, 0.000, 0.000, 0.000, 1.000] prism_base=[0.400, -0.000, 0.001, 1.000, -0.000, 0.000, -0.000] prism=[0.400, -0.000, 0.004, 1.000, -0.000, 0.000, -0.000]
+[N0VTLA] trace s0_m06 animate={'prism': {'calls': 286, 'status': 'unset', 'constrained': [0]}, 'prism_base': {'calls': 286, 'status': 'unset', 'constrained': [0]}, 'slot': {'calls': 286, 'status': 'unset', 'constrained': [0]}}
+[N0VTLA] trace s0_m06 tactile far_plane=34.0 min_depth=[34.0, 34.0] left_tactile.depth(240, 320) float32 min=34.0000 max=34.0000 mean=34.0000 uniq=1 right_tactile.depth(240, 320) float32 min=34.0000 max=34.0000 mean=34.0000 uniq=1
+[N0VTLA] trace s0_m07 move ok=False plan_success=False step=286 gripper=[0.593, -0.028, 0.365, 0.000, 1.000, 0.000, 0.006] uipc_frame=286 uipc_steps=286 fingers=[0.0058, 0.0058] slot=[0.591, -0.028, 0.001, 0.000, 0.000, 0.000, 1.000] prism_base=[0.400, -0.000, 0.001, 1.000, -0.000, 0.000, -0.000] prism=[0.400, -0.000, 0.004, 1.000, -0.000, 0.000, -0.000]
+[N0VTLA] trace s0_m07 animate={'prism': {'calls': 286, 'status': 'unset', 'constrained': [0]}, 'prism_base': {'calls': 286, 'status': 'unset', 'constrained': [0]}, 'slot': {'calls': 286, 'status': 'unset', 'constrained': [0]}}
+[N0VTLA] trace s0_m07 tactile far_plane=34.0 min_depth=[34.0, 34.0] left_tactile.depth(240, 320) float32 min=34.0000 max=34.0000 mean=34.0000 uniq=1 right_tactile.depth(240, 320) float32 min=34.0000 max=34.0000 mean=34.0000 uniq=1
+[2026-12-14 16:18:12] [0  ] Seed 0 failed in 56.43 s.
+Plan False, Check False
+[2026-12-14 16:18:12] Complete collection, success rate: 0/1 (0.00%)
+[N0VTLA] --- ошибки:
+168:TaskCfg(viewer=ViewerCfg(eye=(0.6, 0.15, 0.05), lookat=(-3.0, -4.5, -0.6), cam_prim_path='/OmniverseKit_Persp', resolution=(1280, 720), origin_type='world', env_index=0, asset_name=None, body_name=None), sim=SimulationCfg(physics_prim_path='/physicsScene', device='cuda:0', dt=0.008333333333333333, render_interval=1, gravity=(0.0, 0.0, -9.81), enable_scene_query_support=False, use_fabric=True, physx=PhysxCfg(solver_type=1, min_position_iteration_count=1, max_position_iteration_count=255, min_velocity_iteration_count=0, max_velocity_iteration_count=255, enable_ccd=True, enable_stabilization=
+234:2026-12-14 16:18:11 [119,888ms] [Error] [Task] Arm motion planning failed on action 0: move(Pose(p=0.783, -0.055, 0.595, q=0.000, 1.000, 0.000, 0.006))    {'pre_dis': 0.008, 'constraint_pose': [1, 1, 1, 1, 1, 0], 'time_dilation_factor': None}
+[N0VTLA] --- последний снимок стеков (главный поток — тот, что 'most recent call first' в начале):
+Timeout (0:02:00)!
+Thread 0x00007f4855ffc640 (most recent call first):
+  <no Python frame>
+Thread 0x00007f4a69ff8640 (most recent call first):
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/concurrent/futures/thread.py", line 81 in _worker
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 953 in run
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 973 in _bootstrap
+Thread 0x00007f57a77fe640 (most recent call first):
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/concurrent/futures/thread.py", line 81 in _worker
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 953 in run
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 973 in _bootstrap
+Thread 0x00007f57f99ff640 (most recent call first):
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/concurrent/futures/thread.py", line 81 in _worker
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 953 in run
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 973 in _bootstrap
+Thread 0x00007f57fadff640 (most recent call first):
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/concurrent/futures/thread.py", line 81 in _worker
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 953 in run
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/threading.py", line 973 in _bootstrap
+Thread 0x00007f5c1ed1d740 (most recent call first):
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/TacEx/source/tacex/tacex/simulation_approaches/fem_based/sim/tactile_sensor_sapienipc_modified.py", line 320 in gen_marker_flow
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/TacEx/source/tacex/tacex/simulation_approaches/fem_based/mani_skill_sim.py", line 89 in marker_motion_simulation
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/TacEx/source/tacex/tacex/gelsight_sensor.py", line 394 in _update_buffers_impl
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab/isaaclab/sensors/sensor_base.py", line 327 in _update_outdated_buffers
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab/isaaclab/sensors/sensor_base.py", line 202 in update
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/./envs/sensors/tactile.py", line 310 in update
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/./envs/sensors/tactile.py", line 359 in update
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/./envs/_base_task.py", line 478 in _update_render
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/./envs/_base_task.py", line 555 in _step
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/scripts/pystack_run.py", line 163 in _step
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/./envs/_base_task.py", line 768 in delay
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/./envs/_base_task.py", line 757 in move
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/scripts/pystack_run.py", line 94 in move
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/./envs/insert_hole.py", line 74 in pre_move
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/./envs/_base_task.py", line 425 in reset
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/scripts/pystack_run.py", line 91 in reset
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/scripts/collect_data.py", line 126 in run
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/scripts/collect_data.py", line 204 in main
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/scripts/collect_data.py", line 213 in <module>
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 86 in _run_code
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 96 in _run_module_code
+  File "/home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 289 in run_path
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/scripts/pystack_run.py", line 312 in <module>
+[N0VTLA] --- новые файлы в data/:
+  4.0K  data/insert_hole/demo/metadata.json
+  4.0K  data/insert_hole/demo/video/0_fail.mp4
+  4.0K  data/insert_hole/demo/suc_map.txt
+  24K  data/insert_hole/demo/scene/systems.json
+  4.0K  data/insert_hole/demo/scene/dump/common/sim_engine.cpp/state.5.json
+  4.0K  data/insert_hole/demo/scene/dump/cuda/affine_body/affine_body_dynamics.cu/q_prev.5
+  4.0K  data/insert_hole/demo/scene/dump/cuda/affine_body/affine_body_dynamics.cu/q.5
+  4.0K  data/insert_hole/demo/scene/dump/cuda/affine_body/affine_body_dynamics.cu/q_v.5
+  8.0K  data/insert_hole/demo/scene/dump/cuda/finite_element/finite_element_method.cu/q_prev.5
+  8.0K  data/insert_hole/demo/scene/dump/cuda/finite_element/finite_element_method.cu/q.5
+  8.0K  data/insert_hole/demo/scene/dump/cuda/finite_element/finite_element_method.cu/q_v.5
+  112K  data/insert_hole/demo/scene/dump/cuda/global_geometry/global_vertex_manager.cu/prev_positions.5
+  112K  data/insert_hole/demo/scene/dump/cuda/global_geometry/global_vertex_manager.cu/positions.5
+  16K  data/insert_hole/demo/2026-12-14_16:17:15.log
+[N0VTLA] видео: data/insert_hole/demo/video/0_fail.mp4

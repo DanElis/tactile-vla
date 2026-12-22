@@ -1,0 +1,356 @@
+[N0VTLA] ===== шаг venv
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+Using CPython 3.11.16
+Creating virtual environment at: /home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/vtla
+Activate with: source /home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/vtla/bin/activate
+[N0VTLA] python: Python 3.11.16  N0-VTLA 03a0ce4
+[N0VTLA] ===== шаг venv: готово за 0 с
+[N0VTLA] ===== шаг deps
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+Using Python 3.11.16 environment at: /home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/vtla
+Resolved 201 packages in 1.08s
+Downloading pygments (1.2MiB)
+Downloading pydantic-core (2.0MiB)
+Downloading ml-dtypes (4.8MiB)
+Downloading hf-xet (4.3MiB)
+Downloading cryptography (4.5MiB)
+Downloading cmake (28.1MiB)
+Downloading wandb (25.2MiB)
+Downloading aiohttp (1.7MiB)
+Downloading sentencepiece (1.3MiB)
+Downloading pillow (6.8MiB)
+Downloading mujoco (6.9MiB)
+Downloading diffusers (5.0MiB)
+Downloading pandas (10.8MiB)
+Downloading rerun-sdk (49.0MiB)
+Downloading dm-control (53.8MiB)
+Downloading lxml (5.0MiB)
+Downloading numba (3.6MiB)
+Downloading numcodecs (8.5MiB)
+Downloading av (33.7MiB)
+Downloading torchcodec (1.3MiB)
+Downloading networkx (2.0MiB)
+Downloading pyarrow (46.6MiB)
+Downloading llvmlite (53.7MiB)
+Downloading polars-runtime-32 (53.8MiB)
+Downloading nvidia-cuda-nvcc-cu12 (38.7MiB)
+Downloading tensorstore (20.0MiB)
+   Building evdev==1.9.3
+ Downloaded pygments
+ Downloaded torchcodec
+ Downloaded sentencepiece
+ Downloaded aiohttp
+ Downloaded pydantic-core
+ Downloaded networkx
+ Downloaded numba
+ Downloaded hf-xet
+ Downloaded cryptography
+ Downloaded ml-dtypes
+      Built evdev==1.9.3
+ Downloaded lxml
+ Downloaded diffusers
+ Downloaded pillow
+ Downloaded mujoco
+ Downloaded numcodecs
+ Downloaded pandas
+ Downloaded tensorstore
+ Downloaded wandb
+ Downloaded cmake
+ Downloaded av
+ Downloaded nvidia-cuda-nvcc-cu12
+ Downloaded pyarrow
+ Downloaded rerun-sdk
+ Downloaded llvmlite
+ Downloaded polars-runtime-32
+ Downloaded dm-control
+Prepared 96 packages in 7.04s
+Installed 201 packages in 110ms
+ + absl-py==2.4.0
+ + aiohappyeyeballs==2.6.2
+ + aiohttp==3.14.1
+ + aiosignal==1.4.0
+ + annotated-types==0.7.0
+ + antlr4-python3-runtime==4.9.3
+ + anyio==4.13.0
+ + asciitree==0.3.3
+ + attrs==26.1.0
+ + augmax==0.4.1
+ + av==17.1.0
+ + beartype==0.19.0
+ + beautifulsoup4==4.15.0
+ + blinker==1.9.0
+ + certifi==2026.5.20
+ + cffi==2.0.0
+ + charset-normalizer==3.4.7
+ + chex==0.1.90
+ + click==8.4.1
+ + cloudpickle==3.1.2
+ + cmake==4.3.2
+ + cryptography==48.0.1
+ + datasets==3.6.0
+ + decorator==5.3.1
+ + deepdiff==8.6.2
+ + deprecated==1.3.1
+ + diffusers==0.38.0
+ + dill==0.3.8
+ + dm-control==1.0.41
+ + dm-env==1.6
+ + dm-tree==0.1.10
+ + docstring-parser==0.18.0
+ + donfig==0.8.1.post1
+ + draccus==0.10.0
+ + einops==0.8.2
+ + equinox==0.13.8
+ + etils==1.14.0
+ + evdev==1.9.3
+ + farama-notifications==0.0.6
+ + fasteners==0.20
+ + filelock==3.29.1
+ + flask==3.1.3
+ + flatbuffers==25.12.19
+ + flax==0.10.2
+ + frozenlist==1.8.0
+ + fsspec==2025.3.0
+ + gcsfs==2025.3.0
+ + gdown==6.1.0
+ + gitdb==4.0.12
+ + gitpython==3.1.50
+ + glfw==2.10.0
+ + google-api-core==2.31.0
+ + google-auth==2.53.0
+ + google-auth-oauthlib==1.4.0
+ + google-cloud-core==2.6.0
+ + google-cloud-storage==3.11.0
+ + google-crc32c==1.8.0
+ + google-resumable-media==2.10.0
+ + googleapis-common-protos==1.75.0
+ + gym-aloha==0.1.4
+ + gymnasium==0.29.1
+ + h11==0.16.0
+ + h5py==3.16.0
+ + hf-transfer==0.1.9
+ + hf-xet==1.5.1
+ + httpcore==1.0.9
+ + httpx==0.28.1
+ + huggingface-hub==0.36.2
+ + humanize==4.15.0
+ + idna==3.18
+ + imageio==2.37.3
+ + imageio-ffmpeg==0.6.0
+ + importlib-metadata==9.0.0
+ + inquirerpy==0.3.4
+ + itsdangerous==2.2.0
+ + jax==0.5.3
+ + jax-cuda12-pjrt==0.5.3
+ + jax-cuda12-plugin==0.5.3
+ + jaxlib==0.5.3
+ + jaxtyping==0.2.36
+ + jinja2==3.1.6
+ + jsonlines==4.0.0
+ + labmaze==1.0.6
+ + lerobot==0.1.0 (from git+https://github.com/huggingface/lerobot@0cf864870cf29f4738d3ade893e6fd13fbd7cdb5)
+ + llvmlite==0.47.0
+ + lxml==6.1.1
+ + markdown-it-py==4.2.0
+ + markupsafe==3.0.3
+ + mdurl==0.1.2
+ + mergedeep==1.3.4
+ + ml-collections==1.0.0
+ + ml-dtypes==0.5.4
+ + mpmath==1.3.0
+ + msgpack==1.1.2
+ + mujoco==3.8.1
+ + multidict==6.7.1
+ + multiprocess==0.70.16
+ + mypy-extensions==1.1.0
+ + nest-asyncio==1.6.0
+ + networkx==3.6.1
+ + numba==0.65.1
+ + numcodecs==0.15.1
+ + numpy==1.26.4
+ + numpydantic==1.8.1
+ + nvidia-cublas-cu12==12.6.4.1
+ + nvidia-cuda-cupti-cu12==12.6.80
+ + nvidia-cuda-nvcc-cu12==12.9.86
+ + nvidia-cuda-nvrtc-cu12==12.6.77
+ + nvidia-cuda-runtime-cu12==12.6.77
+ + nvidia-cudnn-cu12==9.5.1.17
+ + nvidia-cufft-cu12==11.3.0.4
+ + nvidia-cufile-cu12==1.11.1.6
+ + nvidia-curand-cu12==10.3.7.77
+ + nvidia-cusolver-cu12==11.7.1.2
+ + nvidia-cusparse-cu12==12.5.4.2
+ + nvidia-cusparselt-cu12==0.6.3
+ + nvidia-nccl-cu12==2.26.2
+ + nvidia-nvjitlink-cu12==12.6.85
+ + nvidia-nvtx-cu12==12.6.77
+ + oauthlib==3.3.1
+ + omegaconf==2.3.1
+ + opencv-python==4.11.0.86
+ + opencv-python-headless==4.11.0.86
+ + opt-einsum==3.4.0
+ + optax==0.2.8
+ + orbax-checkpoint==0.11.13
+ + orderly-set==5.5.0
+ + packaging==26.2
+ + pandas==3.0.3
+ + pfzy==0.3.4
+ + pillow==12.2.0
+ + platformdirs==4.10.0
+ + polars==1.41.2
+ + polars-runtime-32==1.41.2
+ + prompt-toolkit==3.0.52
+ + propcache==0.5.2
+ + proto-plus==1.28.0
+ + protobuf==7.35.0
+ + psutil==7.2.2
+ + pyarrow==24.0.0
+ + pyasn1==0.6.3
+ + pyasn1-modules==0.4.2
+ + pycparser==3.0
+ + pydantic==2.13.4
+ + pydantic-core==2.46.4
+ + pygments==2.20.0
+ + pymunk==7.2.0
+ + pynput==1.8.2
+ + pyopengl==3.1.10
+ + pyparsing==3.3.2
+ + pyserial==3.5
+ + pysocks==1.7.1
+ + python-dateutil==2.9.0.post0
+ + python-xlib==0.33
+ + pyyaml==6.0.3
+ + pyyaml-include==1.4.1
+ + pyzmq==27.1.0
+ + regex==2026.5.9
+ + requests==2.34.2
+ + requests-oauthlib==2.0.0
+ + rerun-sdk==0.22.1
+ + rich==15.0.0
+ + safetensors==0.8.0
+ + scipy==1.17.1
+ + sentencepiece==0.2.1
+ + sentry-sdk==2.62.0
+ + setuptools==84.2.1
+ + simplejson==4.1.1
+ + six==1.17.0
+ + smmap==5.0.3
+ + soupsieve==2.8.4
+ + sympy==1.14.0
+ + tensorstore==0.1.84
+ + termcolor==3.3.0
+ + tokenizers==0.21.4
+ + toml==0.10.2
+ + toolz==1.1.0
+ + torch==2.7.1
+ + torchcodec==0.5
+ + torchvision==0.22.1
+ + tqdm==4.68.2
+ + tqdm-loggable==0.4.1
+ + transformers==4.53.2
+ + treescope==0.1.10
+ + triton==3.3.1
+ + typeguard==4.5.2
+ + typing-extensions==4.15.0
+ + typing-inspect==0.9.0
+ + typing-inspection==0.4.2
+ + tyro==1.0.13
+ + urllib3==2.7.0
+ + wadler-lindig==0.1.7
+ + wandb==0.27.2
+ + wcwidth==0.8.1
+ + websockets==16.0
+ + werkzeug==3.1.8
+ + wrapt==2.2.1
+ + xxhash==3.7.0
+ + yarl==1.24.2
+ + zarr==2.18.7
+ + zipp==4.1.0
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+Using Python 3.11.16 environment at: /home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/vtla
+Resolved 1 package in 0.99ms
+   Building n0vtla @ file:///home/eliseevds/work/cv/tmp/tactile-vla/external/N0-VTLA
+      Built n0vtla @ file:///home/eliseevds/work/cv/tmp/tactile-vla/external/N0-VTLA
+Prepared 1 package in 1m 02s
+Installed 1 package in 0.48ms
+ + n0vtla==0.1.0 (from file:///home/eliseevds/work/cv/tmp/tactile-vla/external/N0-VTLA)
+[N0VTLA] deps за 71 с
+[N0VTLA]   torch 2.7.1+cu126 cuda 12.6 available True NVIDIA A100-SXM4-80GB
+[N0VTLA]   transformers 4.53.2 numpy 1.26.4
+[N0VTLA]   jax 0.5.3 [CudaDevice(id=0)]
+[N0VTLA] ===== шаг deps: готово за 77 с
+[N0VTLA] ===== шаг patch
+[N0VTLA] transformers_replace -> /home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/vtla/lib/python3.11/site-packages/transformers (5 файлов)
+[N0VTLA] ===== шаг patch: готово за 2 с
+[N0VTLA] ===== шаг dinov2
+[N0VTLA]   dinov2-base ok, params: 86580480
+[N0VTLA] HF_HOME=/home/eliseevds/work/cv/tmp/tactile-vla/external/N0-VTLA/models/huggingface
+[N0VTLA] ===== шаг dinov2: готово за 14 с
+[N0VTLA] ===== шаг ckpt
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Still waiting to acquire lock on /home/eliseevds/work/cv/tmp/tactile-vla/external/N0-VTLA/checkpoints/n0_VTLA_insert_hole/.cache/huggingface/.gitignore.lock (elapsed: 0.1 seconds)
+Downloading 'model.safetensors' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/N0-VTLA/checkpoints/n0_VTLA_insert_hole/.cache/huggingface/download/xGOKKLRSlIhH692hSVvI1-gpoa8=.a66b9d914122e21274c9c6ae28a0e451a7dae072080377b75e09b12c4ea235e3.incomplete'
+Downloading 'assets/n0_insert_hole_norm/norm_stats.json' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/N0-VTLA/checkpoints/n0_VTLA_insert_hole/.cache/huggingface/download/assets/n0_insert_hole_norm/hkOua3xzwxup5ETs8gGRBUD00MQ=.dd9745b0cdd87e97e5693b94b97e85e14327cb52.incomplete'
+Downloading 'config.json' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/N0-VTLA/checkpoints/n0_VTLA_insert_hole/.cache/huggingface/download/8_PA_wEVGiVa2goH2H4KQOQpvVY=.ba7326301e5469442c4f0dce5a39fabb6bef2f63.incomplete'
+Downloading 'README.md' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/N0-VTLA/checkpoints/n0_VTLA_insert_hole/.cache/huggingface/download/Xn7B-BWUGOee2Y6hCZtEhtFu4BE=.235caaf6899714f87498a3d4ceff880392baaf43.incomplete'
+Downloading '.gitattributes' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/N0-VTLA/checkpoints/n0_VTLA_insert_hole/.cache/huggingface/download/wPaCkH-WbT7GsmxMKKrNZTV4nSM=.a6344aac8c09253b3b630fb776ae94478aa0275b.incomplete'
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/N0-VTLA/checkpoints/n0_VTLA_insert_hole/assets/n0_insert_hole_norm/norm_stats.json
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/N0-VTLA/checkpoints/n0_VTLA_insert_hole/config.json
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/N0-VTLA/checkpoints/n0_VTLA_insert_hole/README.md
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/N0-VTLA/checkpoints/n0_VTLA_insert_hole/.gitattributes
+Fetching 5 files:  20%|██        | 1/5 [00:00<00:02,  1.47it/s]Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/N0-VTLA/checkpoints/n0_VTLA_insert_hole/model.safetensors
+Fetching 5 files: 100%|██████████| 5/5 [01:10<00:00, 15.02s/it]Fetching 5 files: 100%|██████████| 5/5 [01:10<00:00, 14.16s/it]
+/home/eliseevds/work/cv/tmp/tactile-vla/external/N0-VTLA/checkpoints/n0_VTLA_insert_hole
+[N0VTLA] чекпойнт: 7.7G в /home/eliseevds/work/cv/tmp/tactile-vla/external/N0-VTLA/checkpoints/n0_VTLA_insert_hole
+[N0VTLA]   total 8060456
+[N0VTLA]   drwxr-xr-x 4 eliseevds domain%users       4096 Dec  5 12:46 .
+[N0VTLA]   drwxr-xr-x 3 eliseevds domain%users       4096 Dec  5 12:46 ..
+[N0VTLA]   drwxr-xr-x 3 eliseevds domain%users       4096 Dec  5 12:45 assets
+[N0VTLA]   drwxr-xr-x 3 eliseevds domain%users       4096 Dec  5 12:45 .cache
+[N0VTLA]   -rw-r--r-- 1 eliseevds domain%users        901 Dec  5 12:45 config.json
+[N0VTLA]   -rw-r--r-- 1 eliseevds domain%users       1519 Dec  5 12:45 .gitattributes
+[N0VTLA]   -rw-r--r-- 1 eliseevds domain%users 8253873200 Dec  5 12:46 model.safetensors
+[N0VTLA]   -rw-r--r-- 1 eliseevds domain%users       3036 Dec  5 12:45 README.md
+[N0VTLA] ===== шаг ckpt: готово за 72 с
+[N0VTLA] ===== шаг check
+==============================================================================
+[cfg] source config      : flexiv_vision_reference
+[cfg] precision (dtype)  : bfloat16
+[cfg] pi05               : True
+[cfg] action_dim         : 32
+[cfg] action_horizon     : 50
+[cfg] max_token_len      : 200
+[cfg] paligemma_variant  : gemma_2b
+[cfg] action_expert      : gemma_300m
+[cfg] compile_mode       : None
+[cfg] use_tactile        : False
+[cfg] predictor gated OFF    : tactile_predictor_enabled=False
+[cfg] device             : cuda
+
+--- (A) state_dict key parity ---
+    base keys: 813 | off keys: 813
+    PASS: identical key sets (no extra/missing).
+
+--- (B) load base weights into N0VTLAPolicy (strict=True) ---
+    missing=0  unexpected=0
+    PASS: base weights load with zero missing/unexpected.
+
+--- (C) forward loss equality (torch.equal) ---
+    loss shape=(2, 50, 32) dtype=torch.float32
+    loss_base.mean()=2.28960657e+00  loss_off.mean()=2.28960657e+00
+    max|Δ|=0.000e+00  torch.equal=True
+    PASS: losses are exactly equal.
+
+--- (D) sample_actions equality (torch.equal) ---
+    actions shape=(2, 50, 32) dtype=torch.float32
+    max|Δ|=0.000e+00  torch.equal=True
+    PASS: sampled actions are exactly equal.
+
+==============================================================================
+    (A) state_dict keys identical : True
+    (B) strict weight load        : True
+    (C) forward loss torch.equal  : True
+    (D) sampled actions torch.equal: True
+==============================================================================
+GATE_C PASS
+[N0VTLA] ===== шаг check: готово за 124 с
+[N0VTLA] install_n0vtla_uv: всё

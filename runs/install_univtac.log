@@ -1,0 +1,1530 @@
+[N0VTLA] env: venv=/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/nvidia_icd.json syslibs=yes CUDA_HOME=<unset> vcpkg=no
+[N0VTLA] ===== шаг preflight
+[N0VTLA] GPU: NVIDIA A100-SXM4-80GB, 550.163.01, 81920 MiB; cc=8.0
+[N0VTLA] OS: Ubuntu 22.04.5 LTS
+[N0VTLA]   gcc: gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+[N0VTLA]   g++: g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+[N0VTLA]   make: GNU Make 4.3
+[N0VTLA]   git: git version 2.34.1
+[N0VTLA]   curl: curl 7.81.0 (x86_64-pc-linux-gnu) libcurl/7.81.0 OpenSSL/3.0.2 zlib/1.3.1 brotli/1.0.9 zstd/1.4.8 libidn2/2.3.2 libpsl/0.21.0 (+libidn2/2.3.2) libssh/0.10.6/openssl/zlib nghttp2/1.43.0 librtmp/2.3 OpenLDAP/2.5.19
+[N0VTLA]   tar: tar (GNU tar) 1.34
+[N0VTLA]   zip: есть
+[N0VTLA]   unzip: есть
+[N0VTLA]   pkg-config: 0.29.2
+[N0VTLA]   git-lfs: git-lfs/3.0.2 (GitHub; linux amd64; go 1.18.1)
+[N0VTLA]   nvcc: release 12.4 (/usr/local/cuda/bin/nvcc)
+[N0VTLA]   cmake: НЕТ
+[N0VTLA]   ninja: НЕТ
+[N0VTLA]   apt-get: apt 2.4.15 (amd64)
+[N0VTLA]   dpkg: Debian 'dpkg' package management program version 1.21.1 (amd64).
+[N0VTLA] CUDA toolkit-ы на машине (версия корень):
+[N0VTLA]     12.4 /usr/local/cuda-12.4
+[N0VTLA] диск: 60G свободно (нужно ~40 ГБ: CUDA ~8, vcpkg+сборка ~10, кэши)
+[N0VTLA] proxy: http_proxy=set https_proxy=set no_proxy=set
+[N0VTLA]   net 200 0.179853s https://github.com
+[N0VTLA]   net 000 20.001748s FAIL/timeout https://pypi.org/simple/
+[N0VTLA]   net 200 0.344260s https://pypi.nvidia.com
+[N0VTLA]   net 200 0.156245s https://download.pytorch.org/whl/cu124/
+[N0VTLA]   net 200 0.513725s https://data.pyg.org/whl/torch-2.5.1+cu124.html
+[N0VTLA]   net 200 0.543142s https://developer.download.nvidia.com/compute/cuda/12.4.1/local_installers/cuda_12.4.1_550.54.15_linux.run
+[N0VTLA]   net 200 0.152675s https://huggingface.co
+[N0VTLA]   net 200 0.221522s https://storage.googleapis.com/big_vision/paligemma_tokenizer.model
+[N0VTLA]   net 200 1.075192s https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/4.5/Isaac/Environments/Grid/Materials/Textures/Wireframe_blue.png
+[N0VTLA] ===== шаг preflight: готово за 25 с
+[N0VTLA] ===== шаг tools
+[N0VTLA] все утилиты есть
+[N0VTLA] ===== шаг tools: готово за 0 с
+[N0VTLA] ===== шаг cuda
+[N0VTLA] беру системный CUDA 12.4: /home/eliseevds/work/cv/tmp/tactile-vla/external/cuda-12.4 -> /usr/local/cuda-12.4
+[N0VTLA] env: venv=/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/nvidia_icd.json syslibs=yes CUDA_HOME=/home/eliseevds/work/cv/tmp/tactile-vla/external/cuda-12.4 vcpkg=no
+[N0VTLA] ===== шаг cuda: готово за 0 с
+[N0VTLA] ===== шаг base
+[N0VTLA] constraints: torch==2.5.1 torchvision==0.20.1 numpy==1.26.4 
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+Using Python 3.10.21 environment at: external/venvs/univtac
+Resolved 17 packages in 513ms
+Downloading ast-serialize (1.3MiB)
+Downloading pip (1.9MiB)
+Downloading cmake (22.9MiB)
+Downloading mypy (14.8MiB)
+ Downloaded ast-serialize
+ Downloaded pip
+ Downloaded mypy
+ Downloaded cmake
+Prepared 10 packages in 1.03s
+Installed 15 packages in 31ms
+ + ast-serialize==0.13.1
+ + cmake==3.26.4
+ + librt==0.17.0
+ + mypy==2.4.1
+ + mypy-extensions==1.2.0
+ + ninja==1.13.2
+ + pathspec==1.1.1
+ + pip==26.3
+ + pybind11==3.1.0
+ + setuptools==81.0.0
+ + setuptools-scm==10.3.4
+ + toml==0.10.2
+ + tomli==2.5.0
+ + vcs-versioning==2.6.0
+ + wheel==0.48.0
+[N0VTLA] cmake: cmake version 3.26.4
+[N0VTLA] ===== шаг base: готово за 2 с
+[N0VTLA] ===== шаг isaaclab
+Cloning into '/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab'...
+Filtering content:   7% (15/209)Filtering content:   8% (17/209)Filtering content:   9% (19/209)Filtering content:  10% (21/209)Filtering content:  11% (23/209)Filtering content:  12% (26/209)Filtering content:  13% (28/209)Filtering content:  14% (30/209)Filtering content:  15% (32/209), 1.81 MiB | 3.41 MiB/sFiltering content:  16% (34/209), 1.81 MiB | 3.41 MiB/sFiltering content:  17% (36/209), 1.81 MiB | 3.41 MiB/sFiltering content:  18% (38/209), 1.81 MiB | 3.41 MiB/sFiltering content:  19% (40/209), 1.81 MiB | 3.41 MiB/sFiltering content:  20% (42/209), 1.81 MiB | 3.41 MiB/sFiltering content:  21% (44/209), 1.81 MiB | 3.41 MiB/sFiltering content:  22% (46/209), 1.81 MiB | 3.41 MiB/sFiltering content:  23% (49/209), 1.81 MiB | 3.41 MiB/sFiltering content:  24% (51/209), 1.81 MiB | 3.41 MiB/sFiltering content:  25% (53/209), 1.81 MiB | 3.41 MiB/sFiltering content:  26% (55/209), 1.81 MiB | 3.41 MiB/sFiltering content:  27% (57/209), 1.81 MiB | 3.41 MiB/sFiltering content:  28% (59/209), 1.81 MiB | 3.41 MiB/sFiltering content:  29% (61/209), 1.81 MiB | 3.41 MiB/sFiltering content:  30% (63/209), 2.10 MiB | 1.84 MiB/sFiltering content:  31% (65/209), 2.10 MiB | 1.84 MiB/sFiltering content:  32% (67/209), 2.10 MiB | 1.84 MiB/sFiltering content:  33% (69/209), 2.10 MiB | 1.84 MiB/sFiltering content:  34% (72/209), 2.10 MiB | 1.84 MiB/sFiltering content:  35% (74/209), 2.10 MiB | 1.84 MiB/sFiltering content:  36% (76/209), 2.10 MiB | 1.84 MiB/sFiltering content:  37% (78/209), 2.10 MiB | 1.84 MiB/sFiltering content:  38% (80/209), 2.10 MiB | 1.84 MiB/sFiltering content:  39% (82/209), 2.10 MiB | 1.84 MiB/sFiltering content:  40% (84/209), 2.10 MiB | 1.84 MiB/sFiltering content:  41% (86/209), 2.10 MiB | 1.84 MiB/sFiltering content:  42% (88/209), 2.10 MiB | 1.84 MiB/sFiltering content:  43% (90/209), 2.10 MiB | 1.84 MiB/sFiltering content:  44% (92/209), 2.10 MiB | 1.84 MiB/sFiltering content:  45% (95/209), 2.10 MiB | 1.84 MiB/sFiltering content:  46% (97/209), 2.10 MiB | 1.84 MiB/sFiltering content:  47% (99/209), 2.10 MiB | 1.84 MiB/sFiltering content:  48% (101/209), 2.10 MiB | 1.84 MiB/sFiltering content:  49% (103/209), 2.10 MiB | 1.84 MiB/sFiltering content:  50% (105/209), 2.10 MiB | 1.84 MiB/sFiltering content:  51% (107/209), 2.10 MiB | 1.84 MiB/sFiltering content:  52% (109/209), 2.10 MiB | 1.84 MiB/sFiltering content:  53% (111/209), 2.10 MiB | 1.84 MiB/sFiltering content:  54% (113/209), 2.10 MiB | 1.84 MiB/sFiltering content:  55% (115/209), 2.10 MiB | 1.84 MiB/sFiltering content:  56% (118/209), 2.31 MiB | 1.38 MiB/sFiltering content:  57% (120/209), 2.31 MiB | 1.38 MiB/sFiltering content:  58% (122/209), 2.31 MiB | 1.38 MiB/sFiltering content:  59% (124/209), 2.31 MiB | 1.38 MiB/sFiltering content:  60% (126/209), 2.31 MiB | 1.38 MiB/sFiltering content:  61% (128/209), 2.31 MiB | 1.38 MiB/sFiltering content:  62% (130/209), 2.31 MiB | 1.38 MiB/sFiltering content:  63% (132/209), 2.31 MiB | 1.38 MiB/sFiltering content:  64% (134/209), 2.31 MiB | 1.38 MiB/sFiltering content:  65% (136/209), 2.31 MiB | 1.38 MiB/sFiltering content:  66% (138/209), 2.31 MiB | 1.38 MiB/sFiltering content:  67% (141/209), 2.31 MiB | 1.38 MiB/sFiltering content:  68% (143/209), 2.31 MiB | 1.38 MiB/sFiltering content:  69% (145/209), 2.31 MiB | 1.38 MiB/sFiltering content:  70% (147/209), 2.31 MiB | 1.38 MiB/sFiltering content:  71% (149/209), 2.31 MiB | 1.38 MiB/sFiltering content:  72% (151/209), 2.31 MiB | 1.38 MiB/sFiltering content:  73% (153/209), 2.31 MiB | 1.38 MiB/sFiltering content:  74% (155/209), 2.31 MiB | 1.38 MiB/sFiltering content:  75% (157/209), 2.31 MiB | 1.38 MiB/sFiltering content:  76% (159/209), 2.31 MiB | 1.38 MiB/sFiltering content:  77% (161/209), 2.45 MiB | 969.00 KiB/sFiltering content:  78% (164/209), 2.45 MiB | 969.00 KiB/sFiltering content:  79% (166/209), 2.45 MiB | 969.00 KiB/sFiltering content:  80% (168/209), 2.45 MiB | 969.00 KiB/sFiltering content:  81% (170/209), 2.45 MiB | 969.00 KiB/sFiltering content:  82% (172/209), 2.45 MiB | 969.00 KiB/sFiltering content:  83% (174/209), 2.45 MiB | 969.00 KiB/sFiltering content:  84% (176/209), 2.45 MiB | 969.00 KiB/sFiltering content:  85% (178/209), 2.45 MiB | 969.00 KiB/sFiltering content:  86% (180/209), 2.45 MiB | 969.00 KiB/sFiltering content:  87% (182/209), 2.45 MiB | 969.00 KiB/sFiltering content:  88% (184/209), 7.51 MiB | 2.45 MiB/s  Filtering content:  89% (187/209), 7.51 MiB | 2.45 MiB/sFiltering content:  90% (189/209), 7.51 MiB | 2.45 MiB/sFiltering content:  91% (191/209), 7.51 MiB | 2.45 MiB/sFiltering content:  91% (192/209), 7.51 MiB | 2.45 MiB/sFiltering content:  92% (193/209), 7.51 MiB | 2.45 MiB/sFiltering content:  93% (195/209), 7.51 MiB | 2.45 MiB/sFiltering content:  94% (197/209), 7.51 MiB | 2.45 MiB/sFiltering content:  95% (199/209), 7.51 MiB | 2.45 MiB/sFiltering content:  96% (201/209), 7.51 MiB | 2.45 MiB/sFiltering content:  97% (203/209), 7.51 MiB | 2.45 MiB/sFiltering content:  98% (205/209), 7.51 MiB | 2.45 MiB/sFiltering content:  99% (207/209), 7.51 MiB | 2.45 MiB/sFiltering content: 100% (209/209), 7.51 MiB | 2.45 MiB/sFiltering content: 100% (209/209), 7.59 MiB | 1.75 MiB/s, done.
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+Using Python 3.10.21 environment at: external/venvs/univtac
+Resolved 1 package in 833ms
+   Building flatdict==4.0.1
+      Built flatdict==4.0.1
+Prepared 1 package in 352ms
+Installed 1 package in 0.45ms
+ + flatdict==4.0.1
+[N0VTLA] isaaclab пакеты: -e /home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab/ -e /home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab_assets/ -e /home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab_mimic/ -e /home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab_rl/ -e /home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab_tasks/
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+Using Python 3.10.21 environment at: external/venvs/univtac
+Resolved 147 packages in 2.54s
+Installed 49 packages in 65ms
+   Building isaaclab @ file:///home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab
+   Building isaaclab-rl @ file:///home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab_rl
+   Building isaaclab-mimic @ file:///home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab_mimic
+   Building isaaclab-tasks @ file:///home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab_tasks
+   Building isaaclab-assets @ file:///home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab_assets
+Downloading pin (5.9MiB)
+Downloading tokenizers (3.2MiB)
+Downloading onnx (15.2MiB)
+Downloading imageio-ffmpeg (64.8MiB)
+Downloading hpp-fcl (2.3MiB)
+Downloading pydantic-core (2.2MiB)
+Downloading cmeel-octomap (1.1MiB)
+Downloading numba (3.7MiB)
+Downloading eigenpy (4.5MiB)
+Downloading cmeel-assimp (13.8MiB)
+Downloading transformers (12.2MiB)
+Downloading grpcio (7.0MiB)
+Downloading cmeel-boost (33.1MiB)
+Downloading cmeel-qhull (3.1MiB)
+Downloading lxml (5.1MiB)
+Downloading warp-lang (142.4MiB)
+Downloading pillow (4.4MiB)
+Downloading cmeel-zlib (1.0MiB)
+      Built isaaclab-rl @ file:///home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab_rl
+      Built isaaclab-mimic @ file:///home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab_mimic
+      Built isaaclab-assets @ file:///home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab_assets
+      Built isaaclab @ file:///home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab
+ Downloaded cmeel-octomap
+ Downloaded cmeel-zlib
+      Built isaaclab-tasks @ file:///home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab_tasks
+ Downloaded pydantic-core
+ Downloaded hpp-fcl
+ Downloaded cmeel-qhull
+ Downloaded tokenizers
+ Downloaded numba
+ Downloaded pillow
+ Downloaded eigenpy
+ Downloaded lxml
+ Downloaded pin
+ Downloaded grpcio
+ Downloaded transformers
+ Downloaded cmeel-assimp
+ Downloaded onnx
+ Downloaded cmeel-boost
+ Downloaded imageio-ffmpeg
+ Downloaded warp-lang
+Prepared 56 packages without build isolation in 6.36s
+Uninstalled 2 packages in 5ms
+Installed 56 packages in 169ms
+ + absl-py==2.5.1
+ + annotated-doc==0.0.6
+ + annotated-types==0.8.0
+ + antlr4-python3-runtime==4.9.3
+ + anyio==4.16.0
+ + anytree==2.13.0
+ + asttokens==3.0.2
+ + click==8.5.1
+ + cmeel==0.62.0
+ + cmeel-assimp==5.4.3.1
+ + cmeel-boost==1.83.0
+ + cmeel-console-bridge==1.0.2.3
+ + cmeel-octomap==1.10.0
+ + cmeel-qhull==8.0.2.1
+ + cmeel-tinyxml==2.6.2.3
+ + cmeel-urdfdom==3.1.1.1
+ + cmeel-zlib==1.3.2
+ + comm==0.2.3
+ + decorator==5.3.2
+ + dex-retargeting==0.4.6
+ + eigenpy==3.5.1
+ + einops==0.8.2
+ + exceptiongroup==1.3.2
+ + executing==2.3.0
+ + grpcio==1.85.4
+ - gymnasium==1.4.0
+ + gymnasium==1.2.0
+ + h11==0.16.0
+ + h5py==3.16.0
+ + hf-xet==1.8.0
+ + hidapi==0.14.0.post2
+ + hpp-fcl==2.4.4
+ + httpcore2==2.14.0
+ + httpx2==2.14.0
+ + huggingface-hub==2.5.0
+ + hydra-core==1.3.8
+ + imageio==2.38.0
+ + imageio-ffmpeg==0.8.2
+ + iniconfig==2.3.1
+ + ipython==8.39.0
+ + ipywidgets==8.1.5
+ + isaaclab==0.41.3 (from file:///home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab)
+ + isaaclab-assets==0.2.2 (from file:///home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab_assets)
+ + isaaclab-mimic==1.0.7 (from file:///home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab_mimic)
+ + isaaclab-rl==0.1.8 (from file:///home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab_rl)
+ + isaaclab-tasks==0.10.36 (from file:///home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab_tasks)
+ + jedi==0.20.1
+ + joblib==1.6.0
+ + junitparser==5.0.3
+ + jupyterlab-widgets==3.0.17
+ + llvmlite==0.50.0
+ + loop-rate-limiters==1.2.0
+ + lxml==6.2.0
+ + markdown==3.10.3
+ + markdown-it-py==4.3.0
+ + matplotlib-inline==0.2.2
+ + mdurl==0.1.2
+ + moviepy==2.2.1
+ + nlopt==2.7.1
+ + numba==0.68.1
+ + omegaconf==2.3.1
+ + onnx==1.16.1
+ + parso==0.8.7
+ + pexpect==4.9.0
+ - pillow==12.3.0
+ + pillow==11.2.1
+ + pin==2.7.0
+ + pin-pink==3.1.0
+ + pluggy==1.7.0
+ + prettytable==3.3.0
+ + proglog==0.1.12
+ + prompt-toolkit==3.0.53
+ + protobuf==7.36.2
+ + ptyprocess==0.7.0
+ + pure-eval==0.2.4
+ + pydantic==2.14.4
+ + pydantic-core==2.50.5
+ + pyglet==1.5.31
+ + pygments==2.21.0
+ + pytest==9.2.0
+ + pytest-mock==3.17.0
+ + python-dotenv==1.2.4
+ + pytransform3d==3.18.0
+ + qpsolvers==4.13.0
+ + quadprog==0.1.13
+ + regex==2026.9.29
+ + rich==15.0.0
+ + safetensors==0.8.0
+ + scikit-learn==1.7.2
+ + shellingham==1.5.4
+ + stack-data==0.6.3
+ + starlette==0.45.3
+ + tensorboard==2.21.0
+ + tensorboard-data-server==0.7.2
+ + threadpoolctl==3.8.0
+ + tokenizers==0.23.3
+ + tqdm==4.70.1
+ + traitlets==5.16.1
+ + transformers==5.20.2
+ + trimesh==5.2.2
+ + truststore==0.10.5
+ + typer==0.29.1
+ + typing-inspection==0.4.5
+ + warp-lang==1.19.0
+ + wcwidth==0.9.5
+ + werkzeug==3.1.9
+ + widgetsnbextension==4.0.16
+[N0VTLA] ===== шаг isaaclab: готово за 24 с
+[N0VTLA] ===== шаг curobo
+Cloning into '/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/curobo'...
+Updated git hooks.
+Git LFS initialized.
+[N0VTLA] TORCH_CUDA_ARCH_LIST=8.0 CUDA_HOME=/home/eliseevds/work/cv/tmp/tactile-vla/external/cuda-12.4
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+Using Python 3.10.21 environment at: external/venvs/univtac
+Resolved 2 packages in 373ms
+Downloading warp-lang (52.4MiB)
+ Downloaded warp-lang
+Prepared 1 package in 7.39s
+Uninstalled 1 package in 5ms
+Installed 1 package in 7ms
+ - warp-lang==1.19.0
+ + warp-lang==1.0.0
+DEBUG Skipping `pyproject.toml` in `/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/curobo` (no `[tool.uv]` section)
+DEBUG Searching for user configuration in: `/home/eliseevds/.config/uv/uv.toml`
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+DEBUG uv 0.12.13 (x86_64-unknown-linux-gnu)
+DEBUG Marking explicit source tree for reinstall: `/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/curobo`
+DEBUG Checking for Python interpreter at path `/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/bin/python`
+Using Python 3.10.21 environment at: /home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac
+DEBUG Using request connect timeout of 10s and read timeout of 30s
+DEBUG Found setuptools metadata for /home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/curobo in `setup.cfg` (nvidia-curobo)
+DEBUG No static `pyproject.toml` available for: nvidia-curobo @ file:///home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/curobo (FieldNotFound("project"))
+DEBUG Computed cache info: Timestamp(SystemTime { tv_sec: 1795879581, tv_nsec: 335372363 }), None, None, {}, {"src": Some(Timestamp(Timestamp(SystemTime { tv_sec: 1795879581, tv_nsec: 335372363 })))}. Most recently modified: pyproject.toml
+DEBUG Preparing metadata for: nvidia-curobo @ file:///home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/curobo
+DEBUG Assessing Python executable as base candidate: /home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/bin/python
+DEBUG Assessing Python executable as base candidate: /home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/bin/python3.10
+DEBUG Proceeding without build isolation
+DEBUG Locking the source tree for setuptools
+DEBUG Calling `setuptools.build_meta.prepare_metadata_for_build_editable()`
+DEBUG /home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/setuptools/dist.py:765: SetuptoolsDeprecationWarning: License classifiers are deprecated.
+DEBUG !!
+DEBUG 
+DEBUG         ********************************************************************************
+DEBUG         Please consider removing the following classifiers in favor of a SPDX license expression:
+DEBUG 
+DEBUG         License :: Other/Proprietary License
+DEBUG 
+DEBUG         See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+DEBUG         ********************************************************************************
+DEBUG 
+DEBUG !!
+DEBUG   self._finalize_license_expression()
+DEBUG running dist_info
+DEBUG creating /home/eliseevds/.cache/uv/builds-v0/.tmphh7tyI/metadata_directory/nvidia_curobo.egg-info
+DEBUG writing /home/eliseevds/.cache/uv/builds-v0/.tmphh7tyI/metadata_directory/nvidia_curobo.egg-info/PKG-INFO
+DEBUG writing dependency_links to /home/eliseevds/.cache/uv/builds-v0/.tmphh7tyI/metadata_directory/nvidia_curobo.egg-info/dependency_links.txt
+DEBUG writing requirements to /home/eliseevds/.cache/uv/builds-v0/.tmphh7tyI/metadata_directory/nvidia_curobo.egg-info/requires.txt
+DEBUG writing top-level names to /home/eliseevds/.cache/uv/builds-v0/.tmphh7tyI/metadata_directory/nvidia_curobo.egg-info/top_level.txt
+DEBUG writing manifest file '/home/eliseevds/.cache/uv/builds-v0/.tmphh7tyI/metadata_directory/nvidia_curobo.egg-info/SOURCES.txt'
+DEBUG reading manifest template 'MANIFEST.in'
+DEBUG warning: no directories found matching 'src/curobo/curobolib/*.so'
+DEBUG adding license file 'LICENSE'
+DEBUG writing manifest file '/home/eliseevds/.cache/uv/builds-v0/.tmphh7tyI/metadata_directory/nvidia_curobo.egg-info/SOURCES.txt'
+DEBUG creating '/home/eliseevds/.cache/uv/builds-v0/.tmphh7tyI/metadata_directory/nvidia_curobo-0.7.7.dist-info'
+DEBUG Prepared metadata for: nvidia-curobo @ file:///home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/curobo
+DEBUG Solving with installed Python version: 3.10.21
+DEBUG Solving with target Python version: >=3.10.21
+DEBUG Adding direct dependency: nvidia-curobo*
+DEBUG Searching for a compatible version of nvidia-curobo @ file:///home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/curobo (*)
+DEBUG Adding transitive dependency for nvidia-curobo==0.7.7: pybind11*
+DEBUG Adding transitive dependency for nvidia-curobo==0.7.7: networkx*
+DEBUG Adding transitive dependency for nvidia-curobo==0.7.7: numpy*
+DEBUG Adding transitive dependency for nvidia-curobo==0.7.7: numpy>=1.26.4, <1.26.4+
+DEBUG Adding transitive dependency for nvidia-curobo==0.7.7: numpy-quaternion*
+DEBUG Adding transitive dependency for nvidia-curobo==0.7.7: pyyaml*
+DEBUG Adding transitive dependency for nvidia-curobo==0.7.7: setuptools-scm>=6.2
+DEBUG Adding transitive dependency for nvidia-curobo==0.7.7: torch>=1.10
+DEBUG Adding transitive dependency for nvidia-curobo==0.7.7: torch>=2.5.1, <2.5.1+
+DEBUG Adding transitive dependency for nvidia-curobo==0.7.7: trimesh*
+DEBUG Adding transitive dependency for nvidia-curobo==0.7.7: yourdfpy>=0.0.53
+DEBUG Adding transitive dependency for nvidia-curobo==0.7.7: warp-lang>=0.9.0
+DEBUG Adding transitive dependency for nvidia-curobo==0.7.7: scipy>=1.7.0
+DEBUG Adding transitive dependency for nvidia-curobo==0.7.7: tqdm*
+DEBUG Adding transitive dependency for nvidia-curobo==0.7.7: wheel*
+DEBUG Adding transitive dependency for nvidia-curobo==0.7.7: importlib-resources*
+DEBUG Adding transitive dependency for nvidia-curobo==0.7.7: scikit-image*
+DEBUG Found fresh response for: https://pypi.org/simple/pybind11/
+DEBUG No cache entry for: https://pypi.org/simple/numpy-quaternion/
+DEBUG Sending fresh GET request for: https://pypi.org/simple/numpy-quaternion/
+DEBUG Found fresh response for: https://pypi.org/simple/networkx/
+DEBUG Found fresh response for: https://pypi.org/simple/pyyaml/
+DEBUG Found fresh response for: https://pypi.org/simple/setuptools-scm/
+DEBUG No cache entry for: https://pypi.org/simple/yourdfpy/
+DEBUG Sending fresh GET request for: https://pypi.org/simple/yourdfpy/
+DEBUG Found fresh response for: https://pypi.org/simple/torch/
+DEBUG Found fresh response for: https://pypi.org/simple/warp-lang/
+DEBUG Found fresh response for: https://pypi.org/simple/tqdm/
+DEBUG Found fresh response for: https://pypi.org/simple/trimesh/
+DEBUG Found fresh response for: https://pypi.org/simple/wheel/
+DEBUG Found fresh response for: https://pypi.org/simple/scipy/
+DEBUG Found fresh response for: https://pypi.org/simple/numpy/
+DEBUG Found stale response for: https://pypi.org/simple/importlib-resources/
+DEBUG Sending revalidation request for: https://pypi.org/simple/importlib-resources/
+DEBUG Searching for a compatible version of numpy (>=1.26.4, <1.26.4+)
+DEBUG Selecting: numpy==1.26.4 [installed] (installed)
+DEBUG Found stale response for: https://pypi.org/simple/scikit-image/
+DEBUG Sending revalidation request for: https://pypi.org/simple/scikit-image/
+DEBUG Searching for a compatible version of torch (>=2.5.1, <2.5.1+)
+DEBUG Selecting: torch==2.5.1+cu124 [installed] (installed)
+DEBUG Adding transitive dependency for torch==2.5.1+cu124: filelock*
+DEBUG Adding transitive dependency for torch==2.5.1+cu124: typing-extensions>=4.8.0
+DEBUG Adding transitive dependency for torch==2.5.1+cu124: networkx*
+DEBUG Adding transitive dependency for torch==2.5.1+cu124: jinja2*
+DEBUG Adding transitive dependency for torch==2.5.1+cu124: fsspec*
+DEBUG Adding transitive dependency for torch==2.5.1+cu124: nvidia-cuda-nvrtc-cu12{platform_machine == 'x86_64' and sys_platform == 'linux'}>=12.4.127, <12.4.127+
+DEBUG Adding transitive dependency for torch==2.5.1+cu124: nvidia-cuda-runtime-cu12{platform_machine == 'x86_64' and sys_platform == 'linux'}>=12.4.127, <12.4.127+
+DEBUG Adding transitive dependency for torch==2.5.1+cu124: nvidia-cuda-cupti-cu12{platform_machine == 'x86_64' and sys_platform == 'linux'}>=12.4.127, <12.4.127+
+DEBUG Adding transitive dependency for torch==2.5.1+cu124: nvidia-cudnn-cu12{platform_machine == 'x86_64' and sys_platform == 'linux'}>=9.1.0.70, <9.1.0.70+
+DEBUG Adding transitive dependency for torch==2.5.1+cu124: nvidia-cublas-cu12{platform_machine == 'x86_64' and sys_platform == 'linux'}>=12.4.5.8, <12.4.5.8+
+DEBUG Adding transitive dependency for torch==2.5.1+cu124: nvidia-cufft-cu12{platform_machine == 'x86_64' and sys_platform == 'linux'}>=11.2.1.3, <11.2.1.3+
+DEBUG Adding transitive dependency for torch==2.5.1+cu124: nvidia-curand-cu12{platform_machine == 'x86_64' and sys_platform == 'linux'}>=10.3.5.147, <10.3.5.147+
+DEBUG Adding transitive dependency for torch==2.5.1+cu124: nvidia-cusolver-cu12{platform_machine == 'x86_64' and sys_platform == 'linux'}>=11.6.1.9, <11.6.1.9+
+DEBUG Adding transitive dependency for torch==2.5.1+cu124: nvidia-cusparse-cu12{platform_machine == 'x86_64' and sys_platform == 'linux'}>=12.3.1.170, <12.3.1.170+
+DEBUG Adding transitive dependency for torch==2.5.1+cu124: nvidia-nccl-cu12{platform_machine == 'x86_64' and sys_platform == 'linux'}>=2.21.5, <2.21.5+
+DEBUG Adding transitive dependency for torch==2.5.1+cu124: nvidia-nvtx-cu12{platform_machine == 'x86_64' and sys_platform == 'linux'}>=12.4.127, <12.4.127+
+DEBUG Adding transitive dependency for torch==2.5.1+cu124: nvidia-nvjitlink-cu12{platform_machine == 'x86_64' and sys_platform == 'linux'}>=12.4.127, <12.4.127+
+DEBUG Adding transitive dependency for torch==2.5.1+cu124: triton{python_full_version < '3.13' and platform_machine == 'x86_64' and sys_platform == 'linux'}>=3.1.0, <3.1.0+
+DEBUG Adding transitive dependency for torch==2.5.1+cu124: sympy{python_full_version >= '3.9'}>=1.13.1, <1.13.1+
+DEBUG Found fresh response for: https://pypi.org/simple/typing-extensions/
+DEBUG Found fresh response for: https://pypi.org/simple/jinja2/
+DEBUG Found fresh response for: https://pypi.org/simple/filelock/
+DEBUG Found fresh response for: https://pypi.org/simple/nvidia-cuda-nvrtc-cu12/
+DEBUG Found fresh response for: https://pypi.org/simple/fsspec/
+DEBUG Found fresh response for: https://pypi.org/simple/nvidia-cuda-runtime-cu12/
+DEBUG Found fresh response for: https://pypi.org/simple/nvidia-cuda-cupti-cu12/
+DEBUG Found fresh response for: https://pypi.org/simple/nvidia-cublas-cu12/
+DEBUG Found fresh response for: https://pypi.org/simple/nvidia-cudnn-cu12/
+DEBUG Found fresh response for: https://pypi.org/simple/nvidia-cufft-cu12/
+DEBUG Found fresh response for: https://pypi.org/simple/nvidia-curand-cu12/
+DEBUG Found fresh response for: https://pypi.org/simple/nvidia-cusolver-cu12/
+DEBUG Found fresh response for: https://pypi.org/simple/nvidia-nvtx-cu12/
+DEBUG Found fresh response for: https://pypi.org/simple/nvidia-cusparse-cu12/
+DEBUG Found fresh response for: https://pypi.org/simple/nvidia-nccl-cu12/
+DEBUG Found fresh response for: https://pypi.org/simple/nvidia-nvjitlink-cu12/
+DEBUG Searching for a compatible version of nvidia-cuda-nvrtc-cu12{platform_machine == 'x86_64' and sys_platform == 'linux'} (>=12.4.127, <12.4.127+)
+DEBUG Selecting: nvidia-cuda-nvrtc-cu12==12.4.127 [installed] (installed)
+DEBUG Adding transitive dependency for nvidia-cuda-nvrtc-cu12==12.4.127: nvidia-cuda-nvrtc-cu12==12.4.127
+DEBUG Adding transitive dependency for nvidia-cuda-nvrtc-cu12==12.4.127: nvidia-cuda-nvrtc-cu12{platform_machine == 'x86_64' and sys_platform == 'linux'}==12.4.127
+DEBUG Searching for a compatible version of nvidia-cuda-nvrtc-cu12 (==12.4.127)
+DEBUG Selecting: nvidia-cuda-nvrtc-cu12==12.4.127 [installed] (installed)
+DEBUG Found fresh response for: https://pypi.org/simple/sympy/
+DEBUG Found fresh response for: https://pypi.org/simple/triton/
+DEBUG Searching for a compatible version of nvidia-cuda-nvrtc-cu12{platform_machine == 'x86_64' and sys_platform == 'linux'} (==12.4.127)
+DEBUG Selecting: nvidia-cuda-nvrtc-cu12==12.4.127 [installed] (installed)
+DEBUG Searching for a compatible version of nvidia-cuda-runtime-cu12{platform_machine == 'x86_64' and sys_platform == 'linux'} (>=12.4.127, <12.4.127+)
+DEBUG Selecting: nvidia-cuda-runtime-cu12==12.4.127 [installed] (installed)
+DEBUG Adding transitive dependency for nvidia-cuda-runtime-cu12==12.4.127: nvidia-cuda-runtime-cu12==12.4.127
+DEBUG Adding transitive dependency for nvidia-cuda-runtime-cu12==12.4.127: nvidia-cuda-runtime-cu12{platform_machine == 'x86_64' and sys_platform == 'linux'}==12.4.127
+DEBUG Searching for a compatible version of nvidia-cuda-runtime-cu12 (==12.4.127)
+DEBUG Selecting: nvidia-cuda-runtime-cu12==12.4.127 [installed] (installed)
+DEBUG Searching for a compatible version of nvidia-cuda-runtime-cu12{platform_machine == 'x86_64' and sys_platform == 'linux'} (==12.4.127)
+DEBUG Selecting: nvidia-cuda-runtime-cu12==12.4.127 [installed] (installed)
+DEBUG Searching for a compatible version of nvidia-cuda-cupti-cu12{platform_machine == 'x86_64' and sys_platform == 'linux'} (>=12.4.127, <12.4.127+)
+DEBUG Selecting: nvidia-cuda-cupti-cu12==12.4.127 [installed] (installed)
+DEBUG Adding transitive dependency for nvidia-cuda-cupti-cu12==12.4.127: nvidia-cuda-cupti-cu12==12.4.127
+DEBUG Adding transitive dependency for nvidia-cuda-cupti-cu12==12.4.127: nvidia-cuda-cupti-cu12{platform_machine == 'x86_64' and sys_platform == 'linux'}==12.4.127
+DEBUG Searching for a compatible version of nvidia-cuda-cupti-cu12 (==12.4.127)
+DEBUG Selecting: nvidia-cuda-cupti-cu12==12.4.127 [installed] (installed)
+DEBUG Searching for a compatible version of nvidia-cuda-cupti-cu12{platform_machine == 'x86_64' and sys_platform == 'linux'} (==12.4.127)
+DEBUG Selecting: nvidia-cuda-cupti-cu12==12.4.127 [installed] (installed)
+DEBUG Searching for a compatible version of nvidia-cudnn-cu12{platform_machine == 'x86_64' and sys_platform == 'linux'} (>=9.1.0.70, <9.1.0.70+)
+DEBUG Selecting: nvidia-cudnn-cu12==9.1.0.70 [installed] (installed)
+DEBUG Adding transitive dependency for nvidia-cudnn-cu12==9.1.0.70: nvidia-cudnn-cu12==9.1.0.70
+DEBUG Adding transitive dependency for nvidia-cudnn-cu12==9.1.0.70: nvidia-cudnn-cu12{platform_machine == 'x86_64' and sys_platform == 'linux'}==9.1.0.70
+DEBUG Searching for a compatible version of nvidia-cudnn-cu12 (==9.1.0.70)
+DEBUG Selecting: nvidia-cudnn-cu12==9.1.0.70 [installed] (installed)
+DEBUG Adding transitive dependency for nvidia-cudnn-cu12==9.1.0.70: nvidia-cublas-cu12*
+DEBUG Searching for a compatible version of nvidia-cudnn-cu12{platform_machine == 'x86_64' and sys_platform == 'linux'} (==9.1.0.70)
+DEBUG Selecting: nvidia-cudnn-cu12==9.1.0.70 [installed] (installed)
+DEBUG Adding transitive dependency for nvidia-cudnn-cu12==9.1.0.70: nvidia-cublas-cu12*
+DEBUG Searching for a compatible version of nvidia-cublas-cu12{platform_machine == 'x86_64' and sys_platform == 'linux'} (>=12.4.5.8, <12.4.5.8+)
+DEBUG Selecting: nvidia-cublas-cu12==12.4.5.8 [installed] (installed)
+DEBUG Adding transitive dependency for nvidia-cublas-cu12==12.4.5.8: nvidia-cublas-cu12==12.4.5.8
+DEBUG Adding transitive dependency for nvidia-cublas-cu12==12.4.5.8: nvidia-cublas-cu12{platform_machine == 'x86_64' and sys_platform == 'linux'}==12.4.5.8
+DEBUG Searching for a compatible version of nvidia-cublas-cu12 (==12.4.5.8)
+DEBUG Selecting: nvidia-cublas-cu12==12.4.5.8 [installed] (installed)
+DEBUG Searching for a compatible version of nvidia-cublas-cu12{platform_machine == 'x86_64' and sys_platform == 'linux'} (==12.4.5.8)
+DEBUG Selecting: nvidia-cublas-cu12==12.4.5.8 [installed] (installed)
+DEBUG Searching for a compatible version of nvidia-cufft-cu12{platform_machine == 'x86_64' and sys_platform == 'linux'} (>=11.2.1.3, <11.2.1.3+)
+DEBUG Selecting: nvidia-cufft-cu12==11.2.1.3 [installed] (installed)
+DEBUG Adding transitive dependency for nvidia-cufft-cu12==11.2.1.3: nvidia-cufft-cu12==11.2.1.3
+DEBUG Adding transitive dependency for nvidia-cufft-cu12==11.2.1.3: nvidia-cufft-cu12{platform_machine == 'x86_64' and sys_platform == 'linux'}==11.2.1.3
+DEBUG Searching for a compatible version of nvidia-cufft-cu12 (==11.2.1.3)
+DEBUG Selecting: nvidia-cufft-cu12==11.2.1.3 [installed] (installed)
+DEBUG Searching for a compatible version of nvidia-cufft-cu12{platform_machine == 'x86_64' and sys_platform == 'linux'} (==11.2.1.3)
+DEBUG Selecting: nvidia-cufft-cu12==11.2.1.3 [installed] (installed)
+DEBUG Searching for a compatible version of nvidia-curand-cu12{platform_machine == 'x86_64' and sys_platform == 'linux'} (>=10.3.5.147, <10.3.5.147+)
+DEBUG Selecting: nvidia-curand-cu12==10.3.5.147 [installed] (installed)
+DEBUG Adding transitive dependency for nvidia-curand-cu12==10.3.5.147: nvidia-curand-cu12==10.3.5.147
+DEBUG Adding transitive dependency for nvidia-curand-cu12==10.3.5.147: nvidia-curand-cu12{platform_machine == 'x86_64' and sys_platform == 'linux'}==10.3.5.147
+DEBUG Searching for a compatible version of nvidia-curand-cu12 (==10.3.5.147)
+DEBUG Selecting: nvidia-curand-cu12==10.3.5.147 [installed] (installed)
+DEBUG Searching for a compatible version of nvidia-curand-cu12{platform_machine == 'x86_64' and sys_platform == 'linux'} (==10.3.5.147)
+DEBUG Selecting: nvidia-curand-cu12==10.3.5.147 [installed] (installed)
+DEBUG Searching for a compatible version of nvidia-cusolver-cu12{platform_machine == 'x86_64' and sys_platform == 'linux'} (>=11.6.1.9, <11.6.1.9+)
+DEBUG Selecting: nvidia-cusolver-cu12==11.6.1.9 [installed] (installed)
+DEBUG Adding transitive dependency for nvidia-cusolver-cu12==11.6.1.9: nvidia-cusolver-cu12==11.6.1.9
+DEBUG Adding transitive dependency for nvidia-cusolver-cu12==11.6.1.9: nvidia-cusolver-cu12{platform_machine == 'x86_64' and sys_platform == 'linux'}==11.6.1.9
+DEBUG Searching for a compatible version of nvidia-cusolver-cu12 (==11.6.1.9)
+DEBUG Selecting: nvidia-cusolver-cu12==11.6.1.9 [installed] (installed)
+DEBUG Adding transitive dependency for nvidia-cusolver-cu12==11.6.1.9: nvidia-cublas-cu12*
+DEBUG Adding transitive dependency for nvidia-cusolver-cu12==11.6.1.9: nvidia-nvjitlink-cu12*
+DEBUG Adding transitive dependency for nvidia-cusolver-cu12==11.6.1.9: nvidia-cusparse-cu12*
+DEBUG Searching for a compatible version of nvidia-cusolver-cu12{platform_machine == 'x86_64' and sys_platform == 'linux'} (==11.6.1.9)
+DEBUG Selecting: nvidia-cusolver-cu12==11.6.1.9 [installed] (installed)
+DEBUG Adding transitive dependency for nvidia-cusolver-cu12==11.6.1.9: nvidia-cublas-cu12*
+DEBUG Adding transitive dependency for nvidia-cusolver-cu12==11.6.1.9: nvidia-nvjitlink-cu12*
+DEBUG Adding transitive dependency for nvidia-cusolver-cu12==11.6.1.9: nvidia-cusparse-cu12*
+DEBUG Searching for a compatible version of nvidia-cusparse-cu12{platform_machine == 'x86_64' and sys_platform == 'linux'} (>=12.3.1.170, <12.3.1.170+)
+DEBUG Selecting: nvidia-cusparse-cu12==12.3.1.170 [installed] (installed)
+DEBUG Adding transitive dependency for nvidia-cusparse-cu12==12.3.1.170: nvidia-cusparse-cu12==12.3.1.170
+DEBUG Adding transitive dependency for nvidia-cusparse-cu12==12.3.1.170: nvidia-cusparse-cu12{platform_machine == 'x86_64' and sys_platform == 'linux'}==12.3.1.170
+DEBUG Searching for a compatible version of nvidia-cusparse-cu12 (==12.3.1.170)
+DEBUG Selecting: nvidia-cusparse-cu12==12.3.1.170 [installed] (installed)
+DEBUG Adding transitive dependency for nvidia-cusparse-cu12==12.3.1.170: nvidia-nvjitlink-cu12*
+DEBUG Searching for a compatible version of nvidia-cusparse-cu12{platform_machine == 'x86_64' and sys_platform == 'linux'} (==12.3.1.170)
+DEBUG Selecting: nvidia-cusparse-cu12==12.3.1.170 [installed] (installed)
+DEBUG Adding transitive dependency for nvidia-cusparse-cu12==12.3.1.170: nvidia-nvjitlink-cu12*
+DEBUG Searching for a compatible version of nvidia-nccl-cu12{platform_machine == 'x86_64' and sys_platform == 'linux'} (>=2.21.5, <2.21.5+)
+DEBUG Selecting: nvidia-nccl-cu12==2.21.5 [installed] (installed)
+DEBUG Adding transitive dependency for nvidia-nccl-cu12==2.21.5: nvidia-nccl-cu12==2.21.5
+DEBUG Adding transitive dependency for nvidia-nccl-cu12==2.21.5: nvidia-nccl-cu12{platform_machine == 'x86_64' and sys_platform == 'linux'}==2.21.5
+DEBUG Searching for a compatible version of nvidia-nccl-cu12 (==2.21.5)
+DEBUG Selecting: nvidia-nccl-cu12==2.21.5 [installed] (installed)
+DEBUG Searching for a compatible version of nvidia-nccl-cu12{platform_machine == 'x86_64' and sys_platform == 'linux'} (==2.21.5)
+DEBUG Selecting: nvidia-nccl-cu12==2.21.5 [installed] (installed)
+DEBUG Searching for a compatible version of nvidia-nvtx-cu12{platform_machine == 'x86_64' and sys_platform == 'linux'} (>=12.4.127, <12.4.127+)
+DEBUG Selecting: nvidia-nvtx-cu12==12.4.127 [installed] (installed)
+DEBUG Adding transitive dependency for nvidia-nvtx-cu12==12.4.127: nvidia-nvtx-cu12==12.4.127
+DEBUG Adding transitive dependency for nvidia-nvtx-cu12==12.4.127: nvidia-nvtx-cu12{platform_machine == 'x86_64' and sys_platform == 'linux'}==12.4.127
+DEBUG Searching for a compatible version of nvidia-nvtx-cu12 (==12.4.127)
+DEBUG Selecting: nvidia-nvtx-cu12==12.4.127 [installed] (installed)
+DEBUG Searching for a compatible version of nvidia-nvtx-cu12{platform_machine == 'x86_64' and sys_platform == 'linux'} (==12.4.127)
+DEBUG Selecting: nvidia-nvtx-cu12==12.4.127 [installed] (installed)
+DEBUG Searching for a compatible version of nvidia-nvjitlink-cu12{platform_machine == 'x86_64' and sys_platform == 'linux'} (>=12.4.127, <12.4.127+)
+DEBUG Selecting: nvidia-nvjitlink-cu12==12.4.127 [installed] (installed)
+DEBUG Adding transitive dependency for nvidia-nvjitlink-cu12==12.4.127: nvidia-nvjitlink-cu12==12.4.127
+DEBUG Adding transitive dependency for nvidia-nvjitlink-cu12==12.4.127: nvidia-nvjitlink-cu12{platform_machine == 'x86_64' and sys_platform == 'linux'}==12.4.127
+DEBUG Searching for a compatible version of nvidia-nvjitlink-cu12 (==12.4.127)
+DEBUG Selecting: nvidia-nvjitlink-cu12==12.4.127 [installed] (installed)
+DEBUG Searching for a compatible version of nvidia-nvjitlink-cu12{platform_machine == 'x86_64' and sys_platform == 'linux'} (==12.4.127)
+DEBUG Selecting: nvidia-nvjitlink-cu12==12.4.127 [installed] (installed)
+DEBUG Searching for a compatible version of triton{python_full_version < '3.13' and platform_machine == 'x86_64' and sys_platform == 'linux'} (>=3.1.0, <3.1.0+)
+DEBUG Selecting: triton==3.1.0 [installed] (installed)
+DEBUG Adding transitive dependency for triton==3.1.0: triton==3.1.0
+DEBUG Adding transitive dependency for triton==3.1.0: triton{python_full_version < '3.13' and platform_machine == 'x86_64' and sys_platform == 'linux'}==3.1.0
+DEBUG Searching for a compatible version of triton (==3.1.0)
+DEBUG Selecting: triton==3.1.0 [installed] (installed)
+DEBUG Adding transitive dependency for triton==3.1.0: filelock*
+DEBUG Searching for a compatible version of triton{python_full_version < '3.13' and platform_machine == 'x86_64' and sys_platform == 'linux'} (==3.1.0)
+DEBUG Selecting: triton==3.1.0 [installed] (installed)
+DEBUG Adding transitive dependency for triton==3.1.0: filelock*
+DEBUG Searching for a compatible version of sympy{python_full_version >= '3.9'} (>=1.13.1, <1.13.1+)
+DEBUG Selecting: sympy==1.13.1 [installed] (installed)
+DEBUG Adding transitive dependency for sympy==1.13.1: sympy==1.13.1
+DEBUG Adding transitive dependency for sympy==1.13.1: sympy{python_full_version >= '3.9'}==1.13.1
+DEBUG Searching for a compatible version of sympy (==1.13.1)
+DEBUG Selecting: sympy==1.13.1 [installed] (installed)
+DEBUG Adding transitive dependency for sympy==1.13.1: mpmath>=1.1.0, <1.4
+DEBUG Searching for a compatible version of sympy{python_full_version >= '3.9'} (==1.13.1)
+DEBUG Selecting: sympy==1.13.1 [installed] (installed)
+DEBUG Adding transitive dependency for sympy==1.13.1: mpmath>=1.1.0, <1.4
+DEBUG Searching for a compatible version of pybind11 (*)
+DEBUG Selecting: pybind11==3.1.0 [installed] (installed)
+DEBUG Searching for a compatible version of networkx (*)
+DEBUG Selecting: networkx==3.4.2 [installed] (installed)
+DEBUG Found fresh response for: https://pypi.org/simple/mpmath/
+DEBUG Found modified response for: https://pypi.org/simple/scikit-image/
+DEBUG Found not-modified response for: https://pypi.org/simple/importlib-resources/
+DEBUG Found fresh response for: https://files.pythonhosted.org/packages/8a/db/55a262f3606bebcae07cc14095338471ad7c0bbcaa37707e6f0ee49725b7/importlib_resources-7.1.0-py3-none-any.whl.metadata
+DEBUG No cache entry for: https://files.pythonhosted.org/packages/c8/60/4ea0d6df0b497d51bf2ef87eaab0eb26f8bc3b3313c012da5df3383cced9/yourdfpy-0.0.60-py3-none-any.whl.metadata
+DEBUG Sending fresh GET request for: https://files.pythonhosted.org/packages/c8/60/4ea0d6df0b497d51bf2ef87eaab0eb26f8bc3b3313c012da5df3383cced9/yourdfpy-0.0.60-py3-none-any.whl.metadata
+DEBUG Searching for a compatible version of numpy-quaternion (*)
+DEBUG Selecting: numpy-quaternion==2024.0.13 [compatible] (numpy_quaternion-2024.0.13-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl)
+DEBUG No cache entry for: https://files.pythonhosted.org/packages/ed/98/b18cee3516fc028b8268a4c6f2159bd052b7dafcb5e03f2a59ded5015ac9/numpy_quaternion-2024.0.13-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata
+DEBUG Sending fresh GET request for: https://files.pythonhosted.org/packages/ed/98/b18cee3516fc028b8268a4c6f2159bd052b7dafcb5e03f2a59ded5015ac9/numpy_quaternion-2024.0.13-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata
+DEBUG Adding transitive dependency for numpy-quaternion==2024.0.13: numpy>=1.25, <3
+DEBUG Adding transitive dependency for numpy-quaternion==2024.0.13: numpy>=1.26.4, <1.26.4+
+DEBUG Adding transitive dependency for numpy-quaternion==2024.0.13: scipy>=1.5, <2
+DEBUG Searching for a compatible version of pyyaml (*)
+DEBUG Selecting: pyyaml==6.0.4 [installed] (installed)
+DEBUG Searching for a compatible version of setuptools-scm (>=6.2)
+DEBUG Selecting: setuptools-scm==10.3.4 [installed] (installed)
+DEBUG Adding transitive dependency for setuptools-scm==10.3.4: vcs-versioning>=2.5.0.dev0, <3
+DEBUG Adding transitive dependency for setuptools-scm==10.3.4: packaging>=20
+DEBUG Adding transitive dependency for setuptools-scm==10.3.4: setuptools*
+DEBUG Adding transitive dependency for setuptools-scm==10.3.4: tomli{python_full_version < '3.11'}>=1
+DEBUG Adding transitive dependency for setuptools-scm==10.3.4: typing-extensions{python_full_version < '3.11'}>=4.1
+DEBUG Searching for a compatible version of trimesh (*)
+DEBUG Selecting: trimesh==5.2.2 [installed] (installed)
+DEBUG Adding transitive dependency for trimesh==5.2.2: numpy>=1.21
+DEBUG Adding transitive dependency for trimesh==5.2.2: numpy>=1.26.4, <1.26.4+
+DEBUG Searching for a compatible version of yourdfpy (>=0.0.53)
+DEBUG Found fresh response for: https://pypi.org/simple/vcs-versioning/
+DEBUG Selecting: yourdfpy==0.0.60 [compatible] (yourdfpy-0.0.60-py3-none-any.whl)
+DEBUG Found fresh response for: https://pypi.org/simple/tomli/
+DEBUG Found fresh response for: https://pypi.org/simple/packaging/
+DEBUG Found fresh response for: https://pypi.org/simple/setuptools/
+DEBUG Adding transitive dependency for yourdfpy==0.0.60: lxml*
+DEBUG Adding transitive dependency for yourdfpy==0.0.60: trimesh[easy]>=3.11.2
+DEBUG Adding transitive dependency for yourdfpy==0.0.60: numpy*
+DEBUG Adding transitive dependency for yourdfpy==0.0.60: numpy>=1.26.4, <1.26.4+
+DEBUG Adding transitive dependency for yourdfpy==0.0.60: six*
+DEBUG Searching for a compatible version of trimesh[easy] (>=3.11.2)
+DEBUG Selecting: trimesh==5.2.2 [installed] (installed)
+DEBUG Adding transitive dependency for trimesh==5.2.2: trimesh==5.2.2
+DEBUG Adding transitive dependency for trimesh==5.2.2: trimesh[easy]==5.2.2
+DEBUG Searching for a compatible version of trimesh[easy] (==5.2.2)
+DEBUG Selecting: trimesh==5.2.2 [installed] (installed)
+DEBUG Adding transitive dependency for trimesh==5.2.2: colorlog*
+DEBUG Found fresh response for: https://pypi.org/simple/six/
+DEBUG Adding transitive dependency for trimesh==5.2.2: manifold3d>=2.3.0
+DEBUG Adding transitive dependency for trimesh==5.2.2: charset-normalizer*
+DEBUG Adding transitive dependency for trimesh==5.2.2: lxml*
+DEBUG Adding transitive dependency for trimesh==5.2.2: jsonschema*
+DEBUG Adding transitive dependency for trimesh==5.2.2: networkx*
+DEBUG Adding transitive dependency for trimesh==5.2.2: svg-path*
+DEBUG Adding transitive dependency for trimesh==5.2.2: pycollada*
+DEBUG Adding transitive dependency for trimesh==5.2.2: shapely*
+DEBUG Adding transitive dependency for trimesh==5.2.2: xxhash*
+DEBUG Adding transitive dependency for trimesh==5.2.2: rtree*
+DEBUG Adding transitive dependency for trimesh==5.2.2: httpx*
+DEBUG Adding transitive dependency for trimesh==5.2.2: scipy*
+DEBUG Adding transitive dependency for trimesh==5.2.2: embreex{platform_machine != 'aarch64'}*
+DEBUG Adding transitive dependency for trimesh==5.2.2: pillow*
+DEBUG Adding transitive dependency for trimesh==5.2.2: vhacdx*
+DEBUG Adding transitive dependency for trimesh==5.2.2: mapbox-earcut>=1.0.2
+DEBUG Searching for a compatible version of warp-lang (>=0.9.0)
+DEBUG Selecting: warp-lang==1.0.0 [installed] (installed)
+DEBUG Adding transitive dependency for warp-lang==1.0.0: numpy*
+DEBUG Adding transitive dependency for warp-lang==1.0.0: numpy>=1.26.4, <1.26.4+
+DEBUG Searching for a compatible version of scipy (>=1.7.0, <2)
+DEBUG Selecting: scipy==1.15.3 [installed] (installed)
+DEBUG Adding transitive dependency for scipy==1.15.3: numpy>=1.23.5, <2.5
+DEBUG Adding transitive dependency for scipy==1.15.3: numpy>=1.26.4, <1.26.4+
+DEBUG Searching for a compatible version of tqdm (*)
+DEBUG Selecting: tqdm==4.70.1 [installed] (installed)
+DEBUG Searching for a compatible version of wheel (*)
+DEBUG Selecting: wheel==0.48.0 [installed] (installed)
+DEBUG Adding transitive dependency for wheel==0.48.0: packaging>=24.0
+DEBUG Searching for a compatible version of importlib-resources (*)
+DEBUG Selecting: importlib-resources==7.1.0 [compatible] (importlib_resources-7.1.0-py3-none-any.whl)
+DEBUG Searching for a compatible version of scikit-image (*)
+DEBUG No compatible version found for: Python
+DEBUG No cache entry for: https://pypi.org/simple/manifold3d/
+DEBUG Sending fresh GET request for: https://pypi.org/simple/manifold3d/
+DEBUG Recording unit propagation conflict of Python from incompatibility of (scikit-image)
+DEBUG Searching for a compatible version of scikit-image (<=0.26.0rc2 | >=0.27.0rc1)
+DEBUG Selecting: scikit-image==0.25.2 [compatible] (scikit_image-0.25.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl)
+DEBUG Found stale response for: https://pypi.org/simple/jsonschema/
+DEBUG Sending revalidation request for: https://pypi.org/simple/jsonschema/
+DEBUG No cache entry for: https://pypi.org/simple/svg-path/
+DEBUG Sending fresh GET request for: https://pypi.org/simple/svg-path/
+DEBUG No cache entry for: https://pypi.org/simple/pycollada/
+DEBUG Sending fresh GET request for: https://pypi.org/simple/pycollada/
+DEBUG Found stale response for: https://pypi.org/simple/charset-normalizer/
+DEBUG Sending revalidation request for: https://pypi.org/simple/charset-normalizer/
+DEBUG Found stale response for: https://pypi.org/simple/colorlog/
+DEBUG Sending revalidation request for: https://pypi.org/simple/colorlog/
+DEBUG No cache entry for: https://pypi.org/simple/rtree/
+DEBUG Sending fresh GET request for: https://pypi.org/simple/rtree/
+DEBUG Found fresh response for: https://pypi.org/simple/lxml/
+DEBUG No cache entry for: https://pypi.org/simple/embreex/
+DEBUG Sending fresh GET request for: https://pypi.org/simple/embreex/
+DEBUG Found stale response for: https://pypi.org/simple/httpx/
+DEBUG Sending revalidation request for: https://pypi.org/simple/httpx/
+DEBUG No cache entry for: https://pypi.org/simple/vhacdx/
+DEBUG Sending fresh GET request for: https://pypi.org/simple/vhacdx/
+DEBUG No cache entry for: https://pypi.org/simple/mapbox-earcut/
+DEBUG Sending fresh GET request for: https://pypi.org/simple/mapbox-earcut/
+DEBUG Found fresh response for: https://files.pythonhosted.org/packages/96/08/916e7d9ee4721031b2f625db54b11d8379bd51707afaa3e5a29aecf10bc4/scikit_image-0.25.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata
+DEBUG Found fresh response for: https://pypi.org/simple/pillow/
+DEBUG Adding transitive dependency for scikit-image==0.25.2: numpy>=1.24
+DEBUG Adding transitive dependency for scikit-image==0.25.2: numpy>=1.26.4, <1.26.4+
+DEBUG Adding transitive dependency for scikit-image==0.25.2: scipy>=1.11.4
+DEBUG Adding transitive dependency for scikit-image==0.25.2: networkx>=3.0
+DEBUG Adding transitive dependency for scikit-image==0.25.2: pillow>=10.1
+DEBUG Adding transitive dependency for scikit-image==0.25.2: imageio>=2.33, <2.35.0 | >=2.35.0+
+DEBUG Adding transitive dependency for scikit-image==0.25.2: tifffile>=2022.8.12
+DEBUG Adding transitive dependency for scikit-image==0.25.2: packaging>=21
+DEBUG Adding transitive dependency for scikit-image==0.25.2: lazy-loader>=0.4
+DEBUG Searching for a compatible version of filelock (*)
+DEBUG Selecting: filelock==4.1.0 [installed] (installed)
+DEBUG Found stale response for: https://pypi.org/simple/shapely/
+DEBUG Sending revalidation request for: https://pypi.org/simple/shapely/
+DEBUG Searching for a compatible version of typing-extensions (>=4.8.0)
+DEBUG Selecting: typing-extensions==4.16.0 [installed] (installed)
+DEBUG Searching for a compatible version of typing-extensions{python_full_version < '3.11'} (>=4.1)
+DEBUG Selecting: typing-extensions==4.16.0 [installed] (installed)
+DEBUG Adding transitive dependency for typing-extensions==4.16.0: typing-extensions==4.16.0
+DEBUG Adding transitive dependency for typing-extensions==4.16.0: typing-extensions{python_full_version < '3.11'}==4.16.0
+DEBUG Searching for a compatible version of typing-extensions{python_full_version < '3.11'} (==4.16.0)
+DEBUG Selecting: typing-extensions==4.16.0 [installed] (installed)
+DEBUG Searching for a compatible version of jinja2 (*)
+DEBUG Selecting: jinja2==3.1.6 [installed] (installed)
+DEBUG Adding transitive dependency for jinja2==3.1.6: markupsafe>=2.0
+DEBUG Searching for a compatible version of fsspec (*)
+DEBUG Selecting: fsspec==2026.9.0 [installed] (installed)
+DEBUG Searching for a compatible version of mpmath (>=1.1.0, <1.4)
+DEBUG Selecting: mpmath==1.3.0 [installed] (installed)
+DEBUG Searching for a compatible version of vcs-versioning (>=2.5.0.dev0, <3)
+DEBUG Selecting: vcs-versioning==2.6.0 [installed] (installed)
+DEBUG Adding transitive dependency for vcs-versioning==2.6.0: packaging>=26.2
+DEBUG Adding transitive dependency for vcs-versioning==2.6.0: tomli{python_full_version < '3.11'}>=1
+DEBUG Adding transitive dependency for vcs-versioning==2.6.0: typing-extensions{python_full_version < '3.11'}>=4.1
+DEBUG Found fresh response for: https://pypi.org/simple/imageio/
+DEBUG Searching for a compatible version of packaging (>=26.2)
+DEBUG Selecting: packaging==26.4 [installed] (installed)
+DEBUG Searching for a compatible version of setuptools (*)
+DEBUG Selecting: setuptools==81.0.0 [installed] (installed)
+DEBUG Searching for a compatible version of tomli{python_full_version < '3.11'} (>=1)
+DEBUG Selecting: tomli==2.5.0 [installed] (installed)
+DEBUG Adding transitive dependency for tomli==2.5.0: tomli==2.5.0
+DEBUG Adding transitive dependency for tomli==2.5.0: tomli{python_full_version < '3.11'}==2.5.0
+DEBUG Searching for a compatible version of tomli (==2.5.0)
+DEBUG Selecting: tomli==2.5.0 [installed] (installed)
+DEBUG Searching for a compatible version of tomli{python_full_version < '3.11'} (==2.5.0)
+DEBUG Selecting: tomli==2.5.0 [installed] (installed)
+DEBUG Searching for a compatible version of lxml (*)
+DEBUG Selecting: lxml==6.2.0 [installed] (installed)
+DEBUG Searching for a compatible version of six (*)
+DEBUG Selecting: six==1.17.0 [installed] (installed)
+DEBUG Found stale response for: https://pypi.org/simple/lazy-loader/
+DEBUG Sending revalidation request for: https://pypi.org/simple/lazy-loader/
+DEBUG Found fresh response for: https://pypi.org/simple/markupsafe/
+DEBUG Found stale response for: https://pypi.org/simple/tifffile/
+DEBUG Sending revalidation request for: https://pypi.org/simple/tifffile/
+DEBUG Found stale response for: https://pypi.org/simple/xxhash/
+DEBUG Sending revalidation request for: https://pypi.org/simple/xxhash/
+DEBUG Found modified response for: https://pypi.org/simple/httpx/
+DEBUG Found not-modified response for: https://pypi.org/simple/jsonschema/
+DEBUG Found not-modified response for: https://pypi.org/simple/charset-normalizer/
+DEBUG Found not-modified response for: https://pypi.org/simple/colorlog/
+DEBUG Found modified response for: https://pypi.org/simple/tifffile/
+DEBUG Found modified response for: https://pypi.org/simple/xxhash/
+DEBUG No cache entry for: https://files.pythonhosted.org/packages/82/c6/dddba524648da23345e446e6413530474e19e44122dba752d34ae7c4ae57/httpx-0.29.0-py3-none-any.whl.metadata
+DEBUG Sending fresh GET request for: https://files.pythonhosted.org/packages/82/c6/dddba524648da23345e446e6413530474e19e44122dba752d34ae7c4ae57/httpx-0.29.0-py3-none-any.whl.metadata
+DEBUG Found not-modified response for: https://pypi.org/simple/lazy-loader/
+DEBUG Found fresh response for: https://files.pythonhosted.org/packages/69/90/f63fb5873511e014207a475e2bb4e8b2e570d655b00ac19a9a0ca0a385ee/jsonschema-4.26.0-py3-none-any.whl.metadata
+DEBUG Searching for a compatible version of colorlog (*)
+DEBUG Selecting: colorlog==6.12.0 [compatible] (colorlog-6.12.0-py3-none-any.whl)
+DEBUG Found fresh response for: https://files.pythonhosted.org/packages/d4/19/0b6647bf5e331521e55d2b63bfbdc210bd9cd605189273f03614a05f702d/colorlog-6.12.0-py3-none-any.whl.metadata
+DEBUG No cache entry for: https://files.pythonhosted.org/packages/07/86/f1f61b7a0701f9d1299e5293d083318019f91021a4d449f94d59dbe024e4/pycollada-0.9.3-py3-none-any.whl.metadata
+DEBUG Sending fresh GET request for: https://files.pythonhosted.org/packages/07/86/f1f61b7a0701f9d1299e5293d083318019f91021a4d449f94d59dbe024e4/pycollada-0.9.3-py3-none-any.whl.metadata
+DEBUG Found fresh response for: https://files.pythonhosted.org/packages/23/93/4e45e37f26c820216704b36b8e67cc55c490a7abd287a78a26a2c0e21386/lazy_loader-0.6-py3-none-any.whl.metadata
+DEBUG No cache entry for: https://files.pythonhosted.org/packages/f6/a1/219769f90ba167b87b5bc4566bafddd2dba05ce55aa82430fe12aaa2b782/svg_path-7.1-py2.py3-none-any.whl.metadata
+DEBUG Sending fresh GET request for: https://files.pythonhosted.org/packages/f6/a1/219769f90ba167b87b5bc4566bafddd2dba05ce55aa82430fe12aaa2b782/svg_path-7.1-py2.py3-none-any.whl.metadata
+DEBUG No cache entry for: https://files.pythonhosted.org/packages/a7/98/dc0136418609735ed1f62e81e8704d6bfc633eac83332cf05082733a18e6/embreex-4.4.0.post1-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata
+DEBUG Sending fresh GET request for: https://files.pythonhosted.org/packages/a7/98/dc0136418609735ed1f62e81e8704d6bfc633eac83332cf05082733a18e6/embreex-4.4.0.post1-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata
+DEBUG No cache entry for: https://files.pythonhosted.org/packages/7e/ec/2e841e80b86171012b394d5aaec4cd518ec1c3d1d97aecfc1202ff4d0c67/vhacdx-0.1.1-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata
+DEBUG Sending fresh GET request for: https://files.pythonhosted.org/packages/7e/ec/2e841e80b86171012b394d5aaec4cd518ec1c3d1d97aecfc1202ff4d0c67/vhacdx-0.1.1-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata
+DEBUG Found modified response for: https://pypi.org/simple/shapely/
+DEBUG Skipping file for rtree: "Rtree-0.3.0-py2.4-linux-i686.egg" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for rtree: "Rtree-0.3.0-py2.5-macosx-10.5-i386.egg" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for rtree: "Rtree-0.4.1-py2.6-win32.egg" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for rtree: "Rtree-0.4.1.win32-py2.6.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for rtree: "Rtree-0.4.2-py2.4-win32.egg" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for rtree: "Rtree-0.4.2-py2.5-win32.egg" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for rtree: "Rtree-0.4.2-py2.6-win32.egg" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for rtree: "Rtree-0.4.2.win32-py2.4.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for rtree: "Rtree-0.4.2.win32-py2.5.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for rtree: "Rtree-0.4.2.win32-py2.6.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for rtree: "Rtree-0.4.3-py2.4-win32.egg" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for rtree: "Rtree-0.4.3-py2.5-win32.egg" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for rtree: "Rtree-0.4.3-py2.6-win32.egg" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for rtree: "Rtree-0.4.3.win32-py2.4.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for rtree: "Rtree-0.4.3.win32-py2.5.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for rtree: "Rtree-0.4.3.win32-py2.6.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for rtree: "Rtree-0.5.0-py2.5-macosx-10.5-i386.egg" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for rtree: "Rtree-0.5.0-py2.6-win32.egg" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for rtree: "Rtree-0.5.0.win32-py2.6.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for rtree: "Rtree-0.6.0.win32.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for rtree: "Rtree-0.7.0.win-amd64-py2.6.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for rtree: "Rtree-0.7.0.win-amd64-py2.7.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for rtree: "Rtree-0.7.0.win32-py2.6.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for rtree: "Rtree-0.7.0.win32-py2.7.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for rtree: "Rtree-0.7.0.win32.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG No cache entry for: https://files.pythonhosted.org/packages/22/ea/f73f0b864b7ba9fe7b4f1270ee1c8278e0d330c6e1916e94129adb356a4b/xxhash-4.1.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata
+DEBUG Sending fresh GET request for: https://files.pythonhosted.org/packages/22/ea/f73f0b864b7ba9fe7b4f1270ee1c8278e0d330c6e1916e94129adb356a4b/xxhash-4.1.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata
+DEBUG Skipping file for shapely: "Shapely-1.0a7-py2.4.egg" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.0b1-py2.4.egg" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.0b2-py2.4.egg" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.0b3-py2.4.egg" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.0b4-py2.4.egg" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.0rc1-py2.4.egg" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.0rc1.win32.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.0rc2-py2.4.egg" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.0rc2.win32.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.0-py2.4.egg" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.0.win32.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.0.1.win32.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.0.2.win32.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.0.3.win32.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.0.4.win32.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.0.6.win32.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.0.7.win32.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.0.8.win32.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.0.11.win32.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.0.12.win32.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.0.14.win32.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2b6.win32-py2.4.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2b6.win32-py2.5.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2b6.win32-py2.6.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2b7.win32-py2.5.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2b7.win32-py2.6.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2rc1.win32.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2rc2.win32.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.win-amd64.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.win32.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.1.win-amd64.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.1.win32.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.2.win-amd64.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.2.win32.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.3.win-amd64.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.3.win32.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.5.win-amd64.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.5.win32.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.6.win-amd64.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.6.win32.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.7-py2.5-win32.egg" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.7-py2.6-win32.egg" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.7-py2.7-win32.egg" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.7.win-amd64.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.7.win32.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.8-py2.5-win32.egg" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.8-py2.6-win-amd64.egg" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.8-py2.6-win32.egg" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.8-py2.7-win-amd64.egg" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.8-py2.7-win32.egg" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.8.win-amd64.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.8.win32.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.9-py2.5-win32.egg" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.9-py2.6-win-amd64.egg" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.9-py2.6-win32.egg" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.9-py2.7-win-amd64.egg" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.9-py2.7-win32.egg" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.9.win-amd64.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.9.win32.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.10-py2.5-win32.egg" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.10-py2.6-win-amd64.egg" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.10-py2.6-win32.egg" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.10-py2.7-win-amd64.egg" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.10-py2.7-win32.egg" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.10.win-amd64.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.10.win32.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.12-py2.5-win32.egg" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.12-py2.6-win-amd64.egg" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.12-py2.6-win32.egg" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.12-py2.7-win-amd64.egg" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.12-py2.7-win32.egg" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.12.win-amd64-py2.6.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.12.win-amd64-py2.7.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.12.win32-py2.5.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.12.win32-py2.6.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.12.win32-py2.7.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.13-py2.5-win32.egg" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.13-py2.6-win-amd64.egg" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.13-py2.6-win32.egg" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.13-py2.7-win-amd64.egg" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.13-py2.7-win32.egg" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.13.win-amd64-py2.6.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.13.win-amd64-py2.7.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.13.win32-py2.5.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.13.win32-py2.6.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.13.win32-py2.7.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.14-py2.5-win32.egg" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.14-py2.6-win-amd64.egg" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.14-py2.6-win32.egg" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.14-py2.7-win-amd64.egg" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.14-py2.7-win32.egg" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.14.win-amd64-py2.6.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.14.win-amd64-py2.7.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.14.win32-py2.5.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.14.win32-py2.6.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.14.win32-py2.7.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.17.win-amd64-py2.6.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.17.win-amd64-py2.7.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.17.win32-py2.6.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.17.win32-py2.7.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.18-py2.6-win-amd64.egg" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.18-py2.6-win32.egg" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.18-py2.7-win-amd64.egg" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.18-py2.7-win32.egg" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.18.win-amd64-py2.6.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.18.win-amd64-py2.7.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.18.win32-py2.6.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.2.18.win32-py2.7.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.3.0.win-amd64-py2.7.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.3.0.win-amd64-py3.3.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.3.0.win32-py2.7.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.3.0.win32-py3.3.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.3.1.win-amd64-py2.7.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.3.1.win-amd64-py3.4.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.3.1.win32-py2.7.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.3.1.win32-py3.4.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.3.2.win-amd64-py2.7.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.3.2.win-amd64-py3.4.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.3.2.win32-py2.7.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.3.2.win32-py3.4.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.3.3.win-amd64-py2.7.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.3.3.win-amd64-py3.4.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.3.3.win32-py2.7.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.3.3.win32-py3.4.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.4.0.win-amd64-py2.7.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.4.0.win-amd64-py3.4.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.4.0.win32-py2.7.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Skipping file for shapely: "Shapely-1.4.0.win32-py3.4.exe" (not a wheel or source distribution archive (expected one of `.whl`, `.tar.gz`, `.zip`, `.tar.bz2`, `.tar.lz`, `.tar.lzma`, `.tar.xz`, `.tar.zst`, `.tar`, `.tbz`, `.tgz`, `.tlz`, or `.txz`))
+DEBUG Searching for a compatible version of manifold3d (>=2.3.0)
+DEBUG Selecting: manifold3d==3.5.5 [compatible] (manifold3d-3.5.5-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl)
+DEBUG No cache entry for: https://files.pythonhosted.org/packages/d1/75/e5d44be90525cd28503e7f836d077ae6663ec0687a13ba7810b4114b3668/rtree-1.4.1-py3-none-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata
+DEBUG Sending fresh GET request for: https://files.pythonhosted.org/packages/d1/75/e5d44be90525cd28503e7f836d077ae6663ec0687a13ba7810b4114b3668/rtree-1.4.1-py3-none-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata
+DEBUG No cache entry for: https://files.pythonhosted.org/packages/ed/f2/31e76a52fc634eab526d89eb07bd916afe7d33822d4e74b500e578786fda/manifold3d-3.5.5-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata
+DEBUG Sending fresh GET request for: https://files.pythonhosted.org/packages/ed/f2/31e76a52fc634eab526d89eb07bd916afe7d33822d4e74b500e578786fda/manifold3d-3.5.5-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata
+DEBUG No cache entry for: https://files.pythonhosted.org/packages/fc/d5/23a0aa58c23f3630bf3b4f137ac2faed28c4512595e953ea836aa5df75e7/mapbox_earcut-2.1.0-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata
+DEBUG Sending fresh GET request for: https://files.pythonhosted.org/packages/fc/d5/23a0aa58c23f3630bf3b4f137ac2faed28c4512595e953ea836aa5df75e7/mapbox_earcut-2.1.0-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata
+DEBUG Adding transitive dependency for manifold3d==3.5.5: numpy{python_full_version < '3.12'}*
+DEBUG Adding transitive dependency for manifold3d==3.5.5: numpy{python_full_version < '3.12'}>=1.26.4, <1.26.4+
+DEBUG Searching for a compatible version of numpy{python_full_version < '3.12'} (>=1.26.4, <1.26.4+)
+DEBUG Selecting: numpy==1.26.4 [installed] (installed)
+DEBUG Adding transitive dependency for numpy==1.26.4: numpy==1.26.4
+DEBUG Adding transitive dependency for numpy==1.26.4: numpy{python_full_version < '3.12'}==1.26.4
+DEBUG Searching for a compatible version of numpy{python_full_version < '3.12'} (==1.26.4)
+DEBUG Selecting: numpy==1.26.4 [installed] (installed)
+DEBUG Searching for a compatible version of charset-normalizer (*)
+DEBUG Selecting: charset-normalizer==3.5.3 [installed] (installed)
+DEBUG Searching for a compatible version of jsonschema (*)
+DEBUG Selecting: jsonschema==4.26.0 [compatible] (jsonschema-4.26.0-py3-none-any.whl)
+DEBUG Adding transitive dependency for jsonschema==4.26.0: attrs>=22.2.0
+DEBUG Adding transitive dependency for jsonschema==4.26.0: jsonschema-specifications>=2023.3.6
+DEBUG Adding transitive dependency for jsonschema==4.26.0: referencing>=0.28.4
+DEBUG Adding transitive dependency for jsonschema==4.26.0: rpds-py>=0.25.0
+DEBUG Searching for a compatible version of svg-path (*)
+DEBUG Selecting: svg-path==7.1 [compatible] (svg_path-7.1-py2.py3-none-any.whl)
+DEBUG Searching for a compatible version of pycollada (*)
+DEBUG Selecting: pycollada==0.9.3 [compatible] (pycollada-0.9.3-py3-none-any.whl)
+DEBUG Adding transitive dependency for pycollada==0.9.3: python-dateutil*
+DEBUG Adding transitive dependency for pycollada==0.9.3: numpy*
+DEBUG Adding transitive dependency for pycollada==0.9.3: numpy>=1.26.4, <1.26.4+
+DEBUG Searching for a compatible version of shapely (*)
+DEBUG Recording unit propagation conflict of Python from incompatibility of (shapely)
+DEBUG Searching for a compatible version of shapely (<=2.2.0rc1)
+DEBUG Selecting: shapely==2.1.2 [compatible] (shapely-2.1.2-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl)
+DEBUG Found stale response for: https://pypi.org/simple/jsonschema-specifications/
+DEBUG Sending revalidation request for: https://pypi.org/simple/jsonschema-specifications/
+DEBUG Found stale response for: https://pypi.org/simple/attrs/
+DEBUG Sending revalidation request for: https://pypi.org/simple/attrs/
+DEBUG Found fresh response for: https://pypi.org/simple/python-dateutil/
+DEBUG Found stale response for: https://pypi.org/simple/referencing/
+DEBUG Sending revalidation request for: https://pypi.org/simple/referencing/
+DEBUG Found fresh response for: https://files.pythonhosted.org/packages/50/8a/0ab1f7433a2a85d9e9aea5b1fbb333f3b09b309e7817309250b4b7b2cc7a/shapely-2.1.2-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata
+DEBUG Adding transitive dependency for shapely==2.1.2: numpy>=1.21
+DEBUG Adding transitive dependency for shapely==2.1.2: numpy>=1.26.4, <1.26.4+
+DEBUG Searching for a compatible version of xxhash (*)
+DEBUG Selecting: xxhash==4.1.0 [compatible] (xxhash-4.1.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl)
+DEBUG Searching for a compatible version of rtree (*)
+DEBUG Selecting: rtree==1.4.1 [compatible] (rtree-1.4.1-py3-none-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl)
+DEBUG Searching for a compatible version of httpx (*)
+DEBUG Selecting: httpx==0.29.0 [compatible] (httpx-0.29.0-py3-none-any.whl)
+DEBUG Adding transitive dependency for httpx==0.29.0: anyio*
+DEBUG Adding transitive dependency for httpx==0.29.0: certifi*
+DEBUG Adding transitive dependency for httpx==0.29.0: httpcore>=1.dev0, <2.dev0
+DEBUG Adding transitive dependency for httpx==0.29.0: idna*
+DEBUG Searching for a compatible version of embreex{platform_machine != 'aarch64'} (*)
+DEBUG Selecting: embreex==4.4.0.post1 [compatible] (embreex-4.4.0.post1-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl)
+DEBUG Adding transitive dependency for embreex==4.4.0.post1: embreex==4.4.0.post1
+DEBUG Adding transitive dependency for embreex==4.4.0.post1: embreex{platform_machine != 'aarch64'}==4.4.0.post1
+DEBUG Searching for a compatible version of embreex (==4.4.0.post1)
+DEBUG Selecting: embreex==4.4.0.post1 [compatible] (embreex-4.4.0.post1-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl)
+DEBUG Adding transitive dependency for embreex==4.4.0.post1: numpy*
+DEBUG Adding transitive dependency for embreex==4.4.0.post1: numpy>=1.26.4, <1.26.4+
+DEBUG Searching for a compatible version of embreex{platform_machine != 'aarch64'} (==4.4.0.post1)
+DEBUG Selecting: embreex==4.4.0.post1 [compatible] (embreex-4.4.0.post1-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl)
+DEBUG Adding transitive dependency for embreex==4.4.0.post1: numpy*
+DEBUG Adding transitive dependency for embreex==4.4.0.post1: numpy>=1.26.4, <1.26.4+
+DEBUG Found stale response for: https://pypi.org/simple/certifi/
+DEBUG Searching for a compatible version of pillow (>=10.1)
+DEBUG Sending revalidation request for: https://pypi.org/simple/certifi/
+DEBUG Selecting: pillow==11.2.1 [installed] (installed)
+DEBUG Searching for a compatible version of vhacdx (*)
+DEBUG Selecting: vhacdx==0.1.1 [compatible] (vhacdx-0.1.1-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl)
+DEBUG Found fresh response for: https://pypi.org/simple/anyio/
+DEBUG Found fresh response for: https://pypi.org/simple/idna/
+DEBUG Adding transitive dependency for vhacdx==0.1.1: numpy*
+DEBUG Adding transitive dependency for vhacdx==0.1.1: numpy>=1.26.4, <1.26.4+
+DEBUG Searching for a compatible version of mapbox-earcut (>=1.0.2)
+DEBUG Selecting: mapbox-earcut==2.1.0 [compatible] (mapbox_earcut-2.1.0-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl)
+DEBUG Adding transitive dependency for mapbox-earcut==2.1.0: numpy*
+DEBUG Adding transitive dependency for mapbox-earcut==2.1.0: numpy>=1.26.4, <1.26.4+
+DEBUG Searching for a compatible version of imageio (>=2.33, <2.35.0 | >=2.35.0+)
+DEBUG Selecting: imageio==2.38.0 [installed] (installed)
+DEBUG Adding transitive dependency for imageio==2.38.0: numpy*
+DEBUG Adding transitive dependency for imageio==2.38.0: numpy>=1.26.4, <1.26.4+
+DEBUG Adding transitive dependency for imageio==2.38.0: pillow>=8.3.2
+DEBUG Searching for a compatible version of tifffile (>=2022.8.12)
+DEBUG Recording unit propagation conflict of Python from incompatibility of (tifffile)
+DEBUG Searching for a compatible version of tifffile (>=2022.8.12, <=2026.11.16)
+DEBUG Recording unit propagation conflict of Python from incompatibility of (tifffile)
+DEBUG Searching for a compatible version of tifffile (>=2022.8.12, <=2026.11.12)
+DEBUG Recording unit propagation conflict of Python from incompatibility of (tifffile)
+DEBUG Searching for a compatible version of tifffile (>=2022.8.12, <=2026.11.8)
+DEBUG Recording unit propagation conflict of Python from incompatibility of (tifffile)
+DEBUG Searching for a compatible version of tifffile (>=2022.8.12, <=2026.10.15)
+DEBUG Recording unit propagation conflict of Python from incompatibility of (tifffile)
+DEBUG Package tifffile has too many conflicts (affected), prioritizing
+DEBUG Package tifffile has too many conflicts (culprit), already (ConflictEarly(Reverse(56)), PubGrubTiebreaker(Reverse(89)))
+DEBUG Searching for a compatible version of tifffile (>=2022.8.12, <=2026.9.20)
+DEBUG Recording unit propagation conflict of Python from incompatibility of (tifffile)
+DEBUG Searching for a compatible version of tifffile (>=2022.8.12, <=2026.9.15)
+DEBUG Recording unit propagation conflict of Python from incompatibility of (tifffile)
+DEBUG Searching for a compatible version of tifffile (>=2022.8.12, <=2026.9.9)
+DEBUG Recording unit propagation conflict of Python from incompatibility of (tifffile)
+DEBUG Found stale response for: https://pypi.org/simple/httpcore/
+DEBUG Sending revalidation request for: https://pypi.org/simple/httpcore/
+DEBUG Searching for a compatible version of tifffile (>=2022.8.12, <=2026.8.23)
+DEBUG Recording unit propagation conflict of Python from incompatibility of (tifffile)
+DEBUG Searching for a compatible version of tifffile (>=2022.8.12, <=2026.8.16)
+DEBUG Recording unit propagation conflict of Python from incompatibility of (tifffile)
+DEBUG Searching for a compatible version of tifffile (>=2022.8.12, <=2026.7.31)
+DEBUG Recording unit propagation conflict of Python from incompatibility of (tifffile)
+DEBUG Searching for a compatible version of tifffile (>=2022.8.12, <=2026.7.14)
+DEBUG Recording unit propagation conflict of Python from incompatibility of (tifffile)
+DEBUG Searching for a compatible version of tifffile (>=2022.8.12, <=2026.6.1)
+DEBUG Recording unit propagation conflict of Python from incompatibility of (tifffile)
+DEBUG Searching for a compatible version of tifffile (>=2022.8.12, <=2026.5.15)
+DEBUG Recording unit propagation conflict of Python from incompatibility of (tifffile)
+DEBUG Searching for a compatible version of tifffile (>=2022.8.12, <=2026.5.2)
+DEBUG Recording unit propagation conflict of Python from incompatibility of (tifffile)
+DEBUG Searching for a compatible version of tifffile (>=2022.8.12, <=2026.4.11)
+DEBUG Recording unit propagation conflict of Python from incompatibility of (tifffile)
+DEBUG Searching for a compatible version of tifffile (>=2022.8.12, <=2026.3.3)
+DEBUG Recording unit propagation conflict of Python from incompatibility of (tifffile)
+DEBUG Searching for a compatible version of tifffile (>=2022.8.12, <=2026.2.24)
+DEBUG Recording unit propagation conflict of Python from incompatibility of (tifffile)
+DEBUG Searching for a compatible version of tifffile (>=2022.8.12, <=2026.2.20)
+DEBUG Recording unit propagation conflict of Python from incompatibility of (tifffile)
+DEBUG Searching for a compatible version of tifffile (>=2022.8.12, <=2026.2.16)
+DEBUG Recording unit propagation conflict of Python from incompatibility of (tifffile)
+DEBUG Searching for a compatible version of tifffile (>=2022.8.12, <=2026.2.15)
+DEBUG Recording unit propagation conflict of Python from incompatibility of (tifffile)
+DEBUG Searching for a compatible version of tifffile (>=2022.8.12, <=2026.1.28)
+DEBUG Recording unit propagation conflict of Python from incompatibility of (tifffile)
+DEBUG Searching for a compatible version of tifffile (>=2022.8.12, <=2026.1.14)
+DEBUG Recording unit propagation conflict of Python from incompatibility of (tifffile)
+DEBUG Searching for a compatible version of tifffile (>=2022.8.12, <=2025.12.20)
+DEBUG Recording unit propagation conflict of Python from incompatibility of (tifffile)
+DEBUG Searching for a compatible version of tifffile (>=2022.8.12, <=2025.12.12)
+DEBUG Recording unit propagation conflict of Python from incompatibility of (tifffile)
+DEBUG Searching for a compatible version of tifffile (>=2022.8.12, <=2025.10.16)
+DEBUG Recording unit propagation conflict of Python from incompatibility of (tifffile)
+DEBUG Searching for a compatible version of tifffile (>=2022.8.12, <=2025.10.4)
+DEBUG Recording unit propagation conflict of Python from incompatibility of (tifffile)
+DEBUG Searching for a compatible version of tifffile (>=2022.8.12, <=2025.9.30)
+DEBUG Recording unit propagation conflict of Python from incompatibility of (tifffile)
+DEBUG Searching for a compatible version of tifffile (>=2022.8.12, <=2025.9.20)
+DEBUG Recording unit propagation conflict of Python from incompatibility of (tifffile)
+DEBUG Searching for a compatible version of tifffile (>=2022.8.12, <=2025.9.9)
+DEBUG Recording unit propagation conflict of Python from incompatibility of (tifffile)
+DEBUG Searching for a compatible version of tifffile (>=2022.8.12, <=2025.8.28)
+DEBUG Recording unit propagation conflict of Python from incompatibility of (tifffile)
+DEBUG Searching for a compatible version of tifffile (>=2022.8.12, <=2025.6.11)
+DEBUG Recording unit propagation conflict of Python from incompatibility of (tifffile)
+DEBUG Searching for a compatible version of tifffile (>=2022.8.12, <=2025.6.1)
+DEBUG Recording unit propagation conflict of Python from incompatibility of (tifffile)
+DEBUG Searching for a compatible version of tifffile (>=2022.8.12, <=2025.5.26)
+DEBUG Recording unit propagation conflict of Python from incompatibility of (tifffile)
+DEBUG Searching for a compatible version of tifffile (>=2022.8.12, <=2025.5.24)
+DEBUG Recording unit propagation conflict of Python from incompatibility of (tifffile)
+DEBUG Searching for a compatible version of tifffile (>=2022.8.12, <=2025.5.21)
+DEBUG Recording unit propagation conflict of Python from incompatibility of (tifffile)
+DEBUG Found stale response for: https://pypi.org/simple/rpds-py/
+DEBUG Searching for a compatible version of tifffile (>=2022.8.12, <=2025.5.10)
+DEBUG Sending revalidation request for: https://pypi.org/simple/rpds-py/
+DEBUG Selecting: tifffile==2025.5.10 [compatible] (tifffile-2025.5.10-py3-none-any.whl)
+DEBUG Found fresh response for: https://files.pythonhosted.org/packages/5d/06/bd0a6097da704a7a7c34a94cfd771c3ea3c2f405dd214e790d22c93f6be1/tifffile-2025.5.10-py3-none-any.whl.metadata
+DEBUG Adding transitive dependency for tifffile==2025.5.10: numpy*
+DEBUG Adding transitive dependency for tifffile==2025.5.10: numpy>=1.26.4, <1.26.4+
+DEBUG Searching for a compatible version of lazy-loader (>=0.4)
+DEBUG Selecting: lazy-loader==0.6 [compatible] (lazy_loader-0.6-py3-none-any.whl)
+DEBUG Adding transitive dependency for lazy-loader==0.6: packaging*
+DEBUG Searching for a compatible version of markupsafe (>=2.0)
+DEBUG Selecting: markupsafe==3.0.3 [installed] (installed)
+DEBUG Found not-modified response for: https://pypi.org/simple/jsonschema-specifications/
+DEBUG Found not-modified response for: https://pypi.org/simple/attrs/
+DEBUG Found not-modified response for: https://pypi.org/simple/referencing/
+DEBUG Found not-modified response for: https://pypi.org/simple/certifi/
+DEBUG Found not-modified response for: https://pypi.org/simple/httpcore/
+DEBUG Found not-modified response for: https://pypi.org/simple/rpds-py/
+DEBUG Searching for a compatible version of attrs (>=22.2.0)
+DEBUG Selecting: attrs==26.1.0 [compatible] (attrs-26.1.0-py3-none-any.whl)
+DEBUG Found fresh response for: https://files.pythonhosted.org/packages/64/b4/17d4b0b2a2dc85a6df63d1157e028ed19f90d4cd97c36717afef2bc2f395/attrs-26.1.0-py3-none-any.whl.metadata
+DEBUG Found fresh response for: https://files.pythonhosted.org/packages/2c/58/ca301544e1fa93ed4f80d724bf5b194f6e4b945841c5bfd555878eea9fcb/referencing-0.37.0-py3-none-any.whl.metadata
+DEBUG Searching for a compatible version of jsonschema-specifications (>=2023.3.6)
+DEBUG Selecting: jsonschema-specifications==2025.9.1 [compatible] (jsonschema_specifications-2025.9.1-py3-none-any.whl)
+DEBUG Found fresh response for: https://files.pythonhosted.org/packages/41/45/1a4ed80516f02155c51f51e8cedb3c1902296743db0bbc66608a0db2814f/jsonschema_specifications-2025.9.1-py3-none-any.whl.metadata
+DEBUG Adding transitive dependency for jsonschema-specifications==2025.9.1: referencing>=0.31.0
+DEBUG Searching for a compatible version of referencing (>=0.31.0)
+DEBUG Selecting: referencing==0.37.0 [compatible] (referencing-0.37.0-py3-none-any.whl)
+DEBUG Adding transitive dependency for referencing==0.37.0: attrs>=22.2.0
+DEBUG Adding transitive dependency for referencing==0.37.0: rpds-py>=0.7.0
+DEBUG Adding transitive dependency for referencing==0.37.0: typing-extensions{python_full_version < '3.13'}>=4.4.0
+DEBUG Searching for a compatible version of typing-extensions{python_full_version < '3.13'} (>=4.4.0)
+DEBUG Selecting: typing-extensions==4.16.0 [installed] (installed)
+DEBUG Adding transitive dependency for typing-extensions==4.16.0: typing-extensions==4.16.0
+DEBUG Adding transitive dependency for typing-extensions==4.16.0: typing-extensions{python_full_version < '3.13'}==4.16.0
+DEBUG Searching for a compatible version of typing-extensions{python_full_version < '3.13'} (==4.16.0)
+DEBUG Selecting: typing-extensions==4.16.0 [installed] (installed)
+DEBUG Searching for a compatible version of rpds-py (>=0.25.0)
+DEBUG Recording unit propagation conflict of Python from incompatibility of (rpds-py)
+DEBUG Searching for a compatible version of rpds-py (>=0.25.0, <=2026.6.3)
+DEBUG Found fresh response for: https://files.pythonhosted.org/packages/7e/f5/f66802a942d491edb555dd61e3a9961140fd64c90bce1eafd741609d334d/httpcore-1.0.9-py3-none-any.whl.metadata
+DEBUG Recording unit propagation conflict of Python from incompatibility of (rpds-py)
+DEBUG Searching for a compatible version of rpds-py (>=0.25.0, <=2026.5.1)
+DEBUG Recording unit propagation conflict of Python from incompatibility of (rpds-py)
+DEBUG Searching for a compatible version of rpds-py (>=0.25.0, <=0.30.0)
+DEBUG Selecting: rpds-py==0.30.0 [compatible] (rpds_py-0.30.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl)
+DEBUG Found fresh response for: https://files.pythonhosted.org/packages/61/b5/707f6cf0066a6412aacc11d17920ea2e19e5b2f04081c64526eb35b5c6e7/rpds_py-0.30.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata
+DEBUG Searching for a compatible version of python-dateutil (*)
+DEBUG Selecting: python-dateutil==2.9.0.post0 [installed] (installed)
+DEBUG Adding transitive dependency for python-dateutil==2.9.0.post0: six>=1.5
+DEBUG Searching for a compatible version of anyio (*)
+DEBUG Selecting: anyio==4.16.0 [installed] (installed)
+DEBUG Adding transitive dependency for anyio==4.16.0: exceptiongroup{python_full_version < '3.11'}>=1.0.2
+DEBUG Adding transitive dependency for anyio==4.16.0: idna>=2.8
+DEBUG Adding transitive dependency for anyio==4.16.0: typing-extensions{python_full_version < '3.15'}>=4.16.0
+DEBUG Searching for a compatible version of typing-extensions{python_full_version < '3.15'} (>=4.16.0)
+DEBUG Selecting: typing-extensions==4.16.0 [installed] (installed)
+DEBUG Adding transitive dependency for typing-extensions==4.16.0: typing-extensions==4.16.0
+DEBUG Adding transitive dependency for typing-extensions==4.16.0: typing-extensions{python_full_version < '3.15'}==4.16.0
+DEBUG Searching for a compatible version of typing-extensions{python_full_version < '3.15'} (==4.16.0)
+DEBUG Selecting: typing-extensions==4.16.0 [installed] (installed)
+DEBUG Searching for a compatible version of certifi (*)
+DEBUG Selecting: certifi==2026.11.20 [installed] (installed)
+DEBUG Searching for a compatible version of httpcore (>=1.dev0, <2.dev0)
+DEBUG Selecting: httpcore==1.0.9 [compatible] (httpcore-1.0.9-py3-none-any.whl)
+DEBUG Adding transitive dependency for httpcore==1.0.9: certifi*
+DEBUG Adding transitive dependency for httpcore==1.0.9: h11>=0.16
+DEBUG Found fresh response for: https://pypi.org/simple/exceptiongroup/
+DEBUG Searching for a compatible version of idna (>=2.8)
+DEBUG Selecting: idna==3.20 [installed] (installed)
+DEBUG Searching for a compatible version of exceptiongroup{python_full_version < '3.11'} (>=1.0.2)
+DEBUG Selecting: exceptiongroup==1.3.2 [installed] (installed)
+DEBUG Adding transitive dependency for exceptiongroup==1.3.2: exceptiongroup==1.3.2
+DEBUG Adding transitive dependency for exceptiongroup==1.3.2: exceptiongroup{python_full_version < '3.11'}==1.3.2
+DEBUG Searching for a compatible version of exceptiongroup (==1.3.2)
+DEBUG Selecting: exceptiongroup==1.3.2 [installed] (installed)
+DEBUG Found fresh response for: https://pypi.org/simple/h11/
+DEBUG Adding transitive dependency for exceptiongroup==1.3.2: typing-extensions{python_full_version < '3.13'}>=4.6.0
+DEBUG Searching for a compatible version of exceptiongroup{python_full_version < '3.11'} (==1.3.2)
+DEBUG Selecting: exceptiongroup==1.3.2 [installed] (installed)
+DEBUG Adding transitive dependency for exceptiongroup==1.3.2: typing-extensions{python_full_version < '3.13'}>=4.6.0
+DEBUG Searching for a compatible version of h11 (>=0.16)
+DEBUG Selecting: h11==0.16.0 [installed] (installed)
+DEBUG Tried 70 versions: anyio 1, attrs 1, certifi 1, charset-normalizer 1, colorlog 1, embreex 1, exceptiongroup 1, filelock 1, fsspec 1, h11 1, httpcore 1, httpx 1, idna 1, imageio 1, importlib-resources 1, jinja2 1, jsonschema 1, jsonschema-specifications 1, lazy-loader 1, lxml 1, manifold3d 1, mapbox-earcut 1, markupsafe 1, mpmath 1, networkx 1, numpy 1, numpy-quaternion 1, nvidia-cublas-cu12 1, nvidia-cuda-cupti-cu12 1, nvidia-cuda-nvrtc-cu12 1, nvidia-cuda-runtime-cu12 1, nvidia-cudnn-cu12 1, nvidia-cufft-cu12 1, nvidia-curand-cu12 1, nvidia-curobo 1, nvidia-cusolver-cu12 1, nvidia-cusparse-cu12 1, nvidia-nccl-cu12 1, nvidia-nvjitlink-cu12 1, nvidia-nvtx-cu12 1, packaging 1, pillow 1, pybind11 1, pycollada 1, python-dateutil 1, pyyaml 1, referencing 1, rpds-py 1, rtree 1, scikit-image 1, scipy 1, setuptools 1, setuptools-scm 1, shapely 1, six 1, svg-path 1, sympy 1, tifffile 1, tomli 1, torch 1, tqdm 1, trimesh 1, triton 1, typing-extensions 1, vcs-versioning 1, vhacdx 1, warp-lang 1, wheel 1, xxhash 1, yourdfpy 1
+DEBUG marker environment resolution took 0.647s
+Resolved 70 packages in 3.44s
+DEBUG Registry requirement already cached: lazy-loader==0.6
+DEBUG Requirement already installed: pillow==11.2.1
+DEBUG Requirement already installed: nvidia-cublas-cu12==12.4.5.8
+DEBUG Identified uncached distribution: xxhash==4.1.0
+DEBUG Requirement already installed: warp-lang==1.0.0
+DEBUG Requirement already installed: nvidia-cuda-cupti-cu12==12.4.127
+DEBUG Requirement already installed: packaging==26.4
+DEBUG Requirement already installed: nvidia-nccl-cu12==2.21.5
+DEBUG Requirement already installed: markupsafe==3.0.3
+DEBUG Requirement already installed: setuptools-scm==10.3.4
+DEBUG Requirement already installed: anyio==4.16.0
+DEBUG Identified uncached distribution: httpx==0.29.0
+DEBUG Requirement already installed: numpy==1.26.4
+DEBUG Requirement already installed: lxml==6.2.0
+DEBUG Identified uncached distribution: embreex==4.4.0.post1
+DEBUG Identified uncached distribution: svg-path==7.1
+DEBUG Identified uncached distribution: yourdfpy==0.0.60
+DEBUG Identified uncached distribution: mapbox-earcut==2.1.0
+DEBUG Identified uncached distribution: numpy-quaternion==2024.0.13
+DEBUG Requirement already installed: nvidia-cusparse-cu12==12.3.1.170
+DEBUG Requirement already installed: sympy==1.13.1
+DEBUG Requirement already installed: nvidia-cufft-cu12==11.2.1.3
+DEBUG Registry requirement already cached: httpcore==1.0.9
+DEBUG Requirement already installed: triton==3.1.0
+DEBUG Requirement already installed: certifi==2026.11.20
+DEBUG Requirement already installed: nvidia-cudnn-cu12==9.1.0.70
+DEBUG Requirement already installed: pyyaml==6.0.4
+DEBUG Requirement already installed: h11==0.16.0
+DEBUG Requirement already installed: wheel==0.48.0
+DEBUG Registry requirement already cached: shapely==2.1.2
+DEBUG Requirement already installed: tomli==2.5.0
+DEBUG Registry requirement already cached: referencing==0.37.0
+DEBUG Registry requirement already cached: tifffile==2025.5.10
+DEBUG Requirement already installed: tqdm==4.70.1
+DEBUG Requirement already installed: nvidia-nvjitlink-cu12==12.4.127
+DEBUG Requirement already installed: nvidia-nvtx-cu12==12.4.127
+DEBUG Registry requirement already cached: jsonschema-specifications==2025.9.1
+DEBUG Requirement already installed: exceptiongroup==1.3.2
+DEBUG Requirement already installed: pybind11==3.1.0
+DEBUG Registry requirement already cached: colorlog==6.12.0
+DEBUG Requirement already installed: nvidia-cusolver-cu12==11.6.1.9
+DEBUG Requirement already installed: imageio==2.38.0
+DEBUG Requirement already installed: nvidia-curand-cu12==10.3.5.147
+DEBUG Requirement already installed: setuptools==81.0.0
+DEBUG Identified uncached distribution: rtree==1.4.1
+DEBUG Requirement already installed: six==1.17.0
+DEBUG Requirement already installed: nvidia-cuda-runtime-cu12==12.4.127
+DEBUG Registry requirement already cached: jsonschema==4.26.0
+DEBUG Requirement already installed: typing-extensions==4.16.0
+DEBUG Requirement already installed: vcs-versioning==2.6.0
+DEBUG Requirement already installed: mpmath==1.3.0
+DEBUG Requirement already installed: python-dateutil==2.9.0.post0
+DEBUG Requirement already installed: scipy==1.15.3
+DEBUG Requirement already installed: idna==3.20
+DEBUG Requirement already installed: trimesh==5.2.2
+DEBUG Registry requirement already cached: attrs==26.1.0
+DEBUG Requirement already installed: nvidia-cuda-nvrtc-cu12==12.4.127
+DEBUG Requirement already installed: jinja2==3.1.6
+DEBUG Must revalidate requirement: nvidia-curobo
+DEBUG Identified uncached distribution: vhacdx==0.1.1
+DEBUG Requirement already installed: filelock==4.1.0
+DEBUG Registry requirement already cached: importlib-resources==7.1.0
+DEBUG Requirement already installed: torch==2.5.1+cu124
+DEBUG Registry requirement already cached: scikit-image==0.25.2
+DEBUG Registry requirement already cached: rpds-py==0.30.0
+DEBUG Identified uncached distribution: pycollada==0.9.3
+DEBUG Requirement already installed: fsspec==2026.9.0
+DEBUG Requirement already installed: networkx==3.4.2
+DEBUG Requirement already installed: charset-normalizer==3.5.3
+DEBUG Identified uncached distribution: manifold3d==3.5.5
+DEBUG Unnecessary package: absl-py==2.5.1
+DEBUG Unnecessary package: annotated-doc==0.0.6
+DEBUG Unnecessary package: annotated-types==0.8.0
+DEBUG Unnecessary package: antlr4-python3-runtime==4.9.3
+DEBUG Unnecessary package: anytree==2.13.0
+DEBUG Unnecessary package: ast-serialize==0.13.1
+DEBUG Unnecessary package: asttokens==3.0.2
+DEBUG Unnecessary package: boto3==1.44.10
+DEBUG Unnecessary package: botocore==1.44.10
+DEBUG Unnecessary package: click==8.5.1
+DEBUG Unnecessary package: cloudpickle==3.1.3
+DEBUG Unnecessary package: cmake==3.26.4
+DEBUG Unnecessary package: cmeel==0.62.0
+DEBUG Unnecessary package: cmeel-assimp==5.4.3.1
+DEBUG Unnecessary package: cmeel-boost==1.83.0
+DEBUG Unnecessary package: cmeel-console-bridge==1.0.2.3
+DEBUG Unnecessary package: cmeel-octomap==1.10.0
+DEBUG Unnecessary package: cmeel-qhull==8.0.2.1
+DEBUG Unnecessary package: cmeel-tinyxml==2.6.2.3
+DEBUG Unnecessary package: cmeel-urdfdom==3.1.1.1
+DEBUG Unnecessary package: cmeel-zlib==1.3.2
+DEBUG Unnecessary package: comm==0.2.3
+DEBUG Unnecessary package: contourpy==1.3.2
+DEBUG Unnecessary package: cycler==0.12.1
+DEBUG Unnecessary package: decorator==5.3.2
+DEBUG Unnecessary package: dex-retargeting==0.4.6
+DEBUG Unnecessary package: eigenpy==3.5.1
+DEBUG Unnecessary package: einops==0.8.2
+DEBUG Unnecessary package: executing==2.3.0
+DEBUG Unnecessary package: farama-notifications==0.0.6
+DEBUG Unnecessary package: flatdict==4.0.1
+DEBUG Unnecessary package: fonttools==4.65.0
+DEBUG Unnecessary package: grpcio==1.85.4
+DEBUG Unnecessary package: gymnasium==1.2.0
+DEBUG Unnecessary package: h5py==3.16.0
+DEBUG Unnecessary package: hf-xet==1.8.0
+DEBUG Unnecessary package: hidapi==0.14.0.post2
+DEBUG Unnecessary package: hpp-fcl==2.4.4
+DEBUG Unnecessary package: httpcore2==2.14.0
+DEBUG Unnecessary package: httpx2==2.14.0
+DEBUG Unnecessary package: huggingface-hub==2.5.0
+DEBUG Unnecessary package: hydra-core==1.3.8
+DEBUG Unnecessary package: imageio-ffmpeg==0.8.2
+DEBUG Unnecessary package: iniconfig==2.3.1
+DEBUG Unnecessary package: ipython==8.39.0
+DEBUG Unnecessary package: ipywidgets==8.1.5
+DEBUG Unnecessary package: isaaclab==0.41.3 (from file:///home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab)
+DEBUG Unnecessary package: isaaclab-assets==0.2.2 (from file:///home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab_assets)
+DEBUG Unnecessary package: isaaclab-mimic==1.0.7 (from file:///home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab_mimic)
+DEBUG Unnecessary package: isaaclab-rl==0.1.8 (from file:///home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab_rl)
+DEBUG Unnecessary package: isaaclab-tasks==0.10.36 (from file:///home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/source/isaaclab_tasks)
+DEBUG Unnecessary package: isaacsim==4.5.0.0
+DEBUG Unnecessary package: isaacsim-app==4.5.0.0
+DEBUG Unnecessary package: isaacsim-asset==4.5.0.0
+DEBUG Unnecessary package: isaacsim-benchmark==4.5.0.0
+DEBUG Unnecessary package: isaacsim-code-editor==4.5.0.0
+DEBUG Unnecessary package: isaacsim-core==4.5.0.0
+DEBUG Unnecessary package: isaacsim-cortex==4.5.0.0
+DEBUG Unnecessary package: isaacsim-example==4.5.0.0
+DEBUG Unnecessary package: isaacsim-extscache-kit==4.5.0.0
+DEBUG Unnecessary package: isaacsim-extscache-kit-sdk==4.5.0.0
+DEBUG Unnecessary package: isaacsim-extscache-physics==4.5.0.0
+DEBUG Unnecessary package: isaacsim-gui==4.5.0.0
+DEBUG Unnecessary package: isaacsim-kernel==4.5.0.0
+DEBUG Unnecessary package: isaacsim-replicator==4.5.0.0
+DEBUG Unnecessary package: isaacsim-rl==4.5.0.0
+DEBUG Unnecessary package: isaacsim-robot==4.5.0.0
+DEBUG Unnecessary package: isaacsim-robot-motion==4.5.0.0
+DEBUG Unnecessary package: isaacsim-robot-setup==4.5.0.0
+DEBUG Unnecessary package: isaacsim-ros1==4.5.0.0
+DEBUG Unnecessary package: isaacsim-ros2==4.5.0.0
+DEBUG Unnecessary package: isaacsim-sensor==4.5.0.0
+DEBUG Unnecessary package: isaacsim-storage==4.5.0.0
+DEBUG Unnecessary package: isaacsim-template==4.5.0.0
+DEBUG Unnecessary package: isaacsim-test==4.5.0.0
+DEBUG Unnecessary package: isaacsim-utils==4.5.0.0
+DEBUG Unnecessary package: jedi==0.20.1
+DEBUG Unnecessary package: jmespath==1.1.0
+DEBUG Unnecessary package: joblib==1.6.0
+DEBUG Unnecessary package: junitparser==5.0.3
+DEBUG Unnecessary package: jupyterlab-widgets==3.0.17
+DEBUG Unnecessary package: kiwisolver==1.5.1
+DEBUG Unnecessary package: librt==0.17.0
+DEBUG Unnecessary package: llvmlite==0.50.0
+DEBUG Unnecessary package: loop-rate-limiters==1.2.0
+DEBUG Unnecessary package: markdown==3.10.3
+DEBUG Unnecessary package: markdown-it-py==4.3.0
+DEBUG Unnecessary package: matplotlib==3.10.9
+DEBUG Unnecessary package: matplotlib-inline==0.2.2
+DEBUG Unnecessary package: mdurl==0.1.2
+DEBUG Unnecessary package: moviepy==2.2.1
+DEBUG Unnecessary package: mypy==2.4.1
+DEBUG Unnecessary package: mypy-extensions==1.2.0
+DEBUG Unnecessary package: ninja==1.13.2
+DEBUG Unnecessary package: nlopt==2.7.1
+DEBUG Unnecessary package: numba==0.68.1
+DEBUG Unnecessary package: omegaconf==2.3.1
+DEBUG Unnecessary package: omniverse-kit==106.5.0.162521
+DEBUG Unnecessary package: onnx==1.16.1
+DEBUG Unnecessary package: opencv-python==4.11.0.86
+DEBUG Unnecessary package: osqp==0.6.7.post3
+DEBUG Unnecessary package: parso==0.8.7
+DEBUG Unnecessary package: pathspec==1.1.1
+DEBUG Unnecessary package: pexpect==4.9.0
+DEBUG Unnecessary package: pin==2.7.0
+DEBUG Unnecessary package: pin-pink==3.1.0
+DEBUG Unnecessary package: pip==26.3
+DEBUG Unnecessary package: pluggy==1.7.0
+DEBUG Unnecessary package: prettytable==3.3.0
+DEBUG Unnecessary package: proglog==0.1.12
+DEBUG Unnecessary package: prompt-toolkit==3.0.53
+DEBUG Unnecessary package: protobuf==7.36.2
+DEBUG Unnecessary package: psutil==7.2.2
+DEBUG Unnecessary package: ptyprocess==0.7.0
+DEBUG Unnecessary package: pure-eval==0.2.4
+DEBUG Unnecessary package: pydantic==2.14.4
+DEBUG Unnecessary package: pydantic-core==2.50.5
+DEBUG Unnecessary package: pyglet==1.5.31
+DEBUG Unnecessary package: pygments==2.21.0
+DEBUG Unnecessary package: pyparsing==3.3.3
+DEBUG Unnecessary package: pyperclip==1.11.0
+DEBUG Unnecessary package: pytest==9.2.0
+DEBUG Unnecessary package: pytest-mock==3.17.0
+DEBUG Unnecessary package: python-dotenv==1.2.4
+DEBUG Unnecessary package: pytransform3d==3.18.0
+DEBUG Unnecessary package: qdldl==0.1.9.post1
+DEBUG Unnecessary package: qpsolvers==4.13.0
+DEBUG Unnecessary package: quadprog==0.1.13
+DEBUG Unnecessary package: regex==2026.9.29
+DEBUG Unnecessary package: requests==2.34.2
+DEBUG Unnecessary package: rich==15.0.0
+DEBUG Unnecessary package: s3transfer==0.19.3
+DEBUG Unnecessary package: safetensors==0.8.0
+DEBUG Unnecessary package: scikit-learn==1.7.2
+DEBUG Unnecessary package: shellingham==1.5.4
+DEBUG Unnecessary package: stack-data==0.6.3
+DEBUG Unnecessary package: starlette==0.45.3
+DEBUG Unnecessary package: tensorboard==2.21.0
+DEBUG Unnecessary package: tensorboard-data-server==0.7.2
+DEBUG Unnecessary package: threadpoolctl==3.8.0
+DEBUG Unnecessary package: tokenizers==0.23.3
+DEBUG Unnecessary package: toml==0.10.2
+DEBUG Unnecessary package: torchvision==0.20.1+cu124
+DEBUG Unnecessary package: traitlets==5.16.1
+DEBUG Unnecessary package: transformers==5.20.2
+DEBUG Unnecessary package: truststore==0.10.5
+DEBUG Unnecessary package: typer==0.29.1
+DEBUG Unnecessary package: typing-inspection==0.4.5
+DEBUG Unnecessary package: urllib3==2.8.0
+DEBUG Unnecessary package: wcwidth==0.9.5
+DEBUG Unnecessary package: werkzeug==3.1.9
+DEBUG Unnecessary package: widgetsnbextension==4.0.16
+DEBUG Failed to reflink `/home/eliseevds/.cache/uv/archive-v0/ymx5bsnNxHpUv7Mc/jsonschema_specifications-2025.9.1.dist-info/WHEEL` to `/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/jsonschema_specifications-2025.9.1.dist-info/WHEEL`: Operation not supported (os error 95), falling back
+DEBUG Failed to reflink `/home/eliseevds/.cache/uv/archive-v0/ALncsLHfnNz-_jhW/referencing/_attrs.py` to `/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/referencing/_attrs.py`: Operation not supported (os error 95), falling back
+DEBUG Failed to reflink `/home/eliseevds/.cache/uv/archive-v0/ynKjhmmgYMp8HQuR/colorlog-6.12.0.dist-info/top_level.txt` to `/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/colorlog-6.12.0.dist-info/top_level.txt`: Operation not supported (os error 95), falling back
+DEBUG Failed to reflink `/home/eliseevds/.cache/uv/archive-v0/ddeWc-_F5MFn3Mcj/lazy_loader-0.6.dist-info/top_level.txt` to `/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/lazy_loader-0.6.dist-info/top_level.txt`: Operation not supported (os error 95), falling back
+DEBUG Failed to reflink `/home/eliseevds/.cache/uv/archive-v0/7_YbP0pgk4LCl31k/importlib_resources-7.1.0.dist-info/top_level.txt` to `/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/importlib_resources-7.1.0.dist-info/top_level.txt`: Operation not supported (os error 95), falling back
+DEBUG Failed to reflink `/home/eliseevds/.cache/uv/archive-v0/KarJD_aqb6s-5nKd/attr/exceptions.py` to `/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/attr/exceptions.py`: Operation not supported (os error 95), falling back
+DEBUG Failed to reflink `/home/eliseevds/.cache/uv/archive-v0/n_430v8MxoeXUjs7/skimage/io/_image_stack.py` to `/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/skimage/io/_image_stack.py`: Operation not supported (os error 95), falling back
+DEBUG Failed to reflink `/home/eliseevds/.cache/uv/archive-v0/FP-dHkH1sXwSSuBx/shapely-2.1.2.dist-info/top_level.txt` to `/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/shapely-2.1.2.dist-info/top_level.txt`: Operation not supported (os error 95), falling back
+DEBUG Failed to reflink `/home/eliseevds/.cache/uv/archive-v0/xHDiFE7y6LAFqKbo/httpcore/__init__.py` to `/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/httpcore/__init__.py`: Operation not supported (os error 95), falling back
+DEBUG Failed to reflink `/home/eliseevds/.cache/uv/archive-v0/wKJBzJ4fpXawi3AY/rpds/__init__.py` to `/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/rpds/__init__.py`: Operation not supported (os error 95), falling back
+DEBUG Failed to reflink `/home/eliseevds/.cache/uv/archive-v0/gIt-PKmwSCOKxb8A/tifffile/tifffile.py` to `/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/tifffile/tifffile.py`: Operation not supported (os error 95), falling back
+DEBUG Failed to reflink `/home/eliseevds/.cache/uv/archive-v0/ASw9K47zCoFufiX6/jsonschema-4.26.0.dist-info/WHEEL` to `/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/jsonschema-4.26.0.dist-info/WHEEL`: Operation not supported (os error 95), falling back
+Installed 12 packages in 14ms
+DEBUG Computed cache info: Timestamp(SystemTime { tv_sec: 1795879581, tv_nsec: 335372363 }), None, None, {}, {"src": Some(Timestamp(Timestamp(SystemTime { tv_sec: 1795879581, tv_nsec: 335372363 })))}. Most recently modified: pyproject.toml
+   Building nvidia-curobo @ file:///home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/curobo
+DEBUG Building: nvidia-curobo @ file:///home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/curobo
+DEBUG No cache entry for: https://files.pythonhosted.org/packages/d1/75/e5d44be90525cd28503e7f836d077ae6663ec0687a13ba7810b4114b3668/rtree-1.4.1-py3-none-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl
+DEBUG Sending fresh GET request for: https://files.pythonhosted.org/packages/d1/75/e5d44be90525cd28503e7f836d077ae6663ec0687a13ba7810b4114b3668/rtree-1.4.1-py3-none-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl
+DEBUG Assessing Python executable as base candidate: /home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/bin/python
+DEBUG Assessing Python executable as base candidate: /home/eliseevds/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/bin/python3.10
+DEBUG Reusing existing build environment for: nvidia-curobo @ file:///home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/curobo
+DEBUG Locking the source tree for setuptools
+DEBUG No cache entry for: https://files.pythonhosted.org/packages/a7/98/dc0136418609735ed1f62e81e8704d6bfc633eac83332cf05082733a18e6/embreex-4.4.0.post1-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+DEBUG Sending fresh GET request for: https://files.pythonhosted.org/packages/a7/98/dc0136418609735ed1f62e81e8704d6bfc633eac83332cf05082733a18e6/embreex-4.4.0.post1-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+DEBUG No cache entry for: https://files.pythonhosted.org/packages/ed/f2/31e76a52fc634eab526d89eb07bd916afe7d33822d4e74b500e578786fda/manifold3d-3.5.5-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+DEBUG Sending fresh GET request for: https://files.pythonhosted.org/packages/ed/f2/31e76a52fc634eab526d89eb07bd916afe7d33822d4e74b500e578786fda/manifold3d-3.5.5-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+DEBUG No cache entry for: https://files.pythonhosted.org/packages/7e/ec/2e841e80b86171012b394d5aaec4cd518ec1c3d1d97aecfc1202ff4d0c67/vhacdx-0.1.1-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+DEBUG Sending fresh GET request for: https://files.pythonhosted.org/packages/7e/ec/2e841e80b86171012b394d5aaec4cd518ec1c3d1d97aecfc1202ff4d0c67/vhacdx-0.1.1-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+DEBUG No cache entry for: https://files.pythonhosted.org/packages/22/ea/f73f0b864b7ba9fe7b4f1270ee1c8278e0d330c6e1916e94129adb356a4b/xxhash-4.1.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
+DEBUG Sending fresh GET request for: https://files.pythonhosted.org/packages/22/ea/f73f0b864b7ba9fe7b4f1270ee1c8278e0d330c6e1916e94129adb356a4b/xxhash-4.1.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
+DEBUG No cache entry for: https://files.pythonhosted.org/packages/ed/98/b18cee3516fc028b8268a4c6f2159bd052b7dafcb5e03f2a59ded5015ac9/numpy_quaternion-2024.0.13-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl
+DEBUG Sending fresh GET request for: https://files.pythonhosted.org/packages/ed/98/b18cee3516fc028b8268a4c6f2159bd052b7dafcb5e03f2a59ded5015ac9/numpy_quaternion-2024.0.13-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl
+DEBUG No cache entry for: https://files.pythonhosted.org/packages/07/86/f1f61b7a0701f9d1299e5293d083318019f91021a4d449f94d59dbe024e4/pycollada-0.9.3-py3-none-any.whl
+DEBUG Sending fresh GET request for: https://files.pythonhosted.org/packages/07/86/f1f61b7a0701f9d1299e5293d083318019f91021a4d449f94d59dbe024e4/pycollada-0.9.3-py3-none-any.whl
+DEBUG No cache entry for: https://files.pythonhosted.org/packages/fc/d5/23a0aa58c23f3630bf3b4f137ac2faed28c4512595e953ea836aa5df75e7/mapbox_earcut-2.1.0-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+DEBUG Sending fresh GET request for: https://files.pythonhosted.org/packages/fc/d5/23a0aa58c23f3630bf3b4f137ac2faed28c4512595e953ea836aa5df75e7/mapbox_earcut-2.1.0-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+DEBUG No cache entry for: https://files.pythonhosted.org/packages/82/c6/dddba524648da23345e446e6413530474e19e44122dba752d34ae7c4ae57/httpx-0.29.0-py3-none-any.whl
+DEBUG Sending fresh GET request for: https://files.pythonhosted.org/packages/82/c6/dddba524648da23345e446e6413530474e19e44122dba752d34ae7c4ae57/httpx-0.29.0-py3-none-any.whl
+DEBUG No cache entry for: https://files.pythonhosted.org/packages/c8/60/4ea0d6df0b497d51bf2ef87eaab0eb26f8bc3b3313c012da5df3383cced9/yourdfpy-0.0.60-py3-none-any.whl
+DEBUG Sending fresh GET request for: https://files.pythonhosted.org/packages/c8/60/4ea0d6df0b497d51bf2ef87eaab0eb26f8bc3b3313c012da5df3383cced9/yourdfpy-0.0.60-py3-none-any.whl
+DEBUG No cache entry for: https://files.pythonhosted.org/packages/f6/a1/219769f90ba167b87b5bc4566bafddd2dba05ce55aa82430fe12aaa2b782/svg_path-7.1-py2.py3-none-any.whl
+DEBUG Sending fresh GET request for: https://files.pythonhosted.org/packages/f6/a1/219769f90ba167b87b5bc4566bafddd2dba05ce55aa82430fe12aaa2b782/svg_path-7.1-py2.py3-none-any.whl
+DEBUG Calling `setuptools.build_meta.build_editable(__import__("os").fsdecode(b"/home/eliseevds/.cache/uv/builds-v0/.tmp6TmNI3"), {}, __import__("os").fsdecode(b"/home/eliseevds/.cache/uv/builds-v0/.tmphh7tyI/metadata_directory/nvidia_curobo-0.7.7.dist-info"))`
+Downloading embreex (13.8MiB)
+Downloading manifold3d (1.3MiB)
+ Downloaded manifold3d
+DEBUG /home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/setuptools/dist.py:765: SetuptoolsDeprecationWarning: License classifiers are deprecated.
+DEBUG !!
+DEBUG 
+DEBUG         ********************************************************************************
+DEBUG         Please consider removing the following classifiers in favor of a SPDX license expression:
+DEBUG 
+DEBUG         License :: Other/Proprietary License
+DEBUG 
+DEBUG         See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+DEBUG         ********************************************************************************
+DEBUG 
+DEBUG !!
+DEBUG   self._finalize_license_expression()
+DEBUG running editable_wheel
+DEBUG creating /home/eliseevds/.cache/uv/builds-v0/.tmp6TmNI3/.tmp-x8uv_b8o/nvidia_curobo.egg-info
+DEBUG writing /home/eliseevds/.cache/uv/builds-v0/.tmp6TmNI3/.tmp-x8uv_b8o/nvidia_curobo.egg-info/PKG-INFO
+DEBUG writing dependency_links to /home/eliseevds/.cache/uv/builds-v0/.tmp6TmNI3/.tmp-x8uv_b8o/nvidia_curobo.egg-info/dependency_links.txt
+DEBUG writing requirements to /home/eliseevds/.cache/uv/builds-v0/.tmp6TmNI3/.tmp-x8uv_b8o/nvidia_curobo.egg-info/requires.txt
+DEBUG writing top-level names to /home/eliseevds/.cache/uv/builds-v0/.tmp6TmNI3/.tmp-x8uv_b8o/nvidia_curobo.egg-info/top_level.txt
+DEBUG writing manifest file '/home/eliseevds/.cache/uv/builds-v0/.tmp6TmNI3/.tmp-x8uv_b8o/nvidia_curobo.egg-info/SOURCES.txt'
+DEBUG reading manifest template 'MANIFEST.in'
+DEBUG warning: no directories found matching 'src/curobo/curobolib/*.so'
+DEBUG adding license file 'LICENSE'
+DEBUG writing manifest file '/home/eliseevds/.cache/uv/builds-v0/.tmp6TmNI3/.tmp-x8uv_b8o/nvidia_curobo.egg-info/SOURCES.txt'
+DEBUG creating '/home/eliseevds/.cache/uv/builds-v0/.tmp6TmNI3/.tmp-x8uv_b8o/nvidia_curobo-0.7.7.dist-info'
+DEBUG creating /home/eliseevds/.cache/uv/builds-v0/.tmp6TmNI3/.tmp-x8uv_b8o/nvidia_curobo-0.7.7.dist-info/WHEEL
+DEBUG running build_py
+DEBUG running build_ext
+DEBUG /home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/torch/utils/cpp_extension.py:426: UserWarning: There are no c++ version bounds defined for CUDA version 12.4
+DEBUG   warnings.warn(f'There are no {compiler_name} version bounds defined for CUDA version {cuda_str_version}')
+DEBUG building 'curobo.curobolib.lbfgs_step_cu' extension
+DEBUG creating /tmp/tmp7uud6klo.build-temp/src/curobo/curobolib/cpp
+DEBUG Emitting ninja build file /tmp/tmp7uud6klo.build-temp/build.ninja...
+DEBUG Compiling objects...
+DEBUG Allowing ninja to set a default number of workers... (overridable by setting the environment variable MAX_JOBS=N)
+ Downloaded embreex
+DEBUG [1/2] c++ -MMD -MF /tmp/tmp7uud6klo.build-temp/src/curobo/curobolib/cpp/lbfgs_step_cuda.o.d -pthread -Wno-unused-result -Wsign-compare -Wunreachable-code -DNDEBUG -g -fwrapv -O3 -Wall -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fPIC -fPIC -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/torch/include -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/torch/include/torch/csrc/api/include -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/torch/include/TH -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/torch/include/THC -I/home/eliseevds/work/cv/tmp/tactile-vla/external/cuda-12.4/include -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/include -I/home/eliseevds/.local/share/uv/python/cpython-3.10.21-linux-x86_64-gnu/include/python3.10 -c -c /home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/curobo/src/curobo/curobolib/cpp/lbfgs_step_cuda.cpp -o /tmp/tmp7uud6klo.build-temp/src/curobo/curobolib/cpp/lbfgs_step_cuda.o -DTORCH_API_INCLUDE_EXTENSION_H '-DPYBIND11_COMPILER_TYPE="_gcc"' '-DPYBIND11_STDLIB="_libstdcpp"' '-DPYBIND11_BUILD_ABI="_cxxabi1011"' -DTORCH_EXTENSION_NAME=lbfgs_step_cu -D_GLIBCXX_USE_CXX11_ABI=0 -std=c++17
+DEBUG [2/2] /home/eliseevds/work/cv/tmp/tactile-vla/external/cuda-12.4/bin/nvcc --generate-dependencies-with-compile --dependency-output /tmp/tmp7uud6klo.build-temp/src/curobo/curobolib/cpp/lbfgs_step_kernel.o.d -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/torch/include -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/torch/include/torch/csrc/api/include -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/torch/include/TH -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/torch/include/THC -I/home/eliseevds/work/cv/tmp/tactile-vla/external/cuda-12.4/include -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/include -I/home/eliseevds/.local/share/uv/python/cpython-3.10.21-linux-x86_64-gnu/include/python3.10 -c -c /home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/curobo/src/curobo/curobolib/cpp/lbfgs_step_kernel.cu -o /tmp/tmp7uud6klo.build-temp/src/curobo/curobolib/cpp/lbfgs_step_kernel.o -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options ''"'"'-fPIC'"'"'' --threads=8 -O3 --ftz=true --fmad=true --prec-div=false --prec-sqrt=false -DTORCH_API_INCLUDE_EXTENSION_H '-DPYBIND11_COMPILER_TYPE="_gcc"' '-DPYBIND11_STDLIB="_libstdcpp"' '-DPYBIND11_BUILD_ABI="_cxxabi1011"' -DTORCH_EXTENSION_NAME=lbfgs_step_cu -D_GLIBCXX_USE_CXX11_ABI=0 -gencode=arch=compute_80,code=sm_80 -std=c++17
+DEBUG creating /tmp/tmpuoo6zaxd.build-lib/curobo/curobolib
+DEBUG c++ -pthread -Wno-unused-result -Wsign-compare -Wunreachable-code -DNDEBUG -g -fwrapv -O3 -Wall -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fPIC -shared /tmp/tmp7uud6klo.build-temp/src/curobo/curobolib/cpp/lbfgs_step_cuda.o /tmp/tmp7uud6klo.build-temp/src/curobo/curobolib/cpp/lbfgs_step_kernel.o -L/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/torch/lib -L/home/eliseevds/work/cv/tmp/tactile-vla/external/cuda-12.4/lib64 -L/home/eliseevds/.local/share/uv/python/cpython-3.10.21-linux-x86_64-gnu/lib -lc10 -ltorch -ltorch_cpu -ltorch_python -lcudart -lc10_cuda -ltorch_cuda -o /tmp/tmpuoo6zaxd.build-lib/curobo/curobolib/lbfgs_step_cu.cpython-310-x86_64-linux-gnu.so
+DEBUG building 'curobo.curobolib.kinematics_fused_cu' extension
+DEBUG Emitting ninja build file /tmp/tmp7uud6klo.build-temp/build.ninja...
+DEBUG Compiling objects...
+DEBUG Allowing ninja to set a default number of workers... (overridable by setting the environment variable MAX_JOBS=N)
+DEBUG [1/2] c++ -MMD -MF /tmp/tmp7uud6klo.build-temp/src/curobo/curobolib/cpp/kinematics_fused_cuda.o.d -pthread -Wno-unused-result -Wsign-compare -Wunreachable-code -DNDEBUG -g -fwrapv -O3 -Wall -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fPIC -fPIC -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/torch/include -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/torch/include/torch/csrc/api/include -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/torch/include/TH -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/torch/include/THC -I/home/eliseevds/work/cv/tmp/tactile-vla/external/cuda-12.4/include -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/include -I/home/eliseevds/.local/share/uv/python/cpython-3.10.21-linux-x86_64-gnu/include/python3.10 -c -c /home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/curobo/src/curobo/curobolib/cpp/kinematics_fused_cuda.cpp -o /tmp/tmp7uud6klo.build-temp/src/curobo/curobolib/cpp/kinematics_fused_cuda.o -DTORCH_API_INCLUDE_EXTENSION_H '-DPYBIND11_COMPILER_TYPE="_gcc"' '-DPYBIND11_STDLIB="_libstdcpp"' '-DPYBIND11_BUILD_ABI="_cxxabi1011"' -DTORCH_EXTENSION_NAME=kinematics_fused_cu -D_GLIBCXX_USE_CXX11_ABI=0 -std=c++17
+DEBUG [2/2] /home/eliseevds/work/cv/tmp/tactile-vla/external/cuda-12.4/bin/nvcc --generate-dependencies-with-compile --dependency-output /tmp/tmp7uud6klo.build-temp/src/curobo/curobolib/cpp/kinematics_fused_kernel.o.d -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/torch/include -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/torch/include/torch/csrc/api/include -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/torch/include/TH -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/torch/include/THC -I/home/eliseevds/work/cv/tmp/tactile-vla/external/cuda-12.4/include -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/include -I/home/eliseevds/.local/share/uv/python/cpython-3.10.21-linux-x86_64-gnu/include/python3.10 -c -c /home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/curobo/src/curobo/curobolib/cpp/kinematics_fused_kernel.cu -o /tmp/tmp7uud6klo.build-temp/src/curobo/curobolib/cpp/kinematics_fused_kernel.o -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options ''"'"'-fPIC'"'"'' --threads=8 -O3 --ftz=true --fmad=true --prec-div=false --prec-sqrt=false -DTORCH_API_INCLUDE_EXTENSION_H '-DPYBIND11_COMPILER_TYPE="_gcc"' '-DPYBIND11_STDLIB="_libstdcpp"' '-DPYBIND11_BUILD_ABI="_cxxabi1011"' -DTORCH_EXTENSION_NAME=kinematics_fused_cu -D_GLIBCXX_USE_CXX11_ABI=0 -gencode=arch=compute_80,code=sm_80 -std=c++17
+DEBUG /home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/curobo/src/curobo/curobolib/cpp/kinematics_fused_kernel.cu(267): warning #177-D: variable "st_idx" was declared but never referenced
+DEBUG         int st_idx = 0;
+DEBUG             ^
+DEBUG           detected during instantiation of "void Curobo::Kinematics::kin_fused_warp_kernel2<scalar_t,use_global_cumul>(float *, float *, scalar_t *, float *, const float *, const float *, const float *, const int8_t *, const int16_t *, const int16_t *, const int16_t *, const int16_t *, const float *, int, int, int, int, int) [with scalar_t=double, use_global_cumul=true]" at line 1268
+DEBUG 
+DEBUG Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+DEBUG 
+DEBUG c++ -pthread -Wno-unused-result -Wsign-compare -Wunreachable-code -DNDEBUG -g -fwrapv -O3 -Wall -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fPIC -shared /tmp/tmp7uud6klo.build-temp/src/curobo/curobolib/cpp/kinematics_fused_cuda.o /tmp/tmp7uud6klo.build-temp/src/curobo/curobolib/cpp/kinematics_fused_kernel.o -L/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/torch/lib -L/home/eliseevds/work/cv/tmp/tactile-vla/external/cuda-12.4/lib64 -L/home/eliseevds/.local/share/uv/python/cpython-3.10.21-linux-x86_64-gnu/lib -lc10 -ltorch -ltorch_cpu -ltorch_python -lcudart -lc10_cuda -ltorch_cuda -o /tmp/tmpuoo6zaxd.build-lib/curobo/curobolib/kinematics_fused_cu.cpython-310-x86_64-linux-gnu.so
+DEBUG building 'curobo.curobolib.line_search_cu' extension
+DEBUG Emitting ninja build file /tmp/tmp7uud6klo.build-temp/build.ninja...
+DEBUG Compiling objects...
+DEBUG Allowing ninja to set a default number of workers... (overridable by setting the environment variable MAX_JOBS=N)
+DEBUG [1/3] c++ -MMD -MF /tmp/tmp7uud6klo.build-temp/src/curobo/curobolib/cpp/line_search_cuda.o.d -pthread -Wno-unused-result -Wsign-compare -Wunreachable-code -DNDEBUG -g -fwrapv -O3 -Wall -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fPIC -fPIC -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/torch/include -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/torch/include/torch/csrc/api/include -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/torch/include/TH -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/torch/include/THC -I/home/eliseevds/work/cv/tmp/tactile-vla/external/cuda-12.4/include -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/include -I/home/eliseevds/.local/share/uv/python/cpython-3.10.21-linux-x86_64-gnu/include/python3.10 -c -c /home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/curobo/src/curobo/curobolib/cpp/line_search_cuda.cpp -o /tmp/tmp7uud6klo.build-temp/src/curobo/curobolib/cpp/line_search_cuda.o -DTORCH_API_INCLUDE_EXTENSION_H '-DPYBIND11_COMPILER_TYPE="_gcc"' '-DPYBIND11_STDLIB="_libstdcpp"' '-DPYBIND11_BUILD_ABI="_cxxabi1011"' -DTORCH_EXTENSION_NAME=line_search_cu -D_GLIBCXX_USE_CXX11_ABI=0 -std=c++17
+DEBUG [2/3] /home/eliseevds/work/cv/tmp/tactile-vla/external/cuda-12.4/bin/nvcc --generate-dependencies-with-compile --dependency-output /tmp/tmp7uud6klo.build-temp/src/curobo/curobolib/cpp/line_search_kernel.o.d -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/torch/include -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/torch/include/torch/csrc/api/include -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/torch/include/TH -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/torch/include/THC -I/home/eliseevds/work/cv/tmp/tactile-vla/external/cuda-12.4/include -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/include -I/home/eliseevds/.local/share/uv/python/cpython-3.10.21-linux-x86_64-gnu/include/python3.10 -c -c /home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/curobo/src/curobo/curobolib/cpp/line_search_kernel.cu -o /tmp/tmp7uud6klo.build-temp/src/curobo/curobolib/cpp/line_search_kernel.o -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options ''"'"'-fPIC'"'"'' --threads=8 -O3 --ftz=true --fmad=true --prec-div=false --prec-sqrt=false -DTORCH_API_INCLUDE_EXTENSION_H '-DPYBIND11_COMPILER_TYPE="_gcc"' '-DPYBIND11_STDLIB="_libstdcpp"' '-DPYBIND11_BUILD_ABI="_cxxabi1011"' -DTORCH_EXTENSION_NAME=line_search_cu -D_GLIBCXX_USE_CXX11_ABI=0 -gencode=arch=compute_80,code=sm_80 -std=c++17
+DEBUG [3/3] /home/eliseevds/work/cv/tmp/tactile-vla/external/cuda-12.4/bin/nvcc --generate-dependencies-with-compile --dependency-output /tmp/tmp7uud6klo.build-temp/src/curobo/curobolib/cpp/update_best_kernel.o.d -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/torch/include -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/torch/include/torch/csrc/api/include -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/torch/include/TH -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/torch/include/THC -I/home/eliseevds/work/cv/tmp/tactile-vla/external/cuda-12.4/include -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/include -I/home/eliseevds/.local/share/uv/python/cpython-3.10.21-linux-x86_64-gnu/include/python3.10 -c -c /home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/curobo/src/curobo/curobolib/cpp/update_best_kernel.cu -o /tmp/tmp7uud6klo.build-temp/src/curobo/curobolib/cpp/update_best_kernel.o -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options ''"'"'-fPIC'"'"'' --threads=8 -O3 --ftz=true --fmad=true --prec-div=false --prec-sqrt=false -DTORCH_API_INCLUDE_EXTENSION_H '-DPYBIND11_COMPILER_TYPE="_gcc"' '-DPYBIND11_STDLIB="_libstdcpp"' '-DPYBIND11_BUILD_ABI="_cxxabi1011"' -DTORCH_EXTENSION_NAME=line_search_cu -D_GLIBCXX_USE_CXX11_ABI=0 -gencode=arch=compute_80,code=sm_80 -std=c++17
+DEBUG c++ -pthread -Wno-unused-result -Wsign-compare -Wunreachable-code -DNDEBUG -g -fwrapv -O3 -Wall -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fPIC -shared /tmp/tmp7uud6klo.build-temp/src/curobo/curobolib/cpp/line_search_cuda.o /tmp/tmp7uud6klo.build-temp/src/curobo/curobolib/cpp/line_search_kernel.o /tmp/tmp7uud6klo.build-temp/src/curobo/curobolib/cpp/update_best_kernel.o -L/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/torch/lib -L/home/eliseevds/work/cv/tmp/tactile-vla/external/cuda-12.4/lib64 -L/home/eliseevds/.local/share/uv/python/cpython-3.10.21-linux-x86_64-gnu/lib -lc10 -ltorch -ltorch_cpu -ltorch_python -lcudart -lc10_cuda -ltorch_cuda -o /tmp/tmpuoo6zaxd.build-lib/curobo/curobolib/line_search_cu.cpython-310-x86_64-linux-gnu.so
+DEBUG building 'curobo.curobolib.tensor_step_cu' extension
+DEBUG Emitting ninja build file /tmp/tmp7uud6klo.build-temp/build.ninja...
+DEBUG Compiling objects...
+DEBUG Allowing ninja to set a default number of workers... (overridable by setting the environment variable MAX_JOBS=N)
+DEBUG [1/2] c++ -MMD -MF /tmp/tmp7uud6klo.build-temp/src/curobo/curobolib/cpp/tensor_step_cuda.o.d -pthread -Wno-unused-result -Wsign-compare -Wunreachable-code -DNDEBUG -g -fwrapv -O3 -Wall -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fPIC -fPIC -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/torch/include -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/torch/include/torch/csrc/api/include -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/torch/include/TH -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/torch/include/THC -I/home/eliseevds/work/cv/tmp/tactile-vla/external/cuda-12.4/include -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/include -I/home/eliseevds/.local/share/uv/python/cpython-3.10.21-linux-x86_64-gnu/include/python3.10 -c -c /home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/curobo/src/curobo/curobolib/cpp/tensor_step_cuda.cpp -o /tmp/tmp7uud6klo.build-temp/src/curobo/curobolib/cpp/tensor_step_cuda.o -DTORCH_API_INCLUDE_EXTENSION_H '-DPYBIND11_COMPILER_TYPE="_gcc"' '-DPYBIND11_STDLIB="_libstdcpp"' '-DPYBIND11_BUILD_ABI="_cxxabi1011"' -DTORCH_EXTENSION_NAME=tensor_step_cu -D_GLIBCXX_USE_CXX11_ABI=0 -std=c++17
+DEBUG [2/2] /home/eliseevds/work/cv/tmp/tactile-vla/external/cuda-12.4/bin/nvcc --generate-dependencies-with-compile --dependency-output /tmp/tmp7uud6klo.build-temp/src/curobo/curobolib/cpp/tensor_step_kernel.o.d -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/torch/include -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/torch/include/torch/csrc/api/include -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/torch/include/TH -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/torch/include/THC -I/home/eliseevds/work/cv/tmp/tactile-vla/external/cuda-12.4/include -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/include -I/home/eliseevds/.local/share/uv/python/cpython-3.10.21-linux-x86_64-gnu/include/python3.10 -c -c /home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/curobo/src/curobo/curobolib/cpp/tensor_step_kernel.cu -o /tmp/tmp7uud6klo.build-temp/src/curobo/curobolib/cpp/tensor_step_kernel.o -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options ''"'"'-fPIC'"'"'' --threads=8 -O3 --ftz=true --fmad=true --prec-div=false --prec-sqrt=false -DTORCH_API_INCLUDE_EXTENSION_H '-DPYBIND11_COMPILER_TYPE="_gcc"' '-DPYBIND11_STDLIB="_libstdcpp"' '-DPYBIND11_BUILD_ABI="_cxxabi1011"' -DTORCH_EXTENSION_NAME=tensor_step_cu -D_GLIBCXX_USE_CXX11_ABI=0 -gencode=arch=compute_80,code=sm_80 -std=c++17
+DEBUG c++ -pthread -Wno-unused-result -Wsign-compare -Wunreachable-code -DNDEBUG -g -fwrapv -O3 -Wall -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fPIC -shared /tmp/tmp7uud6klo.build-temp/src/curobo/curobolib/cpp/tensor_step_cuda.o /tmp/tmp7uud6klo.build-temp/src/curobo/curobolib/cpp/tensor_step_kernel.o -L/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/torch/lib -L/home/eliseevds/work/cv/tmp/tactile-vla/external/cuda-12.4/lib64 -L/home/eliseevds/.local/share/uv/python/cpython-3.10.21-linux-x86_64-gnu/lib -lc10 -ltorch -ltorch_cpu -ltorch_python -lcudart -lc10_cuda -ltorch_cuda -o /tmp/tmpuoo6zaxd.build-lib/curobo/curobolib/tensor_step_cu.cpython-310-x86_64-linux-gnu.so
+DEBUG building 'curobo.curobolib.geom_cu' extension
+DEBUG Emitting ninja build file /tmp/tmp7uud6klo.build-temp/build.ninja...
+DEBUG Compiling objects...
+DEBUG Allowing ninja to set a default number of workers... (overridable by setting the environment variable MAX_JOBS=N)
+DEBUG [1/4] c++ -MMD -MF /tmp/tmp7uud6klo.build-temp/src/curobo/curobolib/cpp/geom_cuda.o.d -pthread -Wno-unused-result -Wsign-compare -Wunreachable-code -DNDEBUG -g -fwrapv -O3 -Wall -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fPIC -fPIC -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/torch/include -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/torch/include/torch/csrc/api/include -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/torch/include/TH -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/torch/include/THC -I/home/eliseevds/work/cv/tmp/tactile-vla/external/cuda-12.4/include -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/include -I/home/eliseevds/.local/share/uv/python/cpython-3.10.21-linux-x86_64-gnu/include/python3.10 -c -c /home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/curobo/src/curobo/curobolib/cpp/geom_cuda.cpp -o /tmp/tmp7uud6klo.build-temp/src/curobo/curobolib/cpp/geom_cuda.o -DTORCH_API_INCLUDE_EXTENSION_H '-DPYBIND11_COMPILER_TYPE="_gcc"' '-DPYBIND11_STDLIB="_libstdcpp"' '-DPYBIND11_BUILD_ABI="_cxxabi1011"' -DTORCH_EXTENSION_NAME=geom_cu -D_GLIBCXX_USE_CXX11_ABI=0 -std=c++17
+DEBUG [2/4] /home/eliseevds/work/cv/tmp/tactile-vla/external/cuda-12.4/bin/nvcc --generate-dependencies-with-compile --dependency-output /tmp/tmp7uud6klo.build-temp/src/curobo/curobolib/cpp/pose_distance_kernel.o.d -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/torch/include -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/torch/include/torch/csrc/api/include -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/torch/include/TH -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/torch/include/THC -I/home/eliseevds/work/cv/tmp/tactile-vla/external/cuda-12.4/include -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/include -I/home/eliseevds/.local/share/uv/python/cpython-3.10.21-linux-x86_64-gnu/include/python3.10 -c -c /home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/curobo/src/curobo/curobolib/cpp/pose_distance_kernel.cu -o /tmp/tmp7uud6klo.build-temp/src/curobo/curobolib/cpp/pose_distance_kernel.o -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options ''"'"'-fPIC'"'"'' --threads=8 -O3 --ftz=true --fmad=true --prec-div=false --prec-sqrt=false -DTORCH_API_INCLUDE_EXTENSION_H '-DPYBIND11_COMPILER_TYPE="_gcc"' '-DPYBIND11_STDLIB="_libstdcpp"' '-DPYBIND11_BUILD_ABI="_cxxabi1011"' -DTORCH_EXTENSION_NAME=geom_cu -D_GLIBCXX_USE_CXX11_ABI=0 -gencode=arch=compute_80,code=sm_80 -std=c++17
+DEBUG [3/4] /home/eliseevds/work/cv/tmp/tactile-vla/external/cuda-12.4/bin/nvcc --generate-dependencies-with-compile --dependency-output /tmp/tmp7uud6klo.build-temp/src/curobo/curobolib/cpp/self_collision_kernel.o.d -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/torch/include -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/torch/include/torch/csrc/api/include -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/torch/include/TH -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/torch/include/THC -I/home/eliseevds/work/cv/tmp/tactile-vla/external/cuda-12.4/include -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/include -I/home/eliseevds/.local/share/uv/python/cpython-3.10.21-linux-x86_64-gnu/include/python3.10 -c -c /home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/curobo/src/curobo/curobolib/cpp/self_collision_kernel.cu -o /tmp/tmp7uud6klo.build-temp/src/curobo/curobolib/cpp/self_collision_kernel.o -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options ''"'"'-fPIC'"'"'' --threads=8 -O3 --ftz=true --fmad=true --prec-div=false --prec-sqrt=false -DTORCH_API_INCLUDE_EXTENSION_H '-DPYBIND11_COMPILER_TYPE="_gcc"' '-DPYBIND11_STDLIB="_libstdcpp"' '-DPYBIND11_BUILD_ABI="_cxxabi1011"' -DTORCH_EXTENSION_NAME=geom_cu -D_GLIBCXX_USE_CXX11_ABI=0 -gencode=arch=compute_80,code=sm_80 -std=c++17
+DEBUG [4/4] /home/eliseevds/work/cv/tmp/tactile-vla/external/cuda-12.4/bin/nvcc --generate-dependencies-with-compile --dependency-output /tmp/tmp7uud6klo.build-temp/src/curobo/curobolib/cpp/sphere_obb_kernel.o.d -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/torch/include -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/torch/include/torch/csrc/api/include -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/torch/include/TH -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/torch/include/THC -I/home/eliseevds/work/cv/tmp/tactile-vla/external/cuda-12.4/include -I/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/include -I/home/eliseevds/.local/share/uv/python/cpython-3.10.21-linux-x86_64-gnu/include/python3.10 -c -c /home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/curobo/src/curobo/curobolib/cpp/sphere_obb_kernel.cu -o /tmp/tmp7uud6klo.build-temp/src/curobo/curobolib/cpp/sphere_obb_kernel.o -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options ''"'"'-fPIC'"'"'' --threads=8 -O3 --ftz=true --fmad=true --prec-div=false --prec-sqrt=false -DTORCH_API_INCLUDE_EXTENSION_H '-DPYBIND11_COMPILER_TYPE="_gcc"' '-DPYBIND11_STDLIB="_libstdcpp"' '-DPYBIND11_BUILD_ABI="_cxxabi1011"' -DTORCH_EXTENSION_NAME=geom_cu -D_GLIBCXX_USE_CXX11_ABI=0 -gencode=arch=compute_80,code=sm_80 -std=c++17
+DEBUG c++ -pthread -Wno-unused-result -Wsign-compare -Wunreachable-code -DNDEBUG -g -fwrapv -O3 -Wall -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fPIC -shared /tmp/tmp7uud6klo.build-temp/src/curobo/curobolib/cpp/geom_cuda.o /tmp/tmp7uud6klo.build-temp/src/curobo/curobolib/cpp/pose_distance_kernel.o /tmp/tmp7uud6klo.build-temp/src/curobo/curobolib/cpp/self_collision_kernel.o /tmp/tmp7uud6klo.build-temp/src/curobo/curobolib/cpp/sphere_obb_kernel.o -L/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/torch/lib -L/home/eliseevds/work/cv/tmp/tactile-vla/external/cuda-12.4/lib64 -L/home/eliseevds/.local/share/uv/python/cpython-3.10.21-linux-x86_64-gnu/lib -lc10 -ltorch -ltorch_cpu -ltorch_python -lcudart -lc10_cuda -ltorch_cuda -o /tmp/tmpuoo6zaxd.build-lib/curobo/curobolib/geom_cu.cpython-310-x86_64-linux-gnu.so
+DEBUG copying /tmp/tmpuoo6zaxd.build-lib/curobo/curobolib/lbfgs_step_cu.cpython-310-x86_64-linux-gnu.so -> src/curobo/curobolib
+DEBUG copying /tmp/tmpuoo6zaxd.build-lib/curobo/curobolib/kinematics_fused_cu.cpython-310-x86_64-linux-gnu.so -> src/curobo/curobolib
+DEBUG copying /tmp/tmpuoo6zaxd.build-lib/curobo/curobolib/line_search_cu.cpython-310-x86_64-linux-gnu.so -> src/curobo/curobolib
+DEBUG copying /tmp/tmpuoo6zaxd.build-lib/curobo/curobolib/tensor_step_cu.cpython-310-x86_64-linux-gnu.so -> src/curobo/curobolib
+DEBUG copying /tmp/tmpuoo6zaxd.build-lib/curobo/curobolib/geom_cu.cpython-310-x86_64-linux-gnu.so -> src/curobo/curobolib
+DEBUG running egg_info
+DEBUG creating /tmp/tmp7uud6klo.build-temp/nvidia_curobo.egg-info
+DEBUG writing /tmp/tmp7uud6klo.build-temp/nvidia_curobo.egg-info/PKG-INFO
+DEBUG writing dependency_links to /tmp/tmp7uud6klo.build-temp/nvidia_curobo.egg-info/dependency_links.txt
+DEBUG writing requirements to /tmp/tmp7uud6klo.build-temp/nvidia_curobo.egg-info/requires.txt
+DEBUG writing top-level names to /tmp/tmp7uud6klo.build-temp/nvidia_curobo.egg-info/top_level.txt
+DEBUG writing manifest file '/tmp/tmp7uud6klo.build-temp/nvidia_curobo.egg-info/SOURCES.txt'
+DEBUG reading manifest template 'MANIFEST.in'
+DEBUG warning: no directories found matching 'src/curobo/curobolib/*.so'
+DEBUG adding license file 'LICENSE'
+DEBUG writing manifest file '/tmp/tmp7uud6klo.build-temp/nvidia_curobo.egg-info/SOURCES.txt'
+DEBUG 
+DEBUG         Editable install will be performed using .pth file to extend `sys.path` with:
+DEBUG         ['src']
+DEBUG         
+DEBUG Options like `package-data`, `include/exclude-package-data` or
+DEBUG `packages.find.exclude/include` may have no effect.
+DEBUG 
+DEBUG adding '__editable__.nvidia_curobo-0.7.7.pth'
+DEBUG creating '/home/eliseevds/.cache/uv/builds-v0/.tmp6TmNI3/.tmp-x8uv_b8o/nvidia_curobo-0.7.7-0.editable-cp310-cp310-linux_x86_64.whl' and adding '/tmp/tmpkyslyu1mnvidia_curobo-0.7.7-0.editable-cp310-cp310-linux_x86_64.whl' to it
+DEBUG adding 'nvidia_curobo-0.7.7.dist-info/licenses/LICENSE'
+DEBUG adding 'nvidia_curobo-0.7.7.dist-info/METADATA'
+DEBUG adding 'nvidia_curobo-0.7.7.dist-info/WHEEL'
+DEBUG adding 'nvidia_curobo-0.7.7.dist-info/top_level.txt'
+DEBUG adding 'nvidia_curobo-0.7.7.dist-info/RECORD'
+DEBUG Built `nvidia-curobo @ file:///home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/curobo` into `nvidia_curobo-0.7.7-0.editable-cp310-cp310-linux_x86_64.whl`
+      Built nvidia-curobo @ file:///home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/curobo
+Prepared 12 packages without build isolation in 4m 33s
+DEBUG Failed to reflink `/home/eliseevds/.cache/uv/archive-v0/kCa4tZgkHetRot4r/httpx/_multipart.py` to `/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/httpx/_multipart.py`: Operation not supported (os error 95), falling back
+DEBUG Failed to reflink `/home/eliseevds/.cache/uv/archive-v0/L2XPuBsqR8-po21c/mapbox_earcut-2.1.0.dist-info/WHEEL` to `/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/mapbox_earcut-2.1.0.dist-info/WHEEL`: Operation not supported (os error 95), falling back
+DEBUG Failed to reflink `/home/eliseevds/.cache/uv/archive-v0/v_PUYxcdp_KL2xgs/collada/asset.py` to `/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/collada/asset.py`: Operation not supported (os error 95), falling back
+DEBUG Failed to reflink `/home/eliseevds/.cache/uv/archive-v0/YXHB9vaDGRGDQgck/vhacdx-0.1.1.dist-info/top_level.txt` to `/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/vhacdx-0.1.1.dist-info/top_level.txt`: Operation not supported (os error 95), falling back
+DEBUG Failed to reflink `/home/eliseevds/.cache/uv/archive-v0/YFeiiebjevzXswgW/numpy_quaternion-2024.0.13.dist-info/top_level.txt` to `/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/numpy_quaternion-2024.0.13.dist-info/top_level.txt`: Operation not supported (os error 95), falling back
+DEBUG Failed to reflink `/home/eliseevds/.cache/uv/archive-v0/SizVTsiRa3-N8o1c/svg/__init__.py` to `/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/svg/__init__.py`: Operation not supported (os error 95), falling back
+DEBUG Failed to reflink `/home/eliseevds/.cache/uv/archive-v0/aU5W3eevnM7USfZ4/manifold3d.cpython-310-x86_64-linux-gnu.so` to `/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/manifold3d.cpython-310-x86_64-linux-gnu.so`: Operation not supported (os error 95), falling back
+DEBUG Failed to reflink `/home/eliseevds/.cache/uv/archive-v0/C9O75gAKh29DtY1v/__editable__.nvidia_curobo-0.7.7.pth` to `/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/__editable__.nvidia_curobo-0.7.7.pth`: Operation not supported (os error 95), falling back
+DEBUG Failed to reflink `/home/eliseevds/.cache/uv/archive-v0/3sdVINrWEG8ZHW4r/embreex-4.4.0.post1.dist-info/top_level.txt` to `/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/embreex-4.4.0.post1.dist-info/top_level.txt`: Operation not supported (os error 95), falling back
+DEBUG Failed to reflink `/home/eliseevds/.cache/uv/archive-v0/M6cc1hwV8IApX4oz/yourdfpy-0.0.60.dist-info/top_level.txt` to `/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/yourdfpy-0.0.60.dist-info/top_level.txt`: Operation not supported (os error 95), falling back
+DEBUG Failed to reflink `/home/eliseevds/.cache/uv/archive-v0/k5lQ7fKqY3_klZsI/rtree/finder.py` to `/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/rtree/finder.py`: Operation not supported (os error 95), falling back
+DEBUG Failed to reflink `/home/eliseevds/.cache/uv/archive-v0/_DMwEANPZObYmWBn/xxhash/__init__.py` to `/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/xxhash/__init__.py`: Operation not supported (os error 95), falling back
+Installed 12 packages in 1ms
+ + attrs==26.1.0
+ + colorlog==6.12.0
+ + embreex==4.4.0.post1
+ + httpcore==1.0.9
+ + httpx==0.29.0
+ + importlib-resources==7.1.0
+ + jsonschema==4.26.0
+ + jsonschema-specifications==2025.9.1
+ + lazy-loader==0.6
+ + manifold3d==3.5.5
+ + mapbox-earcut==2.1.0
+ + numpy-quaternion==2024.0.13
+ + nvidia-curobo==0.7.7 (from file:///home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/curobo)
+ + pycollada==0.9.3
+ + referencing==0.37.0
+ + rpds-py==0.30.0
+ + rtree==1.4.1
+ + scikit-image==0.25.2
+ + shapely==2.1.2
+ + svg-path==7.1
+ + tifffile==2025.5.10
+ + vhacdx==0.1.1
+ + xxhash==4.1.0
+ + yourdfpy==0.0.60
+[N0VTLA] curobo собран за 277 с
+[N0VTLA] ===== шаг curobo: готово за 316 с
+[N0VTLA] ===== шаг tacex
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+Using Python 3.10.21 environment at: external/venvs/univtac
+  × Failed to download `torch-scatter @ https://data.pyg.org/whl/torch-2.8.0%2Bcu128/torch_scatter-2.1.2%2Bpt28cu128-cp310-cp310-linux_x86_64.whl`
+  ├─▶ Request failed after 3 retries in 127.8s
+  ├─▶ Failed to fetch: `https://data.pyg.org/whl/torch-2.8.0%2Bcu128/torch_scatter-2.1.2%2Bpt28cu128-cp310-cp310-linux_x86_64.whl`
+  ├─▶ error sending request for url (https://data.pyg.org/whl/torch-2.8.0%2Bcu128/torch_scatter-2.1.2%2Bpt28cu128-cp310-cp310-linux_x86_64.whl)
+  ╰─▶ operation timed out
+[N0VTLA] FAILED in step: tacex (line 183). Пришлите хвост лога.
