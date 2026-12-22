@@ -4,6 +4,10 @@
 
 ---
 
+## 2026-12-22 — первый запуск eval: сервер модели не поднялся, висит на токенизаторе
+`eval_n0vtla.sh` (ca813b2): 20 мин на `Downloading gs://big_vision/paligemma_tokenizer.model`, ошибки нет. Качает gcsfs; вероятно, не использует http(s)_proxy (HF и pip через прокси работают). До симулятора не дошли.
+Сделано: `scripts/fetch_paligemma_tokenizer.sh` — curl с storage.googleapis.com, затем открытые зеркала HF, проверка md5 оригинала; вызывается из eval_n0vtla.sh и как шаг `tokenizer` установки.
+
 ## 2026-12-22 — ревизия цепочки eval до первого запуска (без прогона)
 Сверено с исходниками UniVTAC 0dafa10, Isaac Lab 2.1.1, N0-VTLA и форком авторов anlorla/UniVTAC@NeoSim. Исправлено:
 1. `eval_policy.py` ставит `livestream=2`, а headless-experience AppLauncher берёт только при `headless and not livestream` → грузился бы GUI-experience, на котором у нас висел Play. **Запись от 2026-12-08 «eval_policy.py это не касается» неверна.** → `N0VTLA_NO_LIVESTREAM=1`.

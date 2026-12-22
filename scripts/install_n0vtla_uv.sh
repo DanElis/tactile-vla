@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Установка модели N0-VTLA через uv (вместо conda env `vtla` из N0-VTLA/docs/INSTALL.md).
 #   bash scripts/install_n0vtla_uv.sh 2>&1 | tee runs/install_n0vtla.log
-# Шаги (можно по отдельности, повтор безопасен): venv deps patch dinov2 ckpt check
+# Шаги (можно по отдельности, повтор безопасен): venv deps patch dinov2 tokenizer ckpt check
 #   venv   — external/venvs/vtla, Python 3.11
 #   deps   — requirements.txt (torch 2.7.1, jax 0.5.3, lerobot из git, ...) + n0vtla editable --no-deps
 #   patch  — копия n0vtla/models_pytorch/transformers_replace/* поверх transformers в venv
@@ -14,7 +14,7 @@ REPO="$(cd "$(dirname "$0")/.." && pwd)"
 N="$REPO/external/N0-VTLA"
 VENV="$REPO/external/venvs/vtla"
 PY="$VENV/bin/python"
-ALL_STEPS=(venv deps patch dinov2 ckpt check)
+ALL_STEPS=(venv deps patch dinov2 tokenizer ckpt check)
 STEPS=("$@"); [ ${#STEPS[@]} -eq 0 ] && STEPS=("${ALL_STEPS[@]}")
 CUR_STEP=""
 log() { echo "[N0VTLA] $*"; }
@@ -67,6 +67,8 @@ print("dinov2-base ok, params:", sum(p.numel() for p in m.parameters()))
 PY
   log "HF_HOME=$HF_HOME"
 }
+
+step_tokenizer() { bash "$REPO/scripts/fetch_paligemma_tokenizer.sh"; }
 
 step_ckpt() {
   local d="$N/checkpoints/n0_VTLA_insert_hole"

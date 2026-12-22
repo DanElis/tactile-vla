@@ -38,8 +38,8 @@ export N0VTLA_SERVER_ADDR="tcp://127.0.0.1:$PORT"  # перекрывает serv
 port_open() { (exec 3<>"/dev/tcp/127.0.0.1/$PORT") 2>/dev/null; }
 # иначе eval молча пойдёт к чужому/старому серверу, а наш упадёт на bind
 port_open && { echo "[N0VTLA] порт $PORT уже занят (старый сервер?): pkill -f serve_zmq.py или PORT=..."; exit 1; }
-[ -n "$(find "$REPO/external/N0-VTLA/models" -name paligemma_tokenizer.model -print -quit 2>/dev/null)" ] \
-  || echo "[N0VTLA] токенизатора PaliGemma нет в external/N0-VTLA/models — сервер скачает его из gs://big_vision (нужна сеть)"
+# без него сервер качает токенизатор через gcsfs и молча висит за прокси
+N0VTLA_DATA_HOME="$REPO/external/N0-VTLA/models" bash "$REPO/scripts/fetch_paligemma_tokenizer.sh" || exit 1
 
 # ---- 1. сервер политики
 echo "[N0VTLA] сервер: ckpt=$CKPT asset=$ASSET prompt='$PROMPT' port=$PORT gpu=$SERVER_GPU, лог runs/server.log"
