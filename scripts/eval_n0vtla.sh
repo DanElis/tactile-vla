@@ -11,6 +11,7 @@
 # Параметры env: TASK (insert_hole), CFG (demo), N (5), CKPT (n0_VTLA_insert_hole), ASSET (n0_insert_hole_norm),
 #   PROMPT ("insert hole"), PORT (5557), SERVER_GPU (0), SIM_GPU (0), TIMEOUT_MIN (90), SERVER_WAIT_MIN (20),
 #   LABEL (<task>_<N>ep), START_SEED (1000000, как в UniVTAC), NO_FIX=1 — без физических исправлений (как в чистом UniVTAC).
+# Эксперименты (docs/EXPERIMENTS.md): N0VTLA_EXEC_STEPS, N0VTLA_SPEED, N0VTLA_CAM_NOISE, N0VTLA_AIM_SHIFT_MM, N0VTLA_UIPC_FRICTION.
 set -uo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 TASK="${TASK:-insert_hole}"
@@ -92,7 +93,7 @@ code=$?
 echo "[N0VTLA] eval exit code $code за $((SECONDS - t1)) с (124 = timeout)"
 
 echo "[N0VTLA] --- исходы эпизодов:"
-tr '\r' '\n' < "$ELOG" | grep -aE 'success|fail|Seed [0-9]+|Final Result|\[N0VTLA\] (override|attach snap|connected|ep=|episode|pre_move)' \
+tr '\r' '\n' < "$ELOG" | grep -aE 'success|fail|Seed [0-9]+|Final Result|\[N0VTLA\] (override|aim shift|step_lim|attach snap|connected|ep=|episode|pre_move)' \
   | grep -v '^\s*$' | cut -c1-250 | tail -40
 echo "[N0VTLA] --- ошибки:"
 grep -anE 'Traceback|Error:|error:|Segmentation|Fatal|Timeout' "$ELOG" \

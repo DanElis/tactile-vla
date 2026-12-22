@@ -20,6 +20,7 @@ mkdir -p "$OUT"
   echo "date: $(date -Is)"
   echo "label: $LABEL"
   echo "source: ${SRC:-<не найден>}"
+  echo "params: $(env | grep -E '^N0VTLA_' | grep -v SERVER_ADDR | sort | tr '\n' ' ')"
   echo "tactile-vla: $(git -C "$REPO" rev-parse --short HEAD 2>/dev/null || echo '?') $(git -C "$REPO" status --porcelain | grep -q . && echo '(есть незакоммиченные изменения)')"
   for r in UniVTAC N0-VTLA; do
     [ -d "$REPO/external/$r/.git" ] && echo "$r: $(git -C "$REPO/external/$r" rev-parse --short HEAD)"

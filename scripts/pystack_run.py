@@ -921,11 +921,41 @@ def _patch_app_launcher(mod):
     al.__init__ = __init__
 
 
+def _patch_insert_hole(mod):
+    # N0VTLA_AIM_SHIFT_MM=<mm>: pre_move (scripted) brings the tube this far off the hole axis, in a per-seed random
+    # horizontal direction; the hole itself, the success check and task.rng are untouched. The policy has to correct it.
+    import numpy as np
+    mm = float(os.environ["N0VTLA_AIM_SHIFT_MM"])
+    task = mod.Task
+    orig = task.pre_move
+
+    def pre_move(self):
+        seed = int(self.cfg.seed)
+        ang = np.random.default_rng([max(seed, 0), 777]).uniform(0, 2 * np.pi)
+        d = np.array([np.cos(ang), np.sin(ang), 0.0]) * mm / 1000.0
+        slot, real = self.slot, self.slot.get_pose
+        slot.get_pose = lambda *a, **k: real(*a, **k).add_bias(d, coord="world")
+        try:
+            r = orig(self)
+        finally:
+            del slot.get_pose
+        for name in ("hole_pose", "target_pose"):
+            setattr(self, name, getattr(self, name).add_bias(-d, coord="world"))
+        off = np.asarray(self.prism.get_pose().p)[:2] - np.asarray(self.slot.get_pose().p)[:2]
+        print(f"[N0VTLA] aim shift seed={seed}: asked {np.round(d[:2] * 1000, 1).tolist()} mm, "
+              f"tube-hole xy offset now {np.round(off * 1000, 1).tolist()} mm", flush=True)
+        return r
+
+    task.pre_move = pre_move
+
+
 # module name -> (attribute that must exist, patch function); patched once, at the first audit event
 # after the module is loaded (a meta_path finder is bypassed once Kit installs its import machinery).
 _patches = {}
 if os.environ.get("N0VTLA_NO_LIVESTREAM") == "1":
     _patches["isaaclab.app.app_launcher"] = ("AppLauncher", _patch_app_launcher)
+if float(os.environ.get("N0VTLA_AIM_SHIFT_MM") or 0):
+    _patches["envs.insert_hole"] = ("Task", _patch_insert_hole)
 if _dev or _noccd or _carb or _sq:
     _patches["isaaclab.sim.simulation_context"] = ("SimulationContext", _patch_sim_context)
 if _trace_dir:

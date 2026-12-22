@@ -25,6 +25,21 @@ def _log(msg: str):
     print(f"[N0VTLA] {msg}", flush=True)
 
 
+def _env_float(name, default):
+    v = os.environ.get(name, "")
+    return float(v) if v else default
+
+
+def _retime(actions: np.ndarray, speed: float) -> np.ndarray:
+    """Same path, `speed` times faster: action i of the chunk is reached at time i+1, sample it every `speed` steps."""
+    n = len(actions)
+    t = np.arange(1, int(np.ceil(n / speed - 1e-6)) + 1) * speed
+    t = np.minimum(t, n)  # always end exactly at the last action
+    knots = np.arange(n + 1)
+    pts = np.vstack([actions[:1], actions])
+    return np.stack([np.interp(t, knots, pts[:, j]) for j in range(pts.shape[1])], axis=1).astype(np.float32)
+
+
 def _describe(x, prefix="", out=None):
     """Flat list of 'key: type shape dtype [min..max]' lines for a nested observation."""
     out = [] if out is None else out
@@ -78,7 +93,14 @@ class Policy(BasePolicy):
         self.tactile_type = args.get("tactile_type", "rgb_marker")
         self.action_dim = int(args.get("action_dim", 8))
         self.prompt = args.get("prompt")
-        self.exec_steps = args.get("exec_steps")
+        # experiment knobs (env overrides, see docs/EXPERIMENTS.md)
+        self.exec_steps = int(_env_float("N0VTLA_EXEC_STEPS", args.get("exec_steps") or 0)) or None
+        self.speed = _env_float("N0VTLA_SPEED", 1.0)
+        self.cam_noise = _env_float("N0VTLA_CAM_NOISE", 0.0)  # std of per-pixel gaussian noise, 0..255 scale
+        if self.speed <= 0:
+            raise ValueError(f"N0VTLA_SPEED must be > 0, got {self.speed}")
+        self.noise_rng = np.random.default_rng(0)
+        self._base_step_lim = None
         self.debug = bool(args.get("debug", True))
         self.dump_dir = args.get("dump_first_obs_dir")  # save first-episode PNGs here
         self.queue = []
@@ -88,7 +110,7 @@ class Policy(BasePolicy):
         self._described = False
         self._connect()
         _log(f"connected to {self.addr}, tactile={self.tactile_type}, action_dim={self.action_dim}, "
-             f"exec_steps={self.exec_steps}, timeout={self.timeout_ms}ms")
+             f"exec_steps={self.exec_steps}, speed={self.speed}, cam_noise={self.cam_noise}, timeout={self.timeout_ms}ms")
 
     # ---------------------------------------------------------------- transport
     def _connect(self):
@@ -132,6 +154,13 @@ class Policy(BasePolicy):
         if "wrist" in cams:
             images["observation/wrist_image"] = cams["wrist"]["rgb"]
 
+        if self.cam_noise:
+            for k in ("observation/image", "observation/wrist_image"):
+                if k in images:
+                    img = _to_uint8_hwc(images[k]).astype(np.float32)
+                    img += self.noise_rng.normal(0.0, self.cam_noise, img.shape)
+                    images[k] = np.clip(img, 0, 255).astype(np.uint8)
+
         if self.dump_dir and self.episode == 0 and self.step == 0:
             os.makedirs(self.dump_dir, exist_ok=True)
             for k, v in images.items():
@@ -147,6 +176,11 @@ class Policy(BasePolicy):
         return msg
 
     def eval(self, task, observation):
+        if self._base_step_lim is None:
+            self._base_step_lim = task.cfg.step_lim
+            if self.speed < 1:  # slower motion needs proportionally more steps, or it fails on the limit alone
+                task.cfg.step_lim = int(np.ceil(self._base_step_lim / self.speed))
+            _log(f"step_lim {self._base_step_lim} -> {task.cfg.step_lim} (speed={self.speed})")
         if self.step == 0 and not getattr(task, "plan_success", True):
             # BaseTask._step() is then a no-op: the episode is lost before the policy acts
             _log(f"pre_move FAILED (cuRobo planning), ep={self.episode} seed={getattr(task.cfg, 'seed', '?')}: "
@@ -158,6 +192,8 @@ class Policy(BasePolicy):
             actions = raw[:, : self.action_dim]
             if self.exec_steps:
                 actions = actions[: int(self.exec_steps)]
+            if self.speed != 1:
+                actions = _retime(actions, self.speed)
             self.queue = list(actions)
             self.infer_ms.append(rep.get("infer_time_ms", 0.0))
             if self.debug:
