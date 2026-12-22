@@ -904,9 +904,12 @@ if _dev or _noccd or _carb or _sq:
 if _trace_dir:
     _patches["envs._base_task"] = ("BaseTask", _patch_base_task)
     _patches["envs.robot.curobo_planner"] = ("CuroboPlanner", _patch_planner)
-    _patches["tacex_uipc.sim.uipc_sim"] = ("UipcSim", _patch_uipc)
     _patches["envs.utils.actor"] = ("ActorManager", _patch_actor_module)
     _patches["tacex_uipc.utils.mesh_gen"] = ("MeshGenerator", _patch_mesh_gen)
+# physics fixes must also work without tracing (policy eval): uipc cfg overrides and gel-pad attachments
+if _trace_dir or any(k.startswith("N0VTLA_UIPC_") for k in os.environ):
+    _patches["tacex_uipc.sim.uipc_sim"] = ("UipcSim", _patch_uipc)
+if _trace_dir or os.environ.get("N0VTLA_ATTACH_SNAP") == "1" or os.environ.get("N0VTLA_ATTACH_RADIUS"):
     _patches["tacex_uipc.sim.uipc_attachments"] = ("UipcIsaacAttachments", _patch_attachments)
 
 if _patches:
