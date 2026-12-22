@@ -42,7 +42,9 @@
 - Эпизод с исключением eval_policy.py не засчитывает и идёт на следующий seed бесконечно — всегда задавать `--max_seed`.
 - **Форк авторов N0-VTLA: github.com/anlorla/UniVTAC, ветка `NeoSim`** — на нём они и меряли. Там тот же диагноз (scene query «слепой» → подушки падают) и свой обход (геометрический выбор вершин в uipc_attachments.py), `d_hat=0.0005`, `insert_hole.py` совпадает с нашим. Сенсор — GelSight Mini (другие UniVTAC пока не поддерживает).
 - `eval_policy.sh` не пробрасывает `--total_num` (по умолчанию 100) — вызывать `python scripts/eval_policy.py ... --total_num 5` напрямую.
-- Окружение NeoSim не опубликовано → чекпойнт `n0_VTLA_dual_bowl_place_stack` запускать не на чем.
+- **NeoSim опубликован** (проверено 2026-12-22): задачи — в форке anlorla/UniVTAC@NeoSim (`envs/dual_*.py`, grasp_chip, insert_USB, phone_socket_replug, pour_ball), ассеты — HF datasets `NeoteAIEmbodied/NeoSim-Assets`. У нас не запускался.
+- **Готовые чекпойнты** (HF, `NeoteAIEmbodied/…`, по ~8.3 ГБ): `n0_VTLA_univtac_single8` — одна политика на все 8 задач UniVTAC, дообучать не нужно; `n0_VTLA_{grasp_chip,insert_USB,pour_ball,phone_socket_replug,dual_bowl_place_stack}` — NeoSim. single8 требует `VTLA_ASSET_ID=univtac_single8_joint_norm` и `VTLA_BLANK_BASELINE_DIR=<ckpt>/assets/tactile_baseline` (в логе сервера должно быть `using FIXED blank tactile baseline`), промпты — дословно из карточки. Их цифры сняты на форке 695a22d, не на нашем UniVTAC 0dafa10.
+- По карточке single8, бенчмарк не доказывает пользу касания: разброс объектов ±2–5 мм, политика без камер и тактиля тоже может набрать высокий балл.
 
 ## Ориентиры из статьи N0-VTLA (arXiv 2607.23782)
 UniVTAC (8 задач): N0-VTLA 83.1% в среднем, лучший внешний бейзлайн InternVLA-A1 67.1%. NeoSim (12): 50.8% vs π0.5 45.8%. NeoReal (9, реальный робот): 47.2% vs π0.5 29.4%.
