@@ -68,7 +68,7 @@ bash scripts/install_n0vtla_uv.sh 2>&1 | tee runs/install_n0vtla.log
 git pull && bash scripts/eval_n0vtla.sh 2>&1 | tee runs/eval.log
 ```
 
-Поднимает сервер модели в фоне, ждёт порт, гоняет `N` (5) эпизодов `insert_hole` через `pystack_run.py` с исправлениями физики для GelSight Mini (`N0VTLA_SCENE_QUERY=1 N0VTLA_ATTACH_SNAP=1 N0VTLA_UIPC_CONTACT=d_hat=0.0002` — без них гелевые подушки не держатся на пальцах, см. JOURNAL 2026-12-21), гасит сервер и вызывает `collect_logs.sh`. Параметры: `N=20`, `SERVER_GPU=1 SIM_GPU=0` (развести по картам при OOM), `TACTILE`/прочее — в шапке скрипта. Сравнить с «чистым» UniVTAC: `NO_FIX=1`.
+Поднимает сервер модели в фоне, ждёт порт, гоняет `N` (5) эпизодов `insert_hole` через `pystack_run.py` с исправлениями физики для GelSight Mini (`N0VTLA_SCENE_QUERY=1 N0VTLA_ATTACH_SNAP=1 N0VTLA_UIPC_CONTACT=d_hat=0.0002` — без них гелевые подушки не держатся на пальцах, см. JOURNAL 2026-12-21), гасит сервер и вызывает `collect_logs.sh`. Параметры: `N=20`, `SERVER_GPU=1 SIM_GPU=0` (развести по картам при OOM); остальное — в шапке скрипта (тип тактильного кадра — `tactile_type` в `adapters/N0VTLA/deploy.yml`). Сравнить с «чистым» UniVTAC: `NO_FIX=1`.
 
 ## 3а. Прогон вручную — два окна tmux
 
