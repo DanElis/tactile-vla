@@ -21,3 +21,11 @@
 arXiv 2610.19604 (препринт), код forcebench-platform/ForceBench, веса HF `hanxuan2003/ForceBench-*` (ForceVLA — 7 задач из 8, нет Drawer Pull). 8 задач в Isaac Lab, 200 эпизодов на задачу.
 Среднее: π0.5 без силы 23.25, Prompt Fusion 35.31, Dual-Path 35.13, π0 23.31, **ForceVLA 21.94**, ForceFlow 6.88.
 Риски: Isaac Sim 6.0.1 + isaaclab 3.0.0b2 + py3.12 (у нас 4.5 / 2.1.1 / py3.10) — отдельная установка; драйвер 550 и рендер A100 не проверены. Авторы репозитория сами пишут, что успехи статьи релизом заново не воспроизводились.
+
+## Кандидат в baseline: GuidedVTLA (проверено 2026-12-22, не запускался)
+arXiv 2612.05631 (декабрь 2026); «ICLR 2027» — по README авторов, на OpenReview не подтверждено. Тактильные картинки, не 6D-сила.
+- Код Shengqi77/GuidedVTLA (Apache-2.0, uv, py3.11, OpenPI/JAX); веса HF `XSQ77/GuidedVTLA-UniVTAC-CKPT` — отдельный чекпойнт на каждую из 8 задач UniVTAC, insert_hole 15.9 ГБ, лицензия весов не указана; данные HF `XSQ77/GuidedVTLA-UniVTAC` (6.7 ГБ).
+- Среда как у нас: Isaac Sim 4.5 + Isaac Lab 2.1.1, сервер модели отдельно (WebSocket, порт 9160). insert_hole: 16 действий на запрос, лимит 500 шагов, seed с 1000000, 50 или 100 эпизодов.
+- Их цифры на UniVTAC: среднее 75.5 (8 задач), insert_hole 96, HDMI 21, grasp_classify 74. Реальные задачи: 69.2 против 49.2 у ForceVLA и 51.7 у π0.5. N0-VTLA (83.1 по своей статье) в их таблице нет.
+- Для запуска у нас: их eval_controls.py надо пускать через наш pystack_run.py (подушки, d_hat, рендер n16), проверить патчи на совместимость.
+- ForceVLA2 (= Foca-VLA, та же статья): код и данные «coming soon», не выложены. CompVLA и LIFT: код есть, обученных весов в README не нашёл. TouchWAM (2612.09653): код и веса UniVTAC есть, но 23 ГБ на задачу и CC BY-NC.
