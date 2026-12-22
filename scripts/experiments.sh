@@ -8,13 +8,14 @@ set -uo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 export N="${N:-20}" TIMEOUT_MIN="${TIMEOUT_MIN:-150}"
 # чужие значения из окружения не должны попасть в «базовый» прогон
-unset N0VTLA_EXEC_STEPS N0VTLA_SPEED N0VTLA_CAM_NOISE N0VTLA_AIM_SHIFT_MM N0VTLA_UIPC_FRICTION
-ALL=(base chunk25 chunk10 speed05 speed2 fric025 noise25 aim5)
+unset N0VTLA_EXEC_STEPS N0VTLA_STEP_LIM N0VTLA_SPEED N0VTLA_CAM_NOISE N0VTLA_AIM_SHIFT_MM N0VTLA_UIPC_FRICTION
+ALL=(base chunk25 chunk10 chunk10long speed05 speed2 fric025 noise25 aim5)
 params() {
   case "$1" in
     base)    ;;
     chunk25) echo N0VTLA_EXEC_STEPS=25 ;;
     chunk10) echo N0VTLA_EXEC_STEPS=10 ;;
+    chunk10long) echo N0VTLA_EXEC_STEPS=10 N0VTLA_STEP_LIM=900 ;;
     speed05) echo N0VTLA_SPEED=0.5 ;;
     speed2)  echo N0VTLA_SPEED=2 ;;
     fric025) echo N0VTLA_UIPC_FRICTION=0.25 ;;

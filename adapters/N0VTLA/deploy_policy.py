@@ -178,8 +178,9 @@ class Policy(BasePolicy):
     def eval(self, task, observation):
         if self._base_step_lim is None:
             self._base_step_lim = task.cfg.step_lim
+            task.cfg.step_lim = int(_env_float("N0VTLA_STEP_LIM", self._base_step_lim))
             if self.speed < 1:  # slower motion needs proportionally more steps, or it fails on the limit alone
-                task.cfg.step_lim = int(np.ceil(self._base_step_lim / self.speed))
+                task.cfg.step_lim = int(np.ceil(task.cfg.step_lim / self.speed))
             _log(f"step_lim {self._base_step_lim} -> {task.cfg.step_lim} (speed={self.speed})")
         if self.step == 0 and not getattr(task, "plan_success", True):
             # BaseTask._step() is then a no-op: the episode is lost before the policy acts
