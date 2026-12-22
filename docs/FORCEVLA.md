@@ -29,3 +29,9 @@ arXiv 2612.05631 (декабрь 2026); «ICLR 2027» — по README автор
 - Их цифры на UniVTAC: среднее 75.5 (8 задач), insert_hole 96, HDMI 21, grasp_classify 74. Реальные задачи: 69.2 против 49.2 у ForceVLA и 51.7 у π0.5. N0-VTLA (83.1 по своей статье) в их таблице нет.
 - Для запуска у нас: их eval_controls.py надо пускать через наш pystack_run.py (подушки, d_hat, рендер n16), проверить патчи на совместимость.
 - ForceVLA2 (= Foca-VLA, та же статья): код и данные «coming soon», не выложены. CompVLA и LIFT: код есть, обученных весов в README не нашёл. TouchWAM (2612.09653): код и веса UniVTAC есть, но 23 ГБ на задачу и CC BY-NC.
+
+## Уже опубликованное на конференции + код + веса (проверено 2026-12-22)
+GuidedVTLA этому условию пока не отвечает: авторы 17 декабря дописали «ICLR 2027» (решения вышли 16 декабря), на OpenReview стоит «Conference Submission» — так же, впрочем, и у других работ, называющих себя принятыми; сборника ещё нет.
+- **FTP-1 — выбор.** CoRL 2026 Poster (OpenReview xc8asDq7QI), arXiv 2606.13102. На базе π0.5 + тактильный эксперт, предобучение ~3000 ч. Код michaelyuancb/ftp1-policy (Apache-2.0, uv), веса HF `MJJJJ1064/ftp1_univtac_finetune`: 6 задач по 8.2 ГБ (нет HDMI и Grasp Classify). Среднее 66.7 на 6 задачах, insert_hole 64 (по таблице GuidedVTLA), π0.5 49.2 / 31. В репозитории своя копия UniVTAC (`UniVTAC/Installation_FTP1.md`) — сверить с нашей 0dafa10. Не запускалась.
+- **UniVTAC-ACT** — запасной простой baseline (не VLA): UniVTAC принят на CoRL 2026 Poster (OpenReview CtcahYuPBL). Веса HF `byml/UniVTAC` checkpoints/, ~0.4 ГБ на задачу; по их логам insert_hole 39/100, без тактиля 19/100.
+- ForceVLA (NeurIPS 2025): официальных весов нет, сторонние — только под ForceBench. TA-VLA (CoRL 2025): весов в README нет. RDP (RSS 2025): веса есть, но под реального робота.
