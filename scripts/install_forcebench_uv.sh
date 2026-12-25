@@ -28,6 +28,7 @@ mkdir -p runs external/venvs external/downloads
 # shellcheck disable=SC1091
 source scripts/forcebench_env.sh
 mkdir -p "$FB_WORK"
+TOOLS_VENV="$REPO/external/venvs/fbtools"   # только usd-core, для сборки ассетов
 
 step_preflight() {
   command -v uv >/dev/null || die "нет uv"
@@ -71,10 +72,44 @@ step_syslibs() {
   local f; for f in "$d"/*.deb; do dpkg -x "$f" "$REPO/external/syslibs"; done
 }
 
+# Отчёты ForceBench — тысячи строк JSON: целиком в файл, в лог только итог и ошибки
+asset_report() {
+  "$TOOLS_VENV/bin/python" - "$1" <<'PY'
+import collections, json, sys
+try:
+    r = json.load(open(sys.argv[1], encoding="utf-8"))
+except ValueError:
+    print("[FB]   отчёт не разобран:", open(sys.argv[1], encoding="utf-8").read()[-2000:]); raise SystemExit
+rows = r.get("files", []) + r.get("build_inputs", [])
+if rows:
+    print("[FB]   файлы:", dict(collections.Counter(x["status"] for x in rows)))
+for x in rows:
+    if x["status"] in ("failed", "missing"):
+        print("[FB]   НЕТ:", x.get("file", x.get("path")), "|", x.get("error", x["status"]))
+for x in r.get("issues", []):
+    print("[FB]   ПРОБЛЕМА:", x)
+if r.get("error"):
+    print("[FB]   ОШИБКА:", r["error"])
+print("[FB]   проверка пройдена:", r.get("checks_passed"))
+PY
+}
+
 step_assets() {
-  # все 8 задач, ~8 ГБ; скачанное проверяется по SHA256 и при повторе не качается заново
-  (cd "$SRC" && "$SIM_VENV/bin/python" tools/download_assets.py --source-dir "$FB_WORK/asset-source" --cache-dir "$FB_WORK/download-cache" --workers 4)
-  (cd "$SRC" && "$SIM_VENV/bin/python" tools/prepare_assets.py --source-dir "$FB_WORK/asset-source" --asset-dir "$FB_WORK/assets")
+  # все 8 задач, ~8 ГБ; скачанное проверяется по SHA256 и при повторе не качается заново.
+  # 5 файлов ForceBench собирает на месте и сверяет побайтно. Для этого нужен чистый usd-core:
+  # в окружении симулятора usd-exchange перезаписывает его файлы (pxr/*), и SHA256 не сходится.
+  [ -x "$TOOLS_VENV/bin/python" ] || uv venv --python 3.12.13 "$TOOLS_VENV" || uv venv --python 3.12 "$TOOLS_VENV"
+  uv pip install --python "$TOOLS_VENV/bin/python" usd-core==25.11
+  local rep="$REPO/runs/fb_assets_download.json" ok=1
+  log "качаю и собираю ассеты, вывода может не быть долго; отчёт: $rep"
+  (cd "$SRC" && env -u PYTHONPATH -u LD_PRELOAD -u LD_LIBRARY_PATH "$TOOLS_VENV/bin/python" tools/download_assets.py \
+    --source-dir "$FB_WORK/asset-source" --cache-dir "$FB_WORK/download-cache" --workers 4) > "$rep" || ok=0
+  asset_report "$rep"
+  [ "$ok" = 1 ] || die "ассеты скачаны или собраны не полностью (строки НЕТ/ПРОБЛЕМА выше)"
+  rep="$REPO/runs/fb_assets_prepare.json"
+  (cd "$SRC" && "$SIM_VENV/bin/python" tools/prepare_assets.py --source-dir "$FB_WORK/asset-source" --asset-dir "$FB_WORK/assets") > "$rep" || ok=0
+  asset_report "$rep"
+  [ "$ok" = 1 ] || die "ассеты не прошли проверку при копировании (строки ПРОБЛЕМА выше)"
   log "ассеты: $(du -sh "$FB_WORK/assets" | cut -f1)"
 }
 
