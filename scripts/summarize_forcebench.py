@@ -36,6 +36,17 @@ def failed_checks(report):
     return [k for k, v in report.items() if v is False and k != "success"]
 
 
+def placements(records):
+    """Сортировки: куда попала коробка каждого вида. Видно, выбирает ли модель по весу или кладёт всегда в одно место."""
+    table = {}
+    for r in records:
+        rep = r.get("success_report") or {}
+        if r["completed"] and "box_kind" in rep and "box_location" in rep:
+            table.setdefault((rep["box_kind"], rep["destination"]), Counter())[rep["box_location"]] += 1
+    return "; ".join(f"{kind} (надо в {dest}): " + ", ".join(f"{loc} ×{m}" for loc, m in c.most_common())
+                     for (kind, dest), c in sorted(table.items()))
+
+
 def summarize(run):
     lines = ["| Задача | Успех | 95% интервал | В статье | Не завершились | Ответ модели, с |", "|---|---|---|---|---|---|"]
     notes = []
@@ -54,6 +65,9 @@ def summarize(run):
         fails = Counter(c for r in d["records"] if r["completed"] and not r["success"] for c in failed_checks(r.get("success_report", {})))
         if fails:
             notes.append(f"- {name}, что не выполнено в неудачных попытках: " + ", ".join(f"{c} ×{m}" for c, m in fails.most_common(8)))
+        where = placements(d["records"])
+        if where:
+            notes.append(f"- {name}, куда попала коробка: {where}")
     return "\n".join(["# ForceVLA на ForceBench", "", *lines, "", *notes, ""])
 
 
