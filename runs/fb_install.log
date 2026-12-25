@@ -1,0 +1,339 @@
+[FB] ===== шаг preflight
+[FB] uv 0.12.13 (x86_64-unknown-linux-gnu); glibc 2.35; место:  275G
+[FB]   GPU 0, NVIDIA A100-SXM4-80GB, 550.163.01, 12003 MiB, 81920 MiB
+[FB] авторы проверяли на H200 (тоже без RT-ядер), драйвер 560.35.05
+[FB] ===== шаг preflight: готово за 0 с
+[FB] ===== шаг clone
+[FB] ForceBench 31acf73
+[FB] ===== шаг clone: готово за 0 с
+[FB] ===== шаг sim
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+Using Python 3.12.13 environment at: external/venvs/forcebench
+Resolved 229 packages in 1.81s
+Uninstalled 1 package in 0.52ms
+ - forcebench==0.1.0 (from file:///home/eliseevds/work/cv/tmp/tactile-vla/external/ForceBench)
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+Using Python 3.12.13 environment at: external/venvs/forcebench
+Resolved 1 package in 1ms
+   Building forcebench @ file:///home/eliseevds/work/cv/tmp/tactile-vla/external/ForceBench
+      Built forcebench @ file:///home/eliseevds/work/cv/tmp/tactile-vla/external/ForceBench
+Prepared 1 package in 570ms
+Installed 1 package in 1ms
+ + forcebench==0.1.0 (from file:///home/eliseevds/work/cv/tmp/tactile-vla/external/ForceBench)
+[FB]   {'isaacsim': '6.0.1.0', 'isaaclab': '3.0.0b2.post1', 'torch': '2.11.0+cu128', 'numpy': '2.3.1', 'usd-core': '25.11', 'warp-lang': '1.13.0'}
+[FB]   cuda 12.8 available True
+[FB] ===== шаг sim: готово за 4 с
+[FB] ===== шаг syslibs
+[FB] системные библиотеки на месте
+[FB] ===== шаг syslibs: готово за 0 с
+[FB] ===== шаг assets
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+Using CPython 3.12.13
+Creating virtual environment at: external/venvs/fbtools
+Activate with: source external/venvs/fbtools/bin/activate
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+Using Python 3.12.13 environment at: external/venvs/fbtools
+Resolved 1 package in 301ms
+Installed 1 package in 6ms
+ + usd-core==25.11
+[FB] качаю и собираю ассеты, вывода может не быть долго; отчёт: /home/eliseevds/work/cv/tmp/tactile-vla/runs/fb_assets_download.json
+[FB]   файлы: {'already_present': 281, 'built': 5}
+[FB]   проверка пройдена: True
+[FB]   проверка пройдена: True
+[FB] ассеты: 2.2G
+[FB] ===== шаг assets: готово за 11 с
+[FB] ===== шаг smoke
+[FB] первый старт может идти больше 10 минут; лог: runs/fb_smoke_sim.log
+[FB]   FORCEBENCH_VECTOR_READY=1
+[FB]   FORCEBENCH_VECTOR_TASK=weight_sort
+[FB]   FORCEBENCH_VECTOR_NUM_ENVS=2
+[FB]   FORCEBENCH_VECTOR_SEEDS=300:301
+[FB]   FORCEBENCH_VECTOR_POLICY_PORTS=8002
+[FB]   FORCEBENCH_VECTOR_SMOKE_HOLD=1
+[FB]   FORCEBENCH_VECTOR_TASK_ARMED=0
+[FB]   FORCEBENCH_VECTOR_RESULT={"schema":"forcebench_vectorized_policy_batch_v1","task":"weight_sort","seed_start":300,"seed_end":301,"num_envs":2,"env_spacing_m":6.0,"policy_ports":[8002],"successes":0,"success_rate":0.0,"elapsed_s":3.2830027979798615,"environment_steps":20,"environment_steps_per_second":6.09198384244651,"smoke_hold":true,"execute_chunk":50,"action_horizon":null,"force_history":null,"p
+[FB] SMOKE PASS за 122 с; кадры: runs/fb_smoke/*.png
+[FB] ===== шаг smoke: готово за 122 с
+[FB] ===== шаг model
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+Using CPython 3.11.16
+Creating virtual environment at: external/venvs/forcevla
+Activate with: source external/venvs/forcevla/bin/activate
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+Using Python 3.11.16 environment at: external/venvs/forcevla
+Resolved 118 packages in 968ms
+Downloading torch (167.8MiB)
+Downloading aiohttp (1.8MiB)
+Downloading pillow (6.8MiB)
+Downloading sympy (6.0MiB)
+Downloading cryptography (4.7MiB)
+Downloading grpcio (7.1MiB)
+Downloading networkx (2.0MiB)
+Downloading numpy (17.4MiB)
+Downloading nvidia-nvjitlink-cu12 (37.9MiB)
+Downloading nvidia-cudnn-cu12 (688.9MiB)
+ Downloaded aiohttp
+ Downloaded networkx
+ Downloaded cryptography
+ Downloaded sympy
+ Downloaded grpcio
+ Downloaded pillow
+ Downloaded numpy
+Downloading nvidia-cuda-nvrtc-cu12 (85.4MiB)
+Downloading nvidia-cufft-cu12 (191.6MiB)
+Downloading nvidia-cuda-cupti-cu12 (10.3MiB)
+Downloading nvidia-cusparse-cu12 (349.5MiB)
+Downloading nvidia-cusolver-cu12 (322.5MiB)
+Downloading nvidia-cuda-runtime-cu12 (3.3MiB)
+Downloading nvidia-nccl-cu12 (321.0MiB)
+Downloading nvidia-cublas-cu12 (554.3MiB)
+ Downloaded torch
+ Downloaded nvidia-nvjitlink-cu12
+ Downloaded nvidia-cuda-cupti-cu12
+ Downloaded nvidia-cuda-nvrtc-cu12
+ Downloaded nvidia-cufft-cu12
+ Downloaded nvidia-cudnn-cu12
+ Downloaded nvidia-cublas-cu12
+ Downloaded nvidia-cuda-runtime-cu12
+ Downloaded nvidia-cusparse-cu12
+ Downloaded nvidia-cusolver-cu12
+ Downloaded nvidia-nccl-cu12
+Prepared 61 packages in 23m 03s
+Installed 118 packages in 111ms
+ + absl-py==2.5.1
+ + aiohappyeyeballs==2.7.1
+ + aiohttp==3.14.5
+ + aiosignal==1.4.0
+ + annotated-types==0.8.0
+ + attrs==26.1.0
+ + augmax==0.4.1
+ + beartype==0.19.0
+ + certifi==2026.11.20
+ + cffi==2.1.1
+ + charset-normalizer==3.5.3
+ + chex==0.1.90
+ + cryptography==51.0.1
+ + decorator==5.3.2
+ + dm-tree==0.1.10
+ + docstring-parser==0.18.0
+ + einops==0.8.2
+ + equinox==0.13.8
+ + etils==1.14.0
+ + filelock==3.29.0
+ + flax==0.10.2
+ + frozenlist==1.8.0
+ + fsspec==2026.2.0
+ + gcsfs==2026.2.0
+ + gin-config==0.5.0
+ + google-api-core==2.46.2
+ + google-auth==2.63.7
+ + google-auth-oauthlib==1.6.0
+ + google-cloud-core==2.9.2
+ + google-cloud-storage==3.18.2
+ + google-cloud-storage-control==1.17.0
+ + google-crc32c==1.9.1
+ + google-resumable-media==2.11.1
+ + googleapis-common-protos==1.76.0
+ + grpc-google-iam-v1==0.14.6
+ + grpcio==1.86.1
+ + grpcio-status==1.86.1
+ + hf-xet==1.8.2
+ + huggingface-hub==0.35.3
+ + humanize==4.17.0
+ + idna==3.22
+ + jax==0.5.3
+ + jax-cuda12-pjrt==0.5.3
+ + jax-cuda12-plugin==0.5.3
+ + jaxlib==0.5.3
+ + jaxtyping==0.2.36
+ + jinja2==3.1.6
+ + markdown-it-py==4.4.0
+ + markupsafe==3.0.4
+ + mdurl==0.1.2
+ + ml-collections==1.0.0
+ + ml-dtypes==0.5.4
+ + mpmath==1.3.0
+ + msgpack==1.1.2
+ + multidict==7.3.0
+ + nest-asyncio==1.6.0
+ + networkx==3.6.1
+ + numpy==1.26.4
+ + numpydantic==1.8.1
+ + nvidia-cublas-cu12==12.9.3.13
+ + nvidia-cuda-cupti-cu12==12.9.79
+ + nvidia-cuda-nvcc-cu12==12.9.86
+ + nvidia-cuda-nvrtc-cu12==12.9.86
+ + nvidia-cuda-runtime-cu12==12.9.79
+ + nvidia-cudnn-cu12==9.29.0.40
+ + nvidia-cufft-cu12==11.4.1.4
+ + nvidia-cusolver-cu12==11.7.5.82
+ + nvidia-cusparse-cu12==12.5.10.65
+ + nvidia-ml-py==13.620.70
+ + nvidia-nccl-cu12==2.32.7
+ + nvidia-nvjitlink-cu12==12.9.86
+ + oauthlib==4.0.1
+ + opencv-python-headless==4.11.0.86
+ + opentelemetry-api==1.46.2
+ + opt-einsum==3.4.0
+ + optax==0.2.8
+ + orbax-checkpoint==0.11.13
+ + packaging==26.4
+ + pillow==12.2.0
+ + propcache==0.5.4
+ + proto-plus==1.29.0
+ + protobuf==7.37.1
+ + pyasn1==0.6.5
+ + pyasn1-modules==0.4.2
+ + pycparser==3.12
+ + pydantic==2.13.4
+ + pydantic-core==2.46.4
+ + pygments==2.21.1
+ + pynvml==13.0.1
+ + pyyaml==6.0.5
+ + regex==2026.12.19
+ + requests==2.34.2
+ + requests-oauthlib==2.0.0
+ + rich==15.0.0
+ + safetensors==0.8.0
+ + scipy==1.17.1
+ + sentencepiece==0.2.1
+ + simplejson==4.3.0
+ + six==1.17.0
+ + sympy==1.14.0
+ + tensorstore==0.1.74
+ + tokenizers==0.21.4
+ + toolz==1.2.0
+ + torch==2.7.1+cpu
+ + tqdm==4.70.2
+ + tqdm-loggable==0.4.1
+ + transformers==4.53.2
+ + treescope==0.1.10
+ + typeguard==4.7.0
+ + typing-extensions==4.15.0
+ + typing-inspection==0.4.5
+ + tyro==1.0.13
+ + urllib3==2.8.1
+ + wadler-lindig==0.1.8
+ + websockets==16.0
+ + wrapt==2.5.2
+ + yarl==1.25.1
+ + zipp==4.1.2
+[FB]   jax 0.5.3 [CudaDevice(id=0)]
+[FB] ===== шаг model: готово за 1387 с
+[FB] ===== шаг tokenizer
+[N0VTLA] токенизатор PaliGemma: https://storage.googleapis.com/big_vision/paligemma_tokenizer.model
+[N0VTLA] ок, md5 совпал: /home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/openpi/big_vision/paligemma_tokenizer.model
+[FB] ===== шаг tokenizer: готово за 0 с
+[FB] ===== шаг ckpt
+Fetching 54 files:   0%|          | 0/54 [00:00<?, ?it/s]Downloading 'checkpoints/weight_sort/9999/params/array_metadatas/process_0' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/.cache/huggingface/download/checkpoints/weight_sort/9999/params/array_metadatas/uDSU1aMfM3dCRtyi8ln8glFha84=.017a13cbf1d83c1bb569b427ed9d74d06a1ad1f6.incomplete'
+Downloading 'SHA256SUMS' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/.cache/huggingface/download/1exq5iI2ovxZ4MZuk-IcowuEINA=.ef3ad2e319b0fbf0822c37a87f2f5ce0a0891e58.incomplete'
+Downloading 'PROVENANCE.json' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/.cache/huggingface/download/L5WxoOrfi-ue68UoQwrZeP9OVmw=.5360d62326e072d7dd8ff5b720b9caf2e3e7ce64.incomplete'
+Downloading 'checkpoints/weight_sort/9999/assets/coribench/weight_sort_v3_200_20260901/norm_stats.json' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/.cache/huggingface/download/checkpoints/weight_sort/9999/assets/coribench/weight_sort_v3_200_20260901/hkOua3xzwxup5ETs8gGRBUD00MQ=.fd155df99c785bdb5ace8807c7ee7a1f89af0ca3.incomplete'
+Downloading 'checkpoints/weight_sort/9999/params/_METADATA' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/.cache/huggingface/download/checkpoints/weight_sort/9999/params/sPEOuvaw6SfMRPlyKvKmH-3YQNM=.adbe911dc2d3c8866089fb8a57a35ce08fba6624.incomplete'
+Downloading 'checkpoints/weight_sort/9999/params/_sharding' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/.cache/huggingface/download/checkpoints/weight_sort/9999/params/uvgd3dyWEVtDJJqab6iZb5QoJi4=.e10f3983f1fa8406e8903846e32f82d0b258a9f8.incomplete'
+Downloading 'checkpoints/weight_sort/9999/params/d/8f03f6faffc47b88700a64737a0fd02b' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/.cache/huggingface/download/checkpoints/weight_sort/9999/params/d/WYbHscbtgIPqPukjFwnCcpBtpok=.4eae93dd4f3c5e823728fb83fd43cb482ce6fbca.incomplete'
+Downloading 'checkpoints/weight_sort/9999/_CHECKPOINT_METADATA' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/.cache/huggingface/download/checkpoints/weight_sort/9999/xt6LD6laTuHA-rCL0ol0dPL19bc=.6343764d325d8bd463bac76d04c57b828495f752.incomplete'
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/checkpoints/weight_sort/9999/params/array_metadatas/process_0
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/checkpoints/weight_sort/9999/assets/coribench/weight_sort_v3_200_20260901/norm_stats.json
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/PROVENANCE.json
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/checkpoints/weight_sort/9999/params/_METADATA
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/SHA256SUMS
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/checkpoints/weight_sort/9999/params/_sharding
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/checkpoints/weight_sort/9999/params/d/8f03f6faffc47b88700a64737a0fd02b
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/checkpoints/weight_sort/9999/_CHECKPOINT_METADATA
+Fetching 54 files:  15%|█▍        | 8/54 [00:00<00:03, 12.53it/s]Downloading 'checkpoints/weight_sort/9999/params/ocdbt.process_0/d/0dfa34f948cc2f93145e47bead85f98b' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/.cache/huggingface/download/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/AwtqKXq0KtR0bt8b1upfpJkdAu8=.14c7219ae0bc39f04b8390add0e6036eccbb3e433d2818400ff8e234d1512270.incomplete'
+Downloading 'checkpoints/weight_sort/9999/params/ocdbt.process_0/d/0255068edff6e8d5288ea616f79f45f9' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/.cache/huggingface/download/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/ggwqOxFSXZX241mF7PTS5ShUJuA=.a15f5a60173028bf3be48ff60449d063e27c4913331464b47a9a1a67f825b4f9.incomplete'
+Downloading 'checkpoints/weight_sort/9999/params/ocdbt.process_0/d/11b194f2f89dcc3ee731d1c31da4bb35' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/.cache/huggingface/download/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/VscAUyxcWQUdeQOctO1Tq3Z4Jos=.cbb4137e069ecbbbf4db6acc564ee12c9d09fadd6a575a157780ca0506e27e1a.incomplete'
+Downloading 'checkpoints/weight_sort/9999/params/ocdbt.process_0/d/30a54c5047f11d3121fb40efa9fc0887' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/.cache/huggingface/download/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/mTEVgKs-yiwwAOrVGyXT6C1JLCc=.34c97d58f4d2b4df8f78578b66cc40d8b1c3525893ef037e2b2c48c0ede62442.incomplete'
+Downloading 'checkpoints/weight_sort/9999/params/manifest.ocdbt' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/.cache/huggingface/download/checkpoints/weight_sort/9999/params/11L0CML_XHxehnL3VF-GGtg0EPQ=.5ca5eeddfdc8fa464b732db4eeba8b3635e8b40c.incomplete'
+Downloading 'checkpoints/weight_sort/9999/params/ocdbt.process_0/d/10cc8e36fc8a7e26e448d1b6c76d1302' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/.cache/huggingface/download/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/b9ZW7Mst-I4khDHclx0Fn9A95Eo=.6de60431b3b01cec24282eb9bf839dba18f9f024.incomplete'
+Downloading 'checkpoints/weight_sort/9999/params/ocdbt.process_0/d/2fd54226596c12cf1b14f0745163e74c' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/.cache/huggingface/download/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/gnvRPdGi4HSXIR1Ad_U3Va5ml0c=.d254342820f9ab8e1b30b74b74f59f5b2ff3d04b.incomplete'
+Downloading 'checkpoints/weight_sort/9999/params/ocdbt.process_0/d/1ed4f34079aa586001973c277597cd1c' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/.cache/huggingface/download/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/-lYwDoHu_m7bhppRgZ3RVGLgV4A=.25d1b3a4f251a2153839aa4a6ebe875534702e5c.incomplete'
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/checkpoints/weight_sort/9999/params/manifest.ocdbt
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/10cc8e36fc8a7e26e448d1b6c76d1302
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/1ed4f34079aa586001973c277597cd1c
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/2fd54226596c12cf1b14f0745163e74c
+Downloading 'checkpoints/weight_sort/9999/params/ocdbt.process_0/d/36299fd14116e85f014f4410b33061cf' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/.cache/huggingface/download/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/OYr0qJLtoQdlABO0QY4wr9cw4WY=.4fd991388a699c21bf284c28b56826d19d15d34aca03045e51f0ac03e061c032.incomplete'
+Downloading 'checkpoints/weight_sort/9999/params/ocdbt.process_0/d/3dfb2bdbe4d08f77ff00cbd0495761e5' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/.cache/huggingface/download/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/pk_gwNih9g2i5mAtHK_AEniRiYA=.8b4969d0162fa3ca02e9822724a71224f9192ad99a9a139dd211b29769cece89.incomplete'
+Downloading 'checkpoints/weight_sort/9999/params/ocdbt.process_0/d/41865ac0b89697cc138a39f89a08c1a3' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/.cache/huggingface/download/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/XnOc-Wt_Xn4fp9AJ5tXDmBJb7zg=.f5d082751f8c6c096a3a6b36e45bf9c10dbe595dde43ef01503a38d63f1222d3.incomplete'
+Downloading 'checkpoints/weight_sort/9999/params/ocdbt.process_0/d/485474bbd9cab0c795505990c8a9eb61' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/.cache/huggingface/download/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/LMN-JEBSGQ3KXYnp66iM47lXrNg=.87fc3d075ac85c472a847a2c0c988e0e45ef6cc579101efa0791bda45530b6d1.incomplete'
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/41865ac0b89697cc138a39f89a08c1a3
+Downloading 'checkpoints/weight_sort/9999/params/ocdbt.process_0/d/4d61b74d6a22c0d797626031949c97db' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/.cache/huggingface/download/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/bEfwuitFlGv1OCwBoX_OSet--GM=.a83ce72b85a38c3603fcd782b6345707059242e4b525b9bae78e5ad6768819fc.incomplete'
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/3dfb2bdbe4d08f77ff00cbd0495761e5
+Downloading 'checkpoints/weight_sort/9999/params/ocdbt.process_0/d/51eef555d0627da6721a942e91c65a5e' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/.cache/huggingface/download/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/ez2gKtc-Zm3KmMw9iSz8RTMlqak=.e86acb5138aae9074e550d47b7f79a27c806f25f2b17173be6f5523b0dc3d52d.incomplete'
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/36299fd14116e85f014f4410b33061cf
+Downloading 'checkpoints/weight_sort/9999/params/ocdbt.process_0/d/54702b37d8603082832666daf3a94e7f' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/.cache/huggingface/download/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/UIYPeGMR2jrIL-HQdFfEXepI6uM=.eb99a07e55a5ae46763e77fbd8a5b7f4241a77d6.incomplete'
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/54702b37d8603082832666daf3a94e7f
+Fetching 54 files:  30%|██▉       | 16/54 [00:04<00:11,  3.45it/s]Downloading 'checkpoints/weight_sort/9999/params/ocdbt.process_0/d/584e95cddddc8e29cffff466c926b6d7' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/.cache/huggingface/download/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/SRDvZcHh_cN-Ff4lLjYa6LIIcIg=.237005384c57229c3efb253916bd4664c06a21b4b3a109204df117dc0d7fdb1c.incomplete'
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/30a54c5047f11d3121fb40efa9fc0887
+Downloading 'checkpoints/weight_sort/9999/params/ocdbt.process_0/d/59fe4a42bbe2d0f253dd87ec724bcbcc' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/.cache/huggingface/download/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/M8FQBmlKyJccYW0kJxsKLN6OK9M=.bfd8fd99ca4b6af7debd85bcd13a1e2ad7a7b17e82bfe3b9847aa044644e0612.incomplete'
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/11b194f2f89dcc3ee731d1c31da4bb35
+Downloading 'checkpoints/weight_sort/9999/params/ocdbt.process_0/d/5ca2d5587751471c978882d62b31a9fc' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/.cache/huggingface/download/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/A3V4j5jmxrSz5FONuagMGtQ18gg=.7a17b200d6728cc6a2e7357e1521a2abb4c979041f295083711763007415c07d.incomplete'
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/485474bbd9cab0c795505990c8a9eb61
+Downloading 'checkpoints/weight_sort/9999/params/ocdbt.process_0/d/5df6ed5cb5451c3ecb725c841d339741' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/.cache/huggingface/download/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/p2l74LTqMTuEGlqnSQKGDlPoK_s=.667885e3e355c24b2695555fc63a6ad868f80ad8773b6548c0cbe560adeb408d.incomplete'
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/584e95cddddc8e29cffff466c926b6d7
+Downloading 'checkpoints/weight_sort/9999/params/ocdbt.process_0/d/6d86993cc5c0d8b385a3e55f96de51f2' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/.cache/huggingface/download/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/0PZQ71Ij6qHd-DZK6CHqGX1GVt0=.8e1ff0dbfc1f5ada7890f150d70b1b532925b63a0d1daf36e23bb5b4eaebac4c.incomplete'
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/59fe4a42bbe2d0f253dd87ec724bcbcc
+Downloading 'checkpoints/weight_sort/9999/params/ocdbt.process_0/d/6ddb4b03f17d06c776d4a6c86ad578da' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/.cache/huggingface/download/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/vXdmzM6QMdeE3Z3GNJ-ix6VRl_g=.ee683c1acab96d01bc7be3e4073e58f60a79c8f8330eea9b7bd3b50378218588.incomplete'
+Fetching 54 files:  39%|███▉      | 21/54 [00:20<00:31,  1.05it/s]Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/6d86993cc5c0d8b385a3e55f96de51f2
+Fetching 54 files:  41%|████      | 22/54 [00:23<00:33,  1.05s/it]Downloading 'checkpoints/weight_sort/9999/params/ocdbt.process_0/d/6fb6527ace5597d2cb3e886663fbfa42' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/.cache/huggingface/download/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/dqBDmS_NAkYq4XxoNbfU26W_O1Q=.6044493cc7ecd27b83539fa96bde7c4122f052e3e370f951af97fcda4d4e2229.incomplete'
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/5ca2d5587751471c978882d62b31a9fc
+Fetching 54 files:  43%|████▎     | 23/54 [00:23<00:31,  1.03s/it]Downloading 'checkpoints/weight_sort/9999/params/ocdbt.process_0/d/70c68105697f126923c4228a191b5ca6' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/.cache/huggingface/download/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/tnDMCoFh_ZMHlDGJBf0-7kvc7_c=.3dae790e680289671423f7e51b6f02e9807c19e904543598ee217f2d3d08e4d3.incomplete'
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/0dfa34f948cc2f93145e47bead85f98b
+Fetching 54 files:  44%|████▍     | 24/54 [00:31<00:39,  1.30s/it]Downloading 'checkpoints/weight_sort/9999/params/ocdbt.process_0/d/782c1215af2a4c927587535e5879e695' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/.cache/huggingface/download/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/mj7fXoatbJmgfp7Z9DNdRE_o43w=.69fc4d40d71249c9836b38886c68a751126596ee5aef7b9d93806920c3960fef.incomplete'
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/0255068edff6e8d5288ea616f79f45f9
+Fetching 54 files:  46%|████▋     | 25/54 [00:58<01:07,  2.33s/it]Downloading 'checkpoints/weight_sort/9999/params/ocdbt.process_0/d/7dc977f6882e86f6f74326b9cce8492b' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/.cache/huggingface/download/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/Mfzb7JF4hk3V75IaIaY4D34pqeI=.dc4682a830b4bb156992f21a74677ffb478c5d00352834f93f955fcd57425c17.incomplete'
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/4d61b74d6a22c0d797626031949c97db
+Fetching 54 files:  48%|████▊     | 26/54 [01:00<01:05,  2.32s/it]Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/782c1215af2a4c927587535e5879e695
+Fetching 54 files:  50%|█████     | 27/54 [01:01<01:01,  2.26s/it]Downloading 'checkpoints/weight_sort/9999/params/ocdbt.process_0/d/809d4e2753136853f7ac80e44425e25f' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/.cache/huggingface/download/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/8NeqZ4DsBxC8NeC7OIP-iMZ3QEs=.3ede4feaa2a35bdef047066b18309632b15fe3f1d1ee2188f9ce02b291d77c59.incomplete'
+Downloading 'checkpoints/weight_sort/9999/params/ocdbt.process_0/d/7e2f8e538d7b51b75faa7285d6e4aa83' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/.cache/huggingface/download/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/AdH3hf8u7qmlnxqAFhwg8d2oOjM=.c5be103f2af6913110e7ab55aa55936cf1370cdaddb919e12049c4b39c3442a6.incomplete'
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/51eef555d0627da6721a942e91c65a5e
+Fetching 54 files:  52%|█████▏    | 28/54 [01:01<00:57,  2.20s/it]Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/6fb6527ace5597d2cb3e886663fbfa42
+Fetching 54 files:  54%|█████▎    | 29/54 [01:02<00:53,  2.15s/it]Downloading 'checkpoints/weight_sort/9999/params/ocdbt.process_0/d/822bcc1f0b927c62741b30b015cc7d2b' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/.cache/huggingface/download/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/SxP3OhGTmArcUsvscKXZseWVGmo=.b65cfefd1887d6ed44884cacb60c47fd17723f9b.incomplete'
+Downloading 'checkpoints/weight_sort/9999/params/ocdbt.process_0/d/8a88598feb40b146aa9ebf8e8dd9feda' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/.cache/huggingface/download/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/XWoj9pB-LfIzALmaqaaIFjGIGfI=.b239cfc1156958bfc741ffb47b17d47834c057d6d2a3e557349f3bb78362d9de.incomplete'
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/822bcc1f0b927c62741b30b015cc7d2b
+Fetching 54 files:  56%|█████▌    | 30/54 [01:02<00:50,  2.09s/it]Downloading 'checkpoints/weight_sort/9999/params/ocdbt.process_0/d/a14f81716ab3286f05fa1802b11334e0' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/.cache/huggingface/download/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/RECyAFNNk511H3mgxMtlOE6kX8Y=.8f152c234e0400c17282d09a0059a65e5f2fb3edbd88041eaf554747d804ba26.incomplete'
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/7e2f8e538d7b51b75faa7285d6e4aa83
+Fetching 54 files:  57%|█████▋    | 31/54 [01:07<00:50,  2.19s/it]Downloading 'checkpoints/weight_sort/9999/params/ocdbt.process_0/d/a18ea8d57e0b566127e02ea348b54efb' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/.cache/huggingface/download/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/Jhp9HoJQQYT2-CgDvH6F8qan6Qw=.f2da3c8ce255b21da44e89a85a4a52324723e9208d7c469222bea18b5148af8b.incomplete'
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/6ddb4b03f17d06c776d4a6c86ad578da
+Fetching 54 files:  59%|█████▉    | 32/54 [01:08<00:47,  2.15s/it]Downloading 'checkpoints/weight_sort/9999/params/ocdbt.process_0/d/a49cbb3ea8c36dda74ecb3f84880248c' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/.cache/huggingface/download/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/A0fypLfGmswHtmLbXlFuePQ4Ew4=.cbeeac58e8e8111b742ae229614347e41dd7060d4771de491df07f5a4b4b4ade.incomplete'
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/8a88598feb40b146aa9ebf8e8dd9feda
+Fetching 54 files:  61%|██████    | 33/54 [01:10<00:44,  2.13s/it]Downloading 'checkpoints/weight_sort/9999/params/ocdbt.process_0/d/a6c114364c45d7a43348a17e214d426e' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/.cache/huggingface/download/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/if9Wy_yuroQq_qfwMQXwG6XFz2k=.df4776ce7efeadec7cbbf74a136a315fa47031978717679c8c1c47e37a6d63f1.incomplete'
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/a49cbb3ea8c36dda74ecb3f84880248c
+Fetching 54 files:  63%|██████▎   | 34/54 [01:11<00:41,  2.09s/it]Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/a14f81716ab3286f05fa1802b11334e0
+Downloading 'checkpoints/weight_sort/9999/params/ocdbt.process_0/d/b1577a356a515f8991e9d570b58fb94b' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/.cache/huggingface/download/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/EW-qhY_RhWtj5TeUgM8E8BicZd8=.0236be566bef44386073d28320bdec7daa1a6a5a.incomplete'
+Downloading 'checkpoints/weight_sort/9999/params/ocdbt.process_0/d/be046f4998f474c5adb6066482d6c0b3' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/.cache/huggingface/download/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/4eK2zu_PPTWiKmLKTq9_UBm1r3k=.f6548680d7bab81465b5b42d96e328761a8d84f8c16c4800d7793be8b7478040.incomplete'
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/b1577a356a515f8991e9d570b58fb94b
+Fetching 54 files:  67%|██████▋   | 36/54 [01:11<00:35,  1.99s/it]Downloading 'checkpoints/weight_sort/9999/params/ocdbt.process_0/d/d7af36c46120d236197bdae94654f7a8' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/.cache/huggingface/download/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/3DoVO7hSAI7B8mhi_wiGgR4Mn3k=.55e3cfc5e6546c08b2969f4165ccd85654025e62097782377c24fe44319b5308.incomplete'
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/a18ea8d57e0b566127e02ea348b54efb
+Downloading 'checkpoints/weight_sort/9999/params/ocdbt.process_0/d/e0152a0799699352ae1cc670ced83b67' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/.cache/huggingface/download/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/PJeY6AWkZqAdwRSdVklzE5J5XEo=.319da4df63ba3398de5a7cea5bdc2451ec6108b7e111afc2f772e7ee136c7846.incomplete'
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/5df6ed5cb5451c3ecb725c841d339741
+Fetching 54 files:  70%|███████   | 38/54 [01:14<00:31,  1.97s/it]Downloading 'checkpoints/weight_sort/9999/params/ocdbt.process_0/d/e2066b8f226ad68c6f6e157b70d94f9d' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/.cache/huggingface/download/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/NxgnAWvxFvpBmwovxtOmgEDYVoE=.c59fb459bf79ec6d0f33df5cdf6e844d99b06f48b2f24e6bf4edebf3c83cc7c9.incomplete'
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/7dc977f6882e86f6f74326b9cce8492b
+Downloading 'checkpoints/weight_sort/9999/params/ocdbt.process_0/d/eb13d009b3f5d788bc730dc8fa4db8d3' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/.cache/huggingface/download/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/z7GiOa4tafuJGLO1xCCXOcgMzrg=.dfa264f494669a5746dacf2ef4b31c3670d44df55b4315bd58b0c0283bfb70b7.incomplete'
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/809d4e2753136853f7ac80e44425e25f
+Fetching 54 files:  74%|███████▍  | 40/54 [01:18<00:27,  1.97s/it]Downloading 'checkpoints/weight_sort/9999/params/ocdbt.process_0/d/ee30d2d0cd823765381a10977b5570f0' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/.cache/huggingface/download/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/cAT6fYN4Gg3ElSXYJjqAWtZs2zs=.430f0b37b9d544723c62203c62853fe405f93d23337575ad4ae215f5461da87a.incomplete'
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/d7af36c46120d236197bdae94654f7a8
+Downloading 'checkpoints/weight_sort/9999/params/ocdbt.process_0/d/ef870409a7342f89cadff7ee2350c461' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/.cache/huggingface/download/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/wUGXHEN4aWPOMquXspR3p2xQzjA=.7144ea4f2e7dcd2987a5e6c543166f7924bf1f86af4c4dda494e227a39692a9e.incomplete'
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/70c68105697f126923c4228a191b5ca6
+Fetching 54 files:  78%|███████▊  | 42/54 [01:25<00:24,  2.05s/it]Downloading 'checkpoints/weight_sort/9999/params/ocdbt.process_0/d/f62bbbbba7c108f12d098d37acbb1ec7' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/.cache/huggingface/download/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/hHAtuR7W-Wc_bOsuR3br8yEVVPg=.fb88a2f920c36149d91e4f44dcaa87989836f638ba03043c81a0e2502ba05b42.incomplete'
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/e2066b8f226ad68c6f6e157b70d94f9d
+Downloading 'checkpoints/weight_sort/9999/params/ocdbt.process_0/d/f74f9e49cf5dea3342e303696bfaf2e9' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/.cache/huggingface/download/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/CnTmdtc7UrNWt39gbpSAVg-0AQ8=.7550f5e8b78ffbfe350e1ab02dfffafd2a2d978762ebe41eec51e28323f6a088.incomplete'
+Fetching 54 files:  80%|███████▉  | 43/54 [01:40<00:25,  2.33s/it]Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/f62bbbbba7c108f12d098d37acbb1ec7
+Fetching 54 files:  81%|████████▏ | 44/54 [01:47<00:24,  2.45s/it]Downloading 'checkpoints/weight_sort/9999/params/ocdbt.process_0/d/fe7abf2000a8c570acb853c5f6836c67' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/.cache/huggingface/download/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/P3YiqcB7ik5mGnfWjcnPfyRc2iw=.8375919f4c3ef98ba41fd4fa60f74bcf396a67d5b8d6a6942a05f9dfe933752b.incomplete'
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/be046f4998f474c5adb6066482d6c0b3
+Fetching 54 files:  83%|████████▎ | 45/54 [01:50<00:22,  2.45s/it]Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/eb13d009b3f5d788bc730dc8fa4db8d3
+Downloading 'checkpoints/weight_sort/9999/params/ocdbt.process_0/d/fed9cedd761a3fdebe5ae4ab4445c225' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/.cache/huggingface/download/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/_nm1CHpAT5tQagBy8waMWDm12zs=.2df4495abcc9ddead68289596d7ba88e75ced3e2d447ce78c2d4844bc79b92f7.incomplete'
+Downloading 'checkpoints/weight_sort/9999/params/ocdbt.process_0/manifest.ocdbt' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/.cache/huggingface/download/checkpoints/weight_sort/9999/params/ocdbt.process_0/11L0CML_XHxehnL3VF-GGtg0EPQ=.cef8fd79adfc839bc6453c9d5d5646c562c22b7c.incomplete'
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/checkpoints/weight_sort/9999/params/ocdbt.process_0/manifest.ocdbt
+Fetching 54 files:  87%|████████▋ | 47/54 [01:51<00:16,  2.36s/it]Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/f74f9e49cf5dea3342e303696bfaf2e9
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/e0152a0799699352ae1cc670ced83b67
+Fetching 54 files:  91%|█████████ | 49/54 [02:04<00:12,  2.53s/it]Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/ef870409a7342f89cadff7ee2350c461
+Fetching 54 files:  93%|█████████▎| 50/54 [02:05<00:10,  2.50s/it]Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/fed9cedd761a3fdebe5ae4ab4445c225
+Fetching 54 files:  94%|█████████▍| 51/54 [02:09<00:07,  2.53s/it]Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/fe7abf2000a8c570acb853c5f6836c67
+Fetching 54 files:  96%|█████████▋| 52/54 [02:10<00:05,  2.52s/it]Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/a6c114364c45d7a43348a17e214d426e
+Fetching 54 files:  98%|█████████▊| 53/54 [02:12<00:02,  2.49s/it]Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/checkpoints/weight_sort/9999/params/ocdbt.process_0/d/ee30d2d0cd823765381a10977b5570f0
+Fetching 54 files: 100%|██████████| 54/54 [02:25<00:00,  2.69s/it]Fetching 54 files: 100%|██████████| 54/54 [02:25<00:00,  2.69s/it]
+[FB] веса weight_sort: 12G, 52 файлов, SHA256 совпали
+[FB] ===== шаг ckpt: готово за 200 с
+[FB] install_forcebench_uv: всё

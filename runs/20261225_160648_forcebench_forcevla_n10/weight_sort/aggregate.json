@@ -1,0 +1,546 @@
+{
+  "schema": "forcebench_vectorized_policy_evaluation_v1",
+  "task": "weight_sort",
+  "seed_range": [
+    300,
+    309
+  ],
+  "requested_rollouts": 10,
+  "completed_rollouts": 10,
+  "successful_rollouts": 4,
+  "success_rate": 0.4,
+  "num_envs_per_batch": 10,
+  "batch_count": 1,
+  "max_steps": 1500,
+  "policy_host": "127.0.0.1",
+  "policy_port": 8010,
+  "policy_ports": [
+    8010
+  ],
+  "policy_adapter": "forcevla_ws",
+  "model_name": "ForceVLA",
+  "checkpoint": "weight_sort/9999",
+  "mean_inference_latency_s": 0.4399911683196357,
+  "batches": [
+    {
+      "seed_start": 300,
+      "seed_end": 309,
+      "process_status": 0,
+      "elapsed_s": 147
+    }
+  ],
+  "records": [
+    {
+      "seed": 300,
+      "completed": true,
+      "success": false,
+      "process_status": 0,
+      "elapsed_s": 147,
+      "steps": 1500,
+      "mean_inference_latency_s": 0.10466651025538644,
+      "termination_reason": "max_steps",
+      "success_report": {
+        "success": false,
+        "box_kind": "light",
+        "destination": "black_container",
+        "box_in_correct_container": false,
+        "box_in_black_container": false,
+        "box_in_blue_container": true,
+        "box_location": "blue_container",
+        "placement_failure_reason": "box_in_wrong_container",
+        "box_position_m": [
+          0.5261459350585938,
+          0.1523447036743164,
+          0.006000003777444363
+        ],
+        "box_released": true,
+        "box_settled": true,
+        "box_root_z_m": 0.006000003777444363,
+        "box_speed_m_s": 7.760996688335304e-06,
+        "gripper_open_fraction": 0.999586820602417,
+        "failure_reasons": [
+          "box_misclassified"
+        ],
+        "outcome": {
+          "schema_version": "forcebench_task_outcome_v1",
+          "success": false,
+          "criteria": {
+            "box_in_correct_container": false,
+            "box_released": true,
+            "box_settled": true
+          },
+          "criterion_descriptions": {
+            "box_in_correct_container": "The box is in the container matching its hidden mass.",
+            "box_released": "The gripper released the box.",
+            "box_settled": "The box is settled inside the container."
+          },
+          "failure_reasons": [
+            "box_misclassified"
+          ],
+          "source_success": false,
+          "source_success_consistent": true
+        }
+      }
+    },
+    {
+      "seed": 301,
+      "completed": true,
+      "success": true,
+      "process_status": 0,
+      "elapsed_s": 147,
+      "steps": 386,
+      "mean_inference_latency_s": 0.19719311519293115,
+      "termination_reason": "success",
+      "success_report": {
+        "success": true,
+        "box_kind": "heavy",
+        "destination": "blue_container",
+        "box_in_correct_container": true,
+        "box_in_black_container": false,
+        "box_in_blue_container": true,
+        "box_location": "blue_container",
+        "placement_failure_reason": null,
+        "box_position_m": [
+          0.5319633483886719,
+          0.13417793810367584,
+          0.033106666058301926
+        ],
+        "box_released": true,
+        "box_settled": true,
+        "box_root_z_m": 0.033106666058301926,
+        "box_speed_m_s": 0.001178724735430867,
+        "gripper_open_fraction": 0.9964760541915894,
+        "failure_reasons": [],
+        "outcome": {
+          "schema_version": "forcebench_task_outcome_v1",
+          "success": true,
+          "criteria": {
+            "box_in_correct_container": true,
+            "box_released": true,
+            "box_settled": true
+          },
+          "criterion_descriptions": {
+            "box_in_correct_container": "The box is in the container matching its hidden mass.",
+            "box_released": "The gripper released the box.",
+            "box_settled": "The box is settled inside the container."
+          },
+          "failure_reasons": [],
+          "source_success": true,
+          "source_success_consistent": true
+        }
+      }
+    },
+    {
+      "seed": 302,
+      "completed": true,
+      "success": true,
+      "process_status": 0,
+      "elapsed_s": 147,
+      "steps": 438,
+      "mean_inference_latency_s": 0.2715996949829989,
+      "termination_reason": "success",
+      "success_report": {
+        "success": true,
+        "box_kind": "light",
+        "destination": "black_container",
+        "box_in_correct_container": true,
+        "box_in_black_container": true,
+        "box_in_blue_container": false,
+        "box_location": "black_container",
+        "placement_failure_reason": null,
+        "box_position_m": [
+          0.5219402313232422,
+          -0.15317296981811523,
+          0.006000001914799213
+        ],
+        "box_released": true,
+        "box_settled": true,
+        "box_root_z_m": 0.006000001914799213,
+        "box_speed_m_s": 8.77731971761459e-06,
+        "gripper_open_fraction": 0.9679297804832458,
+        "failure_reasons": [],
+        "outcome": {
+          "schema_version": "forcebench_task_outcome_v1",
+          "success": true,
+          "criteria": {
+            "box_in_correct_container": true,
+            "box_released": true,
+            "box_settled": true
+          },
+          "criterion_descriptions": {
+            "box_in_correct_container": "The box is in the container matching its hidden mass.",
+            "box_released": "The gripper released the box.",
+            "box_settled": "The box is settled inside the container."
+          },
+          "failure_reasons": [],
+          "source_success": true,
+          "source_success_consistent": true
+        }
+      }
+    },
+    {
+      "seed": 303,
+      "completed": true,
+      "success": false,
+      "process_status": 0,
+      "elapsed_s": 147,
+      "steps": 1500,
+      "mean_inference_latency_s": 0.24723186970998842,
+      "termination_reason": "max_steps",
+      "success_report": {
+        "success": false,
+        "box_kind": "heavy",
+        "destination": "blue_container",
+        "box_in_correct_container": false,
+        "box_in_black_container": false,
+        "box_in_blue_container": false,
+        "box_location": "outside_containers",
+        "placement_failure_reason": "box_not_in_any_container",
+        "box_position_m": [
+          0.6862788200378418,
+          -0.07343482971191406,
+          2.1420419216156006e-08
+        ],
+        "box_released": false,
+        "box_settled": true,
+        "box_root_z_m": 2.1420419216156006e-08,
+        "box_speed_m_s": 0.0007311195345553276,
+        "gripper_open_fraction": 4.809334495803341e-05,
+        "failure_reasons": [
+          "box_misclassified",
+          "box_not_released"
+        ],
+        "outcome": {
+          "schema_version": "forcebench_task_outcome_v1",
+          "success": false,
+          "criteria": {
+            "box_in_correct_container": false,
+            "box_released": false,
+            "box_settled": true
+          },
+          "criterion_descriptions": {
+            "box_in_correct_container": "The box is in the container matching its hidden mass.",
+            "box_released": "The gripper released the box.",
+            "box_settled": "The box is settled inside the container."
+          },
+          "failure_reasons": [
+            "box_misclassified",
+            "box_not_released"
+          ],
+          "source_success": false,
+          "source_success_consistent": true
+        }
+      }
+    },
+    {
+      "seed": 304,
+      "completed": true,
+      "success": false,
+      "process_status": 0,
+      "elapsed_s": 147,
+      "steps": 1500,
+      "mean_inference_latency_s": 0.3476043989881873,
+      "termination_reason": "max_steps",
+      "success_report": {
+        "success": false,
+        "box_kind": "light",
+        "destination": "black_container",
+        "box_in_correct_container": false,
+        "box_in_black_container": false,
+        "box_in_blue_container": true,
+        "box_location": "blue_container",
+        "placement_failure_reason": "box_in_wrong_container",
+        "box_position_m": [
+          0.5226247310638428,
+          0.14586038887500763,
+          0.006000003777444363
+        ],
+        "box_released": true,
+        "box_settled": true,
+        "box_root_z_m": 0.006000003777444363,
+        "box_speed_m_s": 6.087257619498237e-06,
+        "gripper_open_fraction": 0.9994021654129028,
+        "failure_reasons": [
+          "box_misclassified"
+        ],
+        "outcome": {
+          "schema_version": "forcebench_task_outcome_v1",
+          "success": false,
+          "criteria": {
+            "box_in_correct_container": false,
+            "box_released": true,
+            "box_settled": true
+          },
+          "criterion_descriptions": {
+            "box_in_correct_container": "The box is in the container matching its hidden mass.",
+            "box_released": "The gripper released the box.",
+            "box_settled": "The box is settled inside the container."
+          },
+          "failure_reasons": [
+            "box_misclassified"
+          ],
+          "source_success": false,
+          "source_success_consistent": true
+        }
+      }
+    },
+    {
+      "seed": 305,
+      "completed": true,
+      "success": false,
+      "process_status": 0,
+      "elapsed_s": 147,
+      "steps": 1500,
+      "mean_inference_latency_s": 0.4442246795631945,
+      "termination_reason": "max_steps",
+      "success_report": {
+        "success": false,
+        "box_kind": "heavy",
+        "destination": "blue_container",
+        "box_in_correct_container": false,
+        "box_in_black_container": false,
+        "box_in_blue_container": false,
+        "box_location": "outside_containers",
+        "placement_failure_reason": "box_not_in_any_container",
+        "box_position_m": [
+          0.6624405384063721,
+          -0.10257911682128906,
+          1.1455267667770386e-07
+        ],
+        "box_released": false,
+        "box_settled": true,
+        "box_root_z_m": 1.1455267667770386e-07,
+        "box_speed_m_s": 0.0005456723531854595,
+        "gripper_open_fraction": 0.007669838611036539,
+        "failure_reasons": [
+          "box_misclassified",
+          "box_not_released"
+        ],
+        "outcome": {
+          "schema_version": "forcebench_task_outcome_v1",
+          "success": false,
+          "criteria": {
+            "box_in_correct_container": false,
+            "box_released": false,
+            "box_settled": true
+          },
+          "criterion_descriptions": {
+            "box_in_correct_container": "The box is in the container matching its hidden mass.",
+            "box_released": "The gripper released the box.",
+            "box_settled": "The box is settled inside the container."
+          },
+          "failure_reasons": [
+            "box_misclassified",
+            "box_not_released"
+          ],
+          "source_success": false,
+          "source_success_consistent": true
+        }
+      }
+    },
+    {
+      "seed": 306,
+      "completed": true,
+      "success": true,
+      "process_status": 0,
+      "elapsed_s": 147,
+      "steps": 371,
+      "mean_inference_latency_s": 0.6790919897612184,
+      "termination_reason": "success",
+      "success_report": {
+        "success": true,
+        "box_kind": "light",
+        "destination": "black_container",
+        "box_in_correct_container": true,
+        "box_in_black_container": true,
+        "box_in_blue_container": false,
+        "box_location": "black_container",
+        "placement_failure_reason": null,
+        "box_position_m": [
+          0.5463659763336182,
+          -0.16536426544189453,
+          0.00600000936537981
+        ],
+        "box_released": true,
+        "box_settled": true,
+        "box_root_z_m": 0.00600000936537981,
+        "box_speed_m_s": 7.416099331466912e-05,
+        "gripper_open_fraction": 0.9757196307182312,
+        "failure_reasons": [],
+        "outcome": {
+          "schema_version": "forcebench_task_outcome_v1",
+          "success": true,
+          "criteria": {
+            "box_in_correct_container": true,
+            "box_released": true,
+            "box_settled": true
+          },
+          "criterion_descriptions": {
+            "box_in_correct_container": "The box is in the container matching its hidden mass.",
+            "box_released": "The gripper released the box.",
+            "box_settled": "The box is settled inside the container."
+          },
+          "failure_reasons": [],
+          "source_success": true,
+          "source_success_consistent": true
+        }
+      }
+    },
+    {
+      "seed": 307,
+      "completed": true,
+      "success": false,
+      "process_status": 0,
+      "elapsed_s": 147,
+      "steps": 1500,
+      "mean_inference_latency_s": 0.566604959545657,
+      "termination_reason": "max_steps",
+      "success_report": {
+        "success": false,
+        "box_kind": "heavy",
+        "destination": "blue_container",
+        "box_in_correct_container": false,
+        "box_in_black_container": false,
+        "box_in_blue_container": false,
+        "box_location": "outside_containers",
+        "placement_failure_reason": "box_not_in_any_container",
+        "box_position_m": [
+          0.6236934661865234,
+          0.05719412490725517,
+          -1.3504177331924438e-07
+        ],
+        "box_released": false,
+        "box_settled": true,
+        "box_root_z_m": -1.3504177331924438e-07,
+        "box_speed_m_s": 0.0004245894683311824,
+        "gripper_open_fraction": 0.5896657705307007,
+        "failure_reasons": [
+          "box_misclassified",
+          "box_not_released"
+        ],
+        "outcome": {
+          "schema_version": "forcebench_task_outcome_v1",
+          "success": false,
+          "criteria": {
+            "box_in_correct_container": false,
+            "box_released": false,
+            "box_settled": true
+          },
+          "criterion_descriptions": {
+            "box_in_correct_container": "The box is in the container matching its hidden mass.",
+            "box_released": "The gripper released the box.",
+            "box_settled": "The box is settled inside the container."
+          },
+          "failure_reasons": [
+            "box_misclassified",
+            "box_not_released"
+          ],
+          "source_success": false,
+          "source_success_consistent": true
+        }
+      }
+    },
+    {
+      "seed": 308,
+      "completed": true,
+      "success": true,
+      "process_status": 0,
+      "elapsed_s": 147,
+      "steps": 449,
+      "mean_inference_latency_s": 0.8496822976610727,
+      "termination_reason": "success",
+      "success_report": {
+        "success": true,
+        "box_kind": "light",
+        "destination": "black_container",
+        "box_in_correct_container": true,
+        "box_in_black_container": true,
+        "box_in_blue_container": false,
+        "box_location": "black_container",
+        "placement_failure_reason": null,
+        "box_position_m": [
+          0.5323398113250732,
+          -0.15831899642944336,
+          0.0064509278163313866
+        ],
+        "box_released": true,
+        "box_settled": true,
+        "box_root_z_m": 0.0064509278163313866,
+        "box_speed_m_s": 0.01446116941354548,
+        "gripper_open_fraction": 0.9747828245162964,
+        "failure_reasons": [],
+        "outcome": {
+          "schema_version": "forcebench_task_outcome_v1",
+          "success": true,
+          "criteria": {
+            "box_in_correct_container": true,
+            "box_released": true,
+            "box_settled": true
+          },
+          "criterion_descriptions": {
+            "box_in_correct_container": "The box is in the container matching its hidden mass.",
+            "box_released": "The gripper released the box.",
+            "box_settled": "The box is settled inside the container."
+          },
+          "failure_reasons": [],
+          "source_success": true,
+          "source_success_consistent": true
+        }
+      }
+    },
+    {
+      "seed": 309,
+      "completed": true,
+      "success": false,
+      "process_status": 0,
+      "elapsed_s": 147,
+      "steps": 1500,
+      "mean_inference_latency_s": 0.6920121675357223,
+      "termination_reason": "max_steps",
+      "success_report": {
+        "success": false,
+        "box_kind": "heavy",
+        "destination": "blue_container",
+        "box_in_correct_container": false,
+        "box_in_black_container": false,
+        "box_in_blue_container": false,
+        "box_location": "outside_containers",
+        "placement_failure_reason": "box_not_in_any_container",
+        "box_position_m": [
+          0.48376941680908203,
+          0.01469564437866211,
+          -1.7136335372924805e-07
+        ],
+        "box_released": false,
+        "box_settled": true,
+        "box_root_z_m": -1.7136335372924805e-07,
+        "box_speed_m_s": 0.0004699644277363405,
+        "gripper_open_fraction": 0.5030486583709717,
+        "failure_reasons": [
+          "box_misclassified",
+          "box_not_released"
+        ],
+        "outcome": {
+          "schema_version": "forcebench_task_outcome_v1",
+          "success": false,
+          "criteria": {
+            "box_in_correct_container": false,
+            "box_released": false,
+            "box_settled": true
+          },
+          "criterion_descriptions": {
+            "box_in_correct_container": "The box is in the container matching its hidden mass.",
+            "box_released": "The gripper released the box.",
+            "box_settled": "The box is settled inside the container."
+          },
+          "failure_reasons": [
+            "box_misclassified",
+            "box_not_released"
+          ],
+          "source_success": false,
+          "source_success_consistent": true
+        }
+      }
+    }
+  ]
+}

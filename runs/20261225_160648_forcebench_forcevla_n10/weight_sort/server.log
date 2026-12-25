@@ -1,0 +1,56 @@
+/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/forcevla/lib/python3.11/site-packages/torch/cuda/__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+[FB] task=weight_sort recipe=weight_aug24 snapshot=base norm=coribench/weight_sort_v3_200_20260901
+INFO:2026-12-25 16:06:57,247:jax._src.xla_bridge:925: Unable to initialize backend 'rocm': module 'jaxlib.xla_extension' has no attribute 'GpuAllocatorConfig'
+INFO:jax._src.xla_bridge:Unable to initialize backend 'rocm': module 'jaxlib.xla_extension' has no attribute 'GpuAllocatorConfig'
+INFO:2026-12-25 16:06:57,248:jax._src.xla_bridge:925: Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory
+INFO:jax._src.xla_bridge:Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory
+[FB] jax 0.5.3 [CudaDevice(id=0)] mem_fraction 0.3
+INFO:root:Loading model...
+INFO:absl:orbax-checkpoint version: 0.11.13
+INFO:absl:Created BasePyTreeCheckpointHandler: use_ocdbt=True, use_zarr3=False, pytree_metadata_options=PyTreeMetadataOptions(support_rich_types=False), array_metadata_store=<orbax.checkpoint._src.metadata.array_metadata_store.Store object at 0x7ff6cd3e7010>
+INFO:absl:Restoring checkpoint from /home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/checkpoints/weight_sort/9999/params.
+INFO:absl:[thread=MainThread] Failed to get flag value for EXPERIMENTAL_ORBAX_USE_DISTRIBUTED_PROCESS_ID.
+INFO:absl:[process=0] /jax/checkpoint/read/bytes_per_sec: 1.3 GiB/s (total bytes: 6.1 GiB) (time elapsed: 4 seconds) (per-host)
+INFO:absl:Finished restoring checkpoint in 4.86 seconds from /home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/checkpoints/weight_sort/9999/params.
+paligemma_config.width:  2048
+----------------------------------------------------------------------------------------------------
+ForceVla data is loading..
+----------------------------------------------------------------------------------------------------
+INFO:root:Loaded norm stats from /home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/checkpoints/weight_sort/9999/assets/coribench/weight_sort_v3_200_20260901
+INFO:root:Loaded norm stats from /home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/checkpoints/weight_sort/9999/assets/coribench/weight_sort_v3_200_20260901
+[FB] веса загружены за 6 с
+[FB] первый вызов (компиляция): 23.72 с, actions (50, 7)
+[FB] второй вызов: 0.10 с, actions (50, 7)
+[FB] готов: 127.0.0.1:8010
+INFO:websockets.server:server listening on 127.0.0.1:8010
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 39074) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 39056) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 39064) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 39042) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 39032) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 39082) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 39118) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 39108) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 39098) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 39132) opened
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 39032) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 39042) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 39064) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 39074) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 39082) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 39108) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 39132) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 39098) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 39118) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 39056) closed
