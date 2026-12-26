@@ -1,0 +1,626 @@
+/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/forcevla/lib/python3.11/site-packages/torch/cuda/__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+[FB] task=weight_sort recipe=weight_aug24 snapshot=base norm=coribench/weight_sort_v3_200_20260901
+INFO:2026-12-25 23:59:14,815:jax._src.xla_bridge:925: Unable to initialize backend 'rocm': module 'jaxlib.xla_extension' has no attribute 'GpuAllocatorConfig'
+INFO:jax._src.xla_bridge:Unable to initialize backend 'rocm': module 'jaxlib.xla_extension' has no attribute 'GpuAllocatorConfig'
+INFO:2026-12-25 23:59:14,815:jax._src.xla_bridge:925: Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory
+INFO:jax._src.xla_bridge:Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory
+[FB] jax 0.5.3 [CudaDevice(id=0)] mem_fraction 0.3
+INFO:root:Loading model...
+INFO:absl:orbax-checkpoint version: 0.11.13
+INFO:absl:Created BasePyTreeCheckpointHandler: use_ocdbt=True, use_zarr3=False, pytree_metadata_options=PyTreeMetadataOptions(support_rich_types=False), array_metadata_store=<orbax.checkpoint._src.metadata.array_metadata_store.Store object at 0x7f5248db9810>
+INFO:absl:Restoring checkpoint from /home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/checkpoints/weight_sort/9999/params.
+INFO:absl:[thread=MainThread] Failed to get flag value for EXPERIMENTAL_ORBAX_USE_DISTRIBUTED_PROCESS_ID.
+INFO:absl:[process=0] /jax/checkpoint/read/bytes_per_sec: 1.3 GiB/s (total bytes: 6.1 GiB) (time elapsed: 4 seconds) (per-host)
+INFO:absl:Finished restoring checkpoint in 4.92 seconds from /home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/checkpoints/weight_sort/9999/params.
+paligemma_config.width:  2048
+----------------------------------------------------------------------------------------------------
+ForceVla data is loading..
+----------------------------------------------------------------------------------------------------
+INFO:root:Loaded norm stats from /home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/checkpoints/weight_sort/9999/assets/coribench/weight_sort_v3_200_20260901
+INFO:root:Loaded norm stats from /home/eliseevds/work/cv/tmp/tactile-vla/external/forcebench-work/checkpoints/ForceBench-ForceVLA/checkpoints/weight_sort/9999/assets/coribench/weight_sort_v3_200_20260901
+[FB] веса загружены за 6 с
+[FB] первый вызов (компиляция): 4.09 с, actions (50, 7)
+[FB] второй вызов: 0.10 с, actions (50, 7)
+[FB] готов: 127.0.0.1:8010
+INFO:websockets.server:server listening on 127.0.0.1:8010
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 34808) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 34794) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 34814) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 34810) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 34828) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 34832) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 34838) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 34822) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 34850) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 34856) opened
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 34814) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 34794) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 34810) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 34808) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 34822) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 34832) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 34828) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 34850) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 34856) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 34838) closed
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 34566) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 34574) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 34594) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 34580) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 34586) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 34618) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 34630) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 34608) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 34620) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 34622) opened
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 34566) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 34574) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 34580) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 34618) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 34586) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 34622) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 34594) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 34608) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 34620) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 34630) closed
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 49822) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 49832) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 49846) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 49828) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 49860) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 49880) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 49904) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 49876) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 49888) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 49918) opened
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 49822) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 49828) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 49832) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 49876) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 49904) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 49888) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 49880) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 49918) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 49860) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 49846) closed
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 55884) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 55882) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 55860) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 55842) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 55896) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 55852) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 55874) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 55862) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 55898) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 55902) opened
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 55842) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 55852) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 55860) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 55874) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 55898) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 55862) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 55882) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 55896) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 55902) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 55884) closed
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 54618) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 54644) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 54664) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 54668) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 54652) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 54630) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 54676) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 54686) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 54710) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 54698) opened
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 54618) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 54652) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 54644) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 54668) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 54676) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 54686) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 54698) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 54710) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 54630) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 54664) closed
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 38442) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 38462) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 38472) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 38448) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 38470) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 38492) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 38478) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 38516) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 38490) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 38502) opened
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 38442) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 38462) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 38448) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 38490) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 38492) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 38470) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 38478) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 38502) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 38472) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 38516) closed
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 44074) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 44036) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 44062) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 44048) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 44084) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 44112) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 44116) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 44102) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 44114) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 44098) opened
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 44036) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 44048) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 44116) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 44084) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 44102) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 44098) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 44062) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 44112) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 44074) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 44114) closed
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 59432) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 59448) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 59462) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 59454) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 59502) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 59474) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 59516) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 59488) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 59532) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 59518) opened
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 59432) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 59448) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 59454) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 59462) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 59488) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 59516) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 59518) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 59532) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 59502) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 59474) closed
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 49682) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 49690) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 49704) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 49698) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 49714) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 49716) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 49718) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 49706) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 49728) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 49726) opened
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 49682) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 49698) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 49704) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 49706) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 49728) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 49726) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 49718) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 49690) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 49716) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 49714) closed
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 57736) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 57752) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 57768) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 57796) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 57794) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 57786) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 57778) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 57804) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 57814) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 57830) opened
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 57736) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 57752) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 57768) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 57794) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 57786) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 57796) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 57804) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 57814) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 57830) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 57778) closed
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 35140) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 35148) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 35146) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 35164) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 35174) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 35198) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 35176) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 35212) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 35190) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 35196) opened
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 35140) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 35164) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 35174) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 35146) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 35176) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 35196) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 35198) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 35148) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 35190) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 35212) closed
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 35582) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 35596) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 35616) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 35634) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 35648) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 35622) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 35604) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 35606) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 35652) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 35662) opened
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 35582) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 35604) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 35616) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 35596) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 35622) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 35634) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 35648) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 35652) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 35662) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 35606) closed
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 41856) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 41908) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 41924) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 41886) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 41928) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 41898) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 41930) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 41860) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 41870) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 41934) opened
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 41856) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 41870) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 41886) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 41898) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 41928) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 41924) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 41930) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 41934) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 41860) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 41908) closed
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 51970) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 51992) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 51976) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 51954) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 51950) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 52000) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 51964) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 52006) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 52018) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 52014) opened
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 51950) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 51954) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 51970) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 51992) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 52000) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 52018) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 52014) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 52006) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 51964) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 51976) closed
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 33676) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 33690) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 33716) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 33730) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 33680) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 33704) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 33754) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 33744) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 33742) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 33770) opened
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 33676) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 33690) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 33680) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 33716) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 33744) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 33742) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 33754) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 33770) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 33704) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 33730) closed
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 41052) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 41076) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 41090) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 41062) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 41096) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 41072) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 41130) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 41114) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 41144) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 41100) opened
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 41090) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 41052) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 41062) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 41072) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 41096) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 41076) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 41114) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 41130) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 41100) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 41144) closed
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 47168) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 47192) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 47190) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 47232) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 47216) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 47236) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 47174) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 47240) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 47204) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 47246) opened
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 47168) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 47174) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 47192) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 47190) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 47216) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 47232) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 47236) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 47204) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 47246) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 47240) closed
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 37612) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 37632) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 37634) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 37648) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 37646) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 37628) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 37676) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 37654) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 37670) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 37680) opened
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 37612) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 37628) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 37676) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 37634) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 37670) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 37648) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 37654) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 37632) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 37680) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 37646) closed
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 45354) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 45378) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 45364) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 45358) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 45350) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 45382) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 45388) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 45380) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 45404) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 45410) opened
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 45350) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 45354) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 45364) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 45378) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 45380) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 45382) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 45410) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 45404) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 45388) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 45358) closed
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 53428) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 53464) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 53444) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 53480) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 53418) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 53482) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 53472) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 53450) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 53484) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 53496) opened
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 53418) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 53428) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 53450) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 53464) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 53472) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 53480) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 53482) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 53484) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 53496) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 53444) closed
