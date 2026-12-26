@@ -1,0 +1,4 @@
+{"model": "guided", "touch": "live", "task": "insert_hole", "limit_ticks": 500, "seed": 1000000, "result": "error", "error": "ValueError('[featuriser] left: frame-0 init deviation 54.7872px > 1.0; borrowed bias does not apply')"}
+{"model": "guided", "touch": "live", "task": "insert_hole", "limit_ticks": 500, "seed": 1000001, "result": "error", "error": "ValueError('[featuriser] left: frame-0 init deviation 54.7872px > 1.0; borrowed bias does not apply')"}
+{"model": "guided", "touch": "live", "task": "insert_hole", "limit_ticks": 500, "seed": 1000002, "result": "error", "error": "ValueError('[featuriser] left: frame-0 init deviation 54.7872px > 1.0; borrowed bias does not apply')"}
+{"model": "guided", "touch": "live", "task": "insert_hole", "limit_ticks": 500, "seed": 1000003, "result": "error", "error": "ValueError('[featuriser] left: frame-0 init deviation 54.7872px > 1.0; borrowed bias does not apply')"}

@@ -1,0 +1,2 @@
+{"model": "tacforcing", "touch": "live", "task": "insert_hole", "limit_ticks": 600, "seed": 1000000, "reset_s": 39.8, "run_s": 53.8, "result": "success", "actions": 137, "ticks": 274, "slow_ms": 70.1, "fast_ms": 23.3, "slow_calls": 3, "fast_calls": 27, "fix_mrad": null}
+{"model": "tacforcing", "touch": "live", "task": "insert_hole", "limit_ticks": 600, "seed": 1000001, "reset_s": 38.7, "run_s": 32.1, "result": "failed", "actions": 150, "ticks": 300, "slow_ms": 69.1, "fast_ms": 23.3, "slow_calls": 3, "fast_calls": 27, "fix_mrad": null}

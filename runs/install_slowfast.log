@@ -1,0 +1,483 @@
+[SF] ===== шаг guided
+Cloning into '/home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/GuidedVTLA'...
+[SF] GuidedVTLA: 694863f
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+warning: `VIRTUAL_ENV=/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/forcebench` does not match the project environment path `/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/guidedvtla` and will be ignored; use `--active` to target the active environment instead
+Using CPython 3.11.16
+Creating virtual environment at: /home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/guidedvtla
+   Building openpi @ file:///home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/GuidedVTLA
+   Building openpi-client @ file:///home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/GuidedVTLA/packages/openpi-client
+      Built openpi-client @ file:///home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/GuidedVTLA/packages/openpi-client
+      Built openpi @ file:///home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/GuidedVTLA
+Prepared 2 packages in 505ms
+Installed 240 packages in 186ms
+ + absl-py==2.3.0
+ + aiohappyeyeballs==2.6.1
+ + aiohttp==3.12.4
+ + aiosignal==1.3.2
+ + annotated-types==0.7.0
+ + antlr4-python3-runtime==4.9.3
+ + asttokens==3.0.0
+ + attrs==25.3.0
+ + augmax==0.4.1
+ + av==17.0.0
+ + beartype==0.19.0
+ + beautifulsoup4==4.13.4
+ + blinker==1.9.0
+ + cachetools==5.5.2
+ + certifi==2025.4.26
+ + cffi==1.17.1
+ + cfgv==3.4.0
+ + charset-normalizer==3.4.2
+ + chex==0.1.90
+ + click==8.2.1
+ + cloudpickle==3.1.1
+ + cmake==4.0.2
+ + comm==0.2.2
+ + contourpy==1.3.2
+ + crc32c==2.7.1
+ + cycler==0.12.1
+ + datasets==3.6.0
+ + debugpy==1.8.14
+ + decorator==5.2.1
+ + deepdiff==8.5.0
+ + diffusers==0.33.1
+ + dill==0.3.8
+ + distlib==0.3.9
+ + dm-control==1.0.14
+ + dm-env==1.6
+ + dm-tree==0.1.9
+ + docker-pycreds==0.4.0
+ + docstring-parser==0.16
+ + donfig==0.8.1.post1
+ + draccus==0.10.0
+ + einops==0.8.1
+ + equinox==0.12.2
+ + etils==1.12.2
+ + evdev==1.9.2
+ + executing==2.2.0
+ + farama-notifications==0.0.4
+ + filelock==3.18.0
+ + flask==3.1.1
+ + flatbuffers==25.2.10
+ + flax==0.10.2
+ + fonttools==4.58.1
+ + frozenlist==1.6.0
+ + fsspec==2025.3.0
+ + gcsfs==2025.3.0
+ + gdown==5.2.0
+ + gitdb==4.0.12
+ + gitpython==3.1.44
+ + glfw==2.9.0
+ + google-api-core==2.24.2
+ + google-auth==2.40.2
+ + google-auth-oauthlib==1.2.2
+ + google-cloud-core==2.4.3
+ + google-cloud-storage==3.1.0
+ + google-crc32c==1.7.1
+ + google-resumable-media==2.7.2
+ + googleapis-common-protos==1.70.0
+ + gym-aloha==0.1.1
+ + gymnasium==0.29.1
+ + h5py==3.13.0
+ + hf-transfer==0.1.9
+ + hf-xet==1.1.2
+ + huggingface-hub==0.32.3
+ + humanize==4.12.3
+ + identify==2.6.12
+ + idna==3.10
+ + imageio==2.37.0
+ + imageio-ffmpeg==0.6.0
+ + importlib-metadata==8.7.0
+ + importlib-resources==6.5.2
+ + iniconfig==2.1.0
+ + inquirerpy==0.3.4
+ + ipykernel==6.29.5
+ + ipython==9.2.0
+ + ipython-pygments-lexers==1.1.1
+ + ipywidgets==8.1.7
+ + itsdangerous==2.2.0
+ + jax==0.5.3
+ + jax-cuda12-pjrt==0.5.3
+ + jax-cuda12-plugin==0.5.3
+ + jaxlib==0.5.3
+ + jaxtyping==0.2.36
+ + jedi==0.19.2
+ + jinja2==3.1.6
+ + jsonlines==4.0.0
+ + jupyter-client==8.6.3
+ + jupyter-core==5.8.1
+ + jupyterlab-widgets==3.0.15
+ + kiwisolver==1.4.8
+ + labmaze==1.0.6
+ + lerobot==0.1.0 (from git+https://github.com/huggingface/lerobot@0cf864870cf29f4738d3ade893e6fd13fbd7cdb5)
+ + llvmlite==0.44.0
+ + lxml==5.4.0
+ + markdown-it-py==3.0.0
+ + markupsafe==3.0.2
+ + matplotlib==3.10.3
+ + matplotlib-inline==0.1.7
+ + mdurl==0.1.2
+ + mergedeep==1.3.4
+ + ml-collections==1.0.0
+ + ml-dtypes==0.4.1
+ + mpmath==1.3.0
+ + msgpack==1.1.0
+ + mujoco==2.3.7
+ + multidict==6.4.4
+ + multiprocess==0.70.16
+ + mypy-extensions==1.1.0
+ + nest-asyncio==1.6.0
+ + networkx==3.5
+ + nodeenv==1.9.1
+ + numba==0.61.2
+ + numcodecs==0.16.1
+ + numpy==1.26.4
+ + numpydantic==1.6.9
+ + nvidia-cublas-cu12==12.6.4.1
+ + nvidia-cuda-cupti-cu12==12.6.80
+ + nvidia-cuda-nvcc-cu12==12.9.41
+ + nvidia-cuda-nvrtc-cu12==12.6.77
+ + nvidia-cuda-runtime-cu12==12.6.77
+ + nvidia-cudnn-cu12==9.5.1.17
+ + nvidia-cufft-cu12==11.3.0.4
+ + nvidia-cufile-cu12==1.11.1.6
+ + nvidia-curand-cu12==10.3.7.77
+ + nvidia-cusolver-cu12==11.7.1.2
+ + nvidia-cusparse-cu12==12.5.4.2
+ + nvidia-cusparselt-cu12==0.6.3
+ + nvidia-ml-py==12.575.51
+ + nvidia-nccl-cu12==2.26.2
+ + nvidia-nvjitlink-cu12==12.6.85
+ + nvidia-nvtx-cu12==12.6.77
+ + oauthlib==3.2.2
+ + omegaconf==2.3.0
+ + opencv-python==4.11.0.86
+ + opencv-python-headless==4.11.0.86
+ + openpi==0.1.0 (from file:///home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/GuidedVTLA)
+ + openpi-client==0.1.0 (from file:///home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/GuidedVTLA/packages/openpi-client)
+ + opt-einsum==3.4.0
+ + optax==0.2.4
+ + orbax-checkpoint==0.11.13
+ + orderly-set==5.4.1
+ + packaging==25.0
+ + pandas==2.2.3
+ + parso==0.8.4
+ + pexpect==4.9.0
+ + pfzy==0.3.4
+ + pillow==11.2.1
+ + platformdirs==4.3.8
+ + pluggy==1.6.0
+ + polars==1.30.0
+ + pre-commit==4.2.0
+ + prompt-toolkit==3.0.51
+ + propcache==0.3.1
+ + proto-plus==1.26.1
+ + protobuf==4.25.8
+ + psutil==7.0.0
+ + ptyprocess==0.7.0
+ + pure-eval==0.2.3
+ + pyarrow==20.0.0
+ + pyasn1==0.6.1
+ + pyasn1-modules==0.4.2
+ + pycparser==2.22
+ + pydantic==2.11.5
+ + pydantic-core==2.33.2
+ + pygments==2.19.1
+ + pymunk==7.0.0
+ + pynput==1.8.1
+ + pynvml==12.0.0
+ + pyopengl==3.1.9
+ + pyparsing==3.2.3
+ + pysocks==1.7.1
+ + pytest==8.3.5
+ + python-dateutil==2.9.0.post0
+ + python-xlib==0.33
+ + pytz==2025.2
+ + pyyaml==6.0.2
+ + pyyaml-include==1.4.1
+ + pyzmq==26.4.0
+ + regex==2024.11.6
+ + requests==2.32.3
+ + requests-oauthlib==2.0.0
+ + rerun-sdk==0.23.1
+ + rich==14.0.0
+ + rsa==4.9.1
+ + ruff==0.11.12
+ + safetensors==0.5.3
+ + scipy==1.15.3
+ + sentencepiece==0.2.0
+ + sentry-sdk==2.29.1
+ + setproctitle==1.3.6
+ + setuptools==80.9.0
+ + shtab==1.7.2
+ + simplejson==3.20.1
+ + six==1.17.0
+ + smmap==5.0.2
+ + soupsieve==2.7
+ + stack-data==0.6.3
+ + sympy==1.14.0
+ + tensorstore==0.1.74
+ + termcolor==3.1.0
+ + tokenizers==0.21.1
+ + toml==0.10.2
+ + toolz==1.0.0
+ + torch==2.7.1
+ + torchcodec==0.4.0
+ + torchvision==0.22.1
+ + tornado==6.5.1
+ + tqdm==4.67.1
+ + tqdm-loggable==0.2
+ + traitlets==5.14.3
+ + transformers==4.53.2
+ + treescope==0.1.9
+ + triton==3.3.1
+ + typeguard==4.4.2
+ + typing-extensions==4.13.2
+ + typing-inspect==0.9.0
+ + typing-inspection==0.4.1
+ + tyro==0.9.22
+ + tzdata==2025.2
+ + urllib3==2.4.0
+ + virtualenv==20.31.2
+ + wadler-lindig==0.1.6
+ + wandb==0.19.11
+ + wcwidth==0.2.13
+ + websockets==15.0.1
+ + werkzeug==3.1.3
+ + widgetsnbextension==4.0.14
+ + wrapt==1.14.1
+ + xxhash==3.5.0
+ + yarl==1.20.0
+ + zarr==3.0.8
+ + zipp==3.22.0
+Installed /home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/policy/guidedvtla
+[SF] ставлю msgpack и websockets в окружение симулятора
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+Using Python 3.10.21 environment at: external/venvs/univtac
+Resolved 2 packages in 165ms
+Prepared 1 package in 430ms
+Installed 1 package in 5ms
+ + websockets==15.0.1
+[SF] ===== шаг guided: готово за 3 с
+[SF] ===== шаг tacforcing
+Cloning into '/home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/TacForcing'...
+[SF] TacForcing: fb166fa
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+Using CPython 3.11.16
+Creating virtual environment at: external/venvs/tacforcing
+Activate with: source external/venvs/tacforcing/bin/activate
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+Using Python 3.11.16 environment at: external/venvs/tacforcing
+Resolved 44 packages in 669ms
+   Building tacforcing @ file:///home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/TacForcing
+Downloading nvidia-nccl-cu12 (321.0MiB)
+Downloading nvidia-cufft-cu12 (191.6MiB)
+Downloading nvidia-cublas-cu12 (554.3MiB)
+Downloading nvidia-cudnn-cu12 (688.9MiB)
+Downloading nvidia-cuda-cupti-cu12 (10.3MiB)
+Downloading nvidia-cusolver-cu12 (322.5MiB)
+Downloading nvidia-cuda-runtime-cu12 (3.3MiB)
+Downloading nvidia-cuda-nvrtc-cu12 (85.4MiB)
+Downloading nvidia-cusparse-cu12 (349.5MiB)
+      Built tacforcing @ file:///home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/TacForcing
+ Downloaded nvidia-cuda-runtime-cu12
+ Downloaded nvidia-cuda-cupti-cu12
+ Downloaded nvidia-cuda-nvrtc-cu12
+ Downloaded nvidia-cufft-cu12
+ Downloaded nvidia-nccl-cu12
+ Downloaded nvidia-cusolver-cu12
+ Downloaded nvidia-cusparse-cu12
+ Downloaded nvidia-cublas-cu12
+ Downloaded nvidia-cudnn-cu12
+Prepared 12 packages in 39.82s
+Installed 44 packages in 14ms
+ + absl-py==2.5.1
+ + augmax==0.4.1
+ + chex==0.1.90
+ + einops==0.8.1
+ + etils==1.15.0
+ + flax==0.10.2
+ + fsspec==2026.9.0
+ + humanize==4.17.0
+ + jax==0.5.3
+ + jax-cuda12-pjrt==0.5.3
+ + jax-cuda12-plugin==0.5.3
+ + jaxlib==0.5.3
+ + markdown-it-py==4.4.0
+ + mdurl==0.1.2
+ + ml-dtypes==0.4.1
+ + msgpack==1.2.4
+ + nest-asyncio==1.6.0
+ + numpy==1.26.4
+ + nvidia-cublas-cu12==12.9.3.13
+ + nvidia-cuda-cupti-cu12==12.9.79
+ + nvidia-cuda-nvcc-cu12==12.9.86
+ + nvidia-cuda-nvrtc-cu12==12.9.86
+ + nvidia-cuda-runtime-cu12==12.9.79
+ + nvidia-cudnn-cu12==9.29.0.40
+ + nvidia-cufft-cu12==11.4.1.4
+ + nvidia-cusolver-cu12==11.7.5.82
+ + nvidia-cusparse-cu12==12.5.10.65
+ + nvidia-nccl-cu12==2.32.7
+ + nvidia-nvjitlink-cu12==12.9.86
+ + opt-einsum==3.4.0
+ + optax==0.2.4
+ + orbax-checkpoint==0.11.13
+ + protobuf==7.37.1
+ + pygments==2.21.1
+ + pyyaml==6.0.2
+ + rich==15.0.0
+ + scipy==1.15.3
+ + sentencepiece==0.2.0
+ + simplejson==4.3.0
+ + tacforcing==0.1.0 (from file:///home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/TacForcing)
+ + tensorstore==0.1.74
+ + toolz==1.2.0
+ + typing-extensions==4.16.0
+ + zipp==4.1.2
+[SF] ===== шаг tacforcing: готово за 41 с
+[SF] ===== шаг tokenizer
+[N0VTLA] токенизатор PaliGemma: https://storage.googleapis.com/big_vision/paligemma_tokenizer.model
+[N0VTLA] ок, md5 совпал: /home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/openpi/big_vision/paligemma_tokenizer.model
+[SF] ===== шаг tokenizer: готово за 1 с
+[SF] ===== шаг ckpt
+[SF] свободно 251 ГБ
+Fetching 35 files:   0%|          | 0/35 [00:00<?, ?it/s]Downloading 'insert_hole/19999/params/ocdbt.process_0/d/10b62fadb376a9f5777521ee75e1d49d' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/.cache/huggingface/download/insert_hole/19999/params/ocdbt.process_0/d/THs2mkKEdolAXuitugBjzBzF5Zc=.a2e9aaae39ea27794158c36ca9af7abd24269fb1a39620b674bc72bbfa01630b.incomplete'
+Downloading 'insert_hole/19999/params/ocdbt.process_0/d/007d45c30d322cb9a2c45f4a3af42503' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/.cache/huggingface/download/insert_hole/19999/params/ocdbt.process_0/d/AqhMxrloOezM3Dz4w1ilH-4APXE=.b905a73805604fbca1ef46602b5119123d1c302eb9195d0e7053edb3dcac70d3.incomplete'
+Downloading 'insert_hole/19999/params/_sharding' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/.cache/huggingface/download/insert_hole/19999/params/uvgd3dyWEVtDJJqab6iZb5QoJi4=.7e779d4ac25f11d48f4e0016b6272a8d79555f40.incomplete'
+Downloading 'insert_hole/19999/params/d/0c7fbe0086de5cf9e8ca9971cc11a49f' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/.cache/huggingface/download/insert_hole/19999/params/d/6eRjrtXMPc_ea4hZaWgtZH-s-aY=.1eaa7ee489019bb7eac1845056d63a9abca0ec9a.incomplete'
+Downloading 'insert_hole/19999/params/manifest.ocdbt' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/.cache/huggingface/download/insert_hole/19999/params/11L0CML_XHxehnL3VF-GGtg0EPQ=.2bb33118d493b6ad130bcc2db4d1a826657671f6.incomplete'
+Downloading 'insert_hole/19999/params/array_metadatas/process_0' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/.cache/huggingface/download/insert_hole/19999/params/array_metadatas/uDSU1aMfM3dCRtyi8ln8glFha84=.a98bdd83526690b11de18ee3f67eed7efbbbeb03.incomplete'
+Downloading 'insert_hole/19999/assets/univtac_insert_hole_sim/norm_stats.json' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/.cache/huggingface/download/insert_hole/19999/assets/univtac_insert_hole_sim/hkOua3xzwxup5ETs8gGRBUD00MQ=.bc33a206e6c78fa4b77d2dc0bcb6b6ba5731c739.incomplete'
+Downloading 'insert_hole/19999/params/_METADATA' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/.cache/huggingface/download/insert_hole/19999/params/sPEOuvaw6SfMRPlyKvKmH-3YQNM=.d87f6763223cf00da53271144902669b3a1f242e.incomplete'
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/insert_hole/19999/params/_sharding
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/insert_hole/19999/params/manifest.ocdbt
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/insert_hole/19999/params/d/0c7fbe0086de5cf9e8ca9971cc11a49f
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/insert_hole/19999/params/array_metadatas/process_0
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/insert_hole/19999/assets/univtac_insert_hole_sim/norm_stats.json
+Fetching 35 files:   3%|▎         | 1/35 [00:00<00:21,  1.60it/s]Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/insert_hole/19999/params/_METADATA
+Downloading 'insert_hole/19999/params/ocdbt.process_0/d/19ea27bec483e9e7975a14d2497ddec7' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/.cache/huggingface/download/insert_hole/19999/params/ocdbt.process_0/d/_U6NPqxBaC10RzF8nhd5xhJNR1I=.ba85a1b37b7ad65f78022feff269d900807d320fab627378214ab8cc6dd10a8a.incomplete'
+Downloading 'insert_hole/19999/params/ocdbt.process_0/d/21a58c5286ac096ae91b7c65424d7bec' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/.cache/huggingface/download/insert_hole/19999/params/ocdbt.process_0/d/qmf3eIBdQJc9tQP_BLSAP4jxpZU=.2d1db2099158bbd903d164a69317fbcb9339eb0363e0def7af9918b86c583334.incomplete'
+Downloading 'insert_hole/19999/params/ocdbt.process_0/d/3419a78e0fef553175a6003acbff8ff0' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/.cache/huggingface/download/insert_hole/19999/params/ocdbt.process_0/d/G11CFmZdu8wQD-n7Gi8_Fd6VF8E=.574316be97f25a091c7a195a1e407990621235c292db547d2bd42852b7959766.incomplete'
+Downloading 'insert_hole/19999/params/ocdbt.process_0/d/3df6c2660b5b6da7a6bc8d60a983654d' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/.cache/huggingface/download/insert_hole/19999/params/ocdbt.process_0/d/pEhp3tMG2zUgHk4UikIEc6o6EIc=.ee2ea5721214d48c9b62de6f93c449bcac0709126556ec7e148d56115e493535.incomplete'
+Downloading 'insert_hole/19999/params/ocdbt.process_0/d/314522223fab98bb87d56ff26f023634' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/.cache/huggingface/download/insert_hole/19999/params/ocdbt.process_0/d/wJW2T4qH97hTFDjmB0cx0XVGBco=.15aaae2455bbb76aad4af551b7ecedd4c25aaf6b.incomplete'
+Downloading 'insert_hole/19999/params/ocdbt.process_0/d/3fe98262d6748c838ab2cf9798c8e558' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/.cache/huggingface/download/insert_hole/19999/params/ocdbt.process_0/d/6RVHelRnUSJXxUoXUt7zLiG1KZ8=.acfb3c49e6e01924e3597caaa9b5a2c2b68c35d5.incomplete'
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/insert_hole/19999/params/ocdbt.process_0/d/314522223fab98bb87d56ff26f023634
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/insert_hole/19999/params/ocdbt.process_0/d/3fe98262d6748c838ab2cf9798c8e558
+Downloading 'insert_hole/19999/params/ocdbt.process_0/d/526af985c798f1ea07263605399c9dbd' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/.cache/huggingface/download/insert_hole/19999/params/ocdbt.process_0/d/7VXKKUrcBg6w4MCO69XuOEj99fo=.f132dbc52a440a6179360f24fa8717db8be7cf90d670eded90bff3a37daede94.incomplete'
+Downloading 'insert_hole/19999/params/ocdbt.process_0/d/4542d6a3ca04917efd6dcba24c2fff14' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/.cache/huggingface/download/insert_hole/19999/params/ocdbt.process_0/d/l7wUEo-QiVzRiHJIt_ehi3tFChI=.c8f3bfcf4f339eeca3546ec52ce131cc2dae4157.incomplete'
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/insert_hole/19999/params/ocdbt.process_0/d/4542d6a3ca04917efd6dcba24c2fff14
+Downloading 'insert_hole/19999/params/ocdbt.process_0/d/5660ff22ea9150ccc3c692d97f65f46b' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/.cache/huggingface/download/insert_hole/19999/params/ocdbt.process_0/d/b4xsIumWf5ci_rmZMADEtjWWXDY=.18b208d5f08f503e30a29fae60d49464192bc19e.incomplete'
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/insert_hole/19999/params/ocdbt.process_0/d/5660ff22ea9150ccc3c692d97f65f46b
+Downloading 'insert_hole/19999/params/ocdbt.process_0/d/5ba450c22e6b46e87670ca0015026dff' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/.cache/huggingface/download/insert_hole/19999/params/ocdbt.process_0/d/JL4Al6TpGD7fnyS1i03pCWy5fAk=.a8f35491180b5ab98f3e14e5cb3c7309f2b5c978.incomplete'
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/insert_hole/19999/params/ocdbt.process_0/d/5ba450c22e6b46e87670ca0015026dff
+Downloading 'insert_hole/19999/params/ocdbt.process_0/d/7b836b7d7472f912c6133fbf34fe76e9' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/.cache/huggingface/download/insert_hole/19999/params/ocdbt.process_0/d/vvE14ZeldnNiOVAI2JKzjdsm18I=.84b55f75f4d1f7ff1aeade356b8dd64bb6d34b1c23bfa5e16f1a8243ff1e804e.incomplete'
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/insert_hole/19999/params/ocdbt.process_0/d/7b836b7d7472f912c6133fbf34fe76e9
+Downloading 'insert_hole/19999/params/ocdbt.process_0/d/7f240f16c370b4b83f1765ddb5e45ae4' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/.cache/huggingface/download/insert_hole/19999/params/ocdbt.process_0/d/b9jKE_gH_9LSFrE85NlxMRnJTvI=.7cc6a48a0916eba032cd552c5de1d69abe124b93.incomplete'
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/insert_hole/19999/params/ocdbt.process_0/d/7f240f16c370b4b83f1765ddb5e45ae4
+Downloading 'insert_hole/19999/params/ocdbt.process_0/d/81a8891d092056aeb296419440a72b78' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/.cache/huggingface/download/insert_hole/19999/params/ocdbt.process_0/d/0gPfI_VtNwmePWro9gQzP3aRkSQ=.7622480451d9214dae6dcdec500d9f438d37d7a25e2701d1fe3144275b5d4915.incomplete'
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/insert_hole/19999/params/ocdbt.process_0/d/007d45c30d322cb9a2c45f4a3af42503
+Fetching 35 files:  20%|██        | 7/35 [01:14<05:11, 11.12s/it]Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/insert_hole/19999/params/ocdbt.process_0/d/10b62fadb376a9f5777521ee75e1d49d
+Fetching 35 files:  23%|██▎       | 8/35 [01:15<04:13,  9.39s/it]Downloading 'insert_hole/19999/params/ocdbt.process_0/d/8632d41adf0952271b66b7e7a076da5d' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/.cache/huggingface/download/insert_hole/19999/params/ocdbt.process_0/d/cUlSLXh8Wn2-i119u9H0Hc5qaFg=.ae807a06aece96cbde21af1205248ca89cc5a263.incomplete'
+Downloading 'insert_hole/19999/params/ocdbt.process_0/d/97c0d4051fc29dec3e6bda4726db39e8' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/.cache/huggingface/download/insert_hole/19999/params/ocdbt.process_0/d/48pFAlrWMuQ4Gi5ax7u4LAMqjHE=.9f3e3e96fad6381d6b7370f876587d31f569e0ad.incomplete'
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/insert_hole/19999/params/ocdbt.process_0/d/3df6c2660b5b6da7a6bc8d60a983654d
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/insert_hole/19999/params/ocdbt.process_0/d/97c0d4051fc29dec3e6bda4726db39e8
+Downloading 'insert_hole/19999/params/ocdbt.process_0/d/9d1a96d71dd654bc9c681588efaf84ba' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/.cache/huggingface/download/insert_hole/19999/params/ocdbt.process_0/d/K_1hWEJrE2LSXsosPQVd5yvK9wM=.6e3f76fe4deb76e324c6b273cd26004f80849dbf132472cb52a8fe450994a5c1.incomplete'
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/insert_hole/19999/params/ocdbt.process_0/d/8632d41adf0952271b66b7e7a076da5d
+Downloading 'insert_hole/19999/params/ocdbt.process_0/d/9d33380960d67dd8ceb29e0de886afa6' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/.cache/huggingface/download/insert_hole/19999/params/ocdbt.process_0/d/EMCKdNqEH2HiEvqcbDVTJD68yPM=.5d605a3376818a99775d75eef9980bb977ba86bc.incomplete'
+Downloading 'insert_hole/19999/params/ocdbt.process_0/d/ac0612d507281aff0d4594907efae51a' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/.cache/huggingface/download/insert_hole/19999/params/ocdbt.process_0/d/WFgK5NT6tVo0BGOeanhsaoNCx-Y=.d1e412953a92a5dafeec24ebf904a7be9d490a6f2ea39237abc955ede210caa2.incomplete'
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/insert_hole/19999/params/ocdbt.process_0/d/9d33380960d67dd8ceb29e0de886afa6
+Downloading 'insert_hole/19999/params/ocdbt.process_0/d/afc026bda940710a2ce8539b37a08833' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/.cache/huggingface/download/insert_hole/19999/params/ocdbt.process_0/d/Ac-sDKFt4Bf5fpo969SiZtXLN4g=.62a138afeb92772fc5b98c0b9d43625af770edf9d1c537c07301b5ca11756a99.incomplete'
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/insert_hole/19999/params/ocdbt.process_0/d/3419a78e0fef553175a6003acbff8ff0
+Downloading 'insert_hole/19999/params/ocdbt.process_0/d/cb562abd4637efb6fb88795cd16c238e' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/.cache/huggingface/download/insert_hole/19999/params/ocdbt.process_0/d/7ZRdhRGnKgfKA6a7KDQ911Sw8SY=.54140c47a15e947da5119516d2fcd7bc6bb394dff510effef62171f3b9169560.incomplete'
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/insert_hole/19999/params/ocdbt.process_0/d/19ea27bec483e9e7975a14d2497ddec7
+Fetching 35 files:  26%|██▌       | 9/35 [01:37<05:08, 11.86s/it]Downloading 'insert_hole/19999/params/ocdbt.process_0/d/cfc881ffe4b9ad0cdcf3fa2c6ed7c1cc' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/.cache/huggingface/download/insert_hole/19999/params/ocdbt.process_0/d/9Wc4fLCzEb4V2uxOvdLzseVZNoo=.9d6f3b306ed4f0f6c3718a3f1c028cb4b8b25beed92f553709daa8bbabc96e2f.incomplete'
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/insert_hole/19999/params/ocdbt.process_0/d/526af985c798f1ea07263605399c9dbd
+Downloading 'insert_hole/19999/params/ocdbt.process_0/d/d1011911919a37f1c360b5984ff385a1' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/.cache/huggingface/download/insert_hole/19999/params/ocdbt.process_0/d/71UUGDYRHv72qbU18mmeGwNn0Ig=.8b6cdad45d06d61f8e83ffb2261c742d582e6db2b4b8988c82b8e0c02f3dc8ac.incomplete'
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/insert_hole/19999/params/ocdbt.process_0/d/cfc881ffe4b9ad0cdcf3fa2c6ed7c1cc
+Downloading 'insert_hole/19999/params/ocdbt.process_0/d/dfd65710f83961b69d55caed36659b66' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/.cache/huggingface/download/insert_hole/19999/params/ocdbt.process_0/d/fAeEQYsdPReuvsz-u5AXIBDIQco=.5d46b3a60320ba90ae71ed14c1681f0bc6471332bb1adf91fd586f01c3e79fd5.incomplete'
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/insert_hole/19999/params/ocdbt.process_0/d/cb562abd4637efb6fb88795cd16c238e
+Downloading 'insert_hole/19999/params/ocdbt.process_0/d/e65c9944cb4120994f492d4ccb18fd28' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/.cache/huggingface/download/insert_hole/19999/params/ocdbt.process_0/d/DLQBBxH_bmxnB_Tp84vD26UDXQw=.0596bbb204088a5300df304bbe00934b756d8f21.incomplete'
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/insert_hole/19999/params/ocdbt.process_0/d/e65c9944cb4120994f492d4ccb18fd28
+Downloading 'insert_hole/19999/params/ocdbt.process_0/d/f40fb4a8763eeee9bd3b817f04e5d205' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/.cache/huggingface/download/insert_hole/19999/params/ocdbt.process_0/d/H9wK7SEiO_bacqBW8GUzAwBfeSo=.539d22f59de7e8a1103beb716c090b8aa35d794d5a53c025b53f5cd833183a7d.incomplete'
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/insert_hole/19999/params/ocdbt.process_0/d/dfd65710f83961b69d55caed36659b66
+Downloading 'insert_hole/19999/params/ocdbt.process_0/d/fedccd6e34fd5919d027804001469816' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/.cache/huggingface/download/insert_hole/19999/params/ocdbt.process_0/d/VO-dGlKy2pXLE8_RJoGQQG75EfI=.99ff42355776fd6bea5d654bcf16911ee4e9c2f55b1c1da0fa95b39c401fed7f.incomplete'
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/insert_hole/19999/params/ocdbt.process_0/d/fedccd6e34fd5919d027804001469816
+Downloading 'insert_hole/19999/params/ocdbt.process_0/manifest.ocdbt' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/.cache/huggingface/download/insert_hole/19999/params/ocdbt.process_0/11L0CML_XHxehnL3VF-GGtg0EPQ=.0d71aca33edce4efd3d0ac020cec26f780cb6a09.incomplete'
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/insert_hole/19999/params/ocdbt.process_0/manifest.ocdbt
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/insert_hole/19999/params/ocdbt.process_0/d/81a8891d092056aeb296419440a72b78
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/insert_hole/19999/params/ocdbt.process_0/d/21a58c5286ac096ae91b7c65424d7bec
+Fetching 35 files:  29%|██▊       | 10/35 [01:57<05:43, 13.73s/it]Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/insert_hole/19999/params/ocdbt.process_0/d/ac0612d507281aff0d4594907efae51a
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/insert_hole/19999/params/ocdbt.process_0/d/9d1a96d71dd654bc9c681588efaf84ba
+Fetching 35 files:  69%|██████▊   | 24/35 [02:14<00:38,  3.50s/it]Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/insert_hole/19999/params/ocdbt.process_0/d/d1011911919a37f1c360b5984ff385a1
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/insert_hole/19999/params/ocdbt.process_0/d/afc026bda940710a2ce8539b37a08833
+Fetching 35 files:  77%|███████▋  | 27/35 [02:22<00:26,  3.31s/it]Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/guided/insert_hole/19999/params/ocdbt.process_0/d/f40fb4a8763eeee9bd3b817f04e5d205
+Fetching 35 files:  94%|█████████▍| 33/35 [02:24<00:04,  2.25s/it]Fetching 35 files: 100%|██████████| 35/35 [02:24<00:00,  4.14s/it]
+[SF] GuidedVTLA insert_hole: 15G (ожидаем 15G)
+Fetching 24 files:   0%|          | 0/24 [00:00<?, ?it/s]Downloading 'insert_hole/params/ocdbt.process_0/d/18d0041846c0405c2f25d038f1ea21d4' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/tacforcing/.cache/huggingface/download/insert_hole/params/ocdbt.process_0/d/Stpq0vOH4pT187GwXOcd6DwVv1s=.1ddc4627c52bb1f569bedd0ff4fffadad44e54fa06a71094121767e31d6d97f7.incomplete'
+Downloading 'insert_hole/params/d/1dd9a71541a6266aa431b96cae615f19' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/tacforcing/.cache/huggingface/download/insert_hole/params/d/6qqnJseFlOBhdrXyb57jEvVyPxc=.f86f663268b411a54ff4e91f07a336f93fb96fbd5819339e9297c518f350ad1c.incomplete'
+Downloading 'insert_hole/params/ocdbt.process_0/d/1a06fa751fe9833412f6358ee309b0a1' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/tacforcing/.cache/huggingface/download/insert_hole/params/ocdbt.process_0/d/I6xnk5L-nXpvgzYoxyA5Yq8dp30=.b4a4f19b626dd94b59f02e20e84bcb37282ac267.incomplete'
+Downloading 'insert_hole/params/manifest.ocdbt' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/tacforcing/.cache/huggingface/download/insert_hole/params/11L0CML_XHxehnL3VF-GGtg0EPQ=.35a52fbe2adac7ff2b48e5d2a17b9fd0969af4d0.incomplete'
+Downloading 'insert_hole/params/_sharding' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/tacforcing/.cache/huggingface/download/insert_hole/params/uvgd3dyWEVtDJJqab6iZb5QoJi4=.54225b643af651a909c30c613d00ef2d66ca4d13.incomplete'
+Downloading 'insert_hole/assets/norm_stats.json' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/tacforcing/.cache/huggingface/download/insert_hole/assets/hkOua3xzwxup5ETs8gGRBUD00MQ=.750cd3417beff1e581d7aed98b871cd8fec03dfd.incomplete'
+Downloading 'insert_hole/params/_METADATA' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/tacforcing/.cache/huggingface/download/insert_hole/params/sPEOuvaw6SfMRPlyKvKmH-3YQNM=.d2f3b64016a4fdad688fa1e7089697d5b9f81cf6.incomplete'
+Downloading 'insert_hole/params/array_metadatas/process_0' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/tacforcing/.cache/huggingface/download/insert_hole/params/array_metadatas/uDSU1aMfM3dCRtyi8ln8glFha84=.a6abe0915ae060be86d2f0aa65a9b78533b1d42f.incomplete'
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/tacforcing/insert_hole/params/ocdbt.process_0/d/1a06fa751fe9833412f6358ee309b0a1
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/tacforcing/insert_hole/assets/norm_stats.json
+Fetching 24 files:   4%|▍         | 1/24 [00:00<00:14,  1.64it/s]Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/tacforcing/insert_hole/params/array_metadatas/process_0
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/tacforcing/insert_hole/params/manifest.ocdbt
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/tacforcing/insert_hole/params/_sharding
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/tacforcing/insert_hole/params/_METADATA
+Downloading 'insert_hole/params/ocdbt.process_0/d/1fbf07996ca512d8226c091c1dcae242' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/tacforcing/.cache/huggingface/download/insert_hole/params/ocdbt.process_0/d/6TTdcuMDpptuwa1DJAesg06W7aE=.954beea21765fa12701e39dee8cff990817957adc8fb91842e6a510d5efb93ba.incomplete'
+Downloading 'insert_hole/params/ocdbt.process_0/d/481813bb35ac97cbe9d026d61339d220' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/tacforcing/.cache/huggingface/download/insert_hole/params/ocdbt.process_0/d/Tv29Nw5kw6dFeAsdiTxoL3nJ3Hs=.775f3b2dd3acda851663926ce75ce2dc60df402e25e5121ea7994911a53d69e8.incomplete'
+Downloading 'insert_hole/params/ocdbt.process_0/d/4a87e781e9b7c3efeb12923dc0cc3f5d' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/tacforcing/.cache/huggingface/download/insert_hole/params/ocdbt.process_0/d/1hYdlSnw13ZvFyN9d9jsntBeH20=.1fb30b545d13df047908b86bb5a774d97b8467f85d142cadf40eb524ff08d16e.incomplete'
+Downloading 'insert_hole/params/ocdbt.process_0/d/23851d04615626cfd5208dd1275dc8d2' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/tacforcing/.cache/huggingface/download/insert_hole/params/ocdbt.process_0/d/USajkS759DM8ye_-bK-MoaFWnZk=.c80b1a1518d394b74b312351afd5b58dd34978f16c40f3b1033f39f44176d0d4.incomplete'
+Downloading 'insert_hole/params/ocdbt.process_0/d/3cccb400c7b4a2f6cbd153385e1d808c' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/tacforcing/.cache/huggingface/download/insert_hole/params/ocdbt.process_0/d/RIi28VpCPPQhkn20HGw8IPDr_kE=.50f3db696617891144f1a6cb038dcbcaacdf5847.incomplete'
+Downloading 'insert_hole/params/ocdbt.process_0/d/22ffd5a0d81ed6c1854958fa29dfbef9' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/tacforcing/.cache/huggingface/download/insert_hole/params/ocdbt.process_0/d/sCh_IZ1OPBupPAJ2pIpwy5bRgdM=.25563cfa9b0f3e41c2a0fcc490865e18b6008627.incomplete'
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/tacforcing/insert_hole/params/ocdbt.process_0/d/22ffd5a0d81ed6c1854958fa29dfbef9
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/tacforcing/insert_hole/params/ocdbt.process_0/d/3cccb400c7b4a2f6cbd153385e1d808c
+Downloading 'insert_hole/params/ocdbt.process_0/d/5855395074bf277514bf3bdc9261bcef' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/tacforcing/.cache/huggingface/download/insert_hole/params/ocdbt.process_0/d/ffQ682oYSWOyVJ5q4QJmoNggzds=.3b80cbda867551a8776ee83f5e0284b84749d00060b810002ad38119fde60c90.incomplete'
+Downloading 'insert_hole/params/ocdbt.process_0/d/5a8af5e3d458119863c0d0a239243c22' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/tacforcing/.cache/huggingface/download/insert_hole/params/ocdbt.process_0/d/rY4Bm1HcCV0MubYHNfnCtGc1f4o=.dee7a9e394a8c921005c454b5903c705d97dbcb2caff540eb5f67f7fb0c517ae.incomplete'
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/tacforcing/insert_hole/params/d/1dd9a71541a6266aa431b96cae615f19
+Fetching 24 files:  21%|██        | 5/24 [00:02<00:08,  2.24it/s]Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/tacforcing/insert_hole/params/ocdbt.process_0/d/4a87e781e9b7c3efeb12923dc0cc3f5d
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/tacforcing/insert_hole/params/ocdbt.process_0/d/1fbf07996ca512d8226c091c1dcae242
+Downloading 'insert_hole/params/ocdbt.process_0/d/721a2e178020dfe479485e109287576c' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/tacforcing/.cache/huggingface/download/insert_hole/params/ocdbt.process_0/d/BY9-_jsGJ7wFjGDgHCd1g8nxnOQ=.f0d336218ad623384b839cfb4c10fe6a6631b08a96239ef0ac9ac74a56d2c366.incomplete'
+Downloading 'insert_hole/params/ocdbt.process_0/d/8663379776c80c7fbf3e97b28cf91e27' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/tacforcing/.cache/huggingface/download/insert_hole/params/ocdbt.process_0/d/ybMxOMPklqTq_0wRJLQzjtLOyFc=.84a9a4b8a8b21933a745c9030a7bc09cb8fb320e3c555974e33801804b12a08a.incomplete'
+Downloading 'insert_hole/params/ocdbt.process_0/d/630150ab4e4df761d99e6b7a06480ad5' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/tacforcing/.cache/huggingface/download/insert_hole/params/ocdbt.process_0/d/mtc-Yhe4LPblBUvJyuwNks48T58=.8c71c3540db66166e062c666f148f209f4ca80c8.incomplete'
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/tacforcing/insert_hole/params/ocdbt.process_0/d/630150ab4e4df761d99e6b7a06480ad5
+Downloading 'insert_hole/params/ocdbt.process_0/d/869c22da77f099998ab04d063ccf6b25' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/tacforcing/.cache/huggingface/download/insert_hole/params/ocdbt.process_0/d/Z8Pwla6hGDjTcQrQ6_VHAIvsPKc=.327477aca46131ea0033df66fe1820cc9c03c244d8c1b75c770d2f0521d9687d.incomplete'
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/tacforcing/insert_hole/params/ocdbt.process_0/d/869c22da77f099998ab04d063ccf6b25
+Downloading 'insert_hole/params/ocdbt.process_0/d/a7b99fd91caf9cd32e89917432964af1' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/tacforcing/.cache/huggingface/download/insert_hole/params/ocdbt.process_0/d/PmuuPVWlp3OBWpzHLXDNX1AsaK8=.0d9fe75d2048d2719f2ea93b77215fbd573419a9.incomplete'
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/tacforcing/insert_hole/params/ocdbt.process_0/d/a7b99fd91caf9cd32e89917432964af1
+Downloading 'insert_hole/params/ocdbt.process_0/d/cc896f7319adf3faeec60945c32776e7' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/tacforcing/.cache/huggingface/download/insert_hole/params/ocdbt.process_0/d/D2okKIOjlsvf1kao5GOy-99FT_w=.f9d268f2ff8bf55dbad1411c49c0a7ead01dfdd32e45e4e5d817c48bcb134157.incomplete'
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/tacforcing/insert_hole/params/ocdbt.process_0/d/23851d04615626cfd5208dd1275dc8d2
+Downloading 'insert_hole/params/ocdbt.process_0/d/f5b8f5e68737f875d64ef247fb255307' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/tacforcing/.cache/huggingface/download/insert_hole/params/ocdbt.process_0/d/hLmfW7DywhK5CWcm2uy4kJfgA2A=.d7e7142265cf426a1e43be0c567eb750316249610bd7915f570721450e2b0508.incomplete'
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/tacforcing/insert_hole/params/ocdbt.process_0/d/18d0041846c0405c2f25d038f1ea21d4
+Fetching 24 files:  29%|██▉       | 7/24 [01:12<03:49, 13.50s/it]Downloading 'insert_hole/params/ocdbt.process_0/manifest.ocdbt' to '/home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/tacforcing/.cache/huggingface/download/insert_hole/params/ocdbt.process_0/11L0CML_XHxehnL3VF-GGtg0EPQ=.fb21dbc58ec347c05c9fd0dcb77dca04ad70de43.incomplete'
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/tacforcing/insert_hole/params/ocdbt.process_0/manifest.ocdbt
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/tacforcing/insert_hole/params/ocdbt.process_0/d/8663379776c80c7fbf3e97b28cf91e27
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/tacforcing/insert_hole/params/ocdbt.process_0/d/f5b8f5e68737f875d64ef247fb255307
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/tacforcing/insert_hole/params/ocdbt.process_0/d/5855395074bf277514bf3bdc9261bcef
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/tacforcing/insert_hole/params/ocdbt.process_0/d/5a8af5e3d458119863c0d0a239243c22
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/tacforcing/insert_hole/params/ocdbt.process_0/d/721a2e178020dfe479485e109287576c
+Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/tacforcing/insert_hole/params/ocdbt.process_0/d/481813bb35ac97cbe9d026d61339d220
+Fetching 24 files:  54%|█████▍    | 13/24 [02:00<01:50, 10.08s/it]Download complete. Moving file to /home/eliseevds/work/cv/tmp/tactile-vla/external/slowfast/checkpoints/tacforcing/insert_hole/params/ocdbt.process_0/d/cc896f7319adf3faeec60945c32776e7
+Fetching 24 files:  92%|█████████▏| 22/24 [02:00<00:08,  4.37s/it]Fetching 24 files: 100%|██████████| 24/24 [02:00<00:00,  5.02s/it]
+[SF] TacForcing insert_hole: 12G (ожидаем 12G)
+[SF] ===== шаг ckpt: готово за 267 с
+[SF] ===== шаг check
+[SF] GuidedVTLA:
+[SF]   jax 0.5.3 [CudaDevice(id=0)] счёт на карте: True
+[SF]   сервер импортируется
+[SF] TacForcing:
+[SF]   jax 0.5.3 [CudaDevice(id=0)] счёт на карте: True
+[SF]   сервер импортируется
+[SF]   симулятор: torch 2.5.1+cu124
+[SF]   симулятор: torchvision 0.20.1+cu124
+[SF]   симулятор: yaml 6.0.4
+[SF]   симулятор: cv2 4.11.0
+[SF]   симулятор: msgpack 1.2.4
+[SF]   симулятор: websockets 15.0.1
+[SF] ===== шаг check: готово за 23 с
+[SF] install_slowfast_uv: всё. Дальше: bash scripts/run_univtac_slowfast.sh
