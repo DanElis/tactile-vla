@@ -95,6 +95,9 @@ CUDA_VISIBLE_DEVICES=0 python ../../scripts/pystack_run.py scripts/eval_policy.p
   2>&1 | tee ../../runs/sim.log
 ```
 
+## 3б. Slow-fast модели GuidedVTLA и TacForcing
+Установка `scripts/install_slowfast_uv.sh`, прогон `scripts/run_univtac_slowfast.sh`. Команды и пояснения — в конце `docs/UNIVTAC_SOTA.md`.
+
 ## 4. Передать результат
 
 ```bash
