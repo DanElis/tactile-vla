@@ -47,6 +47,19 @@ def placements(records):
                      for (kind, dest), c in sorted(table.items()))
 
 
+def conditions(run):
+    """Чем прогон отличается от условий статьи (из env.txt); пусто, если ничем."""
+    env = run / "env.txt"
+    text = env.read_text(encoding="utf-8") if env.exists() else ""
+    pairs = dict(w.split("=", 1) for w in text.split() if "=" in w)
+    out = []
+    if pairs.get("FIRST", "300") != "300":
+        out.append(f"seed с {pairs['FIRST']}" + (" (обучающие сцены: 0-199)" if int(pairs["FIRST"]) < 200 else ""))
+    if pairs.get("FORCE", "real") != "real":
+        out.append("вместо датчика силы постоянное среднее из обучения")
+    return out
+
+
 def summarize(run):
     lines = ["| Задача | Успех | 95% интервал | В статье | Не завершились | Ответ модели, с |", "|---|---|---|---|---|---|"]
     notes = []
@@ -68,7 +81,9 @@ def summarize(run):
         where = placements(d["records"])
         if where:
             notes.append(f"- {name}, куда попала коробка: {where}")
-    return "\n".join(["# ForceVLA на ForceBench", "", *lines, "", *notes, ""])
+    differs = conditions(run)
+    head = ["**Условия не как в статье:** " + "; ".join(differs) + ".", ""] if differs else []
+    return "\n".join(["# ForceVLA на ForceBench", "", *head, *lines, "", *notes, ""])
 
 
 def main():

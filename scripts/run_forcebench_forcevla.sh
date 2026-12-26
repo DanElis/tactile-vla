@@ -2,7 +2,9 @@
 # Прогон ForceVLA на ForceBench: сервер модели + симулятор, по задачам, со сводкой и видео.
 #   bash scripts/run_forcebench_forcevla.sh weight_sort        # 10 попыток
 #   N=20 bash scripts/run_forcebench_forcevla.sh all           # 7 задач по 20 (весь тест статьи: N=200)
-# Настройки: N — попыток на задачу (seed с 300, как в статье), ENVS — копий сцены сразу (10),
+#   FIRST=0 N=200 bash scripts/run_forcebench_forcevla.sh weight_sort    # на обучающих сценах (seed 0-199)
+#   FORCE=mean N=200 bash scripts/run_forcebench_forcevla.sh weight_sort # вместо датчика силы постоянное среднее
+# Настройки: N — попыток на задачу, FIRST — первый seed (300, как в статье), FORCE — real или mean, ENVS — копий сцены сразу (10),
 #   VIDEOS — сколько видео на задачу (2), SIM_GPU / MODEL_GPU — номера карт (0 и 0),
 #   MEM — доля памяти карты под модель (0.3), PORT (8010).
 set -uo pipefail
@@ -11,12 +13,15 @@ cd "$REPO"
 # shellcheck disable=SC1091
 source scripts/forcebench_env.sh
 N="${N:-10}"; ENVS="${ENVS:-10}"; VIDEOS="${VIDEOS:-2}"; PORT="${PORT:-8010}"; MEM="${MEM:-0.3}"
+FIRST="${FIRST:-300}"; FORCE="${FORCE:-real}"
 SIM_GPU="${SIM_GPU:-0}"; MODEL_GPU="${MODEL_GPU:-0}"
 ALL=(weight_sort rattle_sort faucet_turn faucet_force_turn stove_turn_on stove_press_turn nut_thread)
 TASKS=("$@"); [ ${#TASKS[@]} -eq 0 ] && TASKS=(weight_sort)
 [ "${TASKS[0]}" = all ] && TASKS=("${ALL[@]}")
 CKPT="$FB_WORK/checkpoints/ForceBench-ForceVLA/checkpoints"
 MODEL_PY="$REPO/external/venvs/forcevla/bin/python"
+[[ "$FIRST" =~ ^(0|[1-9][0-9]*)$ && "$N" =~ ^[1-9][0-9]*$ ]] || { echo "[FB] FIRST и N должны быть целыми числами"; exit 1; }
+case "$FORCE" in real|mean) ;; *) echo "[FB] FORCE: real или mean, а не '$FORCE'"; exit 1 ;; esac
 log() { echo "[FB] $(date +%H:%M:%S) $*"; }
 [ -x "$MODEL_PY" ] && [ -n "${FORCEBENCH_SIM_PYTHON:-}" ] || { log "сначала bash scripts/install_forcebench_uv.sh"; exit 1; }
 for t in "${TASKS[@]}"; do
@@ -24,9 +29,10 @@ for t in "${TASKS[@]}"; do
 done
 if (exec 3<>"/dev/tcp/127.0.0.1/$PORT") 2>/dev/null; then log "порт $PORT занят, задайте PORT=другой"; exit 1; fi
 STAMP="$(date +%Y%m%d_%H%M%S)"
-OUT="$REPO/runs/${STAMP}_forcebench_forcevla_n$N"; RAW="$FB_WORK/data/eval_$STAMP"
+LABEL="n$N"; [ "$FIRST" = 300 ] || LABEL="${LABEL}_seed$FIRST"; [ "$FORCE" = real ] || LABEL="${LABEL}_force-$FORCE"
+OUT="$REPO/runs/${STAMP}_forcebench_forcevla_$LABEL"; RAW="$FB_WORK/data/eval_$STAMP"
 mkdir -p "$OUT" "$RAW"
-{ date -Is; echo "N=$N ENVS=$ENVS tasks=${TASKS[*]} MEM=$MEM"
+{ date -Is; echo "N=$N FIRST=$FIRST FORCE=$FORCE ENVS=$ENVS tasks=${TASKS[*]} MEM=$MEM"
   echo "tactile-vla $(git rev-parse --short HEAD) ForceBench $(git -C "$FB_SRC" rev-parse --short HEAD)"
   nvidia-smi --query-gpu=index,name,driver_version,memory.used,memory.total --format=csv,noheader; } > "$OUT/env.txt" 2>&1
 SERVER=""
@@ -43,7 +49,7 @@ for t in "${TASKS[@]}"; do
   log "=== $t: запускаю модель"
   env -u LD_LIBRARY_PATH -u LD_PRELOAD CUDA_VISIBLE_DEVICES="$MODEL_GPU" XLA_PYTHON_CLIENT_MEM_FRACTION="$MEM" OPENPI_DATA_HOME="$FB_WORK/openpi" \
     JAX_COMPILATION_CACHE_DIR="$FB_WORK/jax-cache" "$MODEL_PY" scripts/forcebench_serve_forcevla.py --source "$FB_SRC" --task "$t" \
-    --checkpoint "$CKPT/$t/9999" --run-dir "$FB_WORK/scratch/forcevla" --port "$PORT" > "$d/server.log" 2>&1 &
+    --checkpoint "$CKPT/$t/9999" --run-dir "$FB_WORK/scratch/forcevla" --port "$PORT" --force "$FORCE" > "$d/server.log" 2>&1 &
   SERVER=$!
   for _ in $(seq 300); do
     grep -q '\[FB\] готов' "$d/server.log" && break
@@ -54,11 +60,11 @@ for t in "${TASKS[@]}"; do
     log "модель не поднялась, хвост $d/server.log:"; tail -15 "$d/server.log"; stop_server; BAD=1; continue
   fi
   grep '\[FB\]' "$d/server.log"
-  log "симулятор: $N попыток по $ENVS сразу. Прогресс: tail -f $RAW/$t/batch_*.log | grep --line-buffered VECTOR"
+  log "симулятор: $N попыток (seed $FIRST-$((FIRST + N - 1)), сила $FORCE) по $ENVS сразу. Прогресс: tail -f $RAW/$t/batch_*.log | grep --line-buffered VECTOR"
   t0=$SECONDS
   CUDA_VISIBLE_DEVICES="$SIM_GPU" FORCEBENCH_POLICY_HOST=127.0.0.1 FORCEBENCH_POLICY_PORT="$PORT" FORCEBENCH_POLICY_ADAPTER=forcevla_ws \
     FORCEBENCH_MODEL_NAME=ForceVLA FORCEBENCH_CHECKPOINT="$t/9999" \
-    bash "$FB_SRC/scripts/evaluation/evaluate_vectorized_seed_range.sh" "$t" 300 $((299 + N)) auto "$RAW/$t" "$ENVS" 2>&1 | tee "$d/eval.log"
+    bash "$FB_SRC/scripts/evaluation/evaluate_vectorized_seed_range.sh" "$t" "$FIRST" $((FIRST + N - 1)) auto "$RAW/$t" "$ENVS" 2>&1 | tee "$d/eval.log"
   [ "${PIPESTATUS[0]}" -eq 0 ] || { BAD=1; log "$t: не все попытки завершились"; }
   log "$t: $((SECONDS - t0)) с"
   nvidia-smi --query-gpu=index,memory.used --format=csv,noheader >> "$OUT/env.txt"
