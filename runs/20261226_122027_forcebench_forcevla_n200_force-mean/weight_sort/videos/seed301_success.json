@@ -1,0 +1,151 @@
+{
+  "seed": 301,
+  "frames": 403,
+  "source_frames": 403,
+  "fps": 15.0,
+  "frame_stride": 1,
+  "arm_control_mode": "smooth_position",
+  "arm_controller_profile": {
+    "mode": "smooth_position",
+    "implementation": "forcebench.legacy_dls_smooth_position",
+    "command_type": "pose",
+    "use_relative_mode": false,
+    "ik_method": "dls",
+    "physics_rate_hz": 60,
+    "control_rate_hz": 15,
+    "target_interpolation": "synchronized_quintic_joint_trajectory",
+    "interpolation_steps": 4,
+    "state_overwrite": false,
+    "actuator_stiffness": 80.0,
+    "actuator_damping": 12.0,
+    "dls_damping": 0.05,
+    "max_position_error_m": 0.025,
+    "max_rotation_error_rad": 0.12,
+    "max_joint_step_rad": 0.08,
+    "max_translation_command_m": 0.025,
+    "max_rotation_command_rad": 0.12,
+    "max_velocity_rad_s": 1.5,
+    "max_acceleration_rad_s2": 20.0,
+    "max_jerk_rad_s3": 1500.0,
+    "min_duration_s": 0.06666666666666667,
+    "constraint_samples": 65
+  },
+  "scene_profile": "weight_sort_residential",
+  "camera_profile": {
+    "table_position_m": [
+      1.0920503,
+      0.0,
+      0.50249821
+    ],
+    "table_target_m": [
+      0.55,
+      0.0,
+      0.03
+    ],
+    "table_rotation_wxyz": [
+      0.64607454,
+      0.28738073,
+      0.28738073,
+      0.64607454
+    ],
+    "table_focal_length_mm": 24.0,
+    "wrist_position_in_hand_m": [
+      0.06,
+      0.0,
+      0.025
+    ],
+    "wrist_rotation_wxyz": [
+      0.18149164,
+      0.68341846,
+      0.68341846,
+      0.18149164
+    ],
+    "wrist_focal_length_mm": 18.0,
+    "wrist_clipping_range_m": [
+      0.05,
+      2.0
+    ],
+    "wrist_image_rotation_deg": 0,
+    "wrist_eye_offset_from_fingertip_world_m": null,
+    "wrist_target_offset_from_fingertip_world_m": null
+  },
+  "physics_rate_hz": 60,
+  "duration_s": 26.866666666666667,
+  "video_path": "/home/eliseevds/work/cv/tmp/tactile-vla/runs/20261226_122027_forcebench_forcevla_n200_force-mean/weight_sort/videos/seed301_success.mp4",
+  "source_success_report": {
+    "success": true,
+    "box_kind": "heavy",
+    "destination": "blue_container",
+    "box_in_correct_container": true,
+    "box_in_black_container": false,
+    "box_in_blue_container": true,
+    "box_location": "blue_container",
+    "placement_failure_reason": null,
+    "box_position_m": [
+      0.5303316116333008,
+      0.1417129784822464,
+      0.005999980494379997
+    ],
+    "box_released": true,
+    "box_settled": true,
+    "box_root_z_m": 0.005999980494379997,
+    "box_speed_m_s": 0.0064807388421775,
+    "gripper_open_fraction": 0.969184935092926,
+    "failure_reasons": [],
+    "outcome": {
+      "schema_version": "forcebench_task_outcome_v1",
+      "success": true,
+      "criteria": {
+        "box_in_correct_container": true,
+        "box_released": true,
+        "box_settled": true
+      },
+      "criterion_descriptions": {
+        "box_in_correct_container": "The box is in the container matching its hidden mass.",
+        "box_released": "The gripper released the box.",
+        "box_settled": "The box is settled inside the container."
+      },
+      "failure_reasons": [],
+      "source_success": true,
+      "source_success_consistent": true
+    }
+  },
+  "replay_success_report": {
+    "success": true,
+    "box_kind": "heavy",
+    "destination": "blue_container",
+    "box_in_correct_container": true,
+    "box_in_black_container": false,
+    "box_in_blue_container": true,
+    "box_location": "blue_container",
+    "placement_failure_reason": null,
+    "box_position_m": [
+      0.5267358422279358,
+      0.1452835500240326,
+      0.033106788992881775
+    ],
+    "box_released": true,
+    "box_settled": true,
+    "box_root_z_m": 0.033106788992881775,
+    "box_speed_m_s": 0.0016419734918891277,
+    "gripper_open_fraction": 0.9691256880760193,
+    "failure_reasons": [],
+    "outcome": {
+      "schema_version": "forcebench_task_outcome_v1",
+      "success": true,
+      "criteria": {
+        "box_in_correct_container": true,
+        "box_released": true,
+        "box_settled": true
+      },
+      "criterion_descriptions": {
+        "box_in_correct_container": "The box is in the container matching its hidden mass.",
+        "box_released": "The gripper released the box.",
+        "box_settled": "The box is settled inside the container."
+      },
+      "failure_reasons": [],
+      "source_success": true,
+      "source_success_consistent": true
+    }
+  }
+}

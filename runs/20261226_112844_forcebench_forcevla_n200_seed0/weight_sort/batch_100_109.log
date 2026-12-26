@@ -1,0 +1,128 @@
+Loading user config located at: '/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/forcebench/lib/python3.12/site-packages/isaacsim/kit/data/Kit/IsaacLab/3.0/user.config.json'
+2026-12-26T11:52:43Z [Info] [carb] Logging to file: /home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/forcebench/lib/python3.12/site-packages/isaacsim/kit/logs/Kit/IsaacLab/3.0/kit_20261226_115243.log
+2026-12-26T11:52:43Z [16ms] [Warning] [omni.ext.plugin] [ext: isaaclab_visualizers] Extensions config 'extension.toml' doesn't exist '/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/forcebench/lib/python3.12/site-packages/isaaclab/source/isaaclab_visualizers' or '/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/forcebench/lib/python3.12/site-packages/isaaclab/source/isaaclab_visualizers/config'
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1798285963.714791  853645 descriptor_database.cc:633] File already exists in database: grpc/health/v1/health.proto
+W0000 00:00:1798285963.714830  853645 message.cc:301] Protobuf GeneratedMessageFactory: File is already registered: grpc/health/v1/health.proto
+2026-12-26T11:52:44Z [441ms] [Warning] [omni.platforminfo.plugin] failed to open the default display.  Can't verify X Server version.
+2026-12-26T11:52:44Z [450ms] [Warning] [omni.rtx] CUDA_VISIBLE_DEVICES environment variable is set.
+2026-12-26T11:52:44Z [450ms] [Warning] [omni.rtx] Note CUDA device enumeration and Omniverse device enumeration are different.
+2026-12-26T11:52:44Z [450ms] [Warning] [omni.rtx] Setting CUDA_VISIBLE_DEVICES can lead to undesired behavior or crashes.
+
+|---------------------------------------------------------------------------------------------|
+| Driver Version: 550.163.01    | Graphics API: Vulkan
+|=============================================================================================|
+| GPU | Name                             | Active | LDA | GPU Memory | Vendor-ID | LUID       |
+|     |                                  |        |     |            | Device-ID | UUID       |
+|     |                                  |        |     |            | Bus-ID    |            |
+|---------------------------------------------------------------------------------------------|
+| 0   | NVIDIA A100-SXM4-80GB            | Yes: 0 |     | 81920   MB | 10de      | 0          |
+|     |                                  |        |     |            | 20b2      | 04c3b04a.. |
+|     |                                  |        |     |            | 3         |            |
+|=============================================================================================|
+| OS: 22.04.5 LTS (Jammy Jellyfish) ubuntu, Version: 22.04.5, Kernel: 5.15.0-204-generic
+| Processor: Intel(R) Xeon(R) Platinum 8362 CPU @ 2.80GHz
+| Cores: 30 | Logical Cores: 30
+|---------------------------------------------------------------------------------------------|
+| Total Memory (MB): 419014 | Free Memory: 385718
+| Total Page/Swap (MB): 8191 | Free Page/Swap: 6720
+|---------------------------------------------------------------------------------------------|
+2026-12-26T11:52:44Z [1,159ms] [Warning] [omni.rtx] ECC is enabled on physical device 0
+2026-12-26T11:52:45Z [1,919ms] [Warning] [carb.windowing-glfw.plugin] GLFW initialization failed.
+2026-12-26T11:52:45Z [1,919ms] [Warning] [carb] Failed to startup plugin carb.windowing-glfw.plugin (interfaces: [carb::windowing::IGLContext v1.0],[carb::windowing::IWindowing v1.5]) (impl: carb.windowing-glfw.plugin)
+2026-12-26T11:52:45Z [1,995ms] [Warning] [carb.windowing-glfw.plugin] GLFW initialization failed.
+2026-12-26T11:52:45Z [1,995ms] [Warning] [carb] Failed to startup plugin carb.windowing-glfw.plugin (interfaces: [carb::windowing::IGLContext v1.0],[carb::windowing::IWindowing v1.5]) (impl: carb.windowing-glfw.plugin)
+2026-12-26T11:52:45Z [1,997ms] [Warning] [carb.windowing-glfw.plugin] GLFW initialization failed.
+2026-12-26T11:52:45Z [1,997ms] [Warning] [carb] Failed to startup plugin carb.windowing-glfw.plugin (interfaces: [carb::windowing::IGLContext v1.0],[carb::windowing::IWindowing v1.5]) (impl: carb.windowing-glfw.plugin)
+2026-12-26T11:52:46Z [2,399ms] [Warning] [omni.log] Source: omni.hydra was already registered.
+2026-12-26T11:52:47Z [4,204ms] [Warning] [pxr.Semantics] pxr.Semantics is deprecated - please use Semantics instead
+2026-12-26T11:52:47Z [4,303ms] [Warning] [omni.replicator.core.scripts.extension] No material configuration file, adding configuration to material settings directly.
+2026-12-26T11:52:49Z [5,645ms] [Warning] [rtx.hydra] RenderDelegate : Warning /rtx/hydra/readTransformsFromFabricInRenderDelegate and geometry streaming are enabled together but this can cause issues with dynamic objects not streaming correctly due to problems in the transform update.
+2026-12-26T11:52:49Z [5,841ms] [Warning] [omni.rtx] DLSS-RR is not supported in the current build due to some known bugs with this GPU: NVIDIA A100-SXM4-80GB.Note that RTX Real-Time raytracing mode will not be able to denoise the output correctly.
+[ISAACLAB] AppLauncher initialization complete
+2026-12-26T11:52:50Z [7,057ms] [Warning] [isaaclab_physx.physics.physx_manager] TGS solver with enable_external_forces_every_iteration=False may cause noisy velocities.
+[INFO]: Base environment:
+	Environment device    : cuda:0
+	Environment seed      : 100
+	Physics step-size     : 0.016666666666666666
+	Rendering step-size   : 100.66666666666667
+	Environment step-size : 0.06666666666666667
+[INFO]: Registered backend 'physx' for factory Articulation.
+[INFO]: Registered backend 'physx' for factory RigidObject.
+[INFO]: Time taken for scene creation Last: 0.374063 s, Mean: 0.374063 s, Std: 0.000000 s, N: 1
+[INFO]: Scene manager:  <class InteractiveScene>
+	Number of environments: 10
+	Environment spacing   : 6.0
+	Source prim name      : /World/envs/env_0
+	Global prim paths     : []
+	Replicate physics     : True
+[INFO]: Starting the simulation. This may take a few seconds. Please wait...
+[INFO]: Simulation parameters for joints in /World/envs/env_.*/Robot:
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|                                                     Simulation Joint Information (Prim path: /World/envs/env_.*/Robot)                                                    |
++-------+---------------------+-----------+---------+----------+-----------------+------------------+------------------+------------------+-----------------+---------------+
+| Index | Name                | Stiffness | Damping | Armature | Static Friction | Dynamic Friction | Viscous Friction | Position Limits  | Velocity Limits | Effort Limits |
++-------+---------------------+-----------+---------+----------+-----------------+------------------+------------------+------------------+-----------------+---------------+
+|   0   | panda_joint1        |   80.000  |  12.000 |  0.001   |      0.000      |      0.000       |      0.000       | [-2.897, 2.897]  |     124.600     |     87.000    |
+|   1   | panda_joint2        |   80.000  |  12.000 |  0.001   |      0.000      |      0.000       |      0.000       | [-1.763, 1.763]  |     124.600     |     87.000    |
+|   2   | panda_joint3        |   80.000  |  12.000 |  0.001   |      0.000      |      0.000       |      0.000       | [-2.897, 2.897]  |     124.600     |     87.000    |
+|   3   | panda_joint4        |   80.000  |  12.000 |  0.001   |      0.000      |      0.000       |      0.000       | [-3.072, -0.070] |     124.600     |     87.000    |
+|   4   | panda_joint5        |   80.000  |  12.000 |  0.001   |      0.000      |      0.000       |      0.000       | [-2.897, 2.897]  |     149.500     |     12.000    |
+|   5   | panda_joint6        |   80.000  |  12.000 |  0.001   |      0.000      |      0.000       |      0.000       | [-0.018, 3.753]  |     149.500     |     12.000    |
+|   6   | panda_joint7        |   80.000  |  12.000 |  0.001   |      0.000      |      0.000       |      0.000       | [-2.897, 2.897]  |     149.500     |     12.000    |
+|   7   | panda_finger_joint1 |  4.0e+03  | 120.000 |  0.000   |      0.100      |      0.000       |      0.000       |  [0.000, 0.040]  |      0.080      |     30.000    |
+|   8   | panda_finger_joint2 |  4.0e+03  | 120.000 |  0.000   |      0.100      |      0.000       |      0.000       |  [0.000, 0.040]  |      0.080      |     30.000    |
++-------+---------------------+-----------+---------+----------+-----------------+------------------+------------------+------------------+-----------------+---------------+
+[INFO]: Registered backend 'physx' for factory Renderer.
+[INFO]: Created new renderer for simulation: IsaacRtxRenderer
+[INFO]: Using renderer: IsaacRtxRenderer
+[INFO]: Registered backend 'physx' for factory FrameView.
+[INFO]: Using renderer: IsaacRtxRenderer
+2026-12-26T11:52:53Z [9,616ms] [Warning] [omni.usd] Encountered USD Warnings but USD Diagnostics are currently muted. To view USD Warnings, please set the '/persistent/app/usd/muteUsdDiagnostics' setting to false in Preferences page.
+2026-12-26T11:52:54Z [10,419ms] [Warning] [omni.rtx] DLSS-RR is not supported in the current build due to some known bugs with this GPU: NVIDIA A100-SXM4-80GB.Note that RTX Real-Time raytracing mode will not be able to denoise the output correctly.
+2026-12-26T11:52:54Z [10,428ms] [Warning] [omni.rtx] DLSS-RR is not supported in the current build due to some known bugs with this GPU: NVIDIA A100-SXM4-80GB.Note that RTX Real-Time raytracing mode will not be able to denoise the output correctly.
+2026-12-26T11:52:54Z [10,438ms] [Warning] [omni.rtx] DLSS-RR is not supported in the current build due to some known bugs with this GPU: NVIDIA A100-SXM4-80GB.Note that RTX Real-Time raytracing mode will not be able to denoise the output correctly.
+[INFO]: Time taken for simulation start Last: 3.141886 s, Mean: 3.141886 s, Std: 0.000000 s, N: 1
+[INFO]: Completed setting up the environment...
+[INFO]: RTX streaming completed in 0.05 s.
+2026-12-26T11:52:55Z [11,667ms] [Warning] [omni.kit.material.library.material_extensions] Could not initialize context menu integration: No module named 'omni.kit.context_menu'
+FORCEBENCH_VECTOR_READY=1
+FORCEBENCH_VECTOR_TASK=weight_sort
+FORCEBENCH_VECTOR_NUM_ENVS=10
+FORCEBENCH_VECTOR_SEEDS=100:109
+FORCEBENCH_VECTOR_POLICY_PORTS=8010
+FORCEBENCH_VECTOR_SMOKE_HOLD=0
+FORCEBENCH_VECTOR_TASK_ARMED=0
+FORCEBENCH_VECTOR_PROGRESS=step:50,active:10,success:0
+[INFO]: RTX streaming completed in 0.28 s.
+FORCEBENCH_VECTOR_PROGRESS=step:100,active:10,success:0
+FORCEBENCH_VECTOR_PROGRESS=step:150,active:10,success:0
+FORCEBENCH_VECTOR_PROGRESS=step:200,active:10,success:0
+FORCEBENCH_VECTOR_PROGRESS=step:250,active:10,success:0
+FORCEBENCH_VECTOR_PROGRESS=step:300,active:10,success:0
+FORCEBENCH_VECTOR_PROGRESS=step:350,active:10,success:0
+FORCEBENCH_VECTOR_PROGRESS=step:400,active:7,success:3
+FORCEBENCH_VECTOR_PROGRESS=step:450,active:7,success:3
+FORCEBENCH_VECTOR_PROGRESS=step:500,active:7,success:3
+FORCEBENCH_VECTOR_PROGRESS=step:550,active:7,success:3
+FORCEBENCH_VECTOR_PROGRESS=step:600,active:7,success:3
+FORCEBENCH_VECTOR_PROGRESS=step:650,active:7,success:3
+FORCEBENCH_VECTOR_PROGRESS=step:700,active:7,success:3
+FORCEBENCH_VECTOR_PROGRESS=step:750,active:7,success:3
+FORCEBENCH_VECTOR_PROGRESS=step:800,active:7,success:3
+FORCEBENCH_VECTOR_PROGRESS=step:850,active:7,success:3
+FORCEBENCH_VECTOR_PROGRESS=step:900,active:7,success:3
+FORCEBENCH_VECTOR_PROGRESS=step:950,active:7,success:3
+FORCEBENCH_VECTOR_PROGRESS=step:1000,active:7,success:3
+FORCEBENCH_VECTOR_PROGRESS=step:1050,active:7,success:3
+FORCEBENCH_VECTOR_PROGRESS=step:1100,active:7,success:3
+FORCEBENCH_VECTOR_PROGRESS=step:1150,active:7,success:3
+FORCEBENCH_VECTOR_PROGRESS=step:1200,active:7,success:3
+FORCEBENCH_VECTOR_PROGRESS=step:1250,active:7,success:3
+FORCEBENCH_VECTOR_PROGRESS=step:1300,active:7,success:3
+FORCEBENCH_VECTOR_PROGRESS=step:1350,active:7,success:3
+FORCEBENCH_VECTOR_PROGRESS=step:1400,active:7,success:3
+FORCEBENCH_VECTOR_PROGRESS=step:1450,active:7,success:3
+FORCEBENCH_VECTOR_PROGRESS=step:1500,active:7,success:3
+FORCEBENCH_VECTOR_RESULT={"schema":"forcebench_vectorized_policy_batch_v1","task":"weight_sort","seed_start":100,"seed_end":109,"num_envs":10,"env_spacing_m":6.0,"policy_ports":[8010],"successes":3,"success_rate":0.3,"elapsed_s":127.79583390522748,"environment_steps":11687,"environment_steps_per_second":91.450555490463,"smoke_hold":false,"execute_chunk":50,"action_horizon":null,"force_history":null,"physics_rate_hz":60,"main_image_size":224,"wrist_image_size":224,"arm_control_mode":"smooth_position","arm_controller_profile":{"mode":"smooth_position","implementation":"forcebench.legacy_dls_smooth_position","command_type":"pose","use_relative_mode":false,"ik_method":"dls","physics_rate_hz":60,"control_rate_hz":15,"target_interpolation":"synchronized_quintic_joint_trajectory","interpolation_steps":4,"state_overwrite":false,"actuator_stiffness":80.0,"actuator_damping":12.0,"dls_damping":0.05,"max_position_error_m":0.025,"max_rotation_error_rad":0.12,"max_joint_step_rad":0.08,"max_translation_command_m":0.025,"max_rotation_command_rad":0.12,"max_velocity_rad_s":1.5,"max_acceleration_rad_s2":20.0,"max_jerk_rad_s3":1500.0,"min_duration_s":0.06666666666666667,"constraint_samples":65}}
+[INFO]: SimulationContext cleared

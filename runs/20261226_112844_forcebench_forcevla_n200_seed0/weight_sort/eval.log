@@ -1,0 +1,3 @@
+EVAL_BATCH_SIZE task=weight_sort num_envs=10 source=explicit_override
+EVAL_MAX_STEPS task=weight_sort max_steps=1500 source=task_manifest
+FORCEBENCH_VECTOR_EVAL_COMPLETE={"task":"weight_sort","requested_rollouts":200,"completed_rollouts":200,"successful_rollouts":77,"success_rate":0.385,"num_envs_per_batch":10,"batch_count":20}
