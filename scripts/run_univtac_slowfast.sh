@@ -112,7 +112,7 @@ for touch in $TOUCH; do
     done
     [ "$code" -eq 0 ] || BAD=1
     stop_server
-    cp "$r/results.jsonl" "$r"/first_*.png "$d/" 2>/dev/null
+    cp "$r/results.jsonl" "$r"/first_*.png "$r"/first_*.npz "$d/" 2>/dev/null
     tr '\r' '\n' < "$r/sim.log" | grep -a '\[SF\]' | cut -c1-400 > "$d/progress.log"
     tr '\r' '\n' < "$r/sim.log" | tail -n 400 | cut -c1-1000 > "$d/sim_tail.log"
     if [ "$code" -ne 0 ]; then

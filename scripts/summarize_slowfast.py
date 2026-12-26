@@ -70,14 +70,17 @@ def report(runs):
         mine = {k[1:]: v for k, v in runs.items() if k[0] == task}
         out += [f"## {task}", "",
                 "| Модель | Касание | Успех | 95% интервал | В статье | " + " | ".join(f"за {t} тактов" for t in LIMITS)
-                + " | Успех на такте | Чанк / правка, мс | Попытка, с | Не засчитано |",
-                "|---" * (9 + len(LIMITS)) + "|"]
+                + " | Успех на такте | Досрочно | Чанк / правка, мс | Попытка, с | Не засчитано |",
+                "|---" * (10 + len(LIMITS)) + "|"]
+        errors = []
         for (model, touch), rows in sorted(mine.items()):
             good = [r for r in rows.values() if r["result"] in ("success", "failed")]
             bad = Counter(r["result"] for r in rows.values() if r["result"] not in ("success", "failed"))
             skipped = ", ".join(f"{k} ×{v}" for k, v in bad.items()) or "0"
+            errors += [f"- {NAMES[model]}, {TOUCH[touch]}, ошибка ×{v}: `{k}`"
+                       for k, v in Counter(r["error"] for r in rows.values() if r.get("error")).most_common(3)]
             if not good:
-                out.append(f"| {NAMES[model]} | {TOUCH[touch]} | нет данных |" + " |" * (5 + len(LIMITS)) + f" {skipped} |")
+                out.append(f"| {NAMES[model]} | {TOUCH[touch]} | нет данных |" + " |" * (6 + len(LIMITS)) + f" {skipped} |")
                 continue
             n, k = len(good), sum(won(r) for r in good)
             low, high = wilson(k, n)
@@ -86,9 +89,9 @@ def report(runs):
             cells = [f"{sum(won(r, t) for r in good)}/{n}" if t <= limit else "—" for t in LIMITS]
             out.append(f"| {NAMES[model]} | {TOUCH[touch]} | **{k}/{n} = {100 * k / n:.0f}%** | {100 * low:.0f}–{100 * high:.0f} | "
                        f"{paper if paper is not None else '—'} | " + " | ".join(cells)
-                       + f" | {median([r for r in good if won(r)], 'ticks')} | {median(good, 'slow_ms')} / {median(good, 'fast_ms')} | "
+                       + f" | {median([r for r in good if won(r)], 'ticks')} | {sum(bool(r.get('early_stop')) for r in good)} | {median(good, 'slow_ms')} / {median(good, 'fast_ms')} | "
                        f"{median(good, 'run_s')} | {skipped} |")
-        out.append("")
+        out += [""] + (errors + [""] if errors else [])
         out += compare(mine)
     return out
 
@@ -118,6 +121,10 @@ def compare(mine):
     if fixes:
         out.append(f"- GuidedVTLA: быстрая ветка за одну правку сдвигает оставшиеся действия в среднем на "
                    f"{statistics.mean(fixes):.1f} мрад на сустав")
+    gaps = [r["rest_gap_px"] for t in ("live", "frozen") for r in mine.get(("guided", t), {}).values() if r.get("rest_gap_px") is not None]
+    if gaps:
+        out.append(f"- GuidedVTLA: без касания точки на геле стоят не дальше {max(gaps):.1f} px от места в данных авторов"
+                   + (". Это много: картинки касания могут отличаться от обучающих" if max(gaps) > 5 else ""))
     return out + ([""] if out else [])
 
 
@@ -129,7 +136,8 @@ def main():
     if not runs:
         sys.exit(f"[SF] нет results.jsonl в {', '.join(map(str, paths))}")
     lines = [f"# {paths[0].resolve().name}", ""] + report(runs) + [
-        "Такт — 1/120 с. «Не засчитано» — сцены без попытки модели: plan_failed (робот не вышел на старт), "
+        "Такт — 1/120 с. «Досрочно» — неудачи, остановленные правилом задачи (в insert_hole пробирка съехала в захвате больше "
+        "чем на 4 см). «Не засчитано» — сцены без попытки модели: plan_failed (робот не вышел на старт), "
         "error (ошибка), crash (упал симулятор).", ""]
     text = "\n".join(lines)
     (paths[0] / "summary.md").write_text(text, encoding="utf-8", newline="\n")

@@ -67,11 +67,78 @@ class Calls:
         return out
 
 
+class Markers:
+    """Точки на геле для GuidedVTLA в том виде, в каком их записывал UniVTAC до мая 2026.
+
+    Модель получает |cur - init - bias| / шаг сетки: насколько точки ушли от места, где они стоят без касания. init и
+    bias авторы, судя по всему, сняли на старом UniVTAC, а с коммита 35bc438 он считает init иначе: у нас расхождение 54.8 px, и их
+    проверка останавливает каждую попытку. Поэтому место без касания снимаем у себя, пока захват открыт, а init
+    подставляем авторский: от него зависит шаг сетки, на который всё делится.
+    """
+
+    def __init__(self, bias, init_ref):
+        self.ref = {side: np.asarray(ref, np.float64).reshape(-1, 2) for side, ref in init_ref.items()}
+        shift = {side: np.broadcast_to(bias[side], np.shape(init_ref[side])).reshape(-1, 2) for side in init_ref}
+        self.rest = {side: self.ref[side] + shift[side] for side in self.ref}  # место без касания в данных авторов
+        self.seed, self.open, self.gap, self.same = None, {}, None, False
+
+    @staticmethod
+    def grid(points):
+        """Шаг сетки 7x9, как его считают авторы: медиана расстояний между соседями."""
+        g = points.reshape(7, 9, 2)
+        steps = [np.linalg.norm(np.diff(g, axis=axis), axis=-1).ravel() for axis in (0, 1)]
+        return float(np.median(np.concatenate(steps)))
+
+    def capture(self, task, out):
+        """Снять точки при открытом захвате: зовётся перед первым движением каждой сцены."""
+        fingers = [float(q) for q in task._robot_manager.get_observations(["joint"])["joint"][7:9]]
+        if min(fingers) < 0.01:
+            raise RuntimeError(f"захват закрыт ({fingers}), место точек без касания не снять")
+        self.seed, first, gaps, same = task.cfg.seed, not self.open, [], []
+        for side, ref in self.ref.items():
+            raw = task._tactile_manager.tactiles[f"{side}_tactile"].get_observations(["marker"])["marker"]
+            init, cur = np.asarray(torch.as_tensor(raw).detach().cpu().numpy(), np.float64)[:, :len(ref)]
+            self.open[side] = init, cur
+            off = cur - self.rest[side]
+            gaps.append(float(np.abs(off).max()))
+            same.append(float(np.abs(init - ref).max()) <= 1.0)
+            if first:
+                log(f"точки {side} без касания, захват открыт на {1000 * sum(fingers):.0f} мм: init расходится с эталоном авторов "
+                    f"на {np.abs(init - ref).max():.1f} px, сами точки на {gaps[-1]:.1f} px (средний сдвиг "
+                    f"{off[:, 0].mean():+.1f}, {off[:, 1].mean():+.1f}); шаг сетки: init авторов {self.grid(ref):.1f}, "
+                    f"точки авторов {self.grid(self.rest[side]):.1f}, наши init {self.grid(init):.1f}, точки {self.grid(cur):.1f}")
+        self.gap, self.same = max(gaps), all(same)
+        if first:
+            log("эталон авторов подходит как есть" if self.same else "точки перевожу к эталону авторов")
+            arrays = {f"{side}_{name}": value for side in self.ref for name, value in (
+                ("ref", self.ref[side]), ("rest", self.rest[side]), ("init", self.open[side][0]), ("cur", self.open[side][1]))}
+            np.savez(out / "first_markers.npz", **arrays)
+
+    def convert(self, side, marker):
+        """(2, 64, 2) наших координат -> то же в координатах авторов. Точку, ушедшую за край кадра, симулятор выбрасывает
+        и сдвигает остальные, поэтому номер точки ищется по init: он у каждой точки свой и не меняется."""
+        marker = np.asarray(marker, np.float64)
+        init, cur = self.open[side]
+        index = np.abs(marker[0][:, None] - init[None]).max(-1).argmin(1)
+        return np.stack([self.ref[side][index], marker[1] - cur[index] + self.rest[side][index]]).astype(np.float32)
+
+    def adapt(self, observation, seed):
+        if self.seed != seed:
+            raise RuntimeError("место точек без касания для этой сцены не снято")
+        if self.same:
+            return observation
+        tactile = dict(observation["tactile"])
+        for side in self.ref:
+            raw = torch.as_tensor(tactile[f"{side}_tactile"]["marker"]).detach().cpu().numpy()
+            tactile[f"{side}_tactile"] = {**tactile[f"{side}_tactile"], "marker": self.convert(side, raw)}
+        return {**observation, "tactile": tactile}
+
+
 class Guided:
     """Медленная ветка строит чанк, быстрая правит его каждые 4 действия."""
 
     def __init__(self, args):
-        self.args, self.calls, self.policy = args, Calls(), None
+        self.args, self.calls, self.policy, self.markers = args, Calls(), None, None
         root = UNIVTAC / "policy" / "guidedvtla"
         self.scene = yaml.safe_load((root / f"task_config_{args.sf_task}.yml").read_text())
         self.deploy = yaml.safe_load((root / f"{args.sf_task}.yml").read_text())
@@ -80,7 +147,15 @@ class Guided:
     def make_task(self):
         module = importlib.import_module(f"envs.{self.args.sf_task}")
         cfg = set_scene(module.TaskCfg(), self.args.out, self.scene, self.scene["step_lim"])
-        return module.Task(cfg, mode="eval")
+        runner = self
+
+        class Task(module.Task):
+            def move(self, *args, **kwargs):
+                if self.in_pre_move and runner.markers is not None and runner.markers.seed != self.cfg.seed:
+                    runner.markers.capture(self, runner.args.out)
+                return super().move(*args, **kwargs)
+
+        return Task(cfg, mode="eval")
 
     def connect(self):
         client = importlib.import_module("policy.guidedvtla.policy_client")
@@ -89,8 +164,12 @@ class Guided:
             client.connect = functools.partial(client.connect, ping_interval=None)
         base = importlib.import_module("policy.guidedvtla.deploy").Policy
         frozen, touch_keys = self.args.touch == "frozen", ("tactile", "tac_win_l", "tac_win_r")
+        runner = self
 
         class Policy(base):
+            def _push(self, observation):
+                super()._push(runner.markers.adapt(observation, runner.seed) if runner.markers else observation)
+
             def encode_obs(self, observation):
                 request = super().encode_obs(observation)
                 if self.step % self.execute_steps == 0:
@@ -100,6 +179,8 @@ class Guided:
                 return request
 
         self.policy = Policy(self.deploy)
+        if self.policy._feat.bias is not None:  # задачи без эталона считают сдвиг от первого кадра, им перевод не нужен
+            self.markers = Markers(self.policy._feat.bias, self.policy._feat.init_ref)
         ask, self.last = self.policy.client.infer, None
 
         def infer(request):
@@ -119,7 +200,7 @@ class Guided:
     def run(self, task):
         self.policy.client.close()  # новое соединение на попытку: за время сброса сцены старое могло закрыться
         self.policy.reset()
-        self.last = None
+        self.last, self.seed = None, task.cfg.seed
         while task.take_action_cnt < task.cfg.step_lim:
             self.policy.eval(task, task._get_observations())
             if task.eval_success or task.check_early_stop():
@@ -227,6 +308,14 @@ def attempt(task, runner, seed, instruction, first, out):
     row["actions"] = int(task.take_action_cnt)
     row["ticks"] = row["actions"] * task.cfg.decimation
     row |= runner.calls.row()
+    if getattr(runner, "markers", None):
+        row["rest_gap_px"] = round(runner.markers.gap, 1)
+    # почему попытка кончилась: досрочная остановка по правилу задачи и где предмет относительно цели
+    row["early_stop"] = bool(task.metadata.get("early_stop"))
+    if "inhand_bias" in task.metadata:
+        row["slip_mm"] = round(1000 * float(task.metadata["inhand_bias"]), 1)
+    if "rel_pose" in task.metadata:
+        row["to_goal_mm"] = [round(1000 * float(v), 1) for v in task.metadata["rel_pose"][:3]]
     task.clean_cache(result=row["result"])
     return row
 
