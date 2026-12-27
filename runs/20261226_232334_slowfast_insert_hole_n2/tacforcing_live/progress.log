@@ -1,0 +1,13 @@
+[SF] модель загружена за 7 с
+[SF] сцена insert_hole за 23 с: модель tacforcing, касание live, лимит 300 действий × 2 такт. = 5.0 с симуляции
+[SF] гелевая подушка left_tactile: 83 точек крепления
+[SF] гелевая подушка right_tactile: 83 точек крепления
+[SF] кадр head: (270, 480, 3) uint8 11..252
+[SF] кадр wrist: (270, 480, 3) uint8 24..245
+[SF] кадр left_tactile: (240, 320, 3) uint8 0..216
+[SF] кадр right_tactile: (240, 320, 3) uint8 0..217
+[SF] суставы: (9,) [-0.007000000216066837, 0.24199999868869781, 0.012000000104308128, -2.0169999599456787, -0.006000000052154064, 2.240000009536743, 0.7839999794960022, 0.006000000052154064, 0.006000000052154064]
+[SF] память карты: 0, 30752 MiB, 81920 MiB
+[SF] seed 1000000: success, успехов 1/1 | reset_s=39.1 run_s=37.9 actions=157 ticks=314 slow_ms=69.6 fast_ms=23.0 slow_calls=4 fast_calls=36 early_stop=False to_goal_mm=[-2.0, 0.4, -40.1]
+[SF] seed 1000001: success, успехов 2/2 | reset_s=38.7 run_s=31.9 actions=150 ticks=300 slow_ms=69.0 fast_ms=23.0 slow_calls=3 fast_calls=27 early_stop=False to_goal_mm=[1.5, 0.4, -40.9]
+[SF] готово
