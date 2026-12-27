@@ -84,5 +84,5 @@ for t in "${TASKS[@]}"; do
 done
 "$FORCEBENCH_SIM_PYTHON" scripts/summarize_forcebench.py "$OUT"
 log "результаты: $OUT (видео в <задача>/videos, в git не идут)"
-echo "Дальше: git add runs && git commit -m \"run: ForceVLA на ForceBench\" && git push"
+echo "Дальше: git add runs && git commit -m \"run: ForceVLA на ForceBench\" && git pull --no-rebase --no-edit && git push"
 exit $BAD

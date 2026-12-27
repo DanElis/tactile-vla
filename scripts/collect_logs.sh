@@ -4,7 +4,7 @@
 # Без пути берётся самый свежий прогон в external/UniVTAC/eval_result/N0VTLA/.
 # Видео НЕ копируются (тяжёлые) — только список. Логи сервера политики, если есть,
 # кладите в runs/server.log перед запуском (см. docs/RUN.md, `tee`).
-# После: git add runs && git commit -m "run: <метка>" && git push
+# После: git add runs && git commit -m "run: <метка>" && git pull --no-rebase --no-edit && git push
 set -euo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 UNI="$REPO/external/UniVTAC"
@@ -45,4 +45,4 @@ fi
 
 echo "==> $OUT"
 ls -la "$OUT"
-echo "Дальше: git add runs && git commit -m \"run: $LABEL\" && git push"
+echo "Дальше: git add runs && git commit -m \"run: $LABEL\" && git pull --no-rebase --no-edit && git push"

@@ -126,5 +126,5 @@ done
 python scripts/summarize_slowfast.py "$OUT"
 log "результаты: $OUT; видео: $RAW/<модель>/video"
 [ "$BAD" -eq 0 ] || log "не всё выполнено; продолжить: RESUME=$STAMP с теми же настройками"
-echo "Дальше: git add runs && git commit -m \"run: slow-fast на UniVTAC\" && git push"
+echo "Дальше: git add runs && git commit -m \"run: slow-fast на UniVTAC\" && git pull --no-rebase --no-edit && git push"
 exit $BAD
