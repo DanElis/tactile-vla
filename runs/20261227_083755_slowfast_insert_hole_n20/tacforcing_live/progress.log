@@ -1,0 +1,31 @@
+[SF] модель загружена за 7 с
+[SF] сцена insert_hole за 22 с: модель tacforcing, касание live, лимит 300 действий × 2 такт. = 5.0 с симуляции
+[SF] гелевая подушка left_tactile: 83 точек крепления
+[SF] гелевая подушка right_tactile: 83 точек крепления
+[SF] кадр head: (270, 480, 3) uint8 11..252
+[SF] кадр wrist: (270, 480, 3) uint8 25..245
+[SF] кадр left_tactile: (240, 320, 3) uint8 0..217
+[SF] кадр right_tactile: (240, 320, 3) uint8 0..216
+[SF] суставы: (9,) [-0.010999999940395355, 0.23399999737739563, 0.01600000075995922, -2.0329999923706055, -0.007000000216066837, 2.2639999389648438, 0.7979999780654907, 0.006000000052154064, 0.006000000052154064]
+[SF] память карты: 0, 30682 MiB, 81920 MiB
+[SF] seed 1000000: success, успехов 1/1 | reset_s=39.9 run_s=35.0 actions=142 ticks=284 slow_ms=70.0 fast_ms=22.9 slow_calls=3 fast_calls=27 early_stop=False to_goal_mm=[-2.1, 0.1, -40.2]
+[SF] seed 1000001: failed, успехов 1/2 | reset_s=38.8 run_s=32.5 actions=150 ticks=300 slow_ms=68.6 fast_ms=23.0 slow_calls=3 fast_calls=27 early_stop=True slip_mm=51.4 to_goal_mm=[-7.6, -0.1, -11.3]
+[SF] seed 1000002: success, успехов 2/3 | reset_s=39.8 run_s=45.0 actions=206 ticks=412 slow_ms=69.1 fast_ms=23.0 slow_calls=5 fast_calls=45 early_stop=False to_goal_mm=[-0.2, -0.7, -40.0]
+[SF] seed 1000003: failed, успехов 2/4 | reset_s=38.4 run_s=32.7 actions=150 ticks=300 slow_ms=68.9 fast_ms=23.1 slow_calls=3 fast_calls=27 early_stop=True slip_mm=62.0 to_goal_mm=[-8.7, -0.1, -8.7]
+[SF] seed 1000004: failed, успехов 2/5 | reset_s=38.0 run_s=32.5 actions=150 ticks=300 slow_ms=69.2 fast_ms=23.0 slow_calls=3 fast_calls=27 early_stop=True slip_mm=43.9 to_goal_mm=[-8.9, -0.1, -7.9]
+[SF] seed 1000005: failed, успехов 2/6 | reset_s=40.3 run_s=34.0 actions=150 ticks=300 slow_ms=68.8 fast_ms=23.0 slow_calls=3 fast_calls=27 early_stop=True slip_mm=59.4 to_goal_mm=[7.1, -1.1, -11.1]
+[SF] seed 1000006: failed, успехов 2/7 | reset_s=39.9 run_s=33.9 actions=150 ticks=300 slow_ms=69.0 fast_ms=23.0 slow_calls=3 fast_calls=27 early_stop=True slip_mm=61.7 to_goal_mm=[8.3, -1.0, -7.1]
+[SF] seed 1000007: failed, успехов 2/8 | reset_s=40.2 run_s=33.6 actions=150 ticks=300 slow_ms=68.7 fast_ms=23.1 slow_calls=3 fast_calls=27 early_stop=True slip_mm=63.3 to_goal_mm=[8.8, 0.2, -7.9]
+[SF] seed 1000008: success, успехов 3/9 | reset_s=38.7 run_s=34.2 actions=151 ticks=302 slow_ms=69.1 fast_ms=23.0 slow_calls=4 fast_calls=36 early_stop=False to_goal_mm=[-1.1, -0.3, -40.3]
+[SF] seed 1000009: failed, успехов 3/10 | reset_s=39.7 run_s=33.1 actions=150 ticks=300 slow_ms=69.1 fast_ms=23.0 slow_calls=3 fast_calls=27 early_stop=True slip_mm=56.6 to_goal_mm=[7.1, 0.2, -12.4]
+[SF] seed 1000010: success, успехов 4/11 | reset_s=40.7 run_s=32.9 actions=151 ticks=302 slow_ms=68.8 fast_ms=23.0 slow_calls=4 fast_calls=36 early_stop=False to_goal_mm=[0.7, 0.5, -41.5]
+[SF] seed 1000011: failed, успехов 4/12 | reset_s=41.2 run_s=33.2 actions=150 ticks=300 slow_ms=68.7 fast_ms=23.0 slow_calls=3 fast_calls=27 early_stop=True slip_mm=72.8 to_goal_mm=[-3.1, -4.6, -1.8]
+[SF] seed 1000012: failed, успехов 4/13 | reset_s=41.4 run_s=33.1 actions=150 ticks=300 slow_ms=69.1 fast_ms=23.1 slow_calls=3 fast_calls=27 early_stop=True slip_mm=42.0 to_goal_mm=[0.2, -0.3, -31.9]
+[SF] seed 1000013: failed, успехов 4/14 | reset_s=38.5 run_s=44.3 actions=200 ticks=400 slow_ms=68.6 fast_ms=23.1 slow_calls=4 fast_calls=36 early_stop=True slip_mm=40.3 to_goal_mm=[-1.8, -2.9, -38.2]
+[SF] seed 1000014: failed, успехов 4/15 | reset_s=39.7 run_s=33.2 actions=150 ticks=300 slow_ms=68.6 fast_ms=23.1 slow_calls=3 fast_calls=27 early_stop=True slip_mm=61.3 to_goal_mm=[-7.3, 0.2, -11.8]
+[SF] seed 1000015: failed, успехов 4/16 | reset_s=40.1 run_s=35.9 actions=150 ticks=300 slow_ms=68.9 fast_ms=23.1 slow_calls=3 fast_calls=27 early_stop=True slip_mm=63.4 to_goal_mm=[5.1, 1.9, -11.9]
+[SF] seed 1000016: success, успехов 5/17 | reset_s=40.4 run_s=27.7 actions=128 ticks=256 slow_ms=68.6 fast_ms=23.4 slow_calls=3 fast_calls=27 early_stop=False to_goal_mm=[-1.0, 0.1, -40.2]
+[SF] seed 1000017: success, успехов 6/18 | reset_s=40.0 run_s=32.9 actions=153 ticks=306 slow_ms=68.9 fast_ms=23.0 slow_calls=4 fast_calls=36 early_stop=False to_goal_mm=[-0.5, -0.3, -40.4]
+[SF] seed 1000018: failed, успехов 6/19 | reset_s=39.1 run_s=32.9 actions=150 ticks=300 slow_ms=68.9 fast_ms=23.1 slow_calls=3 fast_calls=27 early_stop=True slip_mm=58.0 to_goal_mm=[-8.4, 0.2, -9.4]
+[SF] seed 1000019: failed, успехов 6/20 | reset_s=39.5 run_s=44.5 actions=200 ticks=400 slow_ms=69.0 fast_ms=23.1 slow_calls=4 fast_calls=36 early_stop=True slip_mm=72.2 to_goal_mm=[-12.3, -3.2, -5.8]
+[SF] готово
