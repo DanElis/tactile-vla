@@ -58,12 +58,17 @@ class Calls:
 
     def __init__(self):
         self.ms = {"slow": [], "fast": []}
-        self.fix = []
+        self.fix, self.move, self.touch = [], [], []
 
     def row(self):
         out = {f"{k}_ms": round(statistics.median(v), 1) if v else None for k, v in self.ms.items()}
         out |= {f"{k}_calls": len(v) for k, v in self.ms.items()}
-        out["fix_mrad"] = round(statistics.mean(self.fix), 2) if self.fix else None
+        # правка быстрой ветки, рядом для масштаба — на сколько чанк двигает сустав за одно действие
+        out["fix_mrad"] = round(statistics.mean(self.fix), 3) if self.fix else None
+        out["fix_max_mrad"] = round(max(self.fix), 3) if self.fix else None
+        out["move_mrad"] = round(statistics.mean(self.move), 2) if self.move else None
+        if self.touch:  # сила касания, какой её видит модель; сервер обрезает её на 1
+            out["touch_level"] = [round(f(self.touch), 2) for f in (min, statistics.median, max)]
         return out
 
 
@@ -80,7 +85,8 @@ class Markers:
         self.ref = {side: np.asarray(ref, np.float64).reshape(-1, 2) for side, ref in init_ref.items()}
         shift = {side: np.broadcast_to(bias[side], np.shape(init_ref[side])).reshape(-1, 2) for side in init_ref}
         self.rest = {side: self.ref[side] + shift[side] for side in self.ref}  # место без касания в данных авторов
-        self.seed, self.open, self.gap, self.same = None, {}, None, False
+        self.seed, self.open, self.same = None, {}, False
+        self.gap, self.typical = None, None  # расхождение без касания: худшая точка и медиана по точкам
 
     @staticmethod
     def grid(points):
@@ -94,20 +100,21 @@ class Markers:
         fingers = [float(q) for q in task._robot_manager.get_observations(["joint"])["joint"][7:9]]
         if min(fingers) < 0.01:
             raise RuntimeError(f"захват закрыт ({fingers}), место точек без касания не снять")
-        self.seed, first, gaps, same = task.cfg.seed, not self.open, [], []
+        self.seed, first, gaps, far, same = task.cfg.seed, not self.open, [], [], []
         for side, ref in self.ref.items():
             raw = task._tactile_manager.tactiles[f"{side}_tactile"].get_observations(["marker"])["marker"]
             init, cur = np.asarray(torch.as_tensor(raw).detach().cpu().numpy(), np.float64)[:, :len(ref)]
             self.open[side] = init, cur
             off = cur - self.rest[side]
             gaps.append(float(np.abs(off).max()))
+            far += np.linalg.norm(off, axis=1).tolist()
             same.append(float(np.abs(init - ref).max()) <= 1.0)
             if first:
                 log(f"точки {side} без касания, захват открыт на {1000 * sum(fingers):.0f} мм: init расходится с эталоном авторов "
                     f"на {np.abs(init - ref).max():.1f} px, сами точки на {gaps[-1]:.1f} px (средний сдвиг "
-                    f"{off[:, 0].mean():+.1f}, {off[:, 1].mean():+.1f}); шаг сетки: init авторов {self.grid(ref):.1f}, "
+                    f"{off[:, 0].mean():+.1f}, {off[:, 1].mean():+.1f}, без него худшая точка на {np.abs(off - off.mean(0)).max():.1f}); шаг сетки: init авторов {self.grid(ref):.1f}, "
                     f"точки авторов {self.grid(self.rest[side]):.1f}, наши init {self.grid(init):.1f}, точки {self.grid(cur):.1f}")
-        self.gap, self.same = max(gaps), all(same)
+        self.gap, self.typical, self.same = max(gaps), statistics.median(far), all(same)
         if first:
             log("эталон авторов подходит как есть" if self.same else "точки перевожу к эталону авторов")
             arrays = {f"{side}_{name}": value for side in self.ref for name, value in (
@@ -188,8 +195,11 @@ class Guided:
             reply = ask(request)
             self.calls.ms["slow" if slow else "fast"].append((time.perf_counter() - t0) * 1000)
             actions = np.asarray(reply["actions"])
-            if not slow and self.last is not None:
-                step, stride = request["schedule"][3], request["schedule"][4]
+            step, stride = request["schedule"][3], request["schedule"][4]
+            self.calls.touch.append(float(request["tactile"][1]))
+            if slow:
+                self.calls.move.append(float(np.abs(actions[1:stride, :7] - actions[:stride - 1, :7]).mean()) * 1000)
+            elif self.last is not None:
                 change = actions[step % stride:stride, :7] - self.last[step % stride:stride, :7]
                 self.calls.fix.append(float(np.abs(change).mean()) * 1000)
             self.last = actions
@@ -309,7 +319,7 @@ def attempt(task, runner, seed, instruction, first, out):
     row["ticks"] = row["actions"] * task.cfg.decimation
     row |= runner.calls.row()
     if getattr(runner, "markers", None):
-        row["rest_gap_px"] = round(runner.markers.gap, 1)
+        row["rest_gap_px"], row["rest_typical_px"] = round(runner.markers.gap, 1), round(runner.markers.typical, 1)
     # почему попытка кончилась: досрочная остановка по правилу задачи и где предмет относительно цели
     row["early_stop"] = bool(task.metadata.get("early_stop"))
     if "inhand_bias" in task.metadata:

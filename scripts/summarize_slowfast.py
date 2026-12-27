@@ -117,13 +117,24 @@ def compare(mine):
             a, b = mine["guided", touch], mine["tacforcing", touch]
             limit = min(r["limit_ticks"] for x in (a, b) for r in x.values())
             pair(f"GuidedVTLA против TacForcing, касание {TOUCH[touch]}, общий лимит {limit} тактов", a, b, limit)
-    fixes = [r["fix_mrad"] for r in mine.get(("guided", "live"), {}).values() if r.get("fix_mrad") is not None]
-    if fixes:
-        out.append(f"- GuidedVTLA: быстрая ветка за одну правку сдвигает оставшиеся действия в среднем на "
-                   f"{statistics.mean(fixes):.1f} мрад на сустав")
+    for touch in ("live", "frozen"):
+        rows = [r for r in mine.get(("guided", touch), {}).values() if r.get("fix_mrad") is not None]
+        if rows:
+            line = (f"- GuidedVTLA, касание {TOUCH[touch]}: быстрая ветка за одну правку сдвигает оставшиеся действия в среднем "
+                    f"на {statistics.mean(r['fix_mrad'] for r in rows):.2f} мрад на сустав")
+            if all(r.get("move_mrad") is not None for r in rows):
+                line += (f" (самое большее {max(r['fix_max_mrad'] for r in rows):.2f}); сам чанк за одно действие двигает сустав "
+                         f"на {statistics.mean(r['move_mrad'] for r in rows):.2f} мрад")
+            if all(r.get("touch_level") for r in rows):
+                line += (f"; сила касания для модели от {min(r['touch_level'][0] for r in rows):.2f} до "
+                         f"{max(r['touch_level'][2] for r in rows):.2f}, медиана {statistics.median(r['touch_level'][1] for r in rows):.2f}"
+                         " (выше 1 сервер обрезает)")
+            out.append(line)
     gaps = [r["rest_gap_px"] for t in ("live", "frozen") for r in mine.get(("guided", t), {}).values() if r.get("rest_gap_px") is not None]
     if gaps:
+        typical = median([r for t in ("live", "frozen") for r in mine.get(("guided", t), {}).values()], "rest_typical_px", 1)
         out.append(f"- GuidedVTLA: без касания точки на геле стоят не дальше {max(gaps):.1f} px от места в данных авторов"
+                   + (f" (обычно {typical} px)" if typical != "—" else "")
                    + (". Это много: картинки касания могут отличаться от обучающих" if max(gaps) > 5 else ""))
     return out + ([""] if out else [])
 
