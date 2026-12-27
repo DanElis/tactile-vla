@@ -130,12 +130,13 @@ def compare(mine):
                          f"{max(r['touch_level'][2] for r in rows):.2f}, медиана {statistics.median(r['touch_level'][1] for r in rows):.2f}"
                          " (выше 1 сервер обрезает)")
             out.append(line)
-    gaps = [r["rest_gap_px"] for t in ("live", "frozen") for r in mine.get(("guided", t), {}).values() if r.get("rest_gap_px") is not None]
-    if gaps:
-        typical = median([r for t in ("live", "frozen") for r in mine.get(("guided", t), {}).values()], "rest_typical_px", 1)
-        out.append(f"- GuidedVTLA: без касания точки на геле стоят не дальше {max(gaps):.1f} px от места в данных авторов"
-                   + (f" (обычно {typical} px)" if typical != "—" else "")
-                   + (". Это много: картинки касания могут отличаться от обучающих" if max(gaps) > 5 else ""))
+    for model in sorted({m for m, _ in mine}):
+        rows = [r for t in ("live", "frozen") for r in mine.get((model, t), {}).values() if r.get("rest_gap_px") is not None]
+        if rows:
+            gap, typical = max(r["rest_gap_px"] for r in rows), median(rows, "rest_typical_px", 1)
+            out.append(f"- {NAMES[model]}: без касания точки на геле стоят не дальше {gap:.1f} px от места в данных авторов"
+                       + (f" (обычно {typical} px)" if typical != "—" else "")
+                       + (". Это много: картинки касания отличаются от обучающих" if gap > 3 else ""))
     return out + ([""] if out else [])
 
 
