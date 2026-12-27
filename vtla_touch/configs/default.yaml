@@ -1,0 +1,91 @@
+# Все пороги и размеры — стартовые значения из задания, экспериментом не проверены.
+
+dims:
+  K: 6            # максимум пиков
+  H: 25           # будущих моментов
+  DT: 0.02        # шаг между ними, с
+  N_HIST: 16      # прошлых касаний на входе
+  IMG: 64         # размер вектора-картинки
+  P: 3            # план: скорость подъёма, высота, время от контакта
+
+sim:
+  dt: 0.001                       # шаг физики, с
+  pre_time: 0.10                  # запись до контакта, с
+  record_after: [0.7, 1.5]        # длина записи после контакта, с (дальше fut_mask = False)
+  load_rate: [5.0, 50.0]          # Н/с
+  stiffness: 250.0                # Н/м: load_rate = stiffness * скорость подъёма
+  lift_delay: [0.05, 0.15]        # от контакта до начала подъёма, с; от веса НЕ зависит
+  slip_speed: 20.0                # мм/с
+  grip_rate_max: 40.0             # Н/с, предел привода
+  touch_hz: 100
+  touch_delay: [0.010, 0.040]     # от съёмки до прихода, с
+  image_age: [0.0, 0.05]          # t0 - t_image, с
+  vib_decay: 0.030                # затухание импульса, с
+  vib_slip: 0.5                   # вибрация при скольжении, усл. ед.
+  vib_liftoff: [0.3, 1.0]         # импульс при отрыве: от медленного до быстрого подъёма
+  sensor_noise: [0.15, 0.05, 0.05, 0.05]   # NORMAL Н, LOAD Н, SHEAR мм, VIB
+  noisy_factor: 6.0               # во сколько раз шум больше у типа noisy
+
+objects:
+  mu: [0.3, 0.8]                  # трение видно по фактуре поверхности
+  empty_weight: [0.3, 0.5]        # W_пустой = a + b * размер
+  content_weight: [1.2, 4.0]      # W_содержимого = a + b * размер
+  weight_jitter: 0.02             # невидимый разброс веса между предметами
+  look_jitter: 0.08               # разброс внешнего вида внутри типа
+  image_noise: 0.02
+
+operator:                         # показ: оператор знает вес и трение
+  margin: 1.4
+  margin_std: 0.03
+  grip_min: 0.1
+
+dataset:
+  types: [clear, opaque_binary, opaque_any, noisy, rare]
+  train_objects: 250
+  train_episodes: 24              # на предмет
+  rare_objects: 6
+  rare_episodes: 4
+  val_objects: 60
+  val_episodes: 10
+  test_objects: 100
+  test_episodes: 10
+  test_seed: 987654               # тест один для всех запусков
+  render_seed: 1234               # «камера» одна для всех
+  pre_lead: [0.0, 0.05]           # t_contact - t_pre, с
+  post_delta: [0.05, 0.40]        # t_post - t_pre, с
+
+model:
+  d: 96
+  n_img_tokens: 4
+  n_heads: 4
+  n_time_freqs: 8
+  core_hidden: 256
+  core_layers: 3
+  width_min: 0.03
+  rule_channels: [LOAD, SHEAR, VIB]
+
+loss:
+  tau: 1.0                        # подбирается на валидации (scripts/run_many.py tau), в итоговые запуски идёт из tau.json
+
+train:
+  epochs: 30
+  batch: 256
+  lr: 0.001
+  weight_decay: 0.0001
+  grad_clip: 1.0
+
+eval:
+  main_peak_prob: 0.05            # пик считается занятым, если prob больше
+  dust_prob: 0.01                 # компоненты слабее не участвуют в слиянии
+  merge_sep: 2.0                  # пики ближе 2 сигм сливаются: у смеси двух равных гауссиан один максимум
+  n_mc: 400                       # прогонов симулятора для настоящего разброса
+  sharp_ratio: 0.25               # «острый» пик: ширина меньше этой доли настоящего разброса
+  sharp_mass: 0.8                 # «два острых ложных пика»: держат больше этой доли вероятности
+  scene_share: 0.8                # доля сцен, где число пиков должно быть верным
+
+criteria_stage1:
+  binary_prob: [0.4, 0.6]
+  binary_center_err: 0.10
+  clear_prob: 0.9
+  any_spread_err: 0.15
+  coverage90: [0.85, 0.95]

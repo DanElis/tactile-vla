@@ -1,0 +1,16 @@
+[project]
+name = "vtla_touch"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = ["torch", "numpy", "pyyaml", "matplotlib", "pytest"]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["vtla_touch*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
