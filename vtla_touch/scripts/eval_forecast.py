@@ -106,6 +106,8 @@ def evaluate(run, split):
     seen = ~kind_mask(pre, "unseen")
     res["nll_pre"], res["nll_post"] = M.nll(pre[seen], o[seen]), M.nll(post[seen], op[seen])
     pk = load_peaks(cfg, norm, o)
+    if cfg["dims"]["K"] == 1:                                # один пик: сравниваем только честность и NLL
+        return json.loads(json.dumps(res, default=float)), (cfg, norm, o, pk)
     rows = {k: kind_mask(pre, k) for k in KINDS}
     sub = lambda k: (rows[k].numpy().nonzero()[0], pk_take(pk, rows[k]))
     r, p = sub("opaque_binary")
