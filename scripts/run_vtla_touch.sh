@@ -3,7 +3,7 @@
 #   bash scripts/run_vtla_touch.sh                        # всё сразу
 #   bash scripts/run_vtla_touch.sh env test smoke         # только установка и проверка, без длинных обучений
 #   RESUME=<время> bash scripts/run_vtla_touch.sh tau final eval   # продолжить прерванный прогон, готовое пропускается
-# Шаги: env test smoke tau final eval
+# Шаги: env test smoke tau final eval; отдельно, по готовым весам: peaks (что за лишние пики)
 # Настройки: GPU (0; GPU=cpu — без карты), WORKERS — обучений одновременно (5), THREADS — потоков на обучение (2).
 # Isaac Sim не нужен, univtac_env.sh и forcebench_env.sh не подключать.
 set -Eeuo pipefail
@@ -19,7 +19,7 @@ log() { echo "[VTLA_TOUCH] $(date +%H:%M:%S) $*"; }
 die() { echo "[VTLA_TOUCH] ОШИБКА: $*" >&2; exit 1; }
 [ -z "${RESUME:-}" ] || [ -d "$OUT" ] || die "нет прогона $OUT"
 STEPS=("$@"); [ ${#STEPS[@]} -gt 0 ] || STEPS=(env test smoke tau final eval)
-for s in "${STEPS[@]}"; do case "$s" in env|test|smoke|tau|final|eval) ;; *) die "нет шага '$s'" ;; esac; done
+for s in "${STEPS[@]}"; do case "$s" in env|test|smoke|tau|final|eval|peaks) ;; *) die "нет шага '$s'" ;; esac; done
 mkdir -p "$OUT"
 exec > >(tee -a "$OUT/run.log") 2>&1
 CUR=""; SMOKE=""
@@ -56,6 +56,7 @@ step_final() {
   "$PY" scripts/run_many.py final --out "$OUT" --workers "$WORKERS" --threads "$THREADS"
 }
 step_eval()  { "$PY" scripts/eval_forecast.py --runs "$OUT/stage1" --out "$OUT"; }
+step_peaks() { "$PY" scripts/diagnose_peaks.py --runs "$OUT/stage1"; }
 
 log "коммит $(git rev-parse --short HEAD), результаты: $OUT"
 for CUR in "${STEPS[@]}"; do log "=== $CUR"; "step_$CUR"; done
