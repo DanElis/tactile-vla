@@ -1,0 +1,400 @@
+[SF] точки left: до переноса init расходится с эталоном авторов на 54.8 px, сами точки на 13.5 px
+
+[SF] seed 1000008: ошибка
+Traceback (most recent call last):
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/scripts/slowfast_eval.py", line 399, in run_all
+    row = attempt(task, runner, seed, getattr(runner, "instruction", "Empty"), first, args.out)
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/scripts/slowfast_eval.py", line 341, in attempt
+    task.reset(seed=seed, instructions=[instruction])
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/envs/_base_task.py", line 425, in reset
+    self.pre_move()
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/envs/insert_hole.py", line 54, in pre_move
+    self.move(self.atom.grasp_actor(
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/scripts/slowfast_eval.py", line 123, in watched
+    self.capture(task, out)
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/scripts/slowfast_eval.py", line 141, in capture
+    self.place(sim, self.rest[side])
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/scripts/slowfast_eval.py", line 115, in place
+    sim.marker_surf_idx, sim.marker_weight = sim._gen_marker_weight(points - middle)
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/TacEx/source/tacex/tacex/simulation_approaches/fem_based/sim/tactile_sensor_sapienipc_modified.py", line 261, in _gen_marker_weight
+    raise RuntimeError("Some marker points are outside the convex hull of the surface vertices!")
+RuntimeError: Some marker points are outside the convex hull of the surface vertices!
+
+
+[SF] seed 1000008: error, успехов 0/0 | 
+
+[SF] 3 ошибки подряд, останавливаюсь
+
+[SF] не всё выполнено
+
+[SF] модель загружена за 7 с
+[INFO][AppLauncher]: Input keyword argument `livestream=0` has overridden the environment variable `LIVESTREAM=0`.
+[INFO][AppLauncher]: Using device: cuda:0
+[INFO][AppLauncher]: Loading experience file: /home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/apps/isaaclab.python.headless.rendering.kit
+[Warning] [simulation_app.simulation_app] Modules: ['omni.kit_app'] were loaded before SimulationApp was started and might not be loaded correctly.
+[Warning] [simulation_app.simulation_app] Please check to make sure no extra omniverse or pxr modules are imported before the call to SimulationApp(...)
+Loading user config located at: '/home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/omni/data/Kit/Isaac-Sim/4.5/user.config.json'
+[Info] [carb] Logging to file: /home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/univtac/lib/python3.10/site-packages/omni/logs/Kit/Isaac-Sim/4.5/kit_20261227_104634.log
+2026-12-27 10:46:34 [0ms] [Warning] [omni.kit.app.plugin] No crash reporter present, dumps uploading isn't available.
+2026-12-27 10:46:34 [3ms] [Warning] [omni.ext.plugin] [ext: rendering_modes] Extensions config 'extension.toml' doesn't exist '/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/apps/rendering_modes' or '/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/IsaacLab/apps/rendering_modes/config'
+2026-12-27 10:46:34 [181ms] [Warning] [omni.datastore] OmniHub is inaccessible
+2026-12-27 10:46:34 [197ms] [Warning] [carb.windowing-glfw.plugin] GLFW initialization failed.
+2026-12-27 10:46:34 [197ms] [Warning] [carb] Failed to startup plugin carb.windowing-glfw.plugin (interfaces: [carb::windowing::IGLContext v1.0],[carb::windowing::IWindowing v1.5]) (impl: carb.windowing-glfw.plugin)
+2026-12-27 10:46:34 [221ms] [Warning] [omni.platforminfo.plugin] failed to open the default display.  Can't verify X Server version.
+2026-12-27 10:46:34 [384ms] [Warning] [carb.cudainterop.plugin] CUDA_VISIBLE_DEVICES environment variable is set.
+2026-12-27 10:46:34 [384ms] [Warning] [carb.cudainterop.plugin] Note CUDA device enumeration and Omniverse device enumeration are different.
+2026-12-27 10:46:34 [385ms] [Warning] [carb.cudainterop.plugin] Setting CUDA_VISIBLE_DEVICES can lead to undesired behavior or crashes.
+
+|---------------------------------------------------------------------------------------------|
+| Driver Version: 550.163.01    | Graphics API: Vulkan
+|=============================================================================================|
+| GPU | Name                             | Active | LDA | GPU Memory | Vendor-ID | LUID       |
+|     |                                  |        |     |            | Device-ID | UUID       |
+|     |                                  |        |     |            | Bus-ID    |            |
+|---------------------------------------------------------------------------------------------|
+| 0   | NVIDIA A100-SXM4-80GB            | Yes: 0 |     | 81920   MB | 10de      | 0          |
+|     |                                  |        |     |            | 20b2      | 04c3b04a.. |
+|     |                                  |        |     |            | 3         |            |
+|=============================================================================================|
+| OS: 22.04.5 LTS (Jammy Jellyfish) ubuntu, Version: 22.04.5, Kernel: 5.15.0-204-generic
+| Processor: Intel(R) Xeon(R) Platinum 8362 CPU @ 2.80GHz
+| Cores: 30 | Logical Cores: 30
+|---------------------------------------------------------------------------------------------|
+| Total Memory (MB): 419014 | Free Memory: 388321
+| Total Page/Swap (MB): 8191 | Free Page/Swap: 6720
+|---------------------------------------------------------------------------------------------|
+2026-12-27 10:46:35 [1,006ms] [Warning] [gpu.foundation.plugin] ECC is enabled on physical device 0
+2026-12-27 10:46:35 [1,592ms] [Warning] [carb.windowing-glfw.plugin] GLFW initialization failed.
+2026-12-27 10:46:35 [1,592ms] [Warning] [carb] Failed to startup plugin carb.windowing-glfw.plugin (interfaces: [carb::windowing::IGLContext v1.0],[carb::windowing::IWindowing v1.5]) (impl: carb.windowing-glfw.plugin)
+2026-12-27 10:46:35 [1,609ms] [Warning] [carb.windowing-glfw.plugin] GLFW initialization failed.
+2026-12-27 10:46:35 [1,609ms] [Warning] [carb] Failed to startup plugin carb.windowing-glfw.plugin (interfaces: [carb::windowing::IGLContext v1.0],[carb::windowing::IWindowing v1.5]) (impl: carb.windowing-glfw.plugin)
+2026-12-27 10:46:35 [1,617ms] [Warning] [carb.windowing-glfw.plugin] GLFW initialization failed.
+2026-12-27 10:46:35 [1,617ms] [Warning] [carb] Failed to startup plugin carb.windowing-glfw.plugin (interfaces: [carb::windowing::IGLContext v1.0],[carb::windowing::IWindowing v1.5]) (impl: carb.windowing-glfw.plugin)
+2026-12-27 10:46:35 [1,636ms] [Warning] [carb.windowing-glfw.plugin] GLFW initialization failed.
+2026-12-27 10:46:35 [1,636ms] [Warning] [carb] Failed to startup plugin carb.windowing-glfw.plugin (interfaces: [carb::windowing::IGLContext v1.0],[carb::windowing::IWindowing v1.5]) (impl: carb.windowing-glfw.plugin)
+2026-12-27 10:46:35 [1,637ms] [Warning] [carb.windowing-glfw.plugin] GLFW initialization failed.
+2026-12-27 10:46:35 [1,637ms] [Warning] [carb] Failed to startup plugin carb.windowing-glfw.plugin (interfaces: [carb::windowing::IGLContext v1.0],[carb::windowing::IWindowing v1.5]) (impl: carb.windowing-glfw.plugin)
+2026-12-27 10:46:35 [1,638ms] [Warning] [carb.windowing-glfw.plugin] GLFW initialization failed.
+2026-12-27 10:46:35 [1,638ms] [Warning] [carb] Failed to startup plugin carb.windowing-glfw.plugin (interfaces: [carb::windowing::IGLContext v1.0],[carb::windowing::IWindowing v1.5]) (impl: carb.windowing-glfw.plugin)
+2026-12-27 10:46:36 [1,910ms] [Warning] [omni.isaac.dynamic_control] omni.isaac.dynamic_control is deprecated as of Isaac Sim 4.5. No action is needed from end-users.
+2026-12-27 10:46:36 [2,388ms] [Warning] [omni.log] Source: omni.hydra was already registered.
+2026-12-27 10:46:37 [2,924ms] [Warning] [omni.replicator.core.scripts.extension] No material configuration file, adding configuration to material settings directly.
+2026-12-27 10:46:38 [4,233ms] [Warning] [omni.usd-abi.plugin] No setting was found for '/rtx-defaults/ambientOcclusion/enabled'
+2026-12-27 10:46:38 [4,233ms] [Warning] [omni.usd-abi.plugin] No setting was found for '/rtx-defaults/directLighting/sampledLighting/enabled'
+2026-12-27 10:46:38 [4,233ms] [Warning] [omni.usd-abi.plugin] No setting was found for '/rtx-defaults/indirectDiffuse/enabled'
+2026-12-27 10:46:38 [4,233ms] [Warning] [omni.usd-abi.plugin] No setting was found for '/rtx-defaults/raytracing/cached/enabled'
+2026-12-27 10:46:38 [4,233ms] [Warning] [omni.usd-abi.plugin] No setting was found for '/rtx-defaults/reflections/enabled'
+2026-12-27 10:46:38 [4,233ms] [Warning] [omni.usd-abi.plugin] No setting was found for '/rtx-defaults/sceneDb/ambientLightIntensity'
+2026-12-27 10:46:38 [4,233ms] [Warning] [omni.usd-abi.plugin] No setting was found for '/rtx-defaults/translucency/enabled'
+2026-12-27 10:46:38 [4,233ms] [Warning] [omni.usd-abi.plugin] No setting was found for '/rtx-defaults/viewTile/limit'
+2026-12-27 10:46:38 [4,352ms] [Warning] [rtx.neuraylib.plugin] [IRAY:RENDER]   1.1   IRAY   rend warn : CUDA device 0 (NVIDIA A100-SXM4-80GB): ECC is enabled, this will reduce rendering performance (it is strongly recommended to disable ECC with iray)
+2026-12-27 10:46:38 [4,358ms] [Warning] [rtx.scenedb.plugin] SceneDbContext : TLAS limit buffer size 2571065600
+2026-12-27 10:46:38 [4,358ms] [Warning] [rtx.scenedb.plugin] SceneDbContext : TLAS limit : valid true, within: false
+2026-12-27 10:47:04 [30,322ms] [Warning] [omni.usd-abi.plugin] No setting was found for '/rtx-defaults/directLighting/sampledLighting/samplesPerPixel'
+2026-12-27 10:47:04 [30,322ms] [Warning] [omni.usd-abi.plugin] No setting was found for '/rtx-defaults/pathtracing/maxSamplesPerLaunch'
+2026-12-27 10:47:04 [30,322ms] [Warning] [omni.usd-abi.plugin] No setting was found for '/rtx-defaults-transient/meshlights/forceDisable'
+2026-12-27 10:47:04 [30,363ms] [Warning] [omni.usd-abi.plugin] No setting was found for '/rtx-defaults/post/dlss/execMode'
+2026-12-27 10:47:07 [33,209ms] [Warning] [rtx.postprocessing.plugin] DLSS-RR is not supported in the current build due to some known bugs with this GPU: NVIDIA A100-SXM4-80GB.Note that RTX Real-Time raytracing mode will not be able to denoise the output correctly.
+[N0VTLA] override AppLauncher: livestream=0 headless=True experience=isaaclab.python.headless.rendering.kit
+[N0VTLA] attach: compute_attachment_data is staticmethod
+2026-12-27 10:47:11 [37,584ms] [Warning] [tacex_uipc.envs.direct_uipc_rl_env] Seed not set for the environment. The environment creation may not be deterministic.
+[N0VTLA] override SimulationCfg: device=cuda:0 enable_ccd=True scene_query=True
+[N0VTLA] override render n16: /rtx/rendermode='RaytracedLighting', /rtx/directLighting/sampledLighting/samplesPerPixel=16, /rtx-transient/dldenoiser/enabled=False, /rtx/post/dlss/execMode=2, /rtx/post/aa/op=4, /rtx/indirectDiffuse/enabled=True
+[N0VTLA] uipc cfg: dt=0.00833 gravity=(0.0, 0.0, -9.8) log=Error sanity=True/quiet | contact friction_ratio=0.5 enable_friction=True d_hat=0.0002 eps_velocity=0.1 resistance=10.0 | newton max_iter=1024 velocity_tol=0.05 transrate_tol=0.1 ccd_tol=1.0 adaptive=False | linsys solver=linear_pcg tol_rate=0.001
+[INFO]: Base environment:
+	Environment device    : cuda:0
+	Environment seed      : None
+	Physics step-size     : 0.008333333333333333
+	Rendering step-size   : 0.008333333333333333
+	Environment step-size : 0.016666666666666666
+2026-12-27 10:47:12 [37,858ms] [Warning] [tacex_uipc.envs.direct_uipc_rl_env] The render interval (1) is smaller than the decimation (2). Multiple render calls will happen for each environment step.If this is not intended, set the render interval to be equal to the decimation.
+2026-12-27 10:47:12 [37,974ms] [Warning] [isaaclab.sim.utils] Could not perform 'modify_mass_properties' on any prims under: '/World/envs/env_0/slot'. This might be because of the following reasons:
+	(1) The desired attribute does not exist on any of the prims.
+	(2) The desired attribute exists on an instanced prim.
+		Discovered list of instanced prim paths: []
+2026-12-27 10:47:12 [38,009ms] [Warning] [isaaclab.sim.utils] Could not perform 'modify_mass_properties' on any prims under: '/World/envs/env_0/prism_base'. This might be because of the following reasons:
+	(1) The desired attribute does not exist on any of the prims.
+	(2) The desired attribute exists on an instanced prim.
+		Discovered list of instanced prim paths: []
+2026-12-27 10:47:12 [38,033ms] [Warning] [isaaclab.sim.utils] Could not perform 'modify_mass_properties' on any prims under: '/World/envs/env_0/prism'. This might be because of the following reasons:
+	(1) The desired attribute does not exist on any of the prims.
+	(2) The desired attribute exists on an instanced prim.
+		Discovered list of instanced prim paths: []
+isaac_rigid_prim  /World/envs/env_.*/Robot/.*gelsight_mini_case_left
+Creating Uipc x Isaac attachments for /World/envs/env_.*/Robot/.*gelsight_mini_case_left
+2026-12-27 10:47:12 [38,412ms] [Warning] [omni.physx.plugin] The rigid body at /World/envs/env_0/Robot/WristCamera has a possibly invalid inertia tensor of {1.0, 1.0, 1.0} and a negative mass, small sphere approximated inertia was used. Either specify correct values in the mass properties, or add collider(s) to any shape(s) that you wish to automatically compute mass properties for.
+[N0VTLA] attach compute_attachment_data ?: args=['/World/envs/env_.*/Robot/.*gelsight_mini_case_left', ndarray(169, 3), ndarray(424, 4), 0.0005] kw={} -> tuple[5] items=[ndarray(83, 3), list[83], list[1], ndarray(83, 3), ndarray(3,)]
+[N0VTLA] attach init #1: cfg={'attachment_points_radius': 0.0005, 'constraint_strength_ratio': 10000.0, 'body_name': 'gelsight_mini_case_left', 'isaac_rigid_prim_path': None, 'compute_attachment_data': True}
+isaac_rigid_prim  /World/envs/env_.*/Robot/.*gelsight_mini_case_right
+Creating Uipc x Isaac attachments for /World/envs/env_.*/Robot/.*gelsight_mini_case_right
+[N0VTLA] attach compute_attachment_data ?: args=['/World/envs/env_.*/Robot/.*gelsight_mini_case_right', ndarray(169, 3), ndarray(424, 4), 0.0005] kw={} -> tuple[5] items=[ndarray(83, 3), list[83], list[1], ndarray(83, 3), ndarray(3,)]
+[N0VTLA] attach init #2: cfg={'attachment_points_radius': 0.0005, 'constraint_strength_ratio': 10000.0, 'body_name': 'gelsight_mini_case_right', 'isaac_rigid_prim_path': None, 'compute_attachment_data': True}
+[INFO]: Time taken for scene creation : 1.216657 seconds
+[INFO]: Scene manager:  <class UipcInteractiveScene>
+	Number of environments: 1
+	Environment spacing   : 1.5
+	Source prim name      : /World/envs/env_0
+	Global prim paths     : []
+	Replicate physics     : True
+[INFO]: Starting the simulation. This may take a few seconds. Please wait...
+[N0VTLA] attach _create_animation gelsight_mini_case_left -> None
+[N0VTLA] attach after _initialize_impl gelsight_mini_case_left: init=False n_points=83 rigid_body_id=[13] offsets=ndarray(83, 3) init_pos=ndarray(0,)
+[N0VTLA] attach after _initialize_impl gelsight_mini_case_left uipc_object attrs: cfg=UipcObjectCfg, _is_initialized=True, _initialize_handle=ISubscription, _invalidate_initialize_handle=ISubscription, _prim_deletion_callback_id=37, _debug_vis_handle=None, _uipc_sim=UipcSim, _prim_view=XFormPrim, stage=Stage, uipc_scene_objects=list[1], geo_slot_list=list[1], uipc_meshes=list[1], init_world_transform=Tensor(4, 4), constitution=StableNeoHookean, _system_name='uipc::backend::cuda::FiniteElementMethod', fabric_prim=Prim, _vertex_count=169, local_system_id=1, global_system_id=0, _data=UipcObjectDeformableData, _backend='torch', _device='cuda:0', obj_id=4, init_vertex_pos=Tensor(169, 3), _ALL_INDICES=Tensor(1,)
+[N0VTLA] attach after _initialize_impl gelsight_mini_case_left uipc_object.init_vertex_pos n=169 min=[0.0837, -0.0126, 0.795] max=[0.1005, 0.0042, 0.8202]
+[N0VTLA] attach after _initialize_impl gelsight_mini_case_left body ['gelsight_mini_case_left'] pos_w=[[0.1214, -0.0428, 0.8181]] quat_w=[[0.3398, -0.6446, 0.3295, 0.6004]]
+Initializing GelSight Sensor `/World/envs/env_.*/Robot/gelsight_mini_case_left`...
+[N0VTLA] attach _create_animation gelsight_mini_case_right -> None
+[N0VTLA] attach after _initialize_impl gelsight_mini_case_right: init=False n_points=83 rigid_body_id=[14] offsets=ndarray(83, 3) init_pos=ndarray(0,)
+[N0VTLA] attach after _initialize_impl gelsight_mini_case_right uipc_object attrs: cfg=UipcObjectCfg, _is_initialized=True, _initialize_handle=ISubscription, _invalidate_initialize_handle=ISubscription, _prim_deletion_callback_id=43, _debug_vis_handle=None, _uipc_sim=UipcSim, _prim_view=XFormPrim, stage=Stage, uipc_scene_objects=list[1], geo_slot_list=list[1], uipc_meshes=list[1], init_world_transform=Tensor(4, 4), constitution=StableNeoHookean, _system_name='uipc::backend::cuda::FiniteElementMethod', fabric_prim=Prim, _vertex_count=169, local_system_id=2, global_system_id=0, _data=UipcObjectDeformableData, _backend='torch', _device='cuda:0', obj_id=5, init_vertex_pos=Tensor(169, 3), _ALL_INDICES=Tensor(1,)
+[N0VTLA] attach after _initialize_impl gelsight_mini_case_right uipc_object.init_vertex_pos n=169 min=[0.075, -0.0041, 0.7954] max=[0.0918, 0.0127, 0.8207]
+[N0VTLA] attach after _initialize_impl gelsight_mini_case_right body ['gelsight_mini_case_right'] pos_w=[[0.0865, 0.01, 0.8151]] quat_w=[[0.3295, 0.6004, -0.3398, 0.6446]]
+Initializing GelSight Sensor `/World/envs/env_.*/Robot/gelsight_mini_case_right`...
+2026-12-27 10:47:19 [45,293ms] [Warning] [omni.hydra.scene_delegate.plugin] Calling getBypassRenderSkelMeshProcessing for prim /World/envs/env_0/Robot/panda_rightfinger/visuals.proto_mesh_0_id0 that has not been populated
+2026-12-27 10:47:19 [45,299ms] [Warning] [omni.hydra] Mesh '/World/envs/env_0/prism/mesh' has corrupted data in primvar 'st': buffer size 1722 doesn't match expected size 8214 in faceVarying primvars
+2026-12-27 10:47:19 [45,299ms] [Warning] [omni.hydra] Mesh '/World/envs/env_0/slot/mesh' has corrupted data in primvar 'st': buffer size 1770 doesn't match expected size 6282 in faceVarying primvars
+2026-12-27 10:47:19 [45,299ms] [Warning] [omni.hydra] Mesh '/World/envs/env_0/prism_base/mesh' has corrupted data in primvar 'st': buffer size 1764 doesn't match expected size 6018 in faceVarying primvars
+2026-12-27 10:47:19 [45,619ms] [Warning] [rtx.postprocessing.plugin] DLSS increasing input dimensions: Render resolution of (320, 240) is below minimal input resolution of 300.
+[INFO]: Time taken for simulation start : 8.125234 seconds
+Init test 
+vertex_reporter i : 0
+vertex_reporter i : 1
+vertex_reporter i : 2
+/World/envs/env_.*/slot has global id 1
+/World/envs/env_.*/prism_base has global id 2
+/World/envs/env_.*/prism has global id 3
+/World/envs/env_.*/Robot/gelpad_left has global id 4
+/World/envs/env_.*/Robot/gelpad_right has global id 5
+[N0VTLA] uipc setup_sim: world.is_valid=True frame=0 objects=['slot', 'prism_base', 'prism', 'gelpad_left', 'gelpad_right']
+[INFO]: Completed setting up the environment...
+
+[SF] сцена insert_hole за 22 с: модель tacforcing, касание live, лимит 300 действий × 2 такт. = 5.0 с симуляции
+
+[SF] гелевая подушка left_tactile: 83 точек крепления
+
+[SF] гелевая подушка right_tactile: 83 точек крепления
+Setting seed: 1000009
+[N0VTLA] attach aim gelsight_mini_case_left call 1: pad lag 741.87 mm n=83 min=[0.4757, -0.0278, 0.1681] max=[0.4974, -0.0269, 0.1941]
+write_vertex_pos in world: test 
+write vertex pos in GlobalVertexManager: 
+global vertex counts total: 4700
+global vertex offsets test: 
+1
+338
+4361
+global vertex offset: 1, vertex count: 169
+write_vertex_pos_to_sim FEM: 
+vertex_offset 0
+vertex_count 169
+[N0VTLA] attach snap gelsight_mini_case_left #1 (aim call 1): pad was 0.7419 m off, fit residual 0.000 mm, pad now n=169 min=[0.4756, -0.0278, 0.1681] max=[0.4974, -0.023, 0.1941]
+[N0VTLA] attach aim gelsight_mini_case_right call 1: pad lag 745.98 mm n=83 min=[0.4732, 0.0273, 0.1684] max=[0.4949, 0.0282, 0.1945]
+write_vertex_pos in world: test 
+write vertex pos in GlobalVertexManager: 
+global vertex counts total: 4700
+global vertex offsets test: 
+1
+338
+4361
+global vertex offset: 170, vertex count: 169
+write_vertex_pos_to_sim FEM: 
+vertex_offset 169
+vertex_count 169
+[N0VTLA] attach snap gelsight_mini_case_right #1 (aim call 1): pad was 0.7460 m off, fit residual 0.000 mm, pad now n=169 min=[0.4732, 0.0234, 0.1684] max=[0.495, 0.0282, 0.1945]
+[N0VTLA] attach aim gelsight_mini_case_left call 2: pad lag 0.00 mm n=83 min=[0.4757, -0.0278, 0.1681] max=[0.4974, -0.0269, 0.1941]
+[N0VTLA] attach aim gelsight_mini_case_right call 2: pad lag 0.00 mm n=83 min=[0.4732, 0.0273, 0.1684] max=[0.4949, 0.0282, 0.1945]
+Step     1(   N/A%), pre moving  , FPS   1.60, Running    0.63s     
+Step     2(   N/A%), pre moving  , FPS   2.86, Running    0.70s     
+Step     3(   N/A%), pre moving  , FPS   4.03, Running    0.74s     
+Step     4(   N/A%), pre moving  , FPS   5.06, Running    0.79s     
+[N0VTLA] attach aim gelsight_mini_case_left call 10: pad lag 0.00 mm n=83 min=[0.4757, -0.0278, 0.1681] max=[0.4974, -0.0269, 0.1941]
+[N0VTLA] attach aim gelsight_mini_case_right call 10: pad lag 0.00 mm n=83 min=[0.4732, 0.0273, 0.1684] max=[0.4949, 0.0282, 0.1945]
+Step     5(   N/A%), pre moving  , FPS   5.99, Running    0.83s     
+Step     6(   N/A%), pre moving  , FPS   5.29, Running    1.13s     
+Step     7(   N/A%), pre moving  , FPS   5.96, Running    1.18s     
+Step     8(   N/A%), pre moving  , FPS   6.56, Running    1.22s     
+Step     9(   N/A%), pre moving  , FPS   7.12, Running    1.26s     
+Step    10(   N/A%), pre moving  , FPS   7.64, Running    1.31s     
+Step    11(   N/A%), pre moving  , FPS   8.12, Running    1.35s     
+Step    12(   N/A%), pre moving  , FPS   8.58, Running    1.40s     
+Step    13(   N/A%), pre moving  , FPS   9.03, Running    1.44s     
+Step    14(   N/A%), pre moving  , FPS   9.44, Running    1.48s     
+Step    15(   N/A%), pre moving  , FPS   9.84, Running    1.52s     
+Step    16(   N/A%), pre moving  , FPS  10.21, Running    1.57s     
+Step    17(   N/A%), pre moving  , FPS  10.57, Running    1.61s     
+Step    18(   N/A%), pre moving  , FPS  10.92, Running    1.65s     
+Step    19(   N/A%), pre moving  , FPS  11.26, Running    1.69s     
+Step    20(   N/A%), pre moving  , FPS  11.58, Running    1.73s     
+Step    21(   N/A%), pre moving  , FPS  17.52, Running    1.77s     
+Step    22(   N/A%), pre moving  , FPS  18.03, Running    1.81s     
+Step    23(   N/A%), pre moving  , FPS  18.11, Running    1.85s     
+Step    24(   N/A%), pre moving  , FPS  18.19, Running    1.89s     
+Step    25(   N/A%), pre moving  , FPS  18.21, Running    1.93s     
+Step    26(   N/A%), pre moving  , FPS  19.67, Running    2.15s     
+Step    27(   N/A%), pre moving  , FPS  19.70, Running    2.19s     
+Step    28(   N/A%), pre moving  , FPS  19.78, Running    2.23s     
+Step    29(   N/A%), pre moving  , FPS  19.89, Running    2.27s     
+Step    30(   N/A%), pre moving  , FPS  20.01, Running    2.31s     
+Step    31(   N/A%), pre moving  , FPS  17.66, Running    2.49s     
+Step    32(   N/A%), pre moving  , FPS  17.73, Running    2.53s     
+Step    33(   N/A%), pre moving  , FPS  17.76, Running    2.57s     
+Step    34(   N/A%), pre moving  , FPS  17.80, Running    2.61s     
+Step    35(   N/A%), pre moving  , FPS  17.82, Running    2.65s     
+Step    36(   N/A%), pre moving  , FPS  17.85, Running    2.69s     
+Step    37(   N/A%), pre moving  , FPS  17.86, Running    2.73s     
+Step    38(   N/A%), pre moving  , FPS  17.86, Running    2.77s     
+Step    39(   N/A%), pre moving  , FPS  17.88, Running    2.81s     
+Step    40(   N/A%), pre moving  , FPS  17.88, Running    2.85s     
+
+[SF] точки left: до переноса init расходится с эталоном авторов на 54.8 px, сами точки на 13.5 px
+
+[SF] seed 1000009: ошибка
+Traceback (most recent call last):
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/scripts/slowfast_eval.py", line 399, in run_all
+    row = attempt(task, runner, seed, getattr(runner, "instruction", "Empty"), first, args.out)
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/scripts/slowfast_eval.py", line 341, in attempt
+    task.reset(seed=seed, instructions=[instruction])
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/envs/_base_task.py", line 425, in reset
+    self.pre_move()
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/envs/insert_hole.py", line 54, in pre_move
+    self.move(self.atom.grasp_actor(
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/scripts/slowfast_eval.py", line 123, in watched
+    self.capture(task, out)
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/scripts/slowfast_eval.py", line 141, in capture
+    self.place(sim, self.rest[side])
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/scripts/slowfast_eval.py", line 115, in place
+    sim.marker_surf_idx, sim.marker_weight = sim._gen_marker_weight(points - middle)
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/TacEx/source/tacex/tacex/simulation_approaches/fem_based/sim/tactile_sensor_sapienipc_modified.py", line 261, in _gen_marker_weight
+    raise RuntimeError("Some marker points are outside the convex hull of the surface vertices!")
+RuntimeError: Some marker points are outside the convex hull of the surface vertices!
+
+
+[SF] seed 1000009: error, успехов 0/0 | 
+Setting seed: 1000010
+Step     1(   N/A%), pre moving  , FPS   6.14, Running    0.16s     
+Step     2(   N/A%), pre moving  , FPS   9.76, Running    0.20s     
+Step     3(   N/A%), pre moving  , FPS  12.24, Running    0.25s     
+Step     4(   N/A%), pre moving  , FPS  13.85, Running    0.29s     
+Step     5(   N/A%), pre moving  , FPS  15.04, Running    0.33s     
+Step     6(   N/A%), pre moving  , FPS  15.98, Running    0.38s     
+Step     7(   N/A%), pre moving  , FPS  16.77, Running    0.42s     
+Step     8(   N/A%), pre moving  , FPS  17.38, Running    0.46s     
+Step     9(   N/A%), pre moving  , FPS  17.97, Running    0.50s     
+[N0VTLA] attach aim gelsight_mini_case_left call 100: pad lag 0.00 mm n=83 min=[0.4757, -0.0278, 0.1681] max=[0.4974, -0.0269, 0.1941]
+[N0VTLA] attach aim gelsight_mini_case_right call 100: pad lag 0.00 mm n=83 min=[0.4732, 0.0273, 0.1684] max=[0.4949, 0.0282, 0.1945]
+Step    10(   N/A%), pre moving  , FPS  18.46, Running    0.54s     
+Step    11(   N/A%), pre moving  , FPS  18.88, Running    0.58s     
+Step    12(   N/A%), pre moving  , FPS  19.25, Running    0.62s     
+Step    13(   N/A%), pre moving  , FPS  19.61, Running    0.66s     
+Step    14(   N/A%), pre moving  , FPS  19.92, Running    0.70s     
+Step    15(   N/A%), pre moving  , FPS  20.19, Running    0.74s     
+Step    16(   N/A%), pre moving  , FPS  20.42, Running    0.78s     
+Step    17(   N/A%), pre moving  , FPS  20.63, Running    0.82s     
+Step    18(   N/A%), pre moving  , FPS  20.83, Running    0.86s     
+Step    19(   N/A%), pre moving  , FPS  20.96, Running    0.91s     
+Step    20(   N/A%), pre moving  , FPS  21.08, Running    0.95s     
+Step    21(   N/A%), pre moving  , FPS  19.91, Running    1.17s     
+Step    22(   N/A%), pre moving  , FPS  19.94, Running    1.21s     
+Step    23(   N/A%), pre moving  , FPS  19.95, Running    1.25s     
+Step    24(   N/A%), pre moving  , FPS  20.03, Running    1.29s     
+Step    25(   N/A%), pre moving  , FPS  20.10, Running    1.33s     
+Step    26(   N/A%), pre moving  , FPS  17.69, Running    1.51s     
+Step    27(   N/A%), pre moving  , FPS  17.74, Running    1.55s     
+Step    28(   N/A%), pre moving  , FPS  17.79, Running    1.58s     
+Step    29(   N/A%), pre moving  , FPS  17.78, Running    1.63s     
+Step    30(   N/A%), pre moving  , FPS  17.80, Running    1.67s     
+Step    31(   N/A%), pre moving  , FPS  17.82, Running    1.70s     
+Step    32(   N/A%), pre moving  , FPS  17.84, Running    1.74s     
+Step    33(   N/A%), pre moving  , FPS  17.84, Running    1.78s     
+Step    34(   N/A%), pre moving  , FPS  17.85, Running    1.82s     
+Step    35(   N/A%), pre moving  , FPS  17.85, Running    1.86s     
+
+[SF] точки left: до переноса init расходится с эталоном авторов на 54.8 px, сами точки на 13.5 px
+
+[SF] seed 1000010: ошибка
+Traceback (most recent call last):
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/scripts/slowfast_eval.py", line 399, in run_all
+    row = attempt(task, runner, seed, getattr(runner, "instruction", "Empty"), first, args.out)
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/scripts/slowfast_eval.py", line 341, in attempt
+    task.reset(seed=seed, instructions=[instruction])
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/envs/_base_task.py", line 425, in reset
+    self.pre_move()
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/envs/insert_hole.py", line 54, in pre_move
+    self.move(self.atom.grasp_actor(
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/scripts/slowfast_eval.py", line 123, in watched
+    self.capture(task, out)
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/scripts/slowfast_eval.py", line 141, in capture
+    self.place(sim, self.rest[side])
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/scripts/slowfast_eval.py", line 115, in place
+    sim.marker_surf_idx, sim.marker_weight = sim._gen_marker_weight(points - middle)
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/TacEx/source/tacex/tacex/simulation_approaches/fem_based/sim/tactile_sensor_sapienipc_modified.py", line 261, in _gen_marker_weight
+    raise RuntimeError("Some marker points are outside the convex hull of the surface vertices!")
+RuntimeError: Some marker points are outside the convex hull of the surface vertices!
+
+
+[SF] seed 1000010: error, успехов 0/0 | 
+Setting seed: 1000011
+Step     1(   N/A%), pre moving  , FPS   5.85, Running    0.17s     
+Step     2(   N/A%), pre moving  , FPS   9.43, Running    0.21s     
+Step     3(   N/A%), pre moving  , FPS  11.80, Running    0.25s     
+Step     4(   N/A%), pre moving  , FPS  13.42, Running    0.30s     
+Step     5(   N/A%), pre moving  , FPS  14.63, Running    0.34s     
+Step     6(   N/A%), pre moving  , FPS  15.60, Running    0.38s     
+Step     7(   N/A%), pre moving  , FPS  16.42, Running    0.43s     
+Step     8(   N/A%), pre moving  , FPS  17.10, Running    0.47s     
+Step     9(   N/A%), pre moving  , FPS  17.66, Running    0.51s     
+Step    10(   N/A%), pre moving  , FPS  18.19, Running    0.55s     
+Step    11(   N/A%), pre moving  , FPS  18.65, Running    0.59s     
+Step    12(   N/A%), pre moving  , FPS  19.04, Running    0.63s     
+Step    13(   N/A%), pre moving  , FPS  19.37, Running    0.67s     
+Step    14(   N/A%), pre moving  , FPS  19.68, Running    0.71s     
+Step    15(   N/A%), pre moving  , FPS  19.96, Running    0.75s     
+Step    16(   N/A%), pre moving  , FPS  20.23, Running    0.79s     
+Step    17(   N/A%), pre moving  , FPS  20.48, Running    0.83s     
+Step    18(   N/A%), pre moving  , FPS  20.67, Running    0.87s     
+Step    19(   N/A%), pre moving  , FPS  20.82, Running    0.91s     
+Step    20(   N/A%), pre moving  , FPS  20.94, Running    0.96s     
+Step    21(   N/A%), pre moving  , FPS  19.99, Running    1.17s     
+Step    22(   N/A%), pre moving  , FPS  20.03, Running    1.21s     
+Step    23(   N/A%), pre moving  , FPS  20.09, Running    1.25s     
+Step    24(   N/A%), pre moving  , FPS  20.15, Running    1.29s     
+[N0VTLA] attach aim gelsight_mini_case_left call 200: pad lag 0.00 mm n=83 min=[0.4757, -0.0278, 0.1681] max=[0.4974, -0.0269, 0.1941]
+[N0VTLA] attach aim gelsight_mini_case_right call 200: pad lag 0.00 mm n=83 min=[0.4732, 0.0273, 0.1684] max=[0.4949, 0.0282, 0.1945]
+Step    25(   N/A%), pre moving  , FPS  20.23, Running    1.33s     
+Step    26(   N/A%), pre moving  , FPS  17.81, Running    1.51s     
+Step    27(   N/A%), pre moving  , FPS  17.85, Running    1.55s     
+Step    28(   N/A%), pre moving  , FPS  17.88, Running    1.59s     
+Step    29(   N/A%), pre moving  , FPS  17.89, Running    1.63s     
+Step    30(   N/A%), pre moving  , FPS  17.90, Running    1.67s     
+Step    31(   N/A%), pre moving  , FPS  17.89, Running    1.71s     
+Step    32(   N/A%), pre moving  , FPS  17.90, Running    1.75s     
+Step    33(   N/A%), pre moving  , FPS  17.93, Running    1.79s     
+Step    34(   N/A%), pre moving  , FPS  17.95, Running    1.83s     
+Step    35(   N/A%), pre moving  , FPS  17.96, Running    1.86s     
+
+[SF] точки left: до переноса init расходится с эталоном авторов на 54.8 px, сами точки на 13.5 px
+
+[SF] seed 1000011: ошибка
+Traceback (most recent call last):
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/scripts/slowfast_eval.py", line 399, in run_all
+    row = attempt(task, runner, seed, getattr(runner, "instruction", "Empty"), first, args.out)
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/scripts/slowfast_eval.py", line 341, in attempt
+    task.reset(seed=seed, instructions=[instruction])
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/envs/_base_task.py", line 425, in reset
+    self.pre_move()
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/envs/insert_hole.py", line 54, in pre_move
+    self.move(self.atom.grasp_actor(
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/scripts/slowfast_eval.py", line 123, in watched
+    self.capture(task, out)
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/scripts/slowfast_eval.py", line 141, in capture
+    self.place(sim, self.rest[side])
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/scripts/slowfast_eval.py", line 115, in place
+    sim.marker_surf_idx, sim.marker_weight = sim._gen_marker_weight(points - middle)
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/external/UniVTAC/third_party/TacEx/source/tacex/tacex/simulation_approaches/fem_based/sim/tactile_sensor_sapienipc_modified.py", line 261, in _gen_marker_weight
+    raise RuntimeError("Some marker points are outside the convex hull of the surface vertices!")
+RuntimeError: Some marker points are outside the convex hull of the surface vertices!
+
+
+[SF] seed 1000011: error, успехов 0/0 | 
+
+[SF] 3 ошибки подряд, останавливаюсь
+
+[SF] не всё выполнено

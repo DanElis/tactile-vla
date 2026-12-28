@@ -1,0 +1,191 @@
+[VTLA_TOUCH] 10:07:25 коммит 509874f, результаты: /home/eliseevds/work/cv/tmp/tactile-vla/runs/20261228_100725_vtla_touch_stage1
+[VTLA_TOUCH] 10:07:25 === env
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+Using CPython 3.11.16
+Creating virtual environment at: /home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/vtla_touch
+Activate with: source /home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/vtla_touch/bin/activate
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+Using Python 3.11.16 environment at: /home/eliseevds/work/cv/tmp/tactile-vla/external/venvs/vtla_touch
+Resolved 38 packages in 757ms
+Downloading kiwisolver (1.4MiB)
+Downloading nvidia-nccl-cu12 (179.9MiB)
+Downloading fonttools (6.5MiB)
+Downloading matplotlib (9.4MiB)
+Downloading nvidia-cusparse-cu12 (197.8MiB)
+Downloading numpy (16.1MiB)
+Downloading nvidia-cuda-cupti-cu12 (13.2MiB)
+Downloading nvidia-cuda-nvrtc-cu12 (23.5MiB)
+Downloading nvidia-cusolver-cu12 (122.0MiB)
+Downloading nvidia-cublas-cu12 (346.6MiB)
+Downloading nvidia-nvjitlink-cu12 (20.1MiB)
+Downloading nvidia-curand-cu12 (53.7MiB)
+Downloading sympy (5.9MiB)
+Downloading nvidia-cufft-cu12 (201.7MiB)
+Downloading triton (199.8MiB)
+Downloading torch (864.5MiB)
+ Downloaded kiwisolver
+ Downloaded sympy
+ Downloaded fonttools
+ Downloaded matplotlib
+ Downloaded nvidia-cuda-cupti-cu12
+ Downloaded numpy
+ Downloaded nvidia-nvjitlink-cu12
+ Downloaded nvidia-cuda-nvrtc-cu12
+ Downloaded nvidia-curand-cu12
+ Downloaded nvidia-cusolver-cu12
+ Downloaded nvidia-nccl-cu12
+ Downloaded nvidia-cusparse-cu12
+ Downloaded triton
+ Downloaded nvidia-cufft-cu12
+ Downloaded nvidia-cublas-cu12
+ Downloaded torch
+Prepared 21 packages in 43.22s
+Installed 38 packages in 121ms
+ + contourpy==1.3.3
+ + cycler==0.12.1
+ + filelock==4.7.0
+ + fonttools==4.69.1
+ + fsspec==2026.9.0
+ + iniconfig==2.3.1
+ + jinja2==3.1.6
+ + kiwisolver==1.5.1
+ + markupsafe==3.0.4
+ + matplotlib==3.11.2
+ + mpmath==1.3.0
+ + networkx==3.6.1
+ + numpy==2.4.6
+ + nvidia-cublas-cu12==12.4.5.8
+ + nvidia-cuda-cupti-cu12==12.4.127
+ + nvidia-cuda-nvrtc-cu12==12.4.127
+ + nvidia-cuda-runtime-cu12==12.4.127
+ + nvidia-cudnn-cu12==9.1.0.70
+ + nvidia-cufft-cu12==11.2.1.3
+ + nvidia-curand-cu12==10.3.5.147
+ + nvidia-cusolver-cu12==11.6.1.9
+ + nvidia-cusparse-cu12==12.3.1.170
+ + nvidia-nccl-cu12==2.21.5
+ + nvidia-nvjitlink-cu12==12.4.127
+ + nvidia-nvtx-cu12==12.4.127
+ + packaging==26.4
+ + pillow==13.0.0
+ + pluggy==1.7.0
+ + pygments==2.21.1
+ + pyparsing==3.3.4
+ + pytest==9.2.0
+ + python-dateutil==4.0.0
+ + pyyaml==6.0.5
+ + sympy==1.13.1
+ + torch==2.5.1
+ + triton==3.1.0
+ + typing-extensions==4.16.0
+ + tzdata==2026.6
+[VTLA_TOUCH] torch 2.5.1+cu124, карта: НЕТ, считаем на процессоре
+[VTLA_TOUCH] 10:08:12 === test
+.....................                                                    [100%]
+21 passed in 7.01s
+[VTLA_TOUCH] 10:08:20 === smoke
+[VTLA_TOUCH] smoke: 4 обучений, одновременно 5
+[VTLA_TOUCH] smoke/K1_s1: готово за 6 с
+    [K1_s1] готово: лучшая эпоха 2, val NLL 1.265, доли {'0.5': 0.650751531124115, '0.8': 0.8751001954078674, '0.9': 0.9211924076080322}
+[VTLA_TOUCH] smoke/K1_s0: готово за 6 с
+    [K1_s0] готово: лучшая эпоха 2, val NLL 1.258, доли {'0.5': 0.6405999064445496, '0.8': 0.8674257397651672, '0.9': 0.91136634349823}
+[VTLA_TOUCH] smoke/K6_s0: готово за 7 с
+    [K6_s0] готово: лучшая эпоха 2, val NLL 0.850, доли {'0.5': 0.6656801700592041, '0.8': 0.8553370833396912, '0.9': 0.9083065986633301}
+[VTLA_TOUCH] smoke/K6_s1: готово за 7 с
+    [K6_s1] готово: лучшая эпоха 2, val NLL 0.726, доли {'0.5': 0.6215431094169617, '0.8': 0.8244488835334778, '0.9': 0.9017534852027893}
+запуски: K1_s0 K1_s1 K6_s0 K6_s1
+Traceback (most recent call last):
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/vtla_touch/scripts/eval_forecast.py", line 300, in <module>
+    main()
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/vtla_touch/scripts/eval_forecast.py", line 274, in main
+    res[r.name], st = evaluate(r, split)
+                      ^^^^^^^^^^^^^^^^^^
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/vtla_touch/scripts/eval_forecast.py", line 112, in evaluate
+    res["binary"] = check_binary(cfg, split, r, p)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eliseevds/work/cv/tmp/tactile-vla/vtla_touch/scripts/eval_forecast.py", line 47, in check_binary
+    top = pk.prob.topk(2, dim=1)
+          ^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: selected index k out of range
+[VTLA_TOUCH] 10:08:33 упало на шаге: smoke. Лог: /home/eliseevds/work/cv/tmp/tactile-vla/runs/20261228_100725_vtla_touch_stage1/run.log; продолжить: RESUME=20261228_100725 bash scripts/run_vtla_touch.sh <шаги>
+[VTLA_TOUCH] 10:25:42 коммит 0404e5a, результаты: /home/eliseevds/work/cv/tmp/tactile-vla/runs/20261228_100725_vtla_touch_stage1
+[VTLA_TOUCH] 10:25:42 === smoke
+[VTLA_TOUCH] smoke: 4 обучений, одновременно 5
+[VTLA_TOUCH] smoke/K1_s0: готово за 4 с
+    [K1_s0] готово: лучшая эпоха 2, val NLL 1.258, доли {'0.5': 0.6405999064445496, '0.8': 0.8674257397651672, '0.9': 0.91136634349823}
+[VTLA_TOUCH] smoke/K1_s1: готово за 4 с
+    [K1_s1] готово: лучшая эпоха 2, val NLL 1.265, доли {'0.5': 0.650751531124115, '0.8': 0.8751001954078674, '0.9': 0.9211924076080322}
+[VTLA_TOUCH] smoke/K6_s0: готово за 4 с
+    [K6_s0] готово: лучшая эпоха 2, val NLL 0.850, доли {'0.5': 0.6656801700592041, '0.8': 0.8553370833396912, '0.9': 0.9083065986633301}
+[VTLA_TOUCH] smoke/K6_s1: готово за 4 с
+    [K6_s1] готово: лучшая эпоха 2, val NLL 0.726, доли {'0.5': 0.6215431094169617, '0.8': 0.8244488835334778, '0.9': 0.9017534852027893}
+[VTLA_TOUCH] 10:26:08 короткая проверка прошла
+[VTLA_TOUCH] 10:26:08 === tau
+[VTLA_TOUCH] tau: 5 обучений, одновременно 5
+[VTLA_TOUCH] tau/8: готово за 278 с
+    [8] готово: лучшая эпоха 16, val NLL 0.025, доли {'0.5': 0.4932848811149597, '0.8': 0.7830469012260437, '0.9': 0.8782898187637329}
+[VTLA_TOUCH] tau/4: готово за 280 с
+    [4] готово: лучшая эпоха 16, val NLL 0.056, доли {'0.5': 0.4973534345626831, '0.8': 0.7876023054122925, '0.9': 0.8819451332092285}
+[VTLA_TOUCH] tau/1: готово за 284 с
+    [1] готово: лучшая эпоха 13, val NLL 0.085, доли {'0.5': 0.5061914920806885, '0.8': 0.8029396533966064, '0.9': 0.8950391411781311}
+[VTLA_TOUCH] tau/2: готово за 291 с
+    [2] готово: лучшая эпоха 16, val NLL 0.081, доли {'0.5': 0.49703893065452576, '0.8': 0.7895479202270508, '0.9': 0.8841165900230408}
+[VTLA_TOUCH] tau/1_long: готово за 582 с
+    [1_long] готово: лучшая эпоха 17, val NLL 0.091, доли {'0.5': 0.4941330552101135, '0.8': 0.7880556583404541, '0.9': 0.8830944299697876}
+tau 1       отклонение от честности 0.0392 | clear c90 0.950/0.940 nll -0.49 | opaque_binary c90 0.918/0.915 nll -0.50 | opaque_any c90 0.923/0.922 nll -0.19 | noisy c90 0.887/0.893 nll +1.03 | rare c90 0.819/0.782 nll +1.06
+tau 1_long  отклонение от честности 0.0280 | clear c90 0.923/0.918 nll -0.46 | opaque_binary c90 0.899/0.917 nll -0.47 | opaque_any c90 0.901/0.906 nll -0.18 | noisy c90 0.882/0.893 nll +1.03 | rare c90 0.806/0.787 nll +1.10
+tau 2       отклонение от честности 0.0233 | clear c90 0.917/0.919 nll -0.53 | opaque_binary c90 0.897/0.920 nll -0.50 | opaque_any c90 0.896/0.910 nll -0.22 | noisy c90 0.899/0.903 nll +1.03 | rare c90 0.805/0.775 nll +1.08
+tau 4       отклонение от честности 0.0248 | clear c90 0.915/0.917 nll -0.54 | opaque_binary c90 0.908/0.913 nll -0.52 | opaque_any c90 0.895/0.907 nll -0.22 | noisy c90 0.899/0.899 nll +1.03 | rare c90 0.813/0.755 nll +0.99
+tau 8       отклонение от честности 0.0231 | clear c90 0.904/0.907 nll -0.54 | opaque_binary c90 0.902/0.910 nll -0.53 | opaque_any c90 0.893/0.903 nll -0.23 | noisy c90 0.900/0.902 nll +1.03 | rare c90 0.806/0.755 nll +0.76
+выбран tau = 8
+[VTLA_TOUCH] 10:36:37 === final
+[VTLA_TOUCH] final: 10 обучений, одновременно 5
+[VTLA_TOUCH] stage1/K6_s2: готово за 272 с
+    [K6_s2] готово: лучшая эпоха 18, val NLL 0.012, доли {'0.5': 0.5052180886268616, '0.8': 0.7955617904663086, '0.9': 0.8891940116882324}
+[VTLA_TOUCH] stage1/K6_s1: готово за 272 с
+    [K6_s1] готово: лучшая эпоха 18, val NLL -0.001, доли {'0.5': 0.49463582038879395, '0.8': 0.7874405384063721, '0.9': 0.8833750486373901}
+[VTLA_TOUCH] stage1/K6_s4: готово за 273 с
+    [K6_s4] готово: лучшая эпоха 26, val NLL -0.091, доли {'0.5': 0.49388012290000916, '0.8': 0.7836853265762329, '0.9': 0.8809993863105774}
+[VTLA_TOUCH] stage1/K6_s3: готово за 277 с
+    [K6_s3] готово: лучшая эпоха 26, val NLL -0.091, доли {'0.5': 0.49517738819122314, '0.8': 0.7817185521125793, '0.9': 0.8787215352058411}
+[VTLA_TOUCH] stage1/K6_s0: готово за 277 с
+    [K6_s0] готово: лучшая эпоха 25, val NLL -0.058, доли {'0.5': 0.48672372102737427, '0.8': 0.7720624208450317, '0.9': 0.8683986663818359}
+[VTLA_TOUCH] stage1/K1_s2: готово за 216 с
+    [K1_s2] готово: лучшая эпоха 9, val NLL 0.448, доли {'0.5': 0.49802857637405396, '0.8': 0.8132995367050171, '0.9': 0.900972306728363}
+[VTLA_TOUCH] stage1/K1_s0: готово за 218 с
+    [K1_s0] готово: лучшая эпоха 5, val NLL 0.415, доли {'0.5': 0.4992971122264862, '0.8': 0.8128936886787415, '0.9': 0.8998848795890808}
+[VTLA_TOUCH] stage1/K1_s1: готово за 218 с
+    [K1_s1] готово: лучшая эпоха 6, val NLL 0.364, доли {'0.5': 0.5002225041389465, '0.8': 0.8188643455505371, '0.9': 0.9083839058876038}
+[VTLA_TOUCH] stage1/K1_s3: готово за 214 с
+    [K1_s3] готово: лучшая эпоха 19, val NLL 0.205, доли {'0.5': 0.4620649218559265, '0.8': 0.79509037733078, '0.9': 0.8912349343299866}
+[VTLA_TOUCH] stage1/K1_s4: готово за 216 с
+    [K1_s4] готово: лучшая эпоха 25, val NLL 0.170, доли {'0.5': 0.46494242548942566, '0.8': 0.7950130701065063, '0.9': 0.8949210047721863}
+[VTLA_TOUCH] 10:44:50 === eval
+запуски: K1_s0 K1_s1 K1_s2 K1_s3 K1_s4 K6_s0 K6_s1 K6_s2 K6_s3 K6_s4
+да  +0.834 ± 0.238  opaque_binary: доля сцен ровно с двумя пиками
+да  +0.494 ± 0.004  opaque_binary: вероятность пика «пустая»
+да  +0.497 ± 0.009  opaque_binary: вероятность пика «полная»
+да  +0.959 ± 0.019  opaque_binary: доля сцен, где обе вероятности 0.4–0.6
+да  +0.025 ± 0.000  opaque_binary: ошибка центра «пустая»
+да  +0.026 ± 0.002  opaque_binary: ошибка центра «полная»
+НЕТ +0.739 ± 0.116  clear: доля сцен с одним пиком > 0.9
+да  +0.067 ± 0.013  opaque_any: ошибка разброса
+да  +0.000 ± 0.000  opaque_any: доля сцен с двумя острыми ложными пиками
+да  +0.894 ± 0.007  clear: доля GT в интервале 90%
+да  +0.896 ± 0.005  opaque_binary: доля GT в интервале 90%
+да  +0.902 ± 0.006  opaque_any: доля GT в интервале 90%
+да  +0.897 ± 0.003  noisy: доля GT в интервале 90%
+НЕТ +0.829 ± 0.016  rare: доля GT в интервале 90%
+да  -0.422 ± 0.072  NLL: K=6 минус K=1 (меньше нуля — лучше)
+
+тип            | c50 / c80 / c90 до касания | c90 после | NLL K6 / K1 до | после | пиков без слияния
+clear          | 0.496 0.793 0.894 | 0.891 | -0.567 / -0.337 | -0.631 / -0.411 | 1.9 | c90 по величинам N0.89 L0.88 S0.90 V0.91
+opaque_binary  | 0.503 0.799 0.896 | 0.897 | -0.563 / +0.523 | -0.632 / -0.283 | 2.2 | c90 по величинам N0.89 L0.89 S0.90 V0.90
+opaque_any     | 0.520 0.811 0.902 | 0.894 | -0.206 / +0.351 | -0.503 / -0.173 | 3.8 | c90 по величинам N0.89 L0.91 S0.90 V0.90
+noisy          | 0.501 0.798 0.897 | 0.894 | +1.013 / +1.043 | +1.008 / +1.038 | 1.2 | c90 по величинам N0.90 L0.89 S0.90 V0.90
+rare           | 0.505 0.751 0.829 | 0.806 | +0.432 / +0.640 | +0.033 / +0.581 | 3.6 | c90 по величинам N0.74 L0.80 S0.90 V0.88
+unseen         | 0.618 0.700 0.731 | 0.698 | +1.255 / +4.472 | +1.177 / +5.650 | 1.5 | c90 по величинам N0.43 L0.51 S1.00 V0.98
+
+прочее: {"binary.two_peaks": [0.834, 0.238], "binary.prob_empty": [0.494, 0.004], "binary.prob_full": [0.497, 0.009], "binary.prob_ok": [0.959, 0.019], "binary.err_empty": [0.025, 0.0], "binary.err_full": [0.026, 0.002], "binary.err_ok": [0.98, 0.012], "clear.one_peak": [0.739, 0.116], "clear.prob": [0.919, 0.034], "any.spread_err": [0.067, 0.013], "any.spread_ratio": [1.009, 0.023], "any.spread_ok": [0.913, 0.054], "any.sharp_pairs": [0.0, 0.0], "any.ks": [0.11, 0.006]}
+[VTLA_TOUCH] 10:47:30 готово: /home/eliseevds/work/cv/tmp/tactile-vla/runs/20261228_100725_vtla_touch_stage1
+Дальше: git add runs && git commit -m "run: vtla_touch, этап 1" && git pull --no-rebase --no-edit && git push

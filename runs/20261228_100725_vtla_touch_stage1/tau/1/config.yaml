@@ -1,0 +1,118 @@
+dims:
+  K: 6
+  H: 25
+  DT: 0.02
+  N_HIST: 16
+  IMG: 64
+  P: 3
+sim:
+  dt: 0.001
+  pre_time: 0.1
+  record_after:
+  - 0.7
+  - 1.5
+  load_rate:
+  - 5.0
+  - 50.0
+  stiffness: 250.0
+  lift_delay:
+  - 0.05
+  - 0.15
+  slip_speed: 20.0
+  grip_rate_max: 40.0
+  touch_hz: 100
+  touch_delay:
+  - 0.01
+  - 0.04
+  image_age:
+  - 0.0
+  - 0.05
+  vib_decay: 0.03
+  vib_slip: 0.5
+  vib_liftoff:
+  - 0.3
+  - 1.0
+  sensor_noise:
+  - 0.15
+  - 0.05
+  - 0.05
+  - 0.05
+  noisy_factor: 6.0
+objects:
+  mu:
+  - 0.3
+  - 0.8
+  empty_weight:
+  - 0.3
+  - 0.5
+  content_weight:
+  - 1.2
+  - 4.0
+  weight_jitter: 0.02
+  look_jitter: 0.08
+  image_noise: 0.02
+operator:
+  margin: 1.4
+  margin_std: 0.03
+  grip_min: 0.1
+dataset:
+  types:
+  - clear
+  - opaque_binary
+  - opaque_any
+  - noisy
+  - rare
+  train_objects: 250
+  train_episodes: 24
+  rare_objects: 6
+  rare_episodes: 4
+  val_objects: 60
+  val_episodes: 10
+  test_objects: 100
+  test_episodes: 10
+  test_seed: 987654
+  render_seed: 1234
+  pre_lead:
+  - 0.0
+  - 0.05
+  post_delta:
+  - 0.05
+  - 0.4
+model:
+  d: 96
+  n_img_tokens: 4
+  n_heads: 4
+  n_time_freqs: 8
+  core_hidden: 256
+  core_layers: 3
+  width_min: 0.03
+  rule_channels:
+  - LOAD
+  - SHEAR
+  - VIB
+loss:
+  tau: 1
+train:
+  epochs: 30
+  batch: 256
+  lr: 0.001
+  weight_decay: 0.0001
+  grad_clip: 1.0
+eval:
+  main_peak_prob: 0.05
+  dust_prob: 0.01
+  merge_sep: 2.0
+  n_mc: 400
+  sharp_ratio: 0.25
+  sharp_mass: 0.8
+  scene_share: 0.8
+criteria_stage1:
+  binary_prob:
+  - 0.4
+  - 0.6
+  binary_center_err: 0.1
+  clear_prob: 0.9
+  any_spread_err: 0.15
+  coverage90:
+  - 0.85
+  - 0.95
