@@ -1,0 +1,85 @@
+"""Fixed design and checks shared by the recorder and the offline reader."""
+import numpy as np
+
+REV = "7fd9bcaf39406aac03b161bef148c10770cc49cc"
+TASKS = {
+    "weight_classification": "weight_label",
+    "hardness_classification": "hardness_label",
+    "roughness_classification": "roughness_label",
+    "roughness_guided_regrasp": "rough_block_side",
+    "empty_can_selection": "empty_can",
+}
+HELD_OUT = tuple(TASKS)[:2]
+SEEDS = range(10)
+HZ, STRIDE, HISTORY, HORIZON = 120, 2, 16, 60
+TICKS = HORIZON * STRIDE
+VIEWS = ("head", "wrist")
+
+
+def attempts(pilot=False):
+    for i, task in enumerate(TASKS):
+        for seed in range(i * 100, i * 100 + (1 if pilot else 100)):
+            yield task, seed
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def validate(record, task, seed):
+    """Row i observes the scene before command i. Last row has no command."""
+    r = record
+    require(str(r["revision"]) == REV and str(r["task"]) == task
+            and int(r["seed"]) == seed, "wrong episode identity")
+    t = r["ticks"]
+    n = len(t)
+    require(n > 1 and np.array_equal(t, np.arange(1, n + 1)), "physics step gap")
+    for key in ("finger_seq", "source_tick"):
+        require(np.array_equal(r[key], t), f"stale tactile sample: {key}")
+    require(np.all(np.diff(r["seq"]) > 0) and r["seq"].shape == (n,), "repeated state")
+    require(r["frames"].shape == (n, 2) and np.all(r["frames"] - r["reset_frames"] == t[:, None]),
+            "camera update does not match physics")
+    relative = (r["camera_times"] - r["reset_times"]) * HZ
+    require(relative.shape == (n, 2) and np.allclose(relative, t[:, None], atol=0.05, rtol=0),
+            "camera clock drift exceeds 0.05 physics ticks")
+    require(r["camera_ticks"].shape == (n, 2) and np.all(r["camera_ticks"] == t[:, None]),
+            "camera timestamp does not match physics")
+    field = r["field"]
+    require(field.ndim == 5 and field.shape[:2] == (n, 2) and field.shape[-1] == 3
+            and min(field.shape[2:4]) > 0 and np.isfinite(field).all(), "bad Neote field")
+    require(r["contacts"].shape == (n, 2) and (r["contacts"] >= 0).all(), "bad contacts")
+    require(r["ee_z"].shape == (n,) and np.isfinite(r["ee_z"]).all(), "bad EE height")
+    require(r["actions"].shape == (n - 1, 8) and np.isfinite(r["actions"]).all()
+            and r["phase"].shape == (n - 1,), "missing expert log")
+    close = np.flatnonzero(r["phase"] == "CloseTo")
+    if len(close) == 0:
+        return "no_close"
+    c = int(close[0])
+    require(int(r["rgb_tick"]) == t[c], "RGB not from the pre-command observation")
+    for view in VIEWS:
+        x = r[view]
+        require(x.dtype == np.uint8 and x.ndim == 3 and x.shape[-1] == 3
+                and x.max() > x.min(), f"bad {view} RGB")
+    if r["contacts"][:c + 1].any():
+        return "early_contact"
+    if n != c + TICKS + 1:
+        return "incomplete"
+    return "ok" if r["contacts"][c + 1:].any() else "no_contact"
+
+
+def window(r):
+    """Use only the captured prefix through t0. Decimate relative to t0, no interpolation."""
+    c = int(np.flatnonzero(r["phase"] == "CloseTo")[0])
+    past = np.arange(c, -1, -STRIDE)[:HISTORY][::-1]
+    future = c + STRIDE * np.arange(1, HORIZON + 1)
+    ticks = r["source_tick"]
+    require(np.array_equal(ticks[future] - ticks[c], np.arange(1, HORIZON + 1) * STRIDE),
+            "invalid forecast grid")
+    forces = r["field"].sum(axis=(2, 3), dtype=np.float64).reshape(-1, 6).astype("f4")
+    history = np.zeros((HISTORY, 6), dtype="f4")
+    ages = np.zeros(HISTORY, dtype="f4")
+    mask = np.arange(HISTORY) >= HISTORY - len(past)
+    history[mask] = forces[past]
+    ages[mask] = (ticks[c] - ticks[past]) / HZ
+    return history, ages, mask, forces[future]
