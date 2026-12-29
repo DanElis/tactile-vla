@@ -16,8 +16,8 @@ export UV_HTTP_TIMEOUT="${UV_HTTP_TIMEOUT:-180}"
 export UV_CONCURRENT_DOWNLOADS="${UV_CONCURRENT_DOWNLOADS:-6}"
 mode="${1:-pilot}"
 case "$mode" in
-    pilot|collect|audit|train|test|setup) ;;
-    *) echo "usage: bash scripts/openvitac_stage1.sh [pilot|collect|audit|train|test|setup]"; exit 2 ;;
+    pilot|retry|collect|audit|train|test|setup) ;;
+    *) echo "usage: bash scripts/openvitac_stage1.sh [pilot|retry|collect|audit|train|test|setup]"; exit 2 ;;
 esac
 out="$repo/runs/$(date -u +%Y%m%d_%H%M%S)_ovt_$mode"
 mkdir -p "$out" "$envs"
@@ -44,6 +44,30 @@ sync_sim() (
     fi
     uv sync --frozen --no-dev --python 3.12
 )
+check_cuda() {
+    local simpy="$envs/openvitac/bin/python" driver backend python
+    check_sim
+    nvidia-smi --query-gpu=name,driver_version --format=csv
+    driver="$(nvidia-smi --query-gpu=driver_version --format=csv,noheader | sed -n '1s/\..*//p')"
+    [[ "$driver" =~ ^[0-9]+$ ]] || { echo '[VTLA] Cannot identify NVIDIA driver'; exit 1; }
+    backend="$("$simpy" -c 'import torch; print(torch.version.cuda)')"
+    echo "[VTLA] driver branch=$driver simulation torch CUDA=$backend"
+    if (( driver >= 525 && driver < 580 )) && [[ "$backend" == 13.* ]]; then
+        # OpenViTac pins the CUDA 13 build. Keep the same PyTorch release.
+        # record uses --no-sync so the lock cannot undo this environment override.
+        uv pip install --python "$simpy" --index https://download.pytorch.org/whl/cu128 \
+            'torch==2.11.0+cu128' 'torchvision==0.26.0+cu128' 'torchaudio==2.11.0+cu128'
+    fi
+    for python in "$simpy" "$py"; do
+        "$python" - <<'PY'
+import sys
+import torch
+print(f"[VTLA] {sys.executable} torch={torch.__version__} CUDA={torch.version.cuda}")
+torch.cuda.init()
+print(f"[VTLA] {torch.cuda.get_device_name()} CUDA smoke={torch.ones(1, device='cuda').item()}")
+PY
+    done
+}
 setup() {
     if [[ ! -d "$sim" ]]; then
         git clone --no-checkout https://github.com/FVL-Repo/OpenViTac.git "$sim"
@@ -53,12 +77,21 @@ setup() {
     sync_sim
     if [[ ! -x "$py" ]]; then uv venv --python 3.12 "$envs/openvitac-train"; fi
     uv pip install --python "$py" torch==2.8.0 numpy==2.2.6 pytest==8.4.2 pyyaml==6.0.2
+    check_cuda
 }
 tests() {
     "$py" -m pytest -q vtla_touch/tests/test_openvitac.py
 }
 record() {
     check_sim
+    # Avoid exposing the same A100 twice to Kit via multiple Vulkan ICDs.
+    if [[ -z "${VK_ICD_FILENAMES:-}${VK_DRIVER_FILES:-}" ]]; then
+        local icd
+        for icd in /etc/vulkan/icd.d/nvidia_icd.json /usr/share/vulkan/icd.d/nvidia_icd.json \
+                   "$HOME/.local/share/vulkan/icd.d/nvidia_icd.json"; do
+            if [[ -f "$icd" ]]; then export VK_ICD_FILENAMES="$icd" VK_DRIVER_FILES="$icd"; break; fi
+        done
+    fi
     (cd "$sim" && uv run --no-sync python -m vtla_touch.stage1.collect "$raw" "$@")
 }
 offline() {
@@ -69,7 +102,8 @@ case "$mode" in
     setup) setup ;;
     test) tests ;;
     pilot) setup; tests; record --pilot; offline ;;
-    collect) record; mode=audit; offline ;;
+    retry) check_cuda; tests; record --pilot; mode=pilot; offline ;;
+    collect) check_cuda; record; mode=audit; offline ;;
     audit) offline ;;
     train) tests; offline --store "$repo/external/stage1/${out##*/}" ;;
 esac
