@@ -82,8 +82,28 @@ setup() {
 tests() {
     "$py" -m pytest -q vtla_touch/tests/test_openvitac.py
 }
+cache_extensions() {
+    # OpenViTac pins isaacsim[all] without the optional offline Kit extensions.
+    # Add only the three cache wheels, preserving the selected CUDA backend.
+    local simpy="$envs/openvitac/bin/python"
+    echo "[VTLA] Checking Isaac Sim 6.1 extension cache"
+    uv pip install --python "$simpy" --no-deps --index-url https://pypi.nvidia.com \
+        isaacsim-extscache-kit==6.1.0.0 isaacsim-extscache-kit-sdk==6.1.0.0 \
+        isaacsim-extscache-physics==6.1.0.0
+    "$simpy" - <<'PY'
+from importlib.metadata import distribution
+
+for name in ("kit", "kit-sdk", "physics"):
+    dist = distribution("isaacsim-extscache-" + name)
+    print(f"[VTLA] {dist.name} {dist.version}")
+    for path in dist.files or ():
+        if "omni.ujitso.default" in str(path) and path.name == "extension.toml":
+            print(f"[VTLA] local Kit extension: {dist.locate_file(path)}")
+PY
+}
 record() {
     check_sim
+    cache_extensions
     # Avoid exposing the same A100 twice to Kit via multiple Vulkan ICDs.
     if [[ -z "${VK_ICD_FILENAMES:-}${VK_DRIVER_FILES:-}" ]]; then
         local icd
