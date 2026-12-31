@@ -13,6 +13,15 @@ from vtla_touch.stage1.run import inputs, split, summary
 from vtla_touch.stage1.scores import event_probability, matched_nll, quantile, score
 
 
+def test_screen_only_four_remaining_tasks():
+    plan = list(attempts(screen=True))
+    assert [s for _, s in plan] == [i + j for i in (100, 200, 300, 400) for j in range(10)]
+    assert all(name != "weight_classification" for name, _ in plan)
+    assert len(set(plan) - set(attempts(True))) == 36
+    with pytest.raises(ValueError):
+        list(attempts(True, screen=True))
+
+
 def test_splits_fixed_and_training_only():
     assert len(set(attempts())) == 500
     assert [s for _, s in attempts(True)] == [0, 100, 200, 300, 400]

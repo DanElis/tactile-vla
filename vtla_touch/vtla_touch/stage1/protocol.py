@@ -16,9 +16,14 @@ TICKS = HORIZON * STRIDE
 VIEWS = ("head", "wrist")
 
 
-def attempts(pilot=False):
+def attempts(pilot=False, *, screen=False):
+    if pilot and screen:
+        raise ValueError("pilot and screen are separate sampling plans")
+    count = 10 if screen else (1 if pilot else 100)
     for i, task in enumerate(TASKS):
-        for seed in range(i * 100, i * 100 + (1 if pilot else 100)):
+        if screen and task == "weight_classification":
+            continue
+        for seed in range(i * 100, i * 100 + count):
             yield task, seed
 
 

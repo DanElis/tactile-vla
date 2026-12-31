@@ -16,8 +16,8 @@ export UV_HTTP_TIMEOUT="${UV_HTTP_TIMEOUT:-180}"
 export UV_CONCURRENT_DOWNLOADS="${UV_CONCURRENT_DOWNLOADS:-6}"
 mode="${1:-pilot}"
 case "$mode" in
-    pilot|retry|collect|audit|train|test|setup) ;;
-    *) echo "usage: bash scripts/openvitac_stage1.sh [pilot|retry|collect|audit|train|test|setup]"; exit 2 ;;
+    pilot|retry|screen|collect|audit|train|test|setup) ;;
+    *) echo "usage: bash scripts/openvitac_stage1.sh [pilot|retry|screen|collect|audit|train|test|setup]"; exit 2 ;;
 esac
 out="$repo/runs/$(date -u +%Y%m%d_%H%M%S)_ovt_$mode"
 mkdir -p "$out" "$envs"
@@ -123,6 +123,12 @@ case "$mode" in
     test) tests ;;
     pilot) setup; tests; record --pilot; offline ;;
     retry) check_cuda; tests; record --pilot; mode=pilot; offline ;;
+    screen)
+        check_cuda
+        tests
+        record --screen
+        "$py" scripts/inspect_openvitac.py --screen | tee "$out/screen.txt"
+        ;;
     collect) check_cuda; record; mode=audit; offline ;;
     audit) offline ;;
     train) tests; offline --store "$repo/external/stage1/${out##*/}" ;;

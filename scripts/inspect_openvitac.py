@@ -2,6 +2,7 @@
 import argparse
 from collections import Counter, defaultdict
 from itertools import combinations
+import json
 from pathlib import Path
 import sys
 
@@ -14,19 +15,26 @@ from vtla_touch.stage1.data import digest, probe, rgb_pair
 from vtla_touch.stage1.protocol import HZ, STRIDE, TASKS, attempts, validate, window
 
 
-def read_episode(path, task, seed):
+def read_episode(path, task, seed, screen=False):
     with np.load(path, allow_pickle=False) as archive:
         r = dict(archive)
     status = validate(r, task, seed)
-    if status != "ok":
+    if status != "ok" and not (screen and status == "no_contact"):
         return status, None
+    label = str(r["variant"])
+    if screen and task == "roughness_guided_regrasp":
+        meta = json.loads(str(r["metadata"]))
+        label = "rough" if meta["initial_grasp_side"] == meta["rough_block_side"] else "smooth"
+    if screen and task == "empty_can_selection":
+        # The pinned expert always tests Fanta first.
+        label = "light" if label == "fanta" else "heavy"
     h, age, mask, y = window(r)
     c = int(np.flatnonzero(r["phase"] == "CloseTo")[0])
     lift = np.flatnonzero(r["ee_z"][c:] - r["ee_z"][c] >= 0.001)
     rgb = rgb_pair(r).numpy()
     before = np.vstack([r["initial_action"], r["actions"][:c]])
     after = r["actions"][c:]
-    return status, dict(seed=seed, label=str(r["variant"]), rgb=rgb,
+    return status, dict(seed=seed, label=label, rgb=rgb,
                         hist=h, timing=np.column_stack([age, mask]),
                         history=digest(h, age, mask), command=str(r["instruction"]),
                         before=before, after=after, approach=digest(before),
@@ -99,7 +107,7 @@ def compare(rows):
         motion = a["approach"] == b["approach"] and a["motion"] == b["motion"]
         different.append((a, b, rgb, history, motion, rms(diff)))
     if not different:
-        print("Пока нет двух разных вариантов с подтверждённым контактом.")
+        print("В сравниваемых окнах пока нет двух разных вариантов.")
         return
     exact = [p for p in different if p[2] == 0 and p[3] and p[4]]
     print(f"Межклассовых пар: {len(different)}. Совпадают все входы и команды эксперта: {len(exact)}.")
@@ -129,13 +137,39 @@ def compare(rows):
     print("Ненулевая разница может быть численной. Пары с общими эпизодами зависимы.")
 
 
+def screen_tasks(files):
+    plan = list(attempts(screen=True))
+    print("Сравнение по свойству первого объекта, выбранного экспертом.")
+    print("no_contact означает отсутствие отметки у целевого объекта. Такие окна включены.")
+    for task in dict.fromkeys(name for name, _ in plan):
+        counts, rows = Counter(), []
+        print(f"\n=== {task} ===")
+        for name, seed in plan:
+            if name != task:
+                continue
+            if seed not in files:
+                counts["pending"] += 1
+                continue
+            status, row = read_episode(files[seed], task, seed, screen=True)
+            counts[status] += 1
+            if row is not None:
+                rows.append(row)
+        print(f"Статусы: {dict(counts)}. Варианты: {dict(Counter(r['label'] for r in rows))}")
+        compare(rows)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("task", nargs="?", choices=list(TASKS), default="weight_classification")
-    task = parser.parse_args().task
+    parser.add_argument("--screen", action="store_true")
+    args = parser.parse_args()
+    task = args.task
     torch.set_num_threads(1)
     root = ROOT / "external/stage1/episodes"
     files = {int(p.stem): p for p in root.glob("[0-9][0-9][0-9].npz")}
+    if args.screen:
+        screen_tasks(files)
+        return
     print(f"Готово {len(files)}/500. Проверяю {task}…", flush=True)
     counts, rows = Counter(), []
     for name, seed in attempts():

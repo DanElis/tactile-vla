@@ -112,7 +112,9 @@ def check_transport():
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("root", type=Path)
-    parser.add_argument("--pilot", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--pilot", action="store_true")
+    mode.add_argument("--screen", action="store_true")
     args = parser.parse_args()
     import openvitac_sim as sim
     from openvitac_sim import tactile_plan
@@ -123,16 +125,20 @@ def main():
     tactile_plan.SyncCfg = partial(tactile_plan.SyncCfg, mode="lockstep", max_lag_steps=0,
                                    state_timeout_ms=5000.0)
     args.root.mkdir(parents=True, exist_ok=True)
+    plan = list(attempts(args.pilot, screen=args.screen))
+    missing = sum(not (args.root / f"{seed:03}.npz").exists() for _, seed in plan)
+    print(f"[VTLA] planned={len(plan)} missing={missing}")
     check_transport()
     with sim.launch(dt=1 / HZ) as cfg:
         require(abs(cfg.dt * HZ - 1) < 1e-6, "unexpected physics dt")
         for name in TASKS:
+            seeds = [seed for key, seed in plan if key == name]
+            if not seeds:
+                continue
             task = resolve_task(name, embodiment="franka_panda_gsmini", sensor="neote")
             with sim.Env(task, cfg, evaluate_success=True) as env:
                 require(env.tactile_cfg.sync.mode == "lockstep", "UIPC must run in lockstep")
-                for key, seed in attempts(args.pilot):
-                    if name != key:
-                        continue
+                for seed in seeds:
                     target = args.root / f"{seed:03}.npz"
                     if target.exists():
                         with np.load(target, allow_pickle=False) as data:
