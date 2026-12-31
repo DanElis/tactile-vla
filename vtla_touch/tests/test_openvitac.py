@@ -27,12 +27,19 @@ def record():
     frames = np.tile(ticks[:, None], (1, 2))
     image = np.arange(12, dtype=np.uint8).reshape(2, 2, 3)
     return dict(task=HELD_OUT[0], seed=0, revision=REV, ticks=ticks, seq=ticks.copy(),
-                source_tick=ticks.copy(), finger_seq=ticks.copy(), frames=frames,
+                source_tick=ticks.copy(), finger_seq=np.arange(4, 311, 2), frames=frames,
                 reset_frames=np.zeros(2), reset_times=np.zeros(2), camera_times=frames / 120,
                 camera_ticks=frames.copy(), actions=np.zeros((153, 8)),
                 phase=np.array(["Move"] * 33 + ["CloseTo"] * 60 + ["Move"] * 60),
                 contacts=np.zeros((154, 2)), head=image, wrist=image, rgb_tick=34, ee_z=np.zeros(154),
                 field=np.zeros((154, 2, 1, 1, 3), dtype="f4"))
+
+
+def test_finger_seq_is_a_publication_counter():
+    r = record()
+    r["finger_seq"] = r["ticks"].copy()
+    with pytest.raises(ValueError, match="finger sequence"):
+        validate(r, HELD_OUT[0], 0)
 
 
 def test_causal_boundary_and_inclusive_horizon():

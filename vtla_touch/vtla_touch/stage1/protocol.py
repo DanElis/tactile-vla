@@ -27,6 +27,13 @@ def require(ok, message):
         raise ValueError(message)
 
 
+def published_finger_seq(tick):
+    """OpenViTac 7fd9bca: exchange_staged sends seq=tick. read_fingers returns
+    the stable seqlock header from write_fingers, which UIPC echoes as finger_seq.
+    """
+    return 2 * tick + 2
+
+
 def validate(record, task, seed):
     """Row i observes the scene before command i. Last row has no command."""
     r = record
@@ -35,8 +42,8 @@ def validate(record, task, seed):
     t = r["ticks"]
     n = len(t)
     require(n > 1 and np.array_equal(t, np.arange(1, n + 1)), "physics step gap")
-    for key in ("finger_seq", "source_tick"):
-        require(np.array_equal(r[key], t), f"stale tactile sample: {key}")
+    require(np.array_equal(r["source_tick"], t), "stale tactile sample: source_tick")
+    require(np.array_equal(r["finger_seq"], published_finger_seq(t)), "UIPC finger sequence mismatch")
     require(np.all(np.diff(r["seq"]) > 0) and r["seq"].shape == (n,), "repeated state")
     require(r["frames"].shape == (n, 2) and np.all(r["frames"] - r["reset_frames"] == t[:, None]),
             "camera update does not match physics")

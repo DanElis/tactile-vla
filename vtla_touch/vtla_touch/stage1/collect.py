@@ -8,7 +8,7 @@ import traceback
 
 import numpy as np
 
-from .protocol import HZ, REV, TASKS, TICKS, VIEWS, attempts, require, validate
+from .protocol import HZ, REV, TASKS, TICKS, VIEWS, attempts, published_finger_seq, require, validate
 
 
 def scalar(value):
@@ -35,7 +35,10 @@ def sample(env, obs):
     pads = [touch.pads[s] for s in sides]
     require(all(p.valid and not p.stale and p.seq == touch.seq for p in pads),
             "invalid or mismatched pad")
-    require(touch.physx_step == touch.finger_seq == tick, "UIPC clock mismatch")
+    expected = published_finger_seq(tick)
+    require(touch.physx_step == tick and touch.finger_seq == expected,
+            f"UIPC clock mismatch: tick={tick} source={touch.physx_step} "
+            f"finger_seq={touch.finger_seq} expected={expected} state_seq={touch.seq}")
     frames, times = camera_clock(env)
     return dict(ticks=tick, source_tick=touch.physx_step, finger_seq=touch.finger_seq,
                 seq=touch.seq, frames=frames, camera_times=times,
@@ -89,6 +92,23 @@ def episode(env, seed):
     return result
 
 
+def check_transport():
+    """Verify the installed OpenViTac protocol before starting Isaac Kit."""
+    from openvitac_tactile import protocol
+
+    buf = memoryview(bytearray(protocol.FINGER_SHM_SIZE))
+    slot = last = 0
+    for tick in (1, 2, 3):
+        sample_in = protocol.FingerSample(tick, tick, np.eye(4), np.eye(4))
+        _, slot = protocol.write_fingers(buf, sample_in, write_slot=slot)
+        received = protocol.read_fingers(buf, last)
+        require(received is not None and received.physx_step == tick
+                and received.seq == published_finger_seq(tick),
+                f"unexpected OpenViTac transport at tick={tick}: {received}")
+        last = received.seq
+    print(f"[VTLA] UIPC transport OK: source={tick} finger_seq={last}")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("root", type=Path)
@@ -103,6 +123,7 @@ def main():
     tactile_plan.SyncCfg = partial(tactile_plan.SyncCfg, mode="lockstep", max_lag_steps=0,
                                    state_timeout_ms=5000.0)
     args.root.mkdir(parents=True, exist_ok=True)
+    check_transport()
     with sim.launch(dt=1 / HZ) as cfg:
         require(abs(cfg.dt * HZ - 1) < 1e-6, "unexpected physics dt")
         for name in TASKS:
