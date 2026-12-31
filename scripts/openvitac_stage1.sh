@@ -16,8 +16,8 @@ export UV_HTTP_TIMEOUT="${UV_HTTP_TIMEOUT:-180}"
 export UV_CONCURRENT_DOWNLOADS="${UV_CONCURRENT_DOWNLOADS:-6}"
 mode="${1:-pilot}"
 case "$mode" in
-    pilot|retry|screen|collect|audit|train|test|setup) ;;
-    *) echo "usage: bash scripts/openvitac_stage1.sh [pilot|retry|screen|collect|audit|train|test|setup]"; exit 2 ;;
+    pilot|retry|screen|layout|collect|audit|train|test|setup) ;;
+    *) echo "usage: bash scripts/openvitac_stage1.sh [pilot|retry|screen|layout|collect|audit|train|test|setup]"; exit 2 ;;
 esac
 out="$repo/runs/$(date -u +%Y%m%d_%H%M%S)_ovt_$mode"
 mkdir -p "$out" "$envs"
@@ -112,7 +112,12 @@ record() {
             if [[ -f "$icd" ]]; then export VK_ICD_FILENAMES="$icd" VK_DRIVER_FILES="$icd"; break; fi
         done
     fi
-    (cd "$sim" && uv run --no-sync python -m vtla_touch.stage1.collect "$raw" "$@")
+    if [[ "$mode" == layout ]]; then
+        (cd "$sim" && uv run --no-sync python -m vtla_touch.stage1.randomization \
+            "$out" "$repo/external/stage1/layout-v1")
+    else
+        (cd "$sim" && uv run --no-sync python -m vtla_touch.stage1.collect "$raw" "$@")
+    fi
 }
 offline() {
     uv pip freeze --python "$py" > "$out/packages.txt"
@@ -123,6 +128,7 @@ case "$mode" in
     test) tests ;;
     pilot) setup; tests; record --pilot; offline ;;
     retry) check_cuda; tests; record --pilot; mode=pilot; offline ;;
+    layout) check_cuda; tests; record ;;
     screen)
         check_cuda
         tests

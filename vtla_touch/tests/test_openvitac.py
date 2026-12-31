@@ -9,6 +9,7 @@ from vtla_touch.losses import touch_nll
 from vtla_touch.stage1.data import probe
 from vtla_touch.stage1.model import Forecaster
 from vtla_touch.stage1.protocol import HELD_OUT, REV, SEEDS, attempts, validate, window
+from vtla_touch.stage1.randomization import SCENES, compare, layout
 from vtla_touch.stage1.run import inputs, split, summary
 from vtla_touch.stage1.scores import event_probability, matched_nll, quantile, score
 
@@ -49,6 +50,28 @@ def test_finger_seq_is_a_publication_counter():
     r["finger_seq"] = r["ticks"].copy()
     with pytest.raises(ValueError, match="finger sequence"):
         validate(r, HELD_OUT[0], 0)
+
+
+def test_layout_is_repeatable_and_keeps_both_grasp_sides():
+    cases = [layout(seed) for seed in SCENES]
+    assert cases == [layout(seed) for seed in SCENES]
+    assert {c.first_side for c in cases} == {"left", "right"}
+    for key in ("xy", "yaw_deg", "brightness", "head_delta", "wrist_delta"):
+        assert len({getattr(c, key) for c in cases}) == len(SCENES)
+
+
+def test_pair_comparison_separates_approach_and_first_close():
+    a, b = record(), record()
+    for r in (a, b):
+        r.update(initial_action=np.zeros(8), instruction="same")
+    b["actions"][33, 0] = 0.001
+    b["field"][-1] = 1
+    result = compare([(a, "ok"), (b, "no_contact")])
+    assert result["approach_equal"] and not result["window_equal"]
+    assert result["window_max_mm"] == pytest.approx(1)
+    assert result["history_max_N"] == 0
+    assert result["future_rms_N"] == pytest.approx(1 / math.sqrt(60))
+    assert compare([(a, "incomplete"), (b, "ok")]) == {"incomplete_pair": True}
 
 
 def test_causal_boundary_and_inclusive_horizon():

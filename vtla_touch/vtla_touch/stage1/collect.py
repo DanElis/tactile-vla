@@ -47,7 +47,7 @@ def sample(env, obs):
                 ee_z=obs.ee_pos[2])
 
 
-def episode(env, seed):
+def episode(env, seed, *, finish_task=False):
     from openvitac_tasks.steps import CloseTo
 
     obs = env.reset(seed=seed)
@@ -89,6 +89,15 @@ def episode(env, seed):
     result.update({k: np.asarray([row[k] for row in rows]) for k in rows[0]})
     relative = (result["camera_times"] - result["reset_times"]) * HZ
     result["camera_ticks"] = np.rint(relative).astype("i8")
+    if finish_task:
+        # Audit task completion without extending the recorded forecast window.
+        while not (step.success or step.terminated or step.truncated):
+            action = expert.step(env.scene)
+            if action is None:
+                break
+            step = env.step(action)
+        result.update(expert_success=bool(step.success), expert_steps=int(step.step),
+                      truncated=bool(step.truncated))
     return result
 
 
@@ -109,6 +118,15 @@ def check_transport():
     print(f"[VTLA] UIPC transport OK: source={tick} finger_seq={last}")
 
 
+def configure_transport():
+    from openvitac_sim import tactile_plan
+
+    # Override the upstream bounded lag only in this isolated process.
+    tactile_plan.SyncCfg = partial(tactile_plan.SyncCfg, mode="lockstep", max_lag_steps=0,
+                                   state_timeout_ms=5000.0)
+    check_transport()
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("root", type=Path)
@@ -117,18 +135,13 @@ def main():
     mode.add_argument("--screen", action="store_true")
     args = parser.parse_args()
     import openvitac_sim as sim
-    from openvitac_sim import tactile_plan
     from openvitac_cli.runner import resolve_task
 
-    # The upstream factory constructs SyncCfg() with bounded_lag=2. Override
-    # just this module's factory in the isolated recording process.
-    tactile_plan.SyncCfg = partial(tactile_plan.SyncCfg, mode="lockstep", max_lag_steps=0,
-                                   state_timeout_ms=5000.0)
     args.root.mkdir(parents=True, exist_ok=True)
     plan = list(attempts(args.pilot, screen=args.screen))
     missing = sum(not (args.root / f"{seed:03}.npz").exists() for _, seed in plan)
     print(f"[VTLA] planned={len(plan)} missing={missing}")
-    check_transport()
+    configure_transport()
     with sim.launch(dt=1 / HZ) as cfg:
         require(abs(cfg.dt * HZ - 1) < 1e-6, "unexpected physics dt")
         for name in TASKS:
