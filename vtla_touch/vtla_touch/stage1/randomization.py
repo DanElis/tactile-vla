@@ -10,7 +10,7 @@ from unittest.mock import patch
 import numpy as np
 
 from .collect import configure_transport, episode
-from .protocol import HZ, REV, TASKS, TICKS, VIEWS, require, validate, window
+from .protocol import HZ, PAIR_LABELS, REV, TASKS, TICKS, VIEWS, paired_seeds, require, validate, window
 
 # One design across tasks. Each scene is used with BOTH stock physical variants.
 SCENES = (71001, 71002)
@@ -138,8 +138,10 @@ def camera_hook(task, cfg, measured):
 
 def diagnostics(data, status):
     metadata = json.loads(str(data["metadata"]))
-    result = dict(status=status, success=bool(data["expert_success"]),
-                  steps=int(data["expert_steps"]), truncated=bool(data["truncated"]))
+    result = dict(status=status)
+    if "expert_success" in data:
+        result.update(success=bool(data["expert_success"]),
+                      steps=int(data["expert_steps"]), truncated=bool(data["truncated"]))
     # The task records actual poses after settling. Check achieved XY and yaw,
     # leaving gravity and the stock settling procedure unchanged.
     errors = {}
@@ -187,13 +189,14 @@ def compare(pair):
     return result
 
 
-def build_plan(resolve_task):
-    """Verify all 10 pairs against the actual task definitions before Kit startup."""
+def build_plan(resolve_task, block=None):
+    """Verify all pairs against the actual task definitions before Kit startup."""
     plan = {}
     for name in TASKS:
         base = resolve_task(name, embodiment="franka_panda_gsmini", sensor="neote")
-        for seed in SCENES:
+        for seed in (SCENES if block is None else paired_seeds(name, block)):
             cases = paired_tasks(base, seed)
+            require(sorted(c[0] for c in cases) == list(PAIR_LABELS[name]), "unexpected variants")
             for _, donor, task in cases:
                 setup = task.setup(seed)
                 stock = base.setup(donor)
@@ -215,19 +218,20 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("out", type=Path)
     parser.add_argument("raw", type=Path)
+    parser.add_argument("--block", type=int)
     args = parser.parse_args()
     import openvitac_sim as sim
     from openvitac_cli.runner import resolve_task
 
     configure_transport()
-    plan = build_plan(resolve_task)
+    plan = build_plan(resolve_task, args.block)
     args.raw.mkdir(parents=True, exist_ok=True)
     report = {}
     with sim.launch(dt=1/HZ) as cfg:
         require(abs(cfg.dt*HZ - 1) < 1e-6, "unexpected physics dt")
         for name in TASKS:
             first_views = {}
-            for seed in SCENES:
+            for seed in (SCENES if args.block is None else paired_seeds(name, args.block)):
                 params = layout(seed)
                 key = f"{name}-{seed}"
                 entry = report[key] = dict(layout=asdict(params), cases={})
@@ -247,7 +251,7 @@ def main():
                         with sim.Env(task, cfg, evaluate_success=True) as env:
                             require(env.tactile_cfg.sync.mode == "lockstep", "UIPC not synchronous")
                             with camera_hook(task, params, measured):
-                                data = episode(env, seed, finish_task=True)
+                                data = episode(env, seed, finish_task=args.block is None)
                         require("intensity" in measured, "camera/light hook not called")
                         data.update(layout=json.dumps(asdict(params)), donor=donor,
                                     measured=json.dumps(measured), first_variant=label)
@@ -271,11 +275,19 @@ def main():
                     pair.append((data, status))
                 entry["pair"] = compare(pair)
                 print(f"[VTLA] {key} pair={entry['pair']}")
-                (args.out / "layout.json").write_text(json.dumps(
-                    dict(revision=REV, pairs=report), indent=2, allow_nan=False))
-    cases = [v for item in report.values() for v in item["cases"].values()]
-    print(f"[VTLA] expert successes {sum(v['success'] for v in cases)}/{len(cases)}; "
-          f"review {args.out / 'layout.json'}")
+                filename = "layout.json" if args.block is None else f"block-{args.block}.json"
+                dest = args.out / filename
+                tmp = dest.with_suffix(".tmp")
+                tmp.write_text(json.dumps(dict(revision=REV, pairs=report), indent=2, allow_nan=False))
+                tmp.replace(dest)
+        # Kit may terminate Python when the simulation context closes.
+        cases = [v for item in report.values() for v in item["cases"].values()]
+        if args.block is not None:
+            require(len(cases) == 50, "missing attempts")
+            print(f"[VTLA] finished block {args.block} episodes={len(cases)}")
+        else:
+            print(f"[VTLA] expert successes {sum(v['success'] for v in cases)}/{len(cases)}; "
+                  f"review {args.out / 'layout.json'}")
 
 
 if __name__ == "__main__":

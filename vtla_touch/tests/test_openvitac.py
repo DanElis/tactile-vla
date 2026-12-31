@@ -6,12 +6,40 @@ import pytest
 import torch
 
 from vtla_touch.losses import touch_nll
-from vtla_touch.stage1.data import probe
+from vtla_touch.stage1.data import keep_pairs, probe, records
 from vtla_touch.stage1.model import Forecaster
-from vtla_touch.stage1.protocol import HELD_OUT, REV, SEEDS, attempts, validate, window
+from vtla_touch.stage1.protocol import (
+    BLOCKS, HELD_OUT, REV, SEEDS, TASKS, attempts, paired_seeds, validate, window,
+)
 from vtla_touch.stage1.randomization import SCENES, compare, layout
 from vtla_touch.stage1.run import inputs, split, summary
 from vtla_touch.stage1.scores import event_probability, matched_nll, quantile, score
+
+
+def test_paired_blocks_and_holdout_scenes(tmp_path):
+    seen = set(SCENES)
+    paths = set()
+    for name in TASKS:
+        rows = list(records(tmp_path, name, False, True, None))
+        blocks = [list(records(tmp_path, name, False, True, i)) for i in range(BLOCKS)]
+        assert all(len(chunk) == 10 for chunk in blocks)
+        assert rows == [r for chunk in blocks for r in chunk]
+        assert len(rows) == 100
+        assert not seen.intersection(paired_seeds(name))
+        seen.update(paired_seeds(name))
+        for a, b in zip(rows[::2], rows[1::2]):
+            assert a[0] == b[0] and a[1] != b[1]
+            paths.update((a[2], b[2]))
+    assert len(paths) == 500
+    with pytest.raises(ValueError):
+        paired_seeds(HELD_OUT[0], BLOCKS)
+
+
+def test_paired_exclusions_keep_complete_no_contact():
+    rows = [dict(seed=1, group="a", status="ok"), dict(seed=1, status="early_contact"),
+            dict(seed=2, group="b", status="no_contact"), dict(seed=2, group="c", status="ok")]
+    assert keep_pairs(rows, ["a", "b", "c"]) == ["b", "c"]
+    assert "group" not in rows[0] and rows[0]["excluded"] == "incomplete pair"
 
 
 def test_screen_only_four_remaining_tasks():

@@ -2,12 +2,13 @@
 import argparse
 import json
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import numpy as np
 import torch
 
 from ..losses import loss_touch
-from .data import load
+from .data import digest, load
 from .model import Forecaster
 from .protocol import HELD_OUT, HORIZON, REV, SEEDS, require
 from .scores import peak, score
@@ -18,7 +19,9 @@ T_CRITICAL = 2.2621571628540993
 
 
 def write_json(path, obj):
-    path.write_text(json.dumps(obj, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(obj, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    tmp.replace(path)
 
 
 def split(dataset, held):
@@ -36,7 +39,7 @@ def inputs(data, offset, scale):
                 hist=((data["hist"] - offset) / scale).masked_fill(~data["mask"][..., None], 0))
 
 
-def fit(train, offset, scale, k, seed):
+def fit(train, offset, scale, k, seed, *, epochs=EPOCHS):
     torch.manual_seed(seed)
     model = Forecaster(k).to(offset.device)
     opt = torch.optim.AdamW(model.parameters(), lr=LR)
@@ -44,7 +47,7 @@ def fit(train, offset, scale, k, seed):
     features = inputs(train, offset, scale)
     target = (train["y"] - offset) / scale
     valid = torch.ones_like(target[..., 0], dtype=torch.bool)
-    for epoch in range(EPOCHS):
+    for epoch in range(epochs):
         order = torch.randperm(len(target), generator=generator, device=offset.device)
         total = offset.new_zeros(())
         for idx in order.split(BATCH):
@@ -56,13 +59,13 @@ def fit(train, offset, scale, k, seed):
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0, error_if_nonfinite=True)
             opt.step()
             total += loss.detach() * len(idx)
-        if epoch in (0, EPOCHS - 1):
+        if epoch in (0, epochs - 1):
             print(f"[VTLA] seed={seed} k={k} epoch={epoch+1} train_nll_z={total.item()/len(order):.5f}")
     return model.eval()
 
 
 @torch.no_grad()
-def evaluate(model, test, offset, scale, threshold, ids, path, seed):
+def evaluate(model, test, offset, scale, threshold, ids, path, seed, filenames=None):
     logp, mu, sigma = model(**inputs(test, offset, scale))
     mu, sigma = mu * scale + offset, sigma * scale
     generator = torch.Generator(device=offset.device).manual_seed(10000 + seed)
@@ -70,7 +73,7 @@ def evaluate(model, test, offset, scale, threshold, ids, path, seed):
     arrays = dict(weights=logp.exp(), mu=mu, sigma=sigma, y=test["y"], **values,
                   **{"grid_" + k: v for k, v in grids.items()})
     require(all(torch.isfinite(x).all().item() for x in arrays.values()), "nonfinite scores")
-    np.savez_compressed(path, episode_seed=ids,
+    np.savez_compressed(path, episode_seed=ids, files=filenames if filenames is not None else [],
                         **{key: x.cpu().numpy() for key, x in arrays.items()})
     return {key: x.mean().item() for key, x in values.items()}, values["nll"].cpu().numpy()
 
@@ -96,19 +99,26 @@ def summary(results):
                 ci95=[mean - half, mean + half], paired=paired.tolist(), tasks=tasks)
 
 
-def experiment(dataset, audit, out, store):
+def experiment(dataset, audit, out, store, *, paired=False):
     require(torch.cuda.is_available(), "CUDA required on training server")
-    store.mkdir(parents=True, exist_ok=False)
+    store.mkdir(parents=True, exist_ok=paired)
     torch.use_deterministic_algorithms(True)
     torch.backends.cudnn.benchmark = False
-    write_json(out / "design.json", dict(rev=REV, torch=torch.__version__, gpu=torch.cuda.get_device_name(),
+    design = dict(rev=REV, torch=str(torch.__version__), gpu=torch.cuda.get_device_name(),
                epochs=EPOCHS, batch=BATCH, lr=LR, seeds=list(SEEDS), holdouts=HELD_OUT,
-               coverage90=[0.85, 0.95], tau=1.0, k=[1, 6]))
+               coverage90=[0.85, 0.95], tau=1.0, k=[1, 6], paired=paired)
+    design["dataset"] = {name: digest(*(v.numpy() for v in data.values())) for name, data in dataset.items()}
+    if paired and (store / "design.json").exists():
+        require(json.loads((store / "design.json").read_text()) == json.loads(json.dumps(design)),
+                "dataset or design changed since checkpoint")
+    write_json(store / "design.json", design)
+    write_json(out / "design.json", design)
     results, spread = {}, {}
     for held in HELD_OUT:
         valid = [r for r in audit[held]["attempts"] if "group" in r]
         ids = [r["seed"] for r in valid]
-        groups = np.array([r["group"] for r in valid])
+        groups = np.array([r.get("scene", r["group"]) for r in valid])
+        filenames = [r.get("filename", f"{r['seed']:03}.npz") for r in valid]
         train, test, offset, scale, threshold = split(dataset, held)
         print(f"[VTLA] held={held} train={len(train['y'])} test={len(ids)} threshold={threshold.item()}")
         train = {k: v.cuda() for k, v in train.items()}
@@ -120,11 +130,20 @@ def experiment(dataset, audit, out, store):
             nll = {}
             for k in (1, 6):
                 prefix = store / f"{held}-{seed}-k{k}"
-                model = fit(train, offset, scale, k, seed)
-                torch.save(dict(model=model.state_dict(), offset=offset, scale=scale,
-                                k=k, seed=seed, held=held), prefix.with_suffix(".pt"))
+                checkpoint = prefix.with_suffix(".pt")
+                if paired and checkpoint.exists():
+                    model = Forecaster(k).cuda()
+                    model.load_state_dict(torch.load(checkpoint, weights_only=True)["model"])
+                    model.eval()
+                    print(f"[VTLA] resumed {checkpoint.name}")
+                else:
+                    model = fit(train, offset, scale, k, seed)
+                    tmp = prefix.with_suffix(".tmp")
+                    torch.save(dict(model=model.state_dict(), offset=offset, scale=scale,
+                                    k=k, seed=seed, held=held), tmp)
+                    tmp.replace(checkpoint)
                 row[f"k{k}"], nll[k] = evaluate(model, test, offset, scale, threshold,
-                                               ids, prefix.with_suffix(".npz"), seed)
+                                               ids, prefix.with_suffix(".npz"), seed, filenames)
             rows.append(row)
             deltas.append(nll[6] - nll[1])
             write_json(out / f"{held}.json", rows)
@@ -134,7 +153,7 @@ def experiment(dataset, audit, out, store):
         spread[held] = dict(groups=len(by_group), delta_by_input=by_group,
                             sd=float(np.std(by_group, ddof=1)) if len(by_group) > 1 else None)
     report = summary(results)
-    report["input_groups"] = spread
+    report["scenes" if paired else "input_groups"] = spread
     for name, result in report["tasks"].items():
         warnings = list(audit[name]["stats"]["interpretation_warnings"])
         if result["k6"]["matched_nll"] <= result["k6"]["nll"]:
@@ -150,17 +169,43 @@ def experiment(dataset, audit, out, store):
     print("[VTLA] Stage 1 complete. Stop for review.")
 
 
+def smoke(root, out):
+    """Use only the separate layout pilot. Discard both models and predictions."""
+    data, audit = load(root, out / "layout-check", pilot=True, paired=True)
+    attempts = [row for task in audit.values() for row in task["attempts"]]
+    print(f"[VTLA] layout expert successes {sum(r['expert_success'] for r in attempts)}/{len(attempts)}")
+    torch.use_deterministic_algorithms(True)
+    torch.backends.cudnn.benchmark = False
+    train, test, offset, scale, threshold = split(
+        {name: d for name, d in data.items() if name not in HELD_OUT}, "roughness_classification")
+    train = {k: v.cuda() for k, v in train.items()}
+    test = {k: v.cuda() for k, v in test.items()}
+    offset, scale, threshold = offset.cuda(), scale.cuda(), threshold.cuda()
+    with TemporaryDirectory() as tmp:
+        for k in (1, 6):
+            model = fit(train, offset, scale, k, 0, epochs=1)
+            evaluate(model, test, offset, scale, threshold, list(range(len(test["y"]))),
+                     Path(tmp) / "smoke.npz", 0)
+    print("[VTLA] GPU training and scoring smoke passed")
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("mode", choices=["pilot", "audit", "train"])
+    parser.add_argument("mode", choices=["pilot", "audit", "train", "paired", "smoke", "first-block"])
     parser.add_argument("root", type=Path)
     parser.add_argument("out", type=Path)
     parser.add_argument("--store", type=Path)
     args = parser.parse_args()
-    dataset, audit = load(args.root, args.out, args.mode == "pilot")
-    if args.mode == "train":
+    if args.mode == "smoke":
+        smoke(args.root, args.out)
+        return
+    if args.mode == "first-block":
+        load(args.root, args.out / "first-block", paired=True, block=0)
+        return
+    dataset, audit = load(args.root, args.out, args.mode == "pilot", paired=args.mode == "paired")
+    if args.mode in ("train", "paired"):
         require(args.store is not None, "provide --store")
-        experiment(dataset, audit, args.out, args.store)
+        experiment(dataset, audit, args.out, args.store, paired=args.mode == "paired")
 
 
 if __name__ == "__main__":

@@ -16,12 +16,30 @@ export UV_HTTP_TIMEOUT="${UV_HTTP_TIMEOUT:-180}"
 export UV_CONCURRENT_DOWNLOADS="${UV_CONCURRENT_DOWNLOADS:-6}"
 mode="${1:-pilot}"
 case "$mode" in
+    night)
+        out="$repo/runs/ovt_night_v1"
+        store="$repo/external/stage1/night-v1"
+        mkdir -p "$out" "$store/raw"
+        if [[ "${2:-}" != --worker ]]; then
+            exec 9>"$store/lock"
+            flock -n 9 || { echo "Already running. See $out/server.log"; exit 1; }
+            echo "STARTING" > "$out/state.txt"
+            nohup bash "$repo/scripts/openvitac_stage1.sh" night --worker \
+                >> "$out/server.log" 2>&1 </dev/null &
+            echo "[VTLA] pid=$! log=$out/server.log status=$out/state.txt"
+            exit 0
+        fi
+        flock -n 9
+        trap 'rc=$?; if (( rc != 0 )); then echo "[VTLA] FAILED rc=$rc at ${phase:-startup}" | tee "$out/state.txt"; fi' EXIT
+        ;;
     pilot|retry|screen|layout|collect|audit|train|test|setup) ;;
-    *) echo "usage: bash scripts/openvitac_stage1.sh [pilot|retry|screen|layout|collect|audit|train|test|setup]"; exit 2 ;;
+    *) echo "usage: bash scripts/openvitac_stage1.sh [pilot|retry|screen|layout|night|collect|audit|train|test|setup]"; exit 2 ;;
 esac
-out="$repo/runs/$(date -u +%Y%m%d_%H%M%S)_ovt_$mode"
-mkdir -p "$out" "$envs"
-exec > >(tee "$out/server.log") 2>&1
+if [[ "$mode" != night ]]; then
+    out="$repo/runs/$(date -u +%Y%m%d_%H%M%S)_ovt_$mode"
+    mkdir -p "$out" "$envs"
+    exec > >(tee "$out/server.log") 2>&1
+fi
 echo "[VTLA] mode=$mode out=$out"
 git rev-parse HEAD
 git status --short -- vtla_touch scripts/openvitac_stage1.sh
@@ -101,7 +119,7 @@ for name in ("kit", "kit-sdk", "physics"):
             print(f"[VTLA] local Kit extension: {dist.locate_file(path)}")
 PY
 }
-record() {
+prepare_record() {
     check_sim
     cache_extensions
     # Avoid exposing the same A100 twice to Kit via multiple Vulkan ICDs.
@@ -112,6 +130,9 @@ record() {
             if [[ -f "$icd" ]]; then export VK_ICD_FILENAMES="$icd" VK_DRIVER_FILES="$icd"; break; fi
         done
     fi
+}
+record() {
+    prepare_record
     if [[ "$mode" == layout ]]; then
         (cd "$sim" && uv run --no-sync python -m vtla_touch.stage1.randomization \
             "$out" "$repo/external/stage1/layout-v1")
@@ -123,7 +144,81 @@ offline() {
     uv pip freeze --python "$py" > "$out/packages.txt"
     "$py" -m vtla_touch.stage1.run "$mode" "$raw" "$out" "$@"
 }
+progress() {
+    phase="$*"
+    echo "[VTLA] $(date -u +%FT%TZ) pid=$$ $phase" | tee "$out/state.txt"
+}
+block_complete() {
+    "$py" - "$out/block-$1.json" "$store/raw" "$1" <<'PY'
+import json
+from pathlib import Path
+import sys
+from vtla_touch.stage1.protocol import PAIR_LABELS, REV, TASKS, paired_seeds
+
+manifest, raw, block = sys.argv[1:]
+if not Path(manifest).exists():
+    sys.exit(1)
+report = json.loads(Path(manifest).read_text())
+if report["revision"] != REV:
+    sys.exit(1)
+for task in TASKS:
+    for seed in paired_seeds(task, int(block)):
+        key = f"{task}-{seed}"
+        item = report["pairs"].get(key, {})
+        if "pair" not in item or set(item["cases"]) != set(PAIR_LABELS[task]):
+            sys.exit(1)
+        for label in PAIR_LABELS[task]:
+            if not (Path(raw) / f"{key}-{label}.npz").is_file():
+                sys.exit(1)
+PY
+}
+night() {
+    local block attempt
+    progress "Preflight"
+    command -v timeout
+    export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4
+    df -h "$store"
+    if [[ -f "$store/source.sha256" ]]; then
+        sha256sum --check --quiet "$store/source.sha256"
+    else
+        sha256sum scripts/openvitac_stage1.sh vtla_touch/vtla_touch/{*.py,model/*.py,stage1/*.py} > "$store/source.tmp"
+    fi
+    check_cuda
+    tests
+    uv pip freeze --python "$py" > "$out/packages.txt"
+    "$py" -m vtla_touch.stage1.run smoke "$repo/external/stage1/layout-v1" "$out"
+    prepare_record
+    if [[ ! -f "$store/source.sha256" ]]; then
+        mv "$store/source.tmp" "$store/source.sha256"
+    fi
+    for block in {0..9}; do
+        if ! block_complete "$block"; then
+            for attempt in 1 2; do
+                progress "Collect block $((block+1))/10 attempt $attempt"
+                sha256sum --check --quiet "$store/source.sha256"
+                if (cd "$sim" && timeout -k 60s 150m uv run --no-sync python \
+                    -m vtla_touch.stage1.randomization "$out" "$store/raw" --block "$block") \
+                    && block_complete "$block"; then
+                    break
+                fi
+                echo "[VTLA] block $block did not finish cleanly"
+                if (( attempt == 2 )); then return 1; fi
+                sleep 15
+            done
+        fi
+        progress "Recorded $(((block+1)*50))/500"
+        if (( block == 0 )); then
+            progress "Audit first 50 episodes"
+            "$py" -m vtla_touch.stage1.run first-block "$store/raw" "$out"
+        fi
+    done
+    progress "Audit and train K=1 vs K=6"
+    sha256sum --check --quiet "$store/source.sha256"
+    "$py" -m vtla_touch.stage1.run paired "$store/raw" "$out" --store "$store/models"
+    progress "DONE $(grep -m1 '"verdict"' "$out/summary.json")"
+}
 case "$mode" in
+    night) night ;;
     setup) setup ;;
     test) tests ;;
     pilot) setup; tests; record --pilot; offline ;;

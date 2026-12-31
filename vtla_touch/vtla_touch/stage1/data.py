@@ -1,5 +1,6 @@
 """Build an in-memory whitelist of tensors. No expert metadata in model.forward."""
 from collections import Counter
+from dataclasses import asdict
 import hashlib
 import json
 from pathlib import Path
@@ -8,7 +9,8 @@ import numpy as np
 import torch
 from torch.nn import functional as F
 
-from .protocol import HZ, TASKS, VIEWS, attempts, require, validate, window
+from .protocol import HZ, PAIR_LABELS, TASKS, VIEWS, attempts, paired_seeds, require, validate, window
+from .randomization import SCENES, layout
 
 
 def digest(*arrays):
@@ -70,10 +72,17 @@ def audit_task(rows, tensors):
     for key in ("group", "trajectory", "approach", "motion"):
         stats[key + "_unique"] = len(set(r[key] for r in used))
     labels = [r["variant"] for r in used]
-    groups = [r["group"] for r in used]
+    groups = [r.get("scene", r["group"]) for r in used]
+    if "scene" in used[0]:
+        stats["complete_pairs"] = len(set(groups))
+        for key in ("approach", "motion"):
+            stats[key + "_differs"] = any(a[key] != b[key] for a, b in zip(used[::2], used[1::2]))
+        if "expert_success" in rows[0]:
+            stats["expert_successes"] = sum(r["expert_success"] for r in rows)
     stats["valid_variants"] = dict(Counter(labels))
-    stats["approach_differs"] = differences(used, "approach")
-    stats["motion_differs"] = differences(used, "motion")
+    if "scene" not in used[0]:
+        stats["approach_differs"] = differences(used, "approach")
+        stats["motion_differs"] = differences(used, "motion")
     stats["rgb_probe"] = probe(tensors["rgb"].numpy(), labels, groups)
     history = torch.cat([tensors["hist"], tensors["age"][:, :, None],
                          tensors["mask"][:, :, None].float()], -1)
@@ -96,24 +105,52 @@ def audit_task(rows, tensors):
     return stats
 
 
-def load(root: Path, out: Path, pilot=False):
+def records(root, name, pilot, paired, block):
+    if not paired:
+        for task, seed in attempts(pilot):
+            if task == name:
+                yield seed, None, root / f"{seed:03}.npz"
+        return
+    for seed in (SCENES if pilot else paired_seeds(name, block)):
+        for label in PAIR_LABELS[name]:
+            yield seed, label, root / f"{name}-{seed}-{label}.npz"
+
+
+def keep_pairs(rows, samples):
+    by_seed = Counter(r["seed"] for r in rows if "group" in r)
+    kept = []
+    for r, sample in zip((row for row in rows if "group" in row), samples, strict=True):
+        if by_seed[r["seed"]] == 2:
+            kept.append(sample)
+        else:
+            del r["group"]
+            r["excluded"] = "incomplete pair"
+    return kept
+
+
+def load(root: Path, out: Path, pilot=False, *, paired=False, block=None):
     out.mkdir(exist_ok=True, parents=True)
     report, dataset = {}, {}
     for name in TASKS:
         samples, rows, commands = [], [], set()
-        for task, seed in attempts(pilot):
-            if task != name:
-                continue
-            with np.load(root / f"{seed:03}.npz", allow_pickle=False) as archive:
+        for seed, label, path in records(root, name, pilot, paired, block):
+            with np.load(path, allow_pickle=False) as archive:
                 r = dict(archive)
             status = validate(r, name, seed)
             command = str(r["instruction"])
             commands.add(command)
             require(command.strip() and len(commands) == 1, f"varying/empty instruction in {name}")
-            row = dict(seed=seed, status=status, variant=str(r["variant"]),
+            row = dict(seed=seed, status=status, variant=label or str(r["variant"]),
                        sensor_shape=list(r["field"].shape), last_tick=int(r["ticks"][-1]),
                        camera_drift_ticks=float(np.abs((r["camera_times"] - r["reset_times"])
                                                        * HZ - r["ticks"][:, None]).max()))
+            if paired:
+                require(str(r["first_variant"]) == label and
+                        str(r["layout"]) == json.dumps(asdict(layout(seed))) and
+                        "intensity" in json.loads(str(r["measured"])), f"invalid pair: {path}")
+                row.update(scene=seed, filename=path.name)
+                if pilot:
+                    row["expert_success"] = bool(r["expert_success"])
             rows.append(row)
             if status not in ("ok", "no_contact"):
                 continue
@@ -134,6 +171,8 @@ def load(root: Path, out: Path, pilot=False):
             samples.append(dict(rgb=rgb, tokens=F.pad(text, (0, 256 - len(text))),
                                 hist=torch.from_numpy(hist), age=torch.from_numpy(age),
                                 mask=torch.from_numpy(mask), y=torch.from_numpy(target)))
+        if paired:
+            samples = keep_pairs(rows, samples)
         batch = {key: torch.stack([x[key] for x in samples]) for key in samples[0]} if samples else {}
         stats = audit_task(rows, batch)
         print(f"[VTLA] {name} {stats}")
@@ -141,4 +180,9 @@ def load(root: Path, out: Path, pilot=False):
         dataset[name] = batch
     (out / "audit.json").write_text(json.dumps(report, indent=2, allow_nan=False))
     require(all(dataset.values()), "INAPPLICABLE: task without complete precontact windows")
+    if paired and not pilot:
+        for name, task in report.items():
+            stats = task["stats"]
+            require(stats["complete_pairs"] >= 2 and stats["group_unique"] > 2
+                    and stats["trajectory_unique"] > 1, f"INAPPLICABLE: insufficient diversity in {name}")
     return dataset, report

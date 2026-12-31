@@ -14,6 +14,25 @@ SEEDS = range(10)
 HZ, STRIDE, HISTORY, HORIZON = 120, 2, 16, 60
 TICKS = HORIZON * STRIDE
 VIEWS = ("head", "wrist")
+PAIR_LABELS = {
+    "weight_classification": ("heavy", "light"),
+    "hardness_classification": ("hard", "soft"),
+    "roughness_classification": ("rough", "smooth"),
+    "roughness_guided_regrasp": ("rough", "smooth"),
+    "empty_can_selection": ("heavy", "light"),
+}
+BLOCKS = 10
+
+
+def paired_seeds(name, block=None):
+    """Disjoint layouts across tasks, five pairs per task in each block."""
+    i = tuple(TASKS).index(name)
+    start = 80000 + 100 * i
+    if block is None:
+        return range(start, start + 5 * BLOCKS)
+    if not 0 <= block < BLOCKS:
+        raise ValueError(f"unknown block {block}")
+    return range(start + 5 * block, start + 5 * (block + 1))
 
 
 def attempts(pilot=False, *, screen=False):
