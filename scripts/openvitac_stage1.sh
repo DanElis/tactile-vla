@@ -16,7 +16,7 @@ export UV_HTTP_TIMEOUT="${UV_HTTP_TIMEOUT:-180}"
 export UV_CONCURRENT_DOWNLOADS="${UV_CONCURRENT_DOWNLOADS:-6}"
 mode="${1:-pilot}"
 case "$mode" in
-    night|ae)
+    night|ae|solo)
         out="$repo/runs/ovt_${mode}_v1"
         store="$repo/external/stage1/$mode-v1"
         mkdir -p "$out" "$store"
@@ -41,9 +41,9 @@ case "$mode" in
         trap 'rc=$?; if (( rc != 0 )); then echo "[VTLA] FAILED rc=$rc at ${phase:-startup}" | tee "$out/state.txt"; fi' EXIT
         ;;
     pilot|retry|screen|layout|properties|touch|collect|audit|train|test|setup) ;;
-    *) echo "usage: bash scripts/openvitac_stage1.sh [pilot|retry|screen|layout|night|ae|properties|touch|collect|audit|train|test|setup]"; exit 2 ;;
+    *) echo "usage: bash scripts/openvitac_stage1.sh [pilot|retry|screen|layout|night|ae|solo|properties|touch|collect|audit|train|test|setup]"; exit 2 ;;
 esac
-if [[ "$mode" != night && "$mode" != ae ]]; then
+if [[ "$mode" != night && "$mode" != ae && "$mode" != solo ]]; then
     out="$repo/runs/$(date -u +%Y%m%d_%H%M%S)_ovt_$mode"
     mkdir -p "$out" "$envs"
     exec > >(tee "$out/server.log") 2>&1
@@ -251,6 +251,17 @@ case "$mode" in
             mv "$out/latest.tmp" "$repo/runs/ovt_touch_latest.html"
             echo "[VTLA] Download and open runs/ovt_touch_latest.html"
         fi
+        ;;
+    solo)
+        progress "Single-task tests"
+        export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4
+        uv pip freeze --python "$py" > "$out/packages.txt"
+        "$py" -m pytest -q vtla_touch/tests/test_openvitac.py vtla_touch/tests/test_compare.py \
+            vtla_touch/tests/test_properties.py vtla_touch/tests/test_solo.py
+        progress "Single-task B D E"
+        "$py" -m vtla_touch.stage1.analysis.solo "$raw" "$repo/runs/ovt_ae_v1" \
+            "$repo/external/stage1/ae-v1/models" "$out" "$store/models"
+        progress "DONE $(grep -m1 '"verdict"' "$out/summary.json")"
         ;;
     ae) compare_heads ;;
     night) night ;;

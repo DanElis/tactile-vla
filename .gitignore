@@ -10,6 +10,7 @@ __pycache__/
 runs/server.log
 runs/ovt_night_v1/
 runs/ovt_ae_v1/
+runs/ovt_solo_v1/
 runs/*_ovt_properties/
 runs/*_ovt_touch/
 runs/ovt_touch_latest.html*
