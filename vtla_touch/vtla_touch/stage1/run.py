@@ -11,7 +11,7 @@ from ..losses import loss_touch
 from .data import digest, load
 from .model import Forecaster
 from .protocol import HELD_OUT, HORIZON, REV, SEEDS, require
-from .scores import peak, score
+from .scores import lowrank_nll, peak, score
 
 EPOCHS, BATCH, LR = 60, 32, 0.0005
 # Student t, two-sided 95% interval with 9 degrees of freedom.
@@ -39,28 +39,38 @@ def inputs(data, offset, scale):
                 hist=((data["hist"] - offset) / scale).masked_fill(~data["mask"][..., None], 0))
 
 
-def fit(train, offset, scale, k, seed, *, epochs=EPOCHS):
+def objective(model, params, target):
+    if model.point:
+        return (params - target).square().mean()
+    if model.rank:
+        # Solve the small rank x rank system in double precision, also during training.
+        return lowrank_nll(target.double(), *(p.double() for p in params)).mean()
+    valid = torch.ones_like(target[..., 0], dtype=torch.bool)
+    # Sum within a trajectory first. Normalize only the final scalar loss.
+    return loss_touch(target, valid, *params, tau=1.0) / (6 * HORIZON)
+
+
+def fit(train, offset, scale, k, seed, *, epochs=EPOCHS, point=False, rank=0):
     torch.manual_seed(seed)
-    model = Forecaster(k).to(offset.device)
+    model = Forecaster(k, point=point, rank=rank).to(offset.device)
     opt = torch.optim.AdamW(model.parameters(), lr=LR)
     generator = torch.Generator(device=offset.device).manual_seed(seed)
     features = inputs(train, offset, scale)
     target = (train["y"] - offset) / scale
-    valid = torch.ones_like(target[..., 0], dtype=torch.bool)
     for epoch in range(epochs):
         order = torch.randperm(len(target), generator=generator, device=offset.device)
         total = offset.new_zeros(())
         for idx in order.split(BATCH):
             params = model(**{name: v[idx] for name, v in features.items()})
-            # Sum within a trajectory first. Normalize only the final scalar loss.
-            loss = loss_touch(target[idx], valid[idx], *params, tau=1.0) / (6 * HORIZON)
+            loss = objective(model, params, target[idx])
             opt.zero_grad(set_to_none=True)
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0, error_if_nonfinite=True)
             opt.step()
             total += loss.detach() * len(idx)
         if epoch in (0, epochs - 1):
-            print(f"[VTLA] seed={seed} k={k} epoch={epoch+1} train_nll_z={total.item()/len(order):.5f}")
+            metric = "mse" if point else "nll"
+            print(f"[VTLA] seed={seed} k={k} epoch={epoch+1} train_{metric}_z={total.item()/len(order):.5f}")
     return model.eval()
 
 

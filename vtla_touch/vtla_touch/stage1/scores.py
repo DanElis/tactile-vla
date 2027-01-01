@@ -25,8 +25,15 @@ def matched_nll(y, logp, mu, sigma):
     means = mu.flatten(2)
     mean = (w * means).sum(1, keepdim=True)
     sd = (w * sigma.flatten(2).square()).sum(1).sqrt()
-    u = ((means - mean) * w.sqrt() / sd[:, None]).transpose(1, 2)
-    v = ((y.flatten(1) - mean[:, 0]) / sd).unsqueeze(-1)
+    factor = ((means - mean) * w.sqrt()).transpose(1, 2)
+    return lowrank_nll(y.flatten(1), mean[:, 0], sd, factor)
+
+
+def lowrank_nll(y, mean, sd, factor):
+    """Nats per scalar for diag(sd^2) + F F^T. Last factor axis is rank."""
+    sd = sd.flatten(1)
+    u = factor.reshape(len(y), sd.size(1), -1) / sd[..., None]
+    v = ((y - mean).flatten(1) / sd).unsqueeze(-1)
     ut = u.transpose(1, 2)
     chol = torch.linalg.cholesky(ut @ u + torch.eye(u.size(2), device=u.device, dtype=u.dtype))
     coef = torch.cholesky_solve(ut @ v, chol)
@@ -42,6 +49,10 @@ def energy(y, logp, mu, sigma, generator, draws=128):
     noise = torch.randn((*idx.shape, *y.shape[1:]), dtype=y.dtype,
                         device=y.device, generator=generator)
     samples = mu[rows, idx] + sigma[rows, idx] * noise
+    return sample_energy(y, samples)
+
+
+def sample_energy(y, samples):
     a, b = samples.chunk(2, 1)
     return ((samples - y[:, None]).flatten(2).norm(dim=2).mean(1)
             - 0.5 * (a - b).flatten(2).norm(dim=2).mean(1))

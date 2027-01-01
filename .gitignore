@@ -9,6 +9,7 @@ __pycache__/
 # временные логи до collect_logs.sh
 runs/server.log
 runs/ovt_night_v1/
+runs/ovt_ae_v1/
 runs/sim.log
 runs/exp_*.out
 runs/render_*.out

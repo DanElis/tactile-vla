@@ -16,15 +16,23 @@ export UV_HTTP_TIMEOUT="${UV_HTTP_TIMEOUT:-180}"
 export UV_CONCURRENT_DOWNLOADS="${UV_CONCURRENT_DOWNLOADS:-6}"
 mode="${1:-pilot}"
 case "$mode" in
-    night)
-        out="$repo/runs/ovt_night_v1"
-        store="$repo/external/stage1/night-v1"
-        mkdir -p "$out" "$store/raw"
+    night|ae)
+        out="$repo/runs/ovt_${mode}_v1"
+        store="$repo/external/stage1/$mode-v1"
+        mkdir -p "$out" "$store"
+        if [[ "$mode" == night ]]; then
+            mkdir -p "$store/raw"
+        else
+            raw="$repo/external/stage1/night-v1/raw"
+            [[ -d "$raw" && -x "$py" ]] || {
+                echo "Expected recorded data at $raw and training environment at $py"; exit 1;
+            }
+        fi
         if [[ "${2:-}" != --worker ]]; then
             exec 9>"$store/lock"
             flock -n 9 || { echo "Already running. See $out/server.log"; exit 1; }
             echo "STARTING" > "$out/state.txt"
-            nohup bash "$repo/scripts/openvitac_stage1.sh" night --worker \
+            nohup bash "$repo/scripts/openvitac_stage1.sh" "$mode" --worker \
                 >> "$out/server.log" 2>&1 </dev/null &
             echo "[VTLA] pid=$! log=$out/server.log status=$out/state.txt"
             exit 0
@@ -33,9 +41,9 @@ case "$mode" in
         trap 'rc=$?; if (( rc != 0 )); then echo "[VTLA] FAILED rc=$rc at ${phase:-startup}" | tee "$out/state.txt"; fi' EXIT
         ;;
     pilot|retry|screen|layout|collect|audit|train|test|setup) ;;
-    *) echo "usage: bash scripts/openvitac_stage1.sh [pilot|retry|screen|layout|night|collect|audit|train|test|setup]"; exit 2 ;;
+    *) echo "usage: bash scripts/openvitac_stage1.sh [pilot|retry|screen|layout|night|ae|collect|audit|train|test|setup]"; exit 2 ;;
 esac
-if [[ "$mode" != night ]]; then
+if [[ "$mode" != night && "$mode" != ae ]]; then
     out="$repo/runs/$(date -u +%Y%m%d_%H%M%S)_ovt_$mode"
     mkdir -p "$out" "$envs"
     exec > >(tee "$out/server.log") 2>&1
@@ -217,7 +225,17 @@ night() {
     "$py" -m vtla_touch.stage1.run paired "$store/raw" "$out" --store "$store/models"
     progress "DONE $(grep -m1 '"verdict"' "$out/summary.json")"
 }
+compare_heads() {
+    progress "A-E tests"
+    export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4
+    uv pip freeze --python "$py" > "$out/packages.txt"
+    "$py" -m pytest -q vtla_touch/tests/test_openvitac.py vtla_touch/tests/test_compare.py
+    progress "A-E grouped cross-validation"
+    "$py" -m vtla_touch.stage1.compare "$raw" "$out" "$store/models"
+    progress "DONE $(grep -m1 '"verdict"' "$out/summary.json")"
+}
 case "$mode" in
+    ae) compare_heads ;;
     night) night ;;
     setup) setup ;;
     test) tests ;;
