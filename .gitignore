@@ -13,6 +13,7 @@ runs/ovt_ae_v1/
 runs/ovt_solo_v1/
 runs/ovt_fg_v1/
 runs/ovt_queue_v1/
+runs/ovt_queue_hk_v1/
 runs/*_ovt_properties/
 runs/*_ovt_touch/
 runs/ovt_touch_latest.html*
