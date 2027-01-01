@@ -40,8 +40,8 @@ case "$mode" in
         flock -n 9
         trap 'rc=$?; if (( rc != 0 )); then echo "[VTLA] FAILED rc=$rc at ${phase:-startup}" | tee "$out/state.txt"; fi' EXIT
         ;;
-    pilot|retry|screen|layout|collect|audit|train|test|setup) ;;
-    *) echo "usage: bash scripts/openvitac_stage1.sh [pilot|retry|screen|layout|night|ae|collect|audit|train|test|setup]"; exit 2 ;;
+    pilot|retry|screen|layout|properties|collect|audit|train|test|setup) ;;
+    *) echo "usage: bash scripts/openvitac_stage1.sh [pilot|retry|screen|layout|night|ae|properties|collect|audit|train|test|setup]"; exit 2 ;;
 esac
 if [[ "$mode" != night && "$mode" != ae ]]; then
     out="$repo/runs/$(date -u +%Y%m%d_%H%M%S)_ovt_$mode"
@@ -235,6 +235,12 @@ compare_heads() {
     progress "DONE $(grep -m1 '"verdict"' "$out/summary.json")"
 }
 case "$mode" in
+    properties)
+        export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4
+        "$py" -m pytest -q vtla_touch/tests/test_properties.py
+        "$py" -m vtla_touch.stage1.analysis.properties "$repo/external/stage1/night-v1/raw" \
+            "$repo/runs/ovt_ae_v1" "$repo/external/stage1/ae-v1/models" "$out"
+        ;;
     ae) compare_heads ;;
     night) night ;;
     setup) setup ;;
