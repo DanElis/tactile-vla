@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenViTac · Прогноз касания</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f7;color:#152e43;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1380px;margin:auto;padding:28px 3.2% 60px}h1,h2,p{margin:0}h1{font-size:clamp(24px,3vw,34px);letter-spacing:-.03em}h2{font-size:20px}
+p,small,footer{color:#516677}small{font-size:13px}header,.bar,.key,.filters{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header,.bar{justify-content:space-between}header b{font-size:12px;letter-spacing:2px;color:#00756e}
+section,.plot{border:1px solid #dbe3e7;border-radius:12px;background:white}section{margin:18px 0;padding:18px 22px}
+.summary{display:grid;grid-template-columns:1fr 1fr;gap:25px}table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{padding:9px 7px;text-align:right;border-bottom:1px solid #e8edef;white-space:nowrap}td:first-child,th:first-child{text-align:left}
+th{font-size:12px;color:#597081;font-weight:600}tr.selected{background:#e2f5ef;color:#075b54;font-weight:650}tbody tr{cursor:pointer}
+tbody tr:hover{background:#f0f7f6}td button{font:inherit;background:none;border:0;color:inherit;padding:0}
+button,select{cursor:pointer;font:inherit;color:#15354d;background:#fff;border:1px solid #cad6dd;border-radius:7px;padding:7px 10px}
+button:hover,select:hover{border-color:#177e7a}button.off{opacity:.55;text-decoration:line-through}
+label{font-size:13px;color:#50697c;display:inline-flex;align-items:center;gap:6px}label select{font-size:14px}
+.filters{margin:16px 0 10px;gap:10px 18px}.key{margin-top:12px;font-size:13px;gap:8px 14px}
+.key i{display:inline-block;width:19px;border-top:3px solid;margin-right:6px;vertical-align:middle}
+#legend button{font-size:13px;padding:4px 8px}#legend button.best{border-color:#29435c}
+.plots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.plot{padding:10px 8px 4px;position:relative}
+svg{display:block;width:100%;height:auto;overflow:visible}svg text{font:12px system-ui;fill:#52697b}
+.plot b{display:block;padding:3px 8px;font-size:14px}.plot svg{cursor:crosshair}
+#tip{position:fixed;pointer-events:none;background:#132e40;color:white;padding:10px 15px;border-radius:8px;z-index:5;font-size:13px;box-shadow:0 6px 21px #112c402a}
+#tip[hidden]{display:none}footer{margin-top:14px;font-size:13px}.note{font-size:13px;line-height:1.55;margin-top:8px}.scroll{overflow:auto}
+input{accent-color:#00756e}#accuracy{max-width:580px;margin:auto}
+@media(max-width:1020px){.summary,.plots{grid-template-columns:1fr 1fr}.summary{grid-template-columns:1fr}}
+@media(max-width:660px){.plots{grid-template-columns:1fr}section{padding:13px}main{padding:14px 10px}}
+@media print{body{background:white}main{padding:0}section,.plot{break-inside:avoid}.plots{grid-template-columns:repeat(2,1fr)}#print,#tip{display:none}}
+</style></head>
+<body><main>
+<header><div><b>OPENVITAC &nbsp; / &nbsp; ЭТАП 1</b>
+<h1>Что можно узнать по касанию?</h1></div><button id="print">Печать / PDF</button></header>
+<section class="summary">
+<div><h2>Точность по задачам</h2><p class="note">Выберите строку. История измерена до закрытия, остальные оценки получены за первую секунду закрытия.</p>
+<div class="scroll"><table><thead><tr><th>Задача</th><th>История</th><th>Силы</th><th>D</th><th>E</th></tr></thead><tbody id="tasks"></tbody></table></div>
+<p class="note" id="sample"></p></div>
+<div><h2 id="curveTitle"></h2>
+<div class="key"><span><i style="border-color:#00776a"></i>Силы</span><span><i style="border-color:#9c4a99"></i>D · 2 исхода</span><span><i style="border-color:#d85a16"></i>E · 6 исходов</span></div>
+<div id="accuracy"></div></div></section>
+<section>
+<div class="bar"><h2 id="title"></h2><small id="meta"></small></div>
+<div class="filters">
+<label>Сцена<select id="scene"></select></label>
+<label>Вариант<select id="variant"></select></label>
+<label>Модель<select id="model">
+<option value="A">A · MSE</option><option value="B">B · Гауссиана</option>
+<option value="C">C · С ковариацией</option><option value="D">D · 2 исхода</option>
+<option value="E" selected>E · 6 исходов</option></select></label>
+<label><input type="checkbox" id="pair" checked>Факт из пары</label>
+<label><input type="checkbox" id="band">90% интервал каждого исхода</label>
+</div>
+<p class="note" id="status"></p><div id="legend" class="key"></div>
+<p class="note" id="help"></p>
+</section>
+<div id="plots" class="plots"></div><div id="tip" hidden></div>
+<footer>Время от первой команды закрытия, шаг 16,7 мс. Сплошная тёмная линия показывает измеренные силы выбранного варианта. Пунктир показывает вторую запись той же сцены. Прогноз получен до закрытия для выбранного варианта. Движения эксперта в паре могут отличаться. Масштаб каждого канала меняется вместе с видимыми линиями.</footer>
+</main><script type="application/json" id="data">__DATA__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const db=JSON.parse($('data').textContent); $('data').remove();
+const names={weight_classification:'Вес', hardness_classification:'Жёсткость', roughness_classification:'Шероховатость',
+roughness_guided_regrasp:'Перезахват', empty_can_selection:'Пустая банка'};
+const labels={heavy:'Тяжёлый',light:'Лёгкий',hard:'Твёрдый',soft:'Мягкий',rough:'Шероховатый',smooth:'Гладкий'};
+const palette=['#00776a','#d85a16','#8055ba','#2279cb','#bd3568','#897626'];
+const pct=v=>(v*100).toFixed(1)+'%';
+const fmt=v=>Math.abs(v)<1e-8?'0':Number(v.toPrecision(4)).toString().replace('-', '−');
+const stamp=t=>t==null?'нет отметки':Math.round(t)+' мс';
+const mark=(x,y,s,align='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+align+'">'+s+'</text>';
+const line=(x,y,X,Y,c='#e1e9ee',dash='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+c+'" stroke-dasharray="'+dash+'"/>';
+const path=(points,color,width,dash='')=>'<polyline points="'+points+'" fill="none" stroke="'+color+'" stroke-width="'+width+'" stroke-linejoin="round" stroke-dasharray="'+dash+'"/>';
+const key=(color,label,dash=false)=>'<i style="border-color:'+color+';border-top-style:'+(dash?'dashed':'solid')+'"></i>'+label;
+let task,hidden=new Set();
+function unpack(encoded){
+  const bytes=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
+  return new Float32Array(bytes.buffer);
+}
+function options(target,items){
+  target.replaceChildren(...items.map(([id,text])=>new Option(text,id)));
+}
+function selectTask(t){
+  task=t;
+  for(const row of $('tasks').rows) row.classList.toggle('selected',row.dataset.task===t);
+  const a=db.tasks[t], ms=db.times.slice(1);
+  $('sample').textContent=a.pairs+' пар · '+db.folds+' разбиений · '+db.seeds.length+' seed. Уровень случайного выбора 50%. D и E определяют класс по ведущей компоненте. Неопределённое соответствие даёт половину балла.';
+  $('curveTitle').textContent=names[t]+' · точность по времени';
+  let s='<svg viewBox="0 0 500 214" role="img" aria-label="Точность на первых 100–1000 мс">';
+  const X=i=>48+426*i/9,Y=v=>176-v*159;
+  for(let n=0;n<=100;n+=25){
+    s+=line(48,Y(n/100),474,Y(n/100),n===50?'#8095a5':'#e1e9ee',n===50?'4 4':'')+mark(41,Y(n/100)+4,n+'%','end');
+  }
+  for(const i of [0,2,4,6,8,9]) s+=mark(X(i),195,ms[i]);
+  s+=mark(261,212,'Время от начала закрытия, мс');
+  const series=[ms.map(t=>a.probe[t].accuracy),a.D.slice(1),a.E.slice(1)];
+  series.forEach((v,j)=>{
+    const c=['#00776a','#9c4a99','#d85a16'][j];
+    s+=path(v.map((p,i)=>X(i)+','+Y(p)).join(' '),c,[4,3,2][j],['','9 5','2 5'][j]);
+    v.forEach((p,i)=>{s+='<circle cx="'+X(i)+'" cy="'+Y(p)+'" r="'+(4-j)+'" fill="'+c+'"><title>'+ms[i]+' мс · '+pct(p)+'</title></circle>';});
+  });
+  $('accuracy').innerHTML=s+'</svg>';
+  options($('scene'),Object.keys(db.plots[t]).sort().map(v=>[v,v]));
+  options($('variant'),a.labels.map((v,i)=>[i,t==='empty_can_selection'?(v==='heavy'?'Полная Fanta':'Пустая Fanta'):labels[v]]));
+  reset();
+}
+function reset(){hidden.clear();delete $('legend').dataset.all;draw();}
+function draw(){
+  const scene=db.plots[task][$('scene').value],i=+$('variant').value, method=$('model').value;
+  const a=scene.examples[i], b=scene.examples[1-i], pred=a.heads[method],w=pred.w;
+  const y=unpack(a.y), y2=unpack(b.y), mu=unpack(pred.mu), sd=pred.sd?unpack(pred.sd):null;
+  $('title').textContent=names[task]+' · Силы на двух пальцах';
+  $('meta').textContent='Отложенная сцена · разбиение '+scene.fold+' · seed '+db.plot_seed;
+  $('band').disabled=!sd;
+  $('status').textContent='Индикатор контакта с целью — '+stamp(a.touch)+' · Подъём на 1 мм — '+stamp(a.lift)+' · Эпизоды без срабатывания индикатора в задаче — '+db.tasks[task].no_contact+'.';
+  const lines=[{name:'Факт',v:y,color:'#102940',width:2.8}];
+  if($('pair').checked) lines.push({name:'Факт из пары',v:y2,color:'#687b91',dash:'6 4',width:2});
+  const legend=$('legend'); legend.innerHTML=lines.map(r=>'<span>'+key(r.color,r.name,r.dash)+'</span>').join('');
+  const order=w.map((p,k)=>k).sort((a,b)=>w[b]-w[a]);
+  const winner=pred.winner;
+  if(!hidden.size && w.length>2 && !$('legend').dataset.all){
+    order.forEach(k=>{if(w[k]<=0.05 && k!==winner && k!==order[0])hidden.add(k);});
+  }
+  order.forEach(k=>{
+    const button=document.createElement('button');
+    const name=w.length>1?'№'+(k+1)+' · '+pct(w[k]):'Прогноз';
+    button.innerHTML=key(palette[k],name);
+    button.classList.toggle('off',hidden.has(k)); button.classList.toggle('best',k===winner);
+    button.setAttribute('aria-pressed',String(!hidden.has(k)));
+    button.onclick=()=>{legend.dataset.all='1';if(hidden.has(k))hidden.delete(k);else hidden.add(k);draw();};
+    legend.append(button);
+    if(!hidden.has(k)) lines.push({name,color:palette[k],width:k===winner?2.3:1.6,
+      v:mu.subarray(360*k,360*(k+1)),sd:sd?.subarray(360*k,360*(k+1))});
+  });
+  $('help').textContent=(w.length>1?'Вес до закрытия указан у каждого исхода. Лидер до закрытия №'+(order[0]+1)+', после 1 с №'+(winner+1)+'. ':'')+
+    'Нажимайте на названия прогнозов, чтобы скрыть или показать их. Наведите курсор на график для точных значений.';
+  $('plots').replaceChildren();
+  for(let c=0;c<6;c++) chart(c,lines);
+}
+function chart(c,lines){
+  const card=document.createElement('div');card.className='plot';
+  const title=(c<3?'Левый':'Правый')+' · F'+'xyz'[c%3]+', Н';
+  const t=Array.from({length:60},(_,j)=>j), value=(r,j)=>r.v[j*6+c];
+  const spread=(r,j)=>$('band').checked&&r.sd?1.644854*r.sd[j*6+c]:0;
+  let lo=Infinity,hi=-Infinity;
+  for(const r of lines) for(const j of t){
+    lo=Math.min(lo,value(r,j)-spread(r,j));hi=Math.max(hi,value(r,j)+spread(r,j));
+  }
+  const pad=hi===lo?Math.max(1,Math.abs(hi)*.1):(hi-lo)*.085;
+  lo-=pad;hi+=pad;
+  const X=ms=>66+314*ms/1000,Y=v=>188-174*(v-lo)/(hi-lo);
+  const pts=(r,sign=0,rev=false)=>(rev?t.slice().reverse():t).map(j=>X((j+1)*1000/60).toFixed(2)+','+Y(value(r,j)+sign*spread(r,j)).toFixed(2)).join(' ');
+  let s='<svg viewBox="0 0 401 224" role="img" aria-label="'+title+'">';
+  for(let n=0;n<=4;n++){
+    const v=lo+(hi-lo)*n/4,x=X(n*250);
+    s+=line(66,Y(v),380,Y(v))+mark(60,Y(v)+4,fmt(v),'end')+line(x,14,x,188)+mark(x,207,n*250);
+  }
+  s+=mark(223,222,'мс');
+  if(lo<0&&hi>0)s+=line(66,Y(0),380,Y(0),'#92a7b5');
+  for(const r of lines) if(r.sd&&$('band').checked)
+    s+='<polygon points="'+pts(r,1)+' '+pts(r,-1,true)+'" fill="'+r.color+'" fill-opacity=".12"/>';
+  for(const r of lines.slice().reverse())s+=path(pts(r),r.color,r.width,r.dash);
+  card.innerHTML='<b>'+title+'</b>'+s+'<line class="cursor" y1="14" y2="188" stroke="#132e40" opacity="0"/></svg>';
+  const svg=card.querySelector('svg');
+  svg.onpointermove=e=>{
+    const box=svg.getBoundingClientRect(),x=(e.clientX-box.left)*401/box.width;
+    const j=Math.min(59,Math.max(0,Math.round((x-66)*60/314)-1));
+    document.querySelectorAll('.cursor').forEach(l=>{
+      for(const a of ['x1','x2'])l.setAttribute(a,X((j+1)*1000/60)); l.setAttribute('opacity','.45');
+    });
+    const tip=$('tip');tip.hidden=false;
+    tip.innerHTML='<strong>'+title+' · '+Math.round((j+1)*1000/60)+' мс</strong><br>'+
+      lines.map(r=>r.name+' &nbsp; '+fmt(value(r,j))).join('<br>');
+    tip.style.left=Math.max(4,Math.min(innerWidth-tip.offsetWidth-6,e.clientX+12))+'px';
+    tip.style.top=Math.max(4,Math.min(innerHeight-tip.offsetHeight-6,e.clientY+12))+'px';
+  };
+  svg.onpointerleave=()=>{$('tip').hidden=true;document.querySelectorAll('.cursor').forEach(l=>l.setAttribute('opacity','0'));};
+  $('plots').append(card);
+}
+for(const [id,a] of Object.entries(db.tasks)){
+  const r=$('tasks').insertRow();r.dataset.task=id;
+  r.innerHTML='<td><button>'+names[id]+'</button></td>'+[a.probe[0].accuracy,a.probe[1000].accuracy,a.D.at(-1),a.E.at(-1)].map(v=>'<td>'+pct(v)+'</td>').join('');
+  r.onclick=()=>selectTask(id);
+}
+for(const id of ['scene','variant','model'])$(id).onchange=reset;
+for(const id of ['pair','band'])$(id).onchange=draw;
+$('print').onclick=()=>window.print();
+selectTask(Object.keys(db.tasks)[0]);
+</script></body></html>
